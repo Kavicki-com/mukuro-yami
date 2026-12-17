@@ -117,12 +117,71 @@ Marque [x] a cada arquivo salvo no Drive.
 - [ ] arena_feiticeiro.png
 
 ### Etapa 8 — Interface (ChatGPT imagem, prompts do arquivo de UI)
-- [ ] btn_normal.png · btn_selected.png · btn_pressed.png · btn_big_red.png
-- [ ] panel.png · scroll_frame.png · map_paper.png · tip_banner.png · chapter_banner.png
+> Botões, painéis e faixas estão sendo feitos em código (HTML/CSS). Gere as peças abaixo marcadas como OPCIONAL só se sobrar cota: elas servem de referência visual.
+- [ ] OPCIONAL: btn_normal.png · btn_selected.png · btn_pressed.png · btn_big_red.png
+- [ ] OPCIONAL: panel.png · tip_banner.png · chapter_banner.png
+- [ ] scroll_frame.png · map_paper.png
 - [ ] hud_portrait_ring.png · hud_bar_frame.png · cursor_tsuba.png
 - [ ] ic_pause.png · ic_map.png · ic_bag.png · ic_sound.png · ic_fullscreen.png · ic_controller.png · ic_onigiri.png · ic_katana.png · ic_amulet.png · ic_firefly.png
 - [ ] map_lantern.png · map_chest.png · map_player.png · map_torii.png · map_boss.png · map_lock.png · map_dojo.png · map_tea.png · map_bridge.png · map_unknown.png
 - [ ] map_japan.png
+
+---
+
+### Etapa 9 — Arte para as salas do mapa interligado
+As salas novas do mapa (interiores, poços verticais, porões, castelos por dentro) precisam de fundos de interior e de um kit de peças para montar paredes, teto e chão. Use as **Regras de todas as camadas** do arquivo de prompts.
+
+**9a. Fundos de interior (1 imagem cheia cada, 16:9, chão a 85% da altura)**
+```
+Interior background for a 2D side-scrolling game room, 16:9, straight side view, flat floor line at 85% of the height, hand-painted anime, Edo Japan dark fantasy, no characters, no text: [INTERIOR]
+```
+| Arquivo | [INTERIOR] |
+|---|---|
+| int_cha_salao.png | tea house main hall, tatami, low tables, shoji glowing warm, hanging lanterns |
+| int_cha_cozinha.png | tea house kitchen, clay stove with fire, hanging pots, firewood, steam |
+| int_cha_andar.png | tea house upper floor, sliding doors, futons, wooden beams close to the ceiling |
+| int_cha_porao.png | secret stone cellar under the tea house, sake barrels, candles, purple curse marks |
+| int_armazem.png | Osaka harbor warehouse, stacked rice bales, ropes, beams, dim light through slats |
+| int_castelo_himeji.png | inside Himeji castle, dark wooden corridors, armor stands, steep stairs |
+| int_templo.png | Onomichi temple interior, golden buddha in shadow, incense smoke, candles |
+| int_caverna.png | sea cave under Miyajima, wet rocks, tide pools, glowing moss |
+| int_castelo_feiticeiro.png | sorcerer castle corridor, purple flames, talismans, cracked lacquer walls |
+| int_poco_vertical.png | tall vertical well shaft, stone walls, hanging chains, light from above, 9:16 vertical image |
+
+**9b. Kit de peças (tileset) por região, fundo transparente**
+```
+2D game tileset sheet on transparent background PNG, side view, hand-painted anime, Edo Japan dark fantasy, consistent lighting from the top-left, pieces evenly spaced in a grid, no text.
+Pieces: 1 flat floor block (seamless left-right), 2 wall block (seamless top-bottom), 3 ceiling block, 4 floor corner left, 5 floor corner right, 6 floating one-way platform, 7 breakable wall (cracked, clearly breakable), 8 sliding door closed, 9 sliding door open, 10 small decoration (lantern or vase).
+Material: [MATERIAL]
+```
+| Arquivo | [MATERIAL] |
+|---|---|
+| tiles_madeira.png | dark polished wood and tatami (tea house, houses, castles) |
+| tiles_pedra.png | old mossy stone blocks (shrines, cellars, wells) |
+| tiles_bambu.png | bamboo poles and woven straw (bamboo forest, huts) |
+| tiles_porto.png | wet dock planks, ropes and crates (Osaka, bridges) |
+| tiles_caverna.png | wet sea rock and coral (Miyajima caves) |
+| tiles_maldito.png | black lacquer and purple glowing cursed stone (sorcerer castle) |
+
+**9c. Obstáculos que trancam caminhos (fundo transparente, 1:1)**
+| Arquivo | Prompt (depois do estilo dos tilesets) |
+|---|---|
+| bar_maldicao.png | `A vertical barrier of swirling purple curse energy with floating paper talismans, tall 1:3.` |
+| bar_agua.png | `A wide strip of dark deep water surface with ripples, seamless left-right, 4:1.` |
+| bar_parede_escalar.png | `A tall climbable wall with wooden handholds and vines, seamless top-bottom, 1:3.` |
+| bar_portao_chave.png | `A heavy wooden gate with an iron lock and a clan crest, closed, 1:1.` |
+| porta_transicao.png | `A dark doorway / cave mouth used as a room exit, with soft light coming through, 1:2.` |
+
+### Etapa 10 — Animações dos poderes novos do Mukuro
+**Gerar só depois que o plano do mapa (plano-mapa.md) definir os poderes.** Use as **Regras de todas as folhas** e anexe a referência do Mukuro. Gere apenas os poderes escolhidos:
+| Arquivo | Prompt |
+|---|---|
+| mk_parede.jpg | `Wall cling and wall jump, 6 frames: grabs a wall on the right side, slides down slowly, kicks off the wall jumping up and to the left.` |
+| mk_esquiva_ar.jpg | `Air dash, 6 frames: in mid-air, dashes horizontally forward leaving a dark ghostly afterimage trail, then recovers in the air.` |
+| mk_nadar.jpg | `Swimming, 6 frames: swimming on the water surface, hat still on, sword on the back.` |
+| mk_andar_agua.jpg | `Walking on water, 6 frames: walks on the water surface with small glowing green firefly ripples under his feet.` |
+| mk_maldicao.jpg | `Passing through a curse barrier, 6 frames: covers himself with the ghost aura, body turns semi-transparent purple, steps through.` |
+| mk_poder_obtido.jpg | `Gaining a new power, 6 frames: kneels, Hotaru's green firefly light swirls around him, he rises glowing.` |
 
 ---
 
