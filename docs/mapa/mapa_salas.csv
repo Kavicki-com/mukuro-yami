@@ -1,0 +1,122 @@
+id,regiao,nome,x,y,largura,altura,tipo,saidas,requisito,conteudo
+KY01,Estrada de Kyoto,Torii da estrada,0,2,2,3,vertical,N@x2>KY02; L@y2>KY03; S@x2>KY04,,início do jogo; Hotaru apresenta a estrada; poço vertical com plataformas; inimigos: capangas e fantasma ronin; cenário novo: cemitério/santuário (#35/#38) na sala do cemitério
+KY02,Estrada de Kyoto,Estrada de pinheiros,0,0,3,2,corredor,S@x2>KY01; S@x3>KY03; L@y2>KY05,pulo duplo (Pulo do vaga-lume),baú com moedas de ouro; inimigos: capangas e fantasma ronin
+KY03,Estrada de Kyoto,Clareira dos vaga-lumes,2,2,4,3,corredor,O@y2>KY01; N@x1>KY02; S@x2>KY04; N@x3>KY05; L@y2>KY06; S@x4>KY07,,inimigos: capangas e fantasma ronin
+KY04,Estrada de Kyoto,Lápides tortas,0,5,4,3,corredor,N@x2>KY01; N@x4>KY03; L@y2>KY07,,inimigos: capangas e fantasma ronin
+KY05,Estrada de Kyoto,Marco de pedra,3,0,3,2,corredor,O@y2>KY02; S@x2>KY03; L@y2>KY08,,inimigos: capangas e fantasma ronin
+KY06,Estrada de Kyoto,Cemitério de raízes,6,2,3,3,descanso,O@y2>KY03; S@x2>KY07; N@x2>KY08; L@y2>KY09; S@x3>KY10,,lanterna de pedra (descanso/save); cenário novo: cemitério/santuário (#35/#38) na sala do cemitério
+KY07,Estrada de Kyoto,Margem do riacho,4,5,4,3,corredor,N@x2>KY03; O@y2>KY04; N@x4>KY06; L@y2>KY10,,inimigos: capangas e fantasma ronin
+KY08,Estrada de Kyoto,Poço das lanternas,6,0,3,2,corredor,O@y2>KY05; S@x2>KY06; L@y2>KY11,,inimigos: capangas e fantasma ronin
+KY09,Estrada de Kyoto,Portão de Kyoto,9,2,3,3,salao,O@y2>KY06; S@x2>KY10; L@y2>BB01,,inimigos: capangas e fantasma ronin
+KY10,Estrada de Kyoto,Ponte de madeira,8,5,4,3,corredor,N@x1>KY06; O@y2>KY07; N@x3>KY09,,inimigos: capangas e fantasma ronin
+KY11,Estrada de Kyoto,Santuário esquecido,9,0,3,2,secreta,O@y2>KY08,pulo duplo (Pulo do vaga-lume),baú com amuleto am_magatama (efeito na Parte 3); atalho de mão única vindo da região seguinte (só abre pelo outro lado)
+BB01,Bambuzal,Entrada do bambuzal,12,3,3,2,corredor,O@y1>KY09; N@x2>BB02; L@y2>BB03; S@x2>BB04; S@x3>BB05,,inimigos: capangas e lanceiro
+BB02,Bambuzal,Trilha estreita,12,0,4,3,corredor,O@y2>KY11 (mão única); S@x2>BB01; S@x4>BB03; L@y2>BB06,,inimigos: capangas e lanceiro
+BB03,Bambuzal,Poço de bambu,15,3,3,2,descanso,O@y2>BB01; N@x1>BB02; S@x2>BB05; N@x3>BB06; L@y2>BB07,,lanterna de pedra (descanso/save)
+BB04,Bambuzal,Bambuzal denso,12,5,2,3,vertical,N@x2>BB01; L@y2>BB05,,poço vertical com plataformas; inimigos: capangas e lanceiro
+BB05,Bambuzal,Pedras com musgo,14,5,4,3,corredor,N@x1>BB01; N@x3>BB03; O@y2>BB04; L@y2>BB08,,inimigos: capangas e lanceiro
+BB06,Bambuzal,Bambu cortado,16,0,4,3,corredor,O@y2>BB02; S@x2>BB03; S@x4>BB07,,inimigos: capangas e lanceiro
+BB07,Bambuzal,Clareira da raposa,18,3,3,2,corredor,O@y2>BB03; N@x2>BB06; S@x2>BB08; L@y2>BB09; N@x3>BB11,,inimigos: capangas e lanceiro
+BB08,Bambuzal,Riacho escondido,18,5,3,3,salao,O@y2>BB05; N@x2>BB07; L@y2>BB10,,inimigos: capangas e lanceiro
+BB09,Bambuzal,Saída do bambuzal,21,3,3,2,corredor,O@y2>BB07; S@x2>BB10; L@y1>VI01,,inimigos: capangas e lanceiro
+BB10,Bambuzal,Cabana do lenhador,21,5,3,3,salao,O@y2>BB08; N@x2>BB09,pulo duplo (Pulo do vaga-lume),baú com moedas de ouro; inimigos: capangas e lanceiro
+BB11,Bambuzal,Santuário da raposa,20,0,4,3,secreta,S@x1>BB07,pulo duplo (Pulo do vaga-lume),baú com amuleto am_wave (efeito na Parte 3)
+VI01,Vila dos arrozais,Estrada da vila,24,2,2,4,vertical,O@y2>BB09; N@x2>VI02; L@y3>VI03; S@x2>VI04,,poço vertical com plataformas; inimigos: capangas e samurai; cenário novo: vila dos arrozais (#22/#29)
+VI02,Vila dos arrozais,Praça dos aldeões,24,0,6,2,loja,S@x2>VI01; S@x4>VI03; L@y2>VI05; S@x6>VI06,,dojo (técnicas) e cartógrafo da região
+VI03,Vila dos arrozais,Poço da vila,26,2,3,4,vertical,O@y3>VI01; N@x2>VI02; S@x2>VI04; L@y2>VI06; L@y4>VI07; S@x3>VI08,,poço vertical com plataformas; inimigos: capangas e samurai
+VI04,Vila dos arrozais,Margem dos arrozais,24,6,4,2,corredor,N@x2>VI01; N@x4>VI03; L@y2>VI08,,inimigos: capangas e samurai
+VI05,Vila dos arrozais,Arrozal alagado,30,0,3,2,corredor,O@y2>VI02; S@x2>VI06; L@y2>VI09,,inimigos: capangas e samurai
+VI06,Vila dos arrozais,Roda d'água,29,2,4,2,descanso,N@x1>VI02; O@y2>VI03; N@x3>VI05; S@x3>VI07; L@y2>VI10,,lanterna de pedra (descanso/save); cenário novo: vila dos arrozais (#22/#29)
+VI07,Vila dos arrozais,Celeiro,29,4,4,2,corredor,O@y2>VI03; N@x3>VI06; S@x2>VI08; L@y2>VI10; S@x4>VI11,,inimigos: capangas e samurai
+VI08,Vila dos arrozais,Casas dos aldeões,28,6,4,2,corredor,N@x1>VI03; O@y2>VI04; N@x3>VI07,,inimigos: capangas e samurai
+VI09,Vila dos arrozais,Espantalhos,33,0,3,2,corredor,O@y2>VI05; S@x2>VI10,pulo duplo (Pulo do vaga-lume),baú com moedas de ouro; inimigos: capangas e samurai
+VI10,Vila dos arrozais,Saída para a casa de chá,33,2,3,4,vertical,O@y2>VI06; O@y4>VI07; N@x2>VI09; L@y2>CH01,,poço vertical com plataformas; inimigos: capangas e samurai
+VI11,Vila dos arrozais,Casa de fazenda,32,6,4,2,secreta,N@x1>VI07,pulo duplo (Pulo do vaga-lume),baú com amuleto am_kitsune (efeito na Parte 3)
+CH01,Casa de chá,Jardim da casa de chá,36,2,2,3,vertical,O@y2>VI10; N@x2>CH02; L@y2>CH03; S@x2>CH04,,poço vertical com plataformas; inimigos: samurai e samurai veterano; cenário novo: casa de chá exterior/interior (#13/#19/#24/#28)
+CH02,Casa de chá,Varanda,36,0,3,2,corredor,S@x2>CH01; S@x3>CH03; L@y2>CH05,pulo duplo (Pulo do vaga-lume),baú com moedas de ouro; inimigos: samurai e samurai veterano
+CH03,Casa de chá,Cozinha,38,2,4,3,descanso,O@y2>CH01; N@x1>CH02; S@x2>CH04; N@x3>CH05; L@y2>CH06; S@x4>CH07,,lanterna de pedra (descanso/save); cenário novo: casa de chá exterior/interior (#13/#19/#24/#28)
+CH04,Casa de chá,Pátio de pedra,36,5,4,3,corredor,N@x2>CH01; N@x4>CH03; L@y2>CH07,,inimigos: samurai e samurai veterano
+CH05,Casa de chá,Telhado de palha,39,0,3,2,corredor,O@y2>CH02; S@x2>CH03; L@y2>CH08,,inimigos: samurai e samurai veterano
+CH06,Casa de chá,Salão de chá,42,2,3,3,arena,O@y2>CH03; S@x2>CH07; N@x2>CH08; L@y2>CH09; S@x3>CH10,,mini-chefe: guardas do feiticeiro; recompensa: pulo duplo (Pulo do vaga-lume) (Hotaru ensina após a luta); chave do portão; cenário novo: casa de chá exterior/interior (#13/#19/#24/#28)
+CH07,Casa de chá,Descida para a ponte,40,5,4,3,corredor,N@x2>CH03; O@y2>CH04; N@x4>CH06; L@y2>CH10; S@x2>PO01,,inimigos: samurai e samurai veterano
+CH08,Casa de chá,Escada de serviço,42,0,3,2,corredor,O@y2>CH05; S@x2>CH06; L@y2>CH11,,inimigos: samurai e samurai veterano
+CH09,Casa de chá,Quarto dos guardas,45,2,3,3,salao,O@y2>CH06; S@x2>CH10,,inimigos: samurai e samurai veterano
+CH10,Casa de chá,Depósito de chá,44,5,4,3,corredor,N@x1>CH06; O@y2>CH07; N@x3>CH09,,inimigos: samurai e samurai veterano
+CH11,Casa de chá,Fundos da casa,45,0,3,2,secreta,O@y2>CH08,pulo duplo (Pulo do vaga-lume),baú com amuleto am_bell (efeito na Parte 3)
+PO01,Ponte da névoa,Cabeceira da ponte,40,8,4,3,corredor,N@x2>CH07; O@y2>PO02; L@y2>PO03; S@x2>PO04; S@x4>PO05,,inimigos: fantasma ronin e lanceiro
+PO02,Ponte da névoa,Névoa roxa,36,8,4,3,corredor,L@y2>PO01; S@x4>PO04; S@x2>PO06,,inimigos: fantasma ronin e lanceiro
+PO03,Ponte da névoa,Píer quebrado,44,8,4,3,corredor,O@y2>PO01; S@x1>PO05; S@x3>PO07,,inimigos: fantasma ronin e lanceiro
+PO04,Ponte da névoa,Poço do rio,39,11,3,2,descanso,N@x3>PO01; N@x1>PO02; L@y2>PO05; O@y2>PO06; S@x2>PO08,,lanterna de pedra (descanso/save)
+PO05,Ponte da névoa,Tabuleiro da ponte,42,11,3,2,corredor,N@x2>PO01; N@x3>PO03; O@y2>PO04; L@y2>PO07; S@x2>PO09,,inimigos: fantasma ronin e lanceiro
+PO06,Ponte da névoa,Estrada para Osaka,36,11,3,2,corredor,N@x2>PO02; L@y2>PO04; S@x3>PO08; S@x2>PO11; O@y1>OS01,,inimigos: fantasma ronin e lanceiro
+PO07,Ponte da névoa,Barcos encalhados,45,11,3,2,corredor,N@x2>PO03; O@y2>PO05; S@x2>PO10,,inimigos: fantasma ronin e lanceiro
+PO08,Ponte da névoa,Margem de pedras,38,13,4,3,corredor,N@x3>PO04; N@x1>PO06; L@y2>PO09,,inimigos: fantasma ronin e lanceiro
+PO09,Ponte da névoa,Píer dos pescadores,42,13,3,3,vertical,N@x2>PO05; O@y2>PO08; L@y2>PO10,,poço vertical com plataformas; inimigos: fantasma ronin e lanceiro
+PO10,Ponte da névoa,Névoa densa,45,13,3,3,salao,N@x2>PO07; O@y2>PO09,esquiva aérea,baú com moedas de ouro; inimigos: fantasma ronin e lanceiro
+PO11,Ponte da névoa,Torre de vigia,36,13,2,3,secreta,N@x2>PO06,garra do corvo (pular de parede),baú com amuleto am_ema (efeito na Parte 3); atalho de mão única vindo da região seguinte (só abre pelo outro lado)
+OS01,Osaka,Portão do porto,33,10,3,4,vertical,L@y2>PO06; L@y4>PO11 (mão única); N@x2>OS02; O@y2>OS03; O@y4>OS04; S@x2>OS05,,poço vertical com plataformas; inimigos: brutamontes e capangas
+OS02,Osaka,Dojo de Osaka,33,8,3,2,loja,S@x2>OS01; O@y2>OS06,,dojo (técnicas) e cartógrafo da região
+OS03,Osaka,Mercado do porto,29,10,4,2,descanso,L@y2>OS01; S@x3>OS04; N@x3>OS06; N@x1>OS07; O@y2>OS08,,lanterna de pedra (descanso/save)
+OS04,Osaka,Beco dos barris,29,12,4,2,corredor,L@y2>OS01; N@x3>OS03; S@x4>OS05; O@y2>OS08; S@x2>OS09,,inimigos: brutamontes e capangas
+OS05,Osaka,Armazém de arroz,32,14,4,2,corredor,N@x3>OS01; N@x1>OS04; O@y2>OS09,esquiva aérea,baú com moedas de ouro; inimigos: brutamontes e capangas
+OS06,Osaka,Docas,30,8,3,2,corredor,L@y2>OS02; S@x2>OS03; O@y2>OS07,,inimigos: brutamontes e capangas
+OS07,Osaka,Armazéns,24,8,6,2,corredor,S@x6>OS03; L@y2>OS06; S@x4>OS08; S@x2>OS10,,inimigos: brutamontes e capangas
+OS08,Osaka,Poço do cais,26,10,3,4,vertical,L@y2>OS03; L@y4>OS04; N@x2>OS07; S@x3>OS09; O@y3>OS10; S@x2>OS11,,poço vertical com plataformas; inimigos: brutamontes e capangas
+OS09,Osaka,Margem do canal,28,14,4,2,corredor,N@x3>OS04; L@y2>OS05; N@x1>OS08,,inimigos: brutamontes e capangas
+OS10,Osaka,Arena do porto,24,10,2,4,chefe,N@x2>OS07; L@y3>OS08; O@y2>KO01,,chefe Ōiwa (sumô); recompensa: esquiva aérea; 5 ouros
+OS11,Osaka,Barco de carga,24,14,4,2,secreta,N@x4>OS08,garra do corvo (pular de parede),baú com amuleto am_beads (efeito na Parte 3)
+KO01,Kobe / Himeji,Colina de bambu,21,10,3,3,salao,L@y2>OS10; N@x2>KO02; O@y2>KO03; S@x2>KO04,,inimigos: samurai e lanceiro
+KO02,Kobe / Himeji,Dojo de Himeji,21,8,3,2,loja,S@x2>KO01; O@y2>KO05,,dojo (técnicas) e cartógrafo da região
+KO03,Kobe / Himeji,Telhados,18,10,3,3,descanso,L@y2>KO01; S@x3>KO04; N@x2>KO05; O@y2>KO06; S@x2>KO07,,lanterna de pedra (descanso/save)
+KO04,Kobe / Himeji,Fosso seco,20,13,4,3,corredor,N@x3>KO01; N@x1>KO03; O@y2>KO07,garra do corvo (pular de parede),baú com moedas de ouro; inimigos: samurai e lanceiro
+KO05,Kobe / Himeji,Poço da colina,18,8,3,2,corredor,L@y2>KO02; S@x2>KO03; O@y2>KO08,,inimigos: samurai e lanceiro
+KO06,Kobe / Himeji,Pátio do castelo branco,14,10,4,3,corredor,L@y2>KO03; S@x4>KO07; N@x3>KO08; N@x1>KO09; O@y2>KO10; S@x2>KO11,,inimigos: samurai e lanceiro
+KO07,Kobe / Himeji,Escadaria de pedra,16,13,4,3,corredor,N@x4>KO03; L@y2>KO04; N@x2>KO06,,inimigos: samurai e lanceiro
+KO08,Kobe / Himeji,Torre do castelo,15,8,3,2,corredor,L@y2>KO05; S@x2>KO06; O@y2>KO09,,inimigos: samurai e lanceiro
+KO09,Kobe / Himeji,Muralha externa,12,8,3,2,vertical,S@x3>KO06; L@y2>KO08; S@x2>KO10,,poço vertical com plataformas; inimigos: samurai e lanceiro
+KO10,Kobe / Himeji,Terraço do castelo,12,10,2,3,chefe,L@y2>KO06; N@x2>KO09; O@y2>ON01,,chefe Kagerō (ninja); recompensa: garra do corvo (pular de parede); 5 ouros
+KO11,Kobe / Himeji,Jardim de pedras,12,13,4,3,secreta,N@x4>KO06,corte do véu (romper maldição roxa),baú com amuleto am_gourd (efeito na Parte 3)
+ON01,Okayama / Onomichi,Ladeira dos templos,9,11,3,2,corredor,L@y1>KO10; N@x2>ON02; O@y2>ON03; S@x2>ON04,,inimigos: samurai veterano e fantasma ronin
+ON02,Okayama / Onomichi,Templo da encosta,8,8,4,3,corredor,S@x3>ON01; S@x1>ON03; O@y2>ON05,,inimigos: samurai veterano e fantasma ronin
+ON03,Okayama / Onomichi,Dojo de Onomichi,6,11,3,2,corredor,L@y2>ON01; N@x3>ON02; N@x2>ON05; O@y2>ON06; S@x2>ON07,,inimigos: samurai veterano e fantasma ronin
+ON04,Okayama / Onomichi,Mercado da ladeira,9,13,3,3,salao,N@x2>ON01; O@y2>ON07,corte do véu (romper maldição roxa),baú com moedas de ouro; inimigos: samurai veterano e fantasma ronin
+ON05,Okayama / Onomichi,Beco estreito,4,8,4,3,corredor,L@y2>ON02; S@x4>ON03; S@x2>ON06,,inimigos: samurai veterano e fantasma ronin
+ON06,Okayama / Onomichi,Praça do templo,3,11,3,2,descanso,L@y2>ON03; N@x3>ON05; O@y2>ON08; S@x2>ON09; N@x1>ON11,,lanterna de pedra (descanso/save)
+ON07,Okayama / Onomichi,Telhado do templo,6,13,3,3,chefe,N@x2>ON03; L@y2>ON04; O@y2>ON09; S@x2>IW01,,chefe Mukade (assassino); recompensa: corte do véu (romper maldição roxa); 5 ouros
+ON08,Okayama / Onomichi,Poço da ladeira,0,11,3,2,corredor,L@y2>ON06; S@x3>ON09; S@x2>ON10,,inimigos: samurai veterano e fantasma ronin
+ON09,Okayama / Onomichi,Escadaria dos gatos,2,13,4,3,corredor,N@x3>ON06; L@y2>ON07; N@x1>ON08; O@y2>ON10,,inimigos: samurai veterano e fantasma ronin
+ON10,Okayama / Onomichi,Beco sem saída,0,13,2,3,vertical,N@x2>ON08; L@y2>ON09,,poço vertical com plataformas; inimigos: samurai veterano e fantasma ronin
+ON11,Okayama / Onomichi,Casas geminadas,0,8,4,3,secreta,S@x4>ON06,passo da garça (andar sobre a água),baú com amuleto am_koi (efeito na Parte 3)
+IW01,Iwakuni,Margem do rio Nishiki,6,16,3,2,corredor,N@x2>ON07; O@y2>IW02; L@y2>IW03; S@x2>IW04,,inimigos: samurai e samurai veterano
+IW02,Iwakuni,Pontes Kintai,0,16,6,2,corredor,L@y2>IW01; S@x6>IW04; S@x2>IW05; S@x4>IW06,,inimigos: samurai e samurai veterano
+IW03,Iwakuni,Dojo de Iwakuni,9,16,3,2,loja,O@y2>IW01; S@x2>IW07,,dojo (técnicas) e cartógrafo da região
+IW04,Iwakuni,Tabuleiro das pontes,5,18,4,2,descanso,N@x3>IW01; N@x1>IW02; O@y2>IW06; L@y2>IW07; S@x3>IW08,,lanterna de pedra (descanso/save)
+IW05,Iwakuni,Chuva sobre o rio,0,18,2,4,vertical,N@x2>IW02; L@y3>IW06; S@x2>IW09,,poço vertical com plataformas; inimigos: samurai e samurai veterano
+IW06,Iwakuni,Poço da chuva,2,18,3,4,vertical,N@x2>IW02; L@y2>IW04; O@y3>IW05; L@y4>IW08; S@x2>IW09; S@x3>IW10,,poço vertical com plataformas; inimigos: samurai e samurai veterano
+IW07,Iwakuni,Duelo sobre a ponte,9,18,3,4,chefe,N@x2>IW03; O@y2>IW04; O@y4>IW08; L@y2>MI01,,chefe Ryūga (rival); recompensa: passo da garça (andar sobre a água); 5 ouros
+IW08,Iwakuni,Pedras do rio,5,20,4,2,corredor,N@x3>IW04; O@y2>IW06; L@y2>IW07; S@x2>IW10; S@x4>IW11,,inimigos: samurai e samurai veterano
+IW09,Iwakuni,Píer de Iwakuni,0,22,4,2,corredor,N@x2>IW05; N@x4>IW06; L@y2>IW10,passo da garça (andar sobre a água),baú com moedas de ouro; inimigos: samurai e samurai veterano
+IW10,Iwakuni,Bambuzal da margem,4,22,4,2,corredor,N@x1>IW06; N@x3>IW08; O@y2>IW09,,inimigos: samurai e samurai veterano
+IW11,Iwakuni,Torre da margem,8,22,4,2,secreta,N@x1>IW08,passo da garça (andar sobre a água),baú com amuleto am_comb (efeito na Parte 3); atalho de mão única vindo da região seguinte (só abre pelo outro lado)
+MI01,Miyajima,Praia de Miyajima,12,18,2,3,vertical,O@y2>IW07; N@x2>MI02; L@y2>MI03; S@x2>MI04,,poço vertical com plataformas; inimigos: fantasma ronin e lanceiro
+MI02,Miyajima,Dojo da ilha,12,16,3,2,loja,S@x2>MI01; S@x3>MI03; L@y2>MI05,,dojo (técnicas) e cartógrafo da região
+MI03,Miyajima,Poço da maré,14,18,4,3,corredor,O@y2>MI01; N@x1>MI02; S@x2>MI04; N@x3>MI05; L@y2>MI06; S@x4>MI07,,inimigos: fantasma ronin e lanceiro
+MI04,Miyajima,Rochas da maré baixa,12,21,4,3,corredor,O@y3>IW11 (mão única); N@x2>MI01; N@x4>MI03; L@y2>MI07,passo da garça (andar sobre a água),baú com moedas de ouro; inimigos: fantasma ronin e lanceiro
+MI05,Miyajima,Torii no mar,15,16,3,2,corredor,O@y2>MI02; S@x2>MI03; L@y2>MI08,,inimigos: fantasma ronin e lanceiro
+MI06,Miyajima,Pátio do santuário,18,18,3,3,descanso,O@y2>MI03; S@x2>MI07; N@x2>MI08; L@y2>MI09; S@x3>MI10,,lanterna de pedra (descanso/save)
+MI07,Miyajima,Margem das ostras,16,21,4,3,corredor,N@x2>MI03; O@y2>MI04; N@x4>MI06; L@y2>MI10,,inimigos: fantasma ronin e lanceiro
+MI08,Miyajima,Santuário sobre palafitas,18,16,3,2,corredor,O@y2>MI05; S@x2>MI06; L@y2>MI11,,inimigos: fantasma ronin e lanceiro
+MI09,Miyajima,Barco para Fukuoka,21,18,3,3,salao,O@y2>MI06; S@x2>MI10; L@y2>FU01,,inimigos: fantasma ronin e lanceiro
+MI10,Miyajima,Bosque sagrado,20,21,4,3,corredor,N@x1>MI06; O@y2>MI07; N@x3>MI09,,inimigos: fantasma ronin e lanceiro
+MI11,Miyajima,Passarela de madeira,21,16,3,2,secreta,O@y2>MI08,passo da garça (andar sobre a água) + corte do véu (romper maldição roxa),baú com fragmento de vida
+FU01,Fukuoka,Portão amaldiçoado,24,19,3,2,corredor,O@y1>MI09; N@x2>FU02; L@y2>FU03; S@x2>FU04; S@x3>FU05,,"inimigos: brutamontes, samurai veterano e fantasma ronin"
+FU02,Fukuoka,Muralha roxa,24,16,4,3,corredor,S@x2>FU01; S@x4>FU03; L@y2>FU06,passo da garça (andar sobre a água),"baú com moedas de ouro; inimigos: brutamontes, samurai veterano e fantasma ronin"
+FU03,Fukuoka,Poço da maldição,27,19,3,2,descanso,O@y2>FU01; N@x1>FU02; S@x2>FU05; N@x3>FU06; L@y2>FU07,,lanterna de pedra (descanso/save)
+FU04,Fukuoka,Celas,24,21,2,3,vertical,N@x2>FU01; L@y2>FU05,,"poço vertical com plataformas; inimigos: brutamontes, samurai veterano e fantasma ronin"
+FU05,Fukuoka,Fosso de névoa,26,21,4,3,corredor,N@x1>FU01; N@x3>FU03; O@y2>FU04; L@y2>FU08,,"inimigos: brutamontes, samurai veterano e fantasma ronin"
+FU06,Fukuoka,Torre do castelo,28,16,4,3,corredor,O@y2>FU02; S@x2>FU03; S@x4>FU07,,"inimigos: brutamontes, samurai veterano e fantasma ronin"
+FU07,Fukuoka,Salão dos orbes,30,19,3,2,corredor,O@y2>FU03; N@x2>FU06; S@x2>FU08; L@y2>FU09; N@x3>FU11,,"inimigos: brutamontes, samurai veterano e fantasma ronin"
+FU08,Fukuoka,Escadaria final,30,21,3,3,salao,O@y2>FU05; N@x2>FU07; L@y2>FU10,,"inimigos: brutamontes, samurai veterano e fantasma ronin"
+FU09,Fukuoka,Ferreiro prisioneiro,33,19,3,2,corredor,O@y2>FU07; S@x2>FU10,,"inimigos: brutamontes, samurai veterano e fantasma ronin"
+FU10,Fukuoka,Trono do feiticeiro,33,21,3,3,chefe,O@y2>FU08; N@x2>FU09,,chefe Yomikage (feiticeiro); recompensa: libertação de Hotaru (fim do jogo); 5 ouros
+FU11,Fukuoka,Jardim morto,32,16,4,3,secreta,S@x1>FU07,passo da garça (andar sobre a água) + corte do véu (romper maldição roxa),baú com fragmento de vida

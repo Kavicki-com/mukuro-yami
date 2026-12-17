@@ -1,0 +1,9 @@
+id,nome,nome_jp,tipo,efeito,numeros,custo,preco_prata,onde,requisito,obrigatorio
+chave_cha,Chave do portão da casa de chá,茶屋の鍵,chave,abre o portão da descida para a Ponte da névoa (CH07→PO01),uso único,0,0,CH06,derrotar os guardas do feiticeiro (mini-chefe),nao
+chave_porto,Chave da arena do porto,港の鍵,chave,abre a arena de Ōiwa (OS10),uso único,0,0,OS08,derrotar o brutamontes do Poço do cais (mini-chefe),nao
+chave_castelo,Chave do terraço do castelo,城の鍵,chave,abre o terraço de Kagerō (KO10),uso único,0,0,KO08,derrotar o samurai veterano da Torre do castelo (mini-chefe),nao
+chave_templo,Chave do telhado do templo,寺の鍵,chave,abre o telhado de Mukade (ON07),uso único,0,0,ON02,derrotar o assassino aprendiz do Templo da encosta (mini-chefe),nao
+chave_ponte,Chave do duelo da ponte,橋の鍵,chave,abre o duelo com Ryūga (IW07),uso único,0,0,IW08,derrotar o samurai veterano das Pedras do rio (mini-chefe),nao
+chave_santuario,Chave do barco de Miyajima,社の鍵,chave,libera o barco para Fukuoka (MI09),uso único,0,0,MI08,derrotar o fantasma ronin do Santuário sobre palafitas (mini-chefe),nao
+chave_trono,Chave do trono do feiticeiro,玉座の鍵,chave,abre o trono de Yomikage (FU10),uso único,0,0,FU06,derrotar o brutamontes da Torre do castelo (mini-chefe),nao
+selo_maldicao,Selo de maldição roxa,呪いの封印,item de história,barreiras roxas que só o corte do véu rompe (não é chave de inventário),barreira some para sempre ao cortar,0,0,FU02,corte do véu,nao

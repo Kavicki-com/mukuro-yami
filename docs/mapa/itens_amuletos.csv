@@ -1,0 +1,23 @@
+id,nome,nome_jp,tipo,efeito,numeros,custo,preco_prata,onde,requisito,obrigatorio
+am_omamori,Omamori vermelho,赤いお守り,amuleto existente,+25 de vida máxima,vida máxima 100→125,2,0,KY06,,nao
+am_tsuru,Tsuru dourado,金の鶴,amuleto existente,"ao levar dano, perde só 1 segmento da barra especial",perde 1 segmento em vez de zerar,2,0,CH03,,nao
+am_firefly,Lanterna de vaga-lume,蛍提灯,amuleto existente,Hotaru aguenta 1 golpe a mais,corações da Hotaru 3→4,1,0,VI06,,nao
+am_magatama,Magatama de jade,勾玉,amuleto,dano maior com o fio da espada em bom estado,+15% de dano com fio acima de 50%,2,0,KY11,pulo duplo,nao
+am_wave,Onda de Hokusai,波,amuleto,esquiva mais longa e barata,distância da esquiva +20%; custo de fôlego da esquiva -25%,1,0,BB11,pulo duplo,nao
+am_kitsune,Máscara de kitsune,狐面,amuleto,inimigos demoram a notar o Mukuro; primeiro golpe furtivo dói mais,"detecção +0,8 s; primeiro golpe em inimigo distraído +50%",2,0,VI11,pulo duplo,nao
+am_bell,Sino do santuário,鈴,amuleto,sino toca quando Hotaru vai ser atingida e ela fica intocável por instantes,invencibilidade da Hotaru por 1 s; recarga 20 s,1,0,CH11,pulo duplo,nao
+am_ema,Ema da fortuna,絵馬,amuleto,inimigos derrubam mais moedas,prata +20% (arredonda para cima),1,0,PO11,garra do corvo,nao
+am_beads,Contas de oração,数珠,amuleto,fôlego volta mais rápido e correr cansa menos,regeneração de fôlego +40%; custo de correr -50%,2,0,OS11,garra do corvo,nao
+am_gourd,Cabaça do monge,瓢箪,amuleto,onigiri cura mais,cura do onigiri +50%,2,0,KO11,corte do véu,nao
+am_koi,Carpa koi dourada,鯉,amuleto,"ao morrer, Hotaru puxa o Mukuro de volta uma vez",revive com 30% da vida; 1 vez por descanso na lanterna,3,0,ON11,passo da garça,nao
+am_comb,Pente de tartaruga,櫛,amuleto,fio da espada desgasta mais devagar,desgaste do fio -30%,1,0,IW11,passo da garça,nao
+am_tanuki,Folha de tanuki,狸,amuleto novo,espinhos e quedas machucam menos,dano de espinhos/queda -50%,2,300,VI02,comprar no dojo da Vila,nao
+am_wagasa,Guarda-chuva de papel,和傘,amuleto novo,segurar pulo no ar abre o guarda-chuva e cai devagar,velocidade de queda máxima 120 px/s,1,400,OS02,comprar no dojo de Osaka,nao
+am_daruma,Daruma de um olho,達磨,amuleto novo,"depois de aparar, o próximo golpe é mais forte",próximo golpe após aparar +35% de dano,2,600,KO02,comprar no dojo de Himeji,nao
+am_inari,Raposa de Inari,稲荷,amuleto novo,especial do fantasma mais forte e barra enche mais rápido,dano do especial +30%; ganho de barra +20%,3,900,IW03,comprar no dojo de Iwakuni,nao
+am_oni,Chifre de oni,鬼,amuleto novo,troca vida por dano bruto,dano +25%; vida máxima -25,3,1200,MI02,comprar no dojo da ilha,nao
+am_sakura,Pétala de sakura,桜,amuleto novo,Hotaru se recupera sozinha e acompanha melhor,1 coração da Hotaru a cada 3 min sem dano; velocidade dela +15%,1,0,PO10,esquiva aérea (baú opcional),nao
+am_kame,Casco de tartaruga,亀,amuleto novo,"aguenta mais dano, mas anda mais devagar",dano recebido -20%; velocidade de andar/correr -10%,2,0,ON04,corte do véu (baú opcional),nao
+am_moon,Lua cheia de prata,満月,amuleto novo,janela do aparar mais generosa,janela de aparar +40 ms,2,0,FU02,passo da garça (baú opcional),nao
+sin_correnteza,Sinergia: Correnteza (am_wave + am_beads),流れ,sinergia,esquiva não gasta fôlego e deixa rastro de água que atordoa,"custo da esquiva 0; rastro atordoa 0,5 s",0,0,BB11,equipar am_wave e am_beads,nao
+sin_fio_perfeito,Sinergia: Fio perfeito (am_magatama + am_comb),完璧な刃,sinergia,com o fio quase intacto ele não desgasta e o dano sobe mais,fio acima de 80%: desgaste 0 e dano +10% extra,0,0,KY11,equipar am_magatama e am_comb,nao
