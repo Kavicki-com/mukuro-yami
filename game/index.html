@@ -59,8 +59,6 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .story{background:#000!important;overflow:hidden}.story img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
 .story p{position:absolute;left:50%;top:7vh;transform:translateX(-50%);width:min(820px,88vw);margin:0;text-align:center;font:500 clamp(17px,2.4vw,26px)/1.5 var(--mincho);color:#fff;text-shadow:0 2px 12px #000,0 0 30px #000;transition:opacity .6s}
 #ivid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;display:none}#intro.vid #ivid{display:block}#intro.vid{background:#000!important}
-#intro #ilogo{inset:auto;left:50%;top:50%;height:auto;object-fit:contain}
-#ilogo{position:absolute;left:50%;top:50%;width:min(620px,70vw);transform:translate(-50%,-55%) scale(.92);opacity:0;transition:opacity 1.4s,transform 3s ease-out;filter:drop-shadow(0 8px 30px #000);pointer-events:none}#ilogo.on{opacity:1;transform:translate(-50%,-55%) scale(1)}
 .story .go{position:absolute;right:24px;bottom:22px}#endbtn{right:auto!important;left:50%;transform:translateX(-50%);bottom:40vh!important}
 @keyframes kb{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.14) translate(-2%,-1.5%)}}
 #healh .oni{display:inline-block;width:1.15em;height:1.15em;background:url(assets/obj_onigiri.webp) center/contain no-repeat;vertical-align:-.25em}#mon i{display:inline-block;width:.8em;height:.8em;border-radius:50%;margin:0 .25em 0 .5em;vertical-align:-.08em}#mon .cg{background:url(assets/obj_coin_g.webp) center/contain no-repeat}#mon .cs{background:url(assets/obj_coin_s.webp) center/contain no-repeat}
@@ -260,7 +258,7 @@ body.touch #prompt{bottom:calc(222px * var(--ps,1) + 16px)}
 <div class="ov" id="mapov" hidden><div class="mb"><canvas id="mapc" width="1536" height="864"></canvas><p id="mapt"></p></div></div>
 <div class="ov" id="over" hidden><div><div class="big">死</div><p id="overmsg"></p></div></div>
 <div id="boss" hidden><span id="bossn"></span><div class="bb"><i id="bossb"></i></div></div>
-<div class="ov story" id="intro" hidden style="background:transparent!important"><video id="ivid" playsinline preload="auto" src="assets/intro.mp4"></video><img id="ilogo" src="assets/logo.webp" alt=""><p id="introtxt"></p><button class="go alt" id="skip">Pular ›</button></div>
+<div class="ov story" id="intro" hidden style="background:transparent!important"><video id="ivid" playsinline preload="auto" src="assets/intro.mp4"></video><p id="introtxt"></p><button class="go alt" id="skip">Pular ›</button></div>
 <div class="ov story" id="ending" hidden><img id="endimg" alt=""><p id="endtxt"></p><button class="go" id="endbtn" hidden onclick="location.reload()">Jogar de novo</button></div>
 <div class="ov" id="end" hidden>
   <div>
@@ -1863,21 +1861,21 @@ const INTRO=[
  {bg:'bg_mist',d:6.5,t:'A estrada é longa. A névoa, também.'}];
 let IN=null;
 const VST=[0,10,15,24,26,28.45,38.48];
-function playIntro(cb){const ov=$('#intro'),tx=$('#introtxt'),v=$('#ivid'),lg=$('#ilogo');
+function playIntro(cb){const ov=$('#intro'),tx=$('#introtxt'),v=$('#ivid'); // sem logo sobreposto: o video da abertura ja tem logo
  G.state='intro';if(AC&&AU.mus){AU.mus.gain.setTargetAtTime(0,AC.currentTime,.03);
   MU.w.exp=MU.w.bat=MU.w.boss=MU.w.fin=0;drone(false);}
- if(v&&!v.error&&!G.noVid){let done=false,cur=-1;IN={vid:1,cb};G.state='intro';ov.hidden=false;ov.classList.add('vid');lg.classList.remove('on');tx.style.opacity=0;
+ if(v&&!v.error&&!G.noVid){let done=false,cur=-1;IN={vid:1,cb};G.state='intro';ov.hidden=false;ov.classList.add('vid');tx.style.opacity=0;
   const fin=()=>{if(done)return;done=true;v.pause();v.ontimeupdate=v.onended=v.onerror=null;endIntro();};
   v.ontimeupdate=()=>{const t=v.currentTime;let i=0;while(i<VST.length-1&&t>=VST[i+1])i++;if(i!==cur){cur=i;tx.style.opacity=0;tx.style.opacity=0;}
-   if(t>v.duration-3.2&&!lg.classList.contains('on')){lg.classList.add('on');tx.style.opacity=0;}};
-  v.onended=()=>{lg.classList.add('on');tx.style.opacity=0;setTimeout(fin,2600);};
+   if(t>v.duration-3.2)tx.style.opacity=0;};
+  v.onended=()=>{tx.style.opacity=0;setTimeout(fin,400);};
   v.onerror=()=>{if(done)return;done=true;ov.classList.remove('vid');G.noVid=1;IN=null;playIntro(cb);};
   try{v.currentTime=0;}catch(_){}const pr=v.play();if(pr)pr.catch(()=>{v.muted=true;v.play().catch(()=>v.onerror());});
   $('#skip').onclick=()=>fin();ov.onclick=e=>{if(e.target===ov||e.target===v){const t=v.currentTime;const nx=VST.find(s=>s>t+.2);if(nx!=null)v.currentTime=nx;else fin();}};return;}
  ov.classList.remove('vid');
  loadImgs(INTRO.map(s=>s.bg),()=>{IN={i:0,t:0,cb,fx:[]};G.state='intro';ov.hidden=false;tx.textContent=INTRO[0].t;tx.style.opacity=1;});
  $('#skip').onclick=()=>endIntro();ov.onclick=e=>{if(e.target===ov&&IN){IN.t=INTRO[IN.i].d;}};}
-function endIntro(){if(!IN)return;const cb=IN.cb;IN=null;MU.next=AC?AC.currentTime+.25:0;MU.step=0;const v=$('#ivid');if(v)v.pause();$('#ilogo').classList.remove('on');$('#intro').hidden=true;$('#intro').classList.remove('vid');cb();}
+function endIntro(){if(!IN)return;const cb=IN.cb;IN=null;MU.next=AC?AC.currentTime+.25:0;MU.step=0;const v=$('#ivid');if(v)v.pause();$('#intro').hidden=true;$('#intro').classList.remove('vid');cb();}
 function drawIntro(rdt){if(!IN)return;if(IN.vid){ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);return;}IN.t+=rdt;const S=INTRO[IN.i];if(IN.t>=S.d){IN.i++;IN.t=0;IN.fx=[];if(IN.i>=INTRO.length){endIntro();return;}const tx=$('#introtxt');tx.style.opacity=0;setTimeout(()=>{if(IN){tx.textContent=INTRO[IN.i].t;tx.style.opacity=1;}},350);return;}
  const t=IN.t,sc=Math.max(W/PW,H/PH),S2=INTRO[IN.i];
  ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
