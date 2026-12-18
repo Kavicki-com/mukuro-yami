@@ -58,7 +58,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 #boss .bb{height:12px;margin-top:6px;background:#0008;border:1px solid #b78cff88;border-radius:6px;overflow:hidden}#boss i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#7b2cff,#d2452b);transition:width .2s}
 .story{background:#000!important;overflow:hidden}.story img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
 .story p{position:absolute;left:50%;top:7vh;transform:translateX(-50%);width:min(820px,88vw);margin:0;text-align:center;font:500 clamp(17px,2.4vw,26px)/1.5 var(--mincho);color:#fff;text-shadow:0 2px 12px #000,0 0 30px #000;transition:opacity .6s}
-#ivid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;display:none}#intro.vid #ivid{display:block}#intro.vid{background:#000!important}
+#ivid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;display:none}#intro.vid #ivid{display:block}#intro.vid{background:#000!important}body.intro-on #pad{display:none!important}
 .story .go{position:absolute;right:24px;bottom:22px}#endbtn{right:auto!important;left:50%;transform:translateX(-50%);bottom:40vh!important}
 @keyframes kb{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.14) translate(-2%,-1.5%)}}
 #healh .oni{display:inline-block;width:1.15em;height:1.15em;background:url(assets/obj_onigiri.webp) center/contain no-repeat;vertical-align:-.25em}#mon i{display:inline-block;width:.8em;height:.8em;border-radius:50%;margin:0 .25em 0 .5em;vertical-align:-.08em}#mon .cg{background:url(assets/obj_coin_g.webp) center/contain no-repeat}#mon .cs{background:url(assets/obj_coin_s.webp) center/contain no-repeat}
@@ -244,7 +244,7 @@ body.touch #prompt{bottom:calc(222px * var(--ps,1) + 16px)}
     </div></div>
     <div class="tlB">
       <div class="keys" id="keys">Teclado: A/D ou setas andam · W ou espaço pula · S ou ↓ agacha · ↓ + pulo desce da plataforma · J ataca · ↓ + J golpe de chefe · K esquiva · L fantasma · U apara · O come onigiri · E usa · I inventário · Esc pausa</div>
-      <div class="note">Protótipo 2 · versão 18/12 · intro em vídeo · texturas por região</div>
+      <div class="note">Protótipo 2 · versão 18/12 · abertura em vídeo inteiro · texturas por região</div>
     </div>
   </div>
 </div>
@@ -339,7 +339,7 @@ body.touch #prompt{bottom:calc(222px * var(--ps,1) + 16px)}
       <button class="tb" data-p="gpt">Testar controle</button>
       <button class="tb" data-p="home">Voltar ao início</button>
     </div>
-    <div style="margin-top:10px;font:500 12px var(--goth);opacity:.65;text-align:center">versão 18/12 · intro em vídeo · texturas por região</div>
+    <div style="margin-top:10px;font:500 12px var(--goth);opacity:.65;text-align:center">versão 18/12 · abertura em vídeo inteiro · texturas por região</div>
     <div id="pctl" hidden style="margin-top:12px;font:500 14px/1.5 var(--goth);text-align:left;opacity:.9"></div>
   </div>
 </div>
@@ -1878,29 +1878,34 @@ const INTRO=[
  {bg:'rg_torii',d:6.5,t:'Para quebrar as maldições e enfim descansar no mundo dos mortos, precisam atravessar o Japão, de Kyoto até Fukuoka.'},
  {bg:'bg_mist',d:6.5,t:'A estrada é longa. A névoa, também.'}];
 let IN=null;
-const VST=[0,10,15,24,26,28.45,38.48];
-function playIntro(cb){const ov=$('#intro'),tx=$('#introtxt'),v=$('#ivid'); // sem logo sobreposto: o video da abertura ja tem logo
- G.state='intro';if(AC&&AU.mus){AU.mus.gain.setTargetAtTime(0,AC.currentTime,.03);
+function playIntro(cb){const ov=$('#intro'),tx=$('#introtxt'),v=$('#ivid'); // sem logo nem texto sobre o video: a abertura e o video dele, inteiro
+ G.state='intro';document.body.classList.add('intro-on');tx.style.opacity=0;tx.textContent='';
+ if(AC&&AU.mus){AU.mus.gain.setTargetAtTime(0,AC.currentTime,.03);
   MU.w.exp=MU.w.bat=MU.w.boss=MU.w.fin=0;drone(false);}
- if(v&&!G.noVid){let done=false,cur=-1,tries=0;IN={vid:1,cb};G.state='intro';ov.hidden=false;ov.classList.add('vid');tx.style.opacity=0;
-  /* regressao 18/12: erro de preload (rede/cache/iOS) marcava v.error antes
-     do clique e a abertura caia nos slides sem tentar o video. Agora tenta
-     de verdade: recarrega e toca; slides so se o video falhar na tentativa. */
-  const fin=()=>{if(done)return;done=true;v.pause();v.ontimeupdate=v.onended=v.onerror=null;endIntro();};
-  const slides=()=>{if(done)return;done=true;ov.classList.remove('vid');G.noVid=1;IN=null;playIntro(cb);};
-  v.ontimeupdate=()=>{const t=v.currentTime;let i=0;while(i<VST.length-1&&t>=VST[i+1])i++;if(i!==cur){cur=i;tx.style.opacity=0;tx.style.opacity=0;}
-   if(t>v.duration-3.2)tx.style.opacity=0;};
-  v.onended=()=>{tx.style.opacity=0;setTimeout(fin,400);};
-  const attempt=()=>{tries++;try{v.currentTime=0;}catch(_){}
-   const pr=v.play();if(pr)pr.catch(()=>{v.muted=true;const p2=v.play();if(p2)p2.catch(()=>{if(tries<2){v.load();setTimeout(attempt,350);}else slides();});});};
-  v.onerror=()=>{if(done||v.readyState>=2)return;if(tries<2){setTimeout(()=>{v.load();attempt();},350);}else slides();};
+ if(v&&!G.noVid){let done=false,tries=0,started=false;IN={vid:1,cb};ov.hidden=false;ov.classList.add('vid');
+  /* o video toca do inicio ao fim, sem clique pulando trecho: so o
+     botao Pular encerra. Erro de preload nao condena aos slides:
+     tenta tocar de verdade e so cai no fallback se falhar mesmo. */
+  const fin=fadeOut=>{if(done)return;done=true;v.pause();v.onended=v.onerror=null;ov.onclick=null;
+   if(fadeOut)fade(true,()=>{endIntro();fade(false);});else endIntro();};
+  const slides=()=>{if(done||started)return;done=true;ov.classList.remove('vid');G.noVid=1;IN=null;playIntro(cb);};
+  v.onended=()=>fin(true);
+  v.onplaying=()=>{started=true;};
+  const attempt=()=>{tries++;if(tries===1){try{v.currentTime=0;}catch(_){}}
+   const pr=v.play();if(pr)pr.catch(()=>{if(started)return;v.muted=true;const p2=v.play();
+    if(p2)p2.catch(()=>{if(tries<2&&!started){v.load();setTimeout(attempt,350);}else slides();});});};
+  v.onerror=()=>{if(done||started||v.readyState>=2)return;
+   if(tries<2)setTimeout(()=>{if(!started){v.load();attempt();}},350);else slides();};
   if(v.error||v.networkState===3)v.load();
   attempt();
-  $('#skip').onclick=()=>fin();ov.onclick=e=>{if(e.target===ov||e.target===v){const t=v.currentTime;const nx=VST.find(s=>s>t+.2);if(nx!=null)v.currentTime=nx;else fin();}};return;}
+  $('#skip').onclick=()=>fin(false);
+  ov.onclick=null;
+  ov.onpointerdown=()=>{if(v.muted)v.muted=false;};
+  return;}
  ov.classList.remove('vid');
  loadImgs(INTRO.map(s=>s.bg),()=>{IN={i:0,t:0,cb,fx:[]};G.state='intro';ov.hidden=false;tx.textContent=INTRO[0].t;tx.style.opacity=1;});
  $('#skip').onclick=()=>endIntro();ov.onclick=e=>{if(e.target===ov&&IN){IN.t=INTRO[IN.i].d;}};}
-function endIntro(){if(!IN)return;const cb=IN.cb;IN=null;MU.next=AC?AC.currentTime+.25:0;MU.step=0;const v=$('#ivid');if(v)v.pause();$('#intro').hidden=true;$('#intro').classList.remove('vid');cb();}
+function endIntro(){if(!IN)return;const cb=IN.cb;IN=null;MU.next=AC?AC.currentTime+.25:0;MU.step=0;const v=$('#ivid');if(v){v.pause();v.onplaying=null;}const ov=$('#intro');ov.hidden=true;ov.classList.remove('vid');ov.onpointerdown=null;document.body.classList.remove('intro-on');cb();}
 function drawIntro(rdt){if(!IN)return;if(IN.vid){ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);return;}IN.t+=rdt;const S=INTRO[IN.i];if(IN.t>=S.d){IN.i++;IN.t=0;IN.fx=[];if(IN.i>=INTRO.length){endIntro();return;}const tx=$('#introtxt');tx.style.opacity=0;setTimeout(()=>{if(IN){tx.textContent=INTRO[IN.i].t;tx.style.opacity=1;}},350);return;}
  const t=IN.t,sc=Math.max(W/PW,H/PH),S2=INTRO[IN.i];
  ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
@@ -4343,6 +4348,8 @@ body #hud .right .tb::before{content:''!important;display:block!important;positi
 #end p{color:#4a2e18!important}
 #end .go{width:min(330px,84%);margin:12px auto 0!important}
 .story .go{position:absolute!important}
+#skip{right:max(14px,env(safe-area-inset-right))!important;bottom:max(12px,env(safe-area-inset-bottom))!important;min-height:40px!important;padding:8px 16px!important;border:1px solid #efe6d255!important;border-image:none!important;background:#00000066!important;color:#efe6d2!important;font:600 14px var(--goth)!important;opacity:.8;border-radius:20px!important}
+#skip::before{content:none!important;display:none!important}
 #endbtn{left:50%!important;right:auto!important;transform:translateX(-50%);width:min(330px,84vw)}
 .story p{background:rgba(10,7,6,.5);border-top:1px solid rgba(217,178,90,.55);
  border-bottom:1px solid rgba(217,178,90,.55);padding:12px 26px;border-radius:2px}
