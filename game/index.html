@@ -3408,6 +3408,94 @@ button.gpf::after,.ip .tb.gpf::after,#title .opt.gpf::after,#title .go.gpf::afte
 .ip{background:var(--bamboo) left bottom/220px auto no-repeat,var(--bamboo) right 30px top 20px/180px auto no-repeat,var(--paper),radial-gradient(ellipse at 50% 45%,#f4ead2 35%,#dcc898 100%)!important}
 #tip{padding-left:30px!important}
 </style>
+<style>
+/* ---- UI celular (17/12): HUD/diálogo/painéis compactos em tela pequena.
+   Só abaixo de 760px de largura ou 500px de altura; TV/desktop intactos. */
+@media (max-width:760px),(max-height:500px){
+ #hud{top:max(5px,env(safe-area-inset-top));left:max(6px,env(safe-area-inset-left));right:max(6px,env(safe-area-inset-right));gap:6px}
+ #hud .me{gap:6px;padding:4px 8px 5px 5px;border-radius:8px;background:linear-gradient(180deg,rgba(10,8,18,.55),rgba(10,8,18,.32))}
+ #hud .face{width:36px!important;height:36px!important}
+ #hud .face::after{inset:-4px}
+ #hud .me>div:last-child{display:grid;grid-template-areas:"bars eq" "info info";column-gap:8px;align-items:center}
+ #hud .bars{grid-area:bars;gap:3px;padding-top:0}
+ #hud .bar{height:6px}
+ #hud .bar.hp{height:8px}
+ #hud #whp{width:min(36vw,150px)!important}
+ #hud #wst{width:min(29vw,122px)!important}
+ #hud #wmp{width:min(22vw,92px)!important;height:7px}
+ #hud .info{grid-area:info;font-size:11px;gap:1px 8px;margin-top:3px;flex-wrap:nowrap;white-space:nowrap}
+ #hud .info span{padding:0 4px}
+ #hud .eq{grid-area:eq;gap:4px;margin-top:0}
+ #hud .slot{width:22px;height:22px}
+ #hud .slot.am{width:19px;height:19px;margin-top:1px}
+ #hud .right{gap:3px}
+ #chap{font-size:11.5px;padding:2px 26px 2px 12px!important}
+ #hud .right .tb{width:38px;height:38px;background-size:20px 20px,contain}
+ #hud .right .tb span.lb{font-size:9px;margin-top:-3px}
+ #tip{top:64px;font-size:12.5px;padding:7px 26px 7px 20px!important;max-width:94vw}
+ #prompt{font-size:14px;padding:7px 16px}
+ #card{top:24%}
+ #boss{bottom:14px;width:min(70vw,520px);font-size:13px}
+ #boss .bb{height:10px}
+ #dlg{width:min(94vw,640px);gap:8px;bottom:8px}
+ body.touch.dlg{--dlgb:8px}
+ #por{width:62px;height:78px}
+ #dlg .box{margin:0 12px;padding:8px 34px 10px 18px;border-top-width:5px;border-bottom-width:5px}
+ #dlg .box::before,#dlg .box::after{top:-10px;bottom:-10px;width:14px}
+ #dlg .box::before{left:-12px}#dlg .box::after{right:-12px}
+ #who{font-size:14px;margin-bottom:2px}
+ #say{font-size:14.5px;line-height:1.35;min-height:2.7em}
+ #dlg .box small{width:22px;height:22px;right:7px;bottom:6px}
+ #dlg .box small::after{font-size:13px}
+ #dlg.bub{width:min(320px,86vw)}
+ #dlg.bub .box{padding:8px 14px 11px}
+ #dlg.bub #who{font-size:12.5px}
+ #dlg.bub #say{font-size:14px}
+ .ov{padding:10px}
+ .ip{width:min(96vw,700px);max-height:94dvh;padding:14px 16px!important;outline-offset:-7px}
+ .ip h3{font-size:18px;margin-left:14px!important;margin-right:14px!important}
+ .ip h4{font-size:12.5px;margin:9px 0 5px}
+ .ip .tb{min-height:40px;padding:6px 20px!important;font-size:13.5px}
+ .wg,.ag{max-width:540px;gap:5px}
+ #idesc{min-height:0;font-size:13px;margin-top:8px;padding:6px 9px}
+ .dj{padding:7px 9px;margin-bottom:6px;gap:9px}
+ .djk{font-size:20px;min-width:2.6em}
+ .djt{font-size:12.5px}.djt b{font-size:14px}
+ #mapov .mb{width:min(96vw,calc(76dvh * 16 / 9))}
+ #mapt{font-size:16px;margin-top:6px}
+ #mapt small{font-size:11.5px}
+}
+@media (max-height:500px){
+ /* paisagem baixo: capítulo ao lado dos botões, uma linha só no topo */
+ #hud .right{display:flex;flex-direction:row-reverse;align-items:center;gap:8px}
+ #title .tlL p{font-size:13px}
+ #title .tmenu{gap:8px;max-height:92dvh}
+ #title .tmenu .go,#title .tmenu .opt{min-height:40px;font-size:14px!important}
+ #title .tmenu .go:not(.alt){min-height:46px;font-size:16px!important}
+ #title .keys{display:none}
+ .wg,.ag{max-width:400px}
+ .ip{font-size:13px}
+ body.mapon #pad{display:none!important}
+}
+@media (max-width:520px){
+ /* retrato estreito: sem fileira de equipamentos, botões sem quebrar */
+ #hud .face{width:32px!important;height:32px!important}
+ #hud .me>div:last-child{grid-template-areas:"bars" "info"}
+ #hud .eq{display:none}
+ #hud #whp{width:104px!important}
+ #hud #wst{width:88px!important}
+ #hud #wmp{width:68px!important}
+ #hud .info{font-size:10.5px;gap:1px 5px}
+ #hud #healh,#hud #mon{display:none}
+ #tip{top:78px}
+ #chap{font-size:10.5px;max-width:44vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #hud .right .tb{width:36px;height:36px}
+ #por{width:54px;height:68px}
+ #say{font-size:14px}
+ .wg{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .ag{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+</style>
 </body>
 </html>
 
