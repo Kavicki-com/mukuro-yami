@@ -1374,7 +1374,7 @@ const ROAD=[['capanga',1450],['capanga',2060,0],['capanga',2710,1],['brutamontes
 function floorAt(x,prevY){let f=0;for(const p of PLATS)if(!(p.gone>0)&&x>p.x0-18&&x<p.x1+18&&prevY>=p.h-2&&p.h>f)f=p.h;return f;}
 let EN=[];
 function makeEnemy(tn,x,group){const T_=TYPES[tn];const e={T:T_,tn,x,y:0,f:-1,hp:T_.hp,max:T_.hp,state:'idle',t:0,kb:0,fl:0,group,target:'p',dead:false,cmb:0,ph:Math.random()*6,stag:false,alpha:1,dist:0};if(tn==='capanga'&&Math.random()<.3){e.spM=2.5;e.fast=1;}if(tn==='lanceiro'&&Math.floor(x/317)%2)e.altB=1;EN.push(e);return e;}
-function respawnRoad(){regionRespawn();EN=EN.filter(e=>e.group!=='road');ROAD.forEach(([t,x,pi])=>{const e=makeEnemy(t,x,'road');if(pi!==undefined){const p=PLATS[pi];e.y=p.h;e.px0=p.x0+40;e.px1=p.x1-40;}});}
+function respawnRoad(){regionRespawn();EN=EN.filter(e=>e.group!=='road');ROAD.forEach(([t,x,pi],i)=>{const e=makeEnemy(t,x,'road');e.payId='road'+i;if(pi!==undefined){const p=PLATS[pi];e.y=p.h;e.px0=p.x0+40;e.px1=p.x1-40;}});}
 
 /* ---------- blade geometry & trails ---------- */
 function tipW(k,x,y,f){const m=META[k];if(!m||m.tx==null)return null;const s=m.s;return[x+f*(m.tx-m.ax)*s,y-(m.dy||0)*s-(m.h-m.ty)*s];}
@@ -1436,13 +1436,13 @@ let COINS=[];
 function yen(v){const g=Math.floor(v/100),p=v%100;return (g?g+' ouro':'')+(g&&p?' + ':'')+(p||!g?p+' prata':'');}
 function dropCoins(e){mvDropCoins(e);}
 function updCoins(dt){for(const c of COINS){c.t+=dt;const fy=GY-c.fl;if(c.t<.55){c.vy+=1500*dt;c.x+=c.vx*dt;c.y+=c.vy*dt;if(c.y>fy-14){c.y=fy-14;c.vy*=-.45;c.vx*=.7;}}
-  else{const tx=P.x,ty=GY-P.y-150,k=Math.min(1,dt*(4+c.t*6));c.x+=(tx-c.x)*k;c.y+=(ty-c.y)*k;if(Math.abs(tx-c.x)<40&&Math.abs(ty-c.y)<60&&!P.dead){c.done=true;P.mon+=c.v;sfx('mon',c.g);float('+1 '+(c.g?'ouro':'prata'),P.x,GY-P.y-300,c.g?'#ffd36b':'#e4e8f0');burst(c.x,c.y,c.g?10:5,c.g?'#ffd36b':'#e4e8f0',260,.3,3,0);}}}
+  else{const tx=P.x,ty=GY-P.y-150,k=Math.min(1,dt*(4+c.t*6));c.x+=(tx-c.x)*k;c.y+=(ty-c.y)*k;if(Math.abs(tx-c.x)<40&&Math.abs(ty-c.y)<60&&!P.dead){c.done=true;P.mon+=c.v;sfx('mon',c.g);float('+'+(c.g?1:c.v)+' '+(c.g?'ouro':'prata'),P.x,GY-P.y-300,c.g?'#ffd36b':'#e4e8f0');burst(c.x,c.y,c.g?10:5,c.g?'#ffd36b':'#e4e8f0',260,.3,3,0);}}}
  COINS=COINS.filter(c=>!c.done&&c.t<6);}
 function drawCoins(){for(const c of COINS){if(META.NCoinS0){const k=(c.g?'NCoinG':'NCoinS')+(Math.floor(c.t*12)%6);glowAt(c.x,c.y,c.g?46:30,.45,c.g?'rgba(255,210,90,.9)':'rgba(220,230,255,.8)');spr(k,c.x,c.y+(c.g?16:12),1,c.g?1.1:.8);continue;}const r=c.g?13:10,sq=Math.abs(Math.cos(c.t*9));glowAt(c.x,c.y,c.g?46:30,.5,c.g?'rgba(255,210,90,.9)':'rgba(220,230,255,.8)');ctx.fillStyle=c.g?'#e9b53c':'#c8ced8';ctx.beginPath();ctx.ellipse(c.x,c.y,r*Math.max(.2,sq),r,0,0,7);ctx.fill();ctx.fillStyle=c.g?'#fff1b8':'#ffffff';ctx.beginPath();ctx.ellipse(c.x-r*.25*sq,c.y-r*.3,r*.3*Math.max(.2,sq),r*.3,0,0,7);ctx.fill();}}
 function killEnemy(e){if(e.dead)return;e.dead=true;e.state='dead';e.t=1.1;e.wy=0;e.wx=0;e.rot=0;e.hide=false;e.dAt=null;e.alpha=1;dropCoins(e);if(e.group==='mv'&&MV.on&&MV.room&&!EN.some(o=>o.group==='mv'&&!o.dead)){G.mvS.cleared=G.mvS.cleared||{};G.mvS.cleared[MV.room.id]=1;}if(!e.T.boss)G.kss++;
  if(e.mvMini){mvMiniDown(e);}else if(e.mini&&G.region>=0){G.mini[G.region]=1;G.keys[G.region]=1;sfx('item');float('Chave do portão!',e.x,GY-e.T.h-140,'#ffd36b');tip('Você pegou a chave. O portão trancado mais à frente agora abre.');}
  burst(e.x,GY-140,18,'#140e18',420,.9,9,500,false);burst(e.x,GY-140,12,'#d2452b',560,.5,5,700);sfx('edie',e);
- tipOnce('mon','Inimigo comum deixa 1 moeda de prata. Só os mais difíceis deixam ouro (1 de ouro = 100 de prata). Dinheiro é escasso: escolha bem o que comprar. Se você morrer, suas moedas ficam onde você caiu.');
+ tipOnce('mon','Inimigo comum deixa prata — mais nas regiões avançadas. Só os mais difíceis deixam ouro: 1 de ouro para cada 100 de prata (1 ouro = 100 prata). Dinheiro é escasso: escolha bem o que comprar. Se você morrer, suas moedas ficam onde você caiu.');
  if(e.group==='ch4'&&!EN.some(o=>o.group==='ch4'&&!o.dead)){G.ch4done=true;G.endT=1.6;}
  if(e.T.boss)bossDown(e);}
 function startFinisher(e){P.fin={e,t:0,done:false,tr:trailNew('rgba(255,120,90,.65)',10)};P.atk=null;e.state='held';G.cineTarget={x:(P.x+e.x)/2,y:GY-150,z:1.75};G.slow=.3;P.inv=2;sfx('wind');}
@@ -1481,7 +1481,7 @@ function rest(i){const r=RESTS[i];G.lastRest=i;setTimeout(()=>{if(saveGame()){sf
 
 /* ---------- chapters ---------- */
 function resetTea(){EN=EN.filter(e=>e.group!=='ch4');G.ch4=false;G.d2=G.d3a=G.d3b=false;G.cutS=null;G.cutT=0;G.mdScared=false;G.samIn=false;G.samT=0;G.gStage=null;G.gT=0;G.seat=false;G.seatFr=null;G.shout=0;G.talk2=false;G.endT=0;RESTS[1].on=false;G.kp='kp_tray';G.kpX=INX+1420;G.ch=2;$('#chap').textContent='Capítulo 2 · A casa de chá';}
-function spawnCh4(){sfx('drawSword');EN=EN.filter(e=>e.group!=='ch4');[['samurai',INX+820],['samurai',INX+930],['veterano',INX+1050]].forEach(([t,x])=>{const e=makeEnemy(t,x,'ch4');e.state='chase';});}
+function spawnCh4(){sfx('drawSword');EN=EN.filter(e=>e.group!=='ch4');[['samurai',INX+820],['samurai',INX+930],['veterano',INX+1050]].forEach(([t,x],i)=>{const e=makeEnemy(t,x,'ch4');e.payId='ch4'+i;e.state='chase';});}
 function triggers(dt){updCoins(dt);updPlanks(dt);updSoul();if(MV.on){regionUpdate(dt);return;} // gatilhos do prologo nao valem nas salas do mapa (x gigante)
  if(G.ch===1){if(P.x>650)tipOnce('atk',isTouch?'Atacar: botão da espada. Toque de novo durante o golpe para fazer combo. Cada golpe gasta estamina.':'Atacar: J. Toque de novo durante o golpe para fazer combo. Cada golpe gasta estamina.');
   if(P.x>1000)tipOnce('dodge',isTouch?'Esquivar: botão das setas duplas. Durante o rolamento o Mukuro fica invulnerável.':'Esquivar: K. Durante o rolamento o Mukuro fica invulnerável.');
@@ -1736,8 +1736,8 @@ function gradeTo(ref,c,k){try{const R=cStats(ref,0,PW),C=cStats(c,0,PW),NB=R.len
  const x=c.getContext('2d'),id=x.getImageData(0,0,PW,PH),d=id.data;for(let y=0;y<PH;y++){const f=Math.max(0,Math.min(NB-1,y/bh-.5)),b0=Math.floor(f),b1=Math.min(NB-1,b0+1),u=f-b0;const a=[0,1,2].map(j=>PA[b0][j]*(1-u)+PA[b1][j]*u),cc=[0,1,2].map(j=>PB[b0][j]*(1-u)+PB[b1][j]*u);let o=y*PW*4;for(let px=0;px<PW;px++,o+=4)for(let j=0;j<3;j++){const v=d[o+j];d[o+j]=v+(v*a[j]+cc[j]-v)*k;}}x.putImageData(id,0,0);}catch(_){}}
 function buildRFEA(r){for(const q in RFEA)if(+q!==r)delete RFEA[q];if(RFEA[r])return;const L=REG[r].plates,ks=L.map(bk),U={},ord=[];const kf=i=>i===0?'#0':L[i];const mk=(k,i)=>{const c=document.createElement('canvas');c.width=PW;c.height=PH;const x=c.getContext('2d',{willReadFrequently:true});const dy=POFF[bk(k)]||0,im=A[bk(k)];if(k.endsWith('~')){x.translate(PW,0);x.scale(-1,1);}if(dy)x.drawImage(im,0,0,PW,2,0,0,PW,dy+1);x.drawImage(im,0,dy,PW,PH);x.setTransform(1,0,0,1,0,0);return c;};L.forEach((k,i)=>{const q=kf(i);if(!U[q]){U[q]=mk(k,i);ord.push(i);}});const c0=U['#0'];for(const q in U)if(q!=='#0'&&bk(q)!==ks[0])gradeTo(c0,U[q],.8);ord.forEach(i=>{if(i>0){const a=U[kf(i-1)],b=U[kf(i)];if(ks[i-1]!==ks[i])seamGrade([a,b],[ks[i-1],ks[i]]);seamMask(b);}});RFEA[r]=L.map((k,i)=>U[kf(i)]);}
 function spawnRegion(r){const R=REG[r];EN=EN.filter(e=>e.group!=='reg'&&e.group!=='boss'&&e.group!=='amb'&&e.group!=='hench');G.henT=null;R.amb.forEach(a=>{a.on=false;a.done=false;});G.arenaLock=false;$('#boss').hidden=true;const sc=1+.22*(r+1);
- R.foes.forEach(([t,x,pi,tag])=>{if(Math.abs(x-R.rest)<900||(R.dojo&&Math.abs(x-R.dojo)<700))return;if(tag==='mini'&&G.mini[r])return;const e=makeEnemy(t,x,'reg');e.hp=e.max=Math.round(e.T.hp*sc*(tag==='mini'?2.4:1));if(tag==='mini'){e.mini=1;e.spM=1.15;}e.dmgM=1+.12*(r+1);if(pi!==undefined){const p=R.plats[pi];e.y=p.h;e.px0=p.x0+40;e.px1=p.x1-40;}});
- if(R.boss&&!G.bossDone[r]){EN=EN.filter(e=>e.group!=='boss');const b=makeEnemy(R.boss,R.arena+PW*.62,'boss');b.state='wait';b.reg=r;}}
+ R.foes.forEach(([t,x,pi,tag])=>{if(Math.abs(x-R.rest)<900||(R.dojo&&Math.abs(x-R.dojo)<700))return;if(tag==='mini'&&G.mini[r])return;const e=makeEnemy(t,x,'reg');e.reg=r;e.payId='reg'+r+':'+t+':'+x;e.hp=e.max=Math.round(e.T.hp*sc*(tag==='mini'?2.4:1));if(tag==='mini'){e.mini=1;e.spM=1.15;}e.dmgM=1+.12*(r+1);if(pi!==undefined){const p=R.plats[pi];e.y=p.h;e.px0=p.x0+40;e.px1=p.x1-40;}});
+ if(R.boss&&!G.bossDone[r]){EN=EN.filter(e=>e.group!=='boss');const b=makeEnemy(R.boss,R.arena+PW*.62,'boss');b.state='wait';b.reg=r;b.payId='regboss'+r;}}
 function enterRegion(r,quiet,atEnd){if(G.regionLoading)return;G.regionLoading=true;G.cut=true;P.vx=0;P.atk=null;sfx('door');const first=!G.mapSeen[r]&&!quiet&&!atEnd;
  fade(true,()=>{loadImgs([...new Set(REG[r].plates.map(bk)),'art_map'],()=>{buildRFEA(r);G.region=r;const x=atEnd?RX(r)+REGW(r)-340:RX(r)+200;P.x=x;P.y=0;P.vy=0;P.f=atEnd?-1:1;HO.x=x-P.f*120;cam.x=x+P.f*300;PROJ=[];BOLTS=[];P.grab=null;G.arenaLock=false;
   G.lastRest=RESTS.findIndex(q=>q.reg===r&&(atEnd?!q.entry:q.entry));spawnRegion(r);if(first){G.heal=Math.max(G.heal,3);hudK='';}const R=REG[r];
@@ -2564,7 +2564,7 @@ const HI0=PLATS.length;HIPL.forEach(p=>PLATS.push(p));
 ROAD.push(['fantasma',2650,HI0+2],['fantasma',4900,HI0+6]);
 const CHESTS=[{x:1270,h:690,g:3},{x:3580,h:800,g:4},{x:5000,h:900,g:5,amu:1},{x:6500,h:640,g:3}];
 function chestAt(){for(const c of CHESTS)if(!c.open&&Math.abs(P.x-c.x)<120&&Math.abs(P.y-c.h)<40)return c;return null;}
-function openChest(c){c.open=true;c.t=0;sfx('chest');G.shake=4;for(let i=0;i<c.g;i++)COINS.push({x:c.x,y:GY-c.h-60,vx:(Math.random()-.5)*360,vy:-600-Math.random()*200,t:0,v:100,g:true,fl:c.h});
+function openChest(c){c.open=true;c.t=0;sfx('chest');G.shake=4;COINS.push({x:c.x,y:GY-c.h-60,vx:0,vy:-620,t:0,v:c.g*10,g:false,fl:c.h});float(c.g*10+' prata!',c.x,GY-c.h-260,'#e4e8f0');
  if(c.amu){const ks=Object.keys(AMU).filter(k=>!G.amu.includes(k));if(ks.length)giveAmu(ks[Math.floor(Math.random()*ks.length)]);}float('Baú aberto!',c.x,GY-c.h-200,'#ffd36b');}
 function chestAct(){const c=chestAt();return c?['Abrir o baú','E · Abrir o baú',()=>openChest(c)]:null;}
 function drawChests(){if(MV.on)return;if(!G.dj&&G.region<0&&P.onG&&!G.paused)for(const c of CHESTS)if(!c.open&&Math.abs(P.x-c.x)<260&&c.h-P.y>380){tipOnce('chestHi','Esse baú está alto demais para um pulo normal. Depois da casa de chá, a Hotaru vai te ensinar o Pulo do vaga-lume.');break;}for(const c of CHESTS){if(Math.abs(c.x-cam.x)>1400)continue;let k='NChest0';if(c.open){c.t=(c.t||0)+1/60;k=c.t<.15?'NChest1':c.t<1.2?'NChest2':'NChest3';if(c.t<1.2)glowAt(c.x,GY-c.h-50,90,.5,'rgba(255,210,120,.9)');}
@@ -2839,7 +2839,7 @@ const MVWATER=['IW09','MI04','ON11','IW11','MI11','FU11'];
 const MVCLIMB=['PO11','OS11','KO04'];
 const MVPACKS=[['lojas','Dojos e ferreiro',50],['npcs','NPCs',50],['baus','Baús',80],['col','Colecionáveis',100],['sec','Dicas de secreta',150]];
 function mvDefState(){return{room:null,visited:{},open:{},keys:{},bosses:{},mini:{},maps:{},packs:{},chests:{},coll:{},
- pw:{air:false,wall:false,veil:false,water:false},entalhes:3,sword:0,fragV:0,fragF:0,lantern:null,gatesSeen:{},lever:{},cleared:{}};}
+ pw:{air:false,wall:false,veil:false,water:false},entalhes:3,sword:0,fragV:0,fragF:0,lantern:null,gatesSeen:{},lever:{},cleared:{},paid:{}};}
 G.mvS=mvDefState();G.pw=G.mvS.pw;
 const MV={on:false,room:null,plats:[],cd:0,trans:false,bossLock:false,veilT:0,veilCd:0,honooCd:0,bellCd:0,koiUsed:false,sakuraT:0,regShown:-1,wallSide:0};
 function mvHas(k){return G.eq.includes(k);}
@@ -3042,7 +3042,7 @@ function mvCam(tx,vwz){const r=MV.room;if(!r)return tx;const lo=r.ox,hi=r.ox+r.W
 function mvSpawnEnemies(r){EN=EN.filter(e=>e.group!=='mv'&&e.group!=='boss'&&e.group!=='mini');
  $('#boss').hidden=true;MV.bossLock=false;
  const sc=1+.12*r.reg,dm=1+.06*r.reg;
- const add=(t,x,group,tag)=>{const e=makeEnemy(t,x,group);if(group==='mv'&&G.mvS.cleared&&G.mvS.cleared[r.id])e.mvFarm=1;e.hp=e.max=Math.round(e.T.hp*sc*(tag==='mini'?2.2:1));
+ let spawnN=0;const add=(t,x,group,tag)=>{const e=makeEnemy(t,x,group);e.reg=r.reg;e.payId='mv:'+r.id+':'+(spawnN++);if(group==='mv'&&G.mvS.cleared&&G.mvS.cleared[r.id])e.mvFarm=1;e.hp=e.max=Math.round(e.T.hp*sc*(tag==='mini'?2.2:1));
   e.dmgM=dm*(tag==='mini'?1.15:1);e.px0=r.ox+90;e.px1=r.ox+r.W-90;if(tag==='mini'){e.mini=1;e.mvMini=r.id;e.spM=1.1;}return e;};
  if(MVBOSS[r.id]&&!G.mvS.bosses[r.id]){const b=add(MVBOSS[r.id].t,mvPos(r,'boss'),'boss');
   b.reg=[0,1,3,4,5][['OS10','KO10','ON07','IW07','FU10'].indexOf(r.id)];b.mvBoss=r.id;b.state='wait';return;}
@@ -3729,12 +3729,22 @@ function mvKoi(){if(mvHas('am_koi')&&!MV.koiUsed){MV.koiUsed=true;
  P.hp=Math.round(P.hpMax*.3);P.dead=false;P.inv=2;P.hurt=0;P.vy=600;P.onG=false;
  burst(P.x,GY-P.y-160,36,'#ffb7d5',460,.9,6,-100);sfx('sp',3);
  float('A carpa te puxou de volta!',P.x,GY-P.y-380,'#ffb7d5');hudK='';return true;}return false;}
-function mvDropCoins(e){if(e.mvFarm)return; // sala ja limpa: respawn nao paga (sem farm)
+/* Ouro escasso: ~1 moeda de ouro para cada 100 de prata na jornada.
+   Comum deixa prata (cresce por regiao: 5 -> 40); dificil do mapa
+   (elite/mini/chefe) deixa 1 ouro; bau do mapa e ema completa tambem.
+   Prologo paga so prata (elite 25, bau 30-50). Cada inimigo paga uma
+   vez so (payId persistido): sair/voltar, descansar ou morrer nao farma. */
+const MV_SILVER=[5,6,7,9,12,16,19,24,29,34,40];
+function mvDropCoins(e){if(e.mvFarm||e.group==='hench'||e.group==='amb')return;
+ if(e.payId){G.mvS.paid=G.mvS.paid||{};if(G.mvS.paid[e.payId])return;G.mvS.paid[e.payId]=1;}
  const elite=e.T.boss||e.mvMini||e.mini||e.T.big;
- if(elite){if(e.T.p!=='bfe')COINS.push({x:e.x,y:GY-(e.y||0)-160,
+ const prologue=e.group==='road'||e.group==='ch4';
+ if(elite&&!prologue){if(e.T.p!=='bfe')COINS.push({x:e.x,y:GY-(e.y||0)-160,
    vx:0,vy:-560,t:0,v:100,g:true,fl:e.y||0});return;}
+ const reg=Math.max(0,Math.min(10,e.reg==null?(MV.on&&MV.room?MV.room.reg:G.region):e.reg));
+ const v=elite?25:MV_SILVER[reg];
  COINS.push({x:e.x,y:GY-(e.y||0)-160,vx:(Math.random()-.5)*160,
-  vy:-520,t:0,v:1,g:false,fl:e.y||0});
+  vy:-520,t:0,v,g:false,fl:e.y||0});
  if(mvHas('am_ema')&&Math.random()<.2)COINS.push({x:e.x,y:GY-(e.y||0)-160,
   vx:(Math.random()-.5)*240,vy:-560,t:0,v:1,g:false,fl:e.y||0});}
 /* ---------- entrada / save ---------- */
