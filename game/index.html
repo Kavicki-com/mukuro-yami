@@ -290,6 +290,21 @@ body.touch #prompt{bottom:calc(222px * var(--ps,1) + 16px)}
 .cell.on::after{content:"✓";position:absolute;right:2px;top:-2px;color:var(--fly);font-weight:700;text-shadow:0 0 4px #000}
 #idesc{min-height:3em;font-size:14px;margin-top:10px;padding:8px 10px;background:#0c1024;border-left:3px solid var(--gold)}
 .ip .row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.invtabs{display:flex;gap:8px;margin:10px 0 4px}.invtabs .tb{flex:1}.invtabs .tb[aria-selected=true]{background:linear-gradient(180deg,#d23a2c,#7d1a12 70%,#a3281c) padding-box,linear-gradient(180deg,#f6dc8a,#8a611e 45%,#f3d27a) border-box!important;color:#fff3e0!important}
+.collsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:6px;margin:8px 0 2px}
+.collsum span{background:#120b08;color:#efe2c4;border:1px solid #d9b25a88;border-radius:3px;padding:6px 8px;text-align:center;font:700 13px var(--mincho)}
+.collgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:6px}
+.ccard{display:flex;gap:8px;align-items:center;min-height:64px;padding:7px 8px;text-align:left;background:#fff8e6aa;color:#2a1a0e;border:1px solid #6e4a2a66;border-radius:3px;font:600 13px/1.25 var(--goth)}
+.ccard:hover,.ccard:focus-visible{background:#fff3cf;border-color:#b3261e}.ccard.lock{background:#3a2c1c22;color:#5a4632}
+.cico{width:48px;height:48px;flex:none;display:grid;place-items:center;background:center/contain no-repeat;font:800 27px var(--mincho);color:#8a1a12;position:relative}
+.cico.jizo{aspect-ratio:258/406;width:34px;background-image:url(assets/at_obj1.webp);background-size:1077% 103.4%;background-position:42.6% 100%}
+.cico.ema{aspect-ratio:420/356;width:54px;background-image:url(assets/at_obj1.webp);background-size:661.7% 118%;background-position:56.5% 100%}
+.cico.amu{border-radius:50%;background-size:cover}.ccard.lock .cico{filter:brightness(0) saturate(0);opacity:.28}
+.ccard.lock .cico::after{content:'?';position:absolute;inset:0;display:grid;place-items:center;color:#2a1a0e;filter:none;opacity:1}
+.cmeta{min-width:0}.cmeta b{display:block;font:800 14px/1.2 var(--mincho)}.cmeta small{display:block;opacity:.78;margin-top:2px}
+.ctag{display:inline-block;margin-top:3px;padding:0 5px;background:#7d1a12;color:#fff3e0;border-radius:2px;font-size:11px;font-weight:800}
+#colldesc{position:sticky;bottom:0;z-index:2;min-height:3em;font-size:14px;margin-top:10px;padding:8px 10px;background:#e3d4ae;color:#2a1a0e;border-left:3px solid #b3261e;box-shadow:0 -6px 14px #2a1a0e33}
+@media (max-width:760px),(max-height:500px){.collgrid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}.ccard{min-height:56px;padding:6px;font-size:12px}.cico{width:40px;height:40px;font-size:23px}.cico.jizo{width:29px}.cico.ema{width:46px}.cmeta b{font-size:12.5px}.collsum{grid-template-columns:repeat(3,minmax(0,1fr))}.collsum span{font-size:11.5px;padding:5px 3px}#colldesc{font-size:13px;min-height:0}}
 </style>
 <div class="ov" id="dojop" hidden>
   <div class="ip">
@@ -319,6 +334,7 @@ body.touch #prompt{bottom:calc(222px * var(--ps,1) + 16px)}
     <div style="display:grid;gap:10px;margin-top:10px">
       <button class="tb" data-p="cont">Continuar</button>
       <button class="tb" data-p="inv">袋 Inventário</button>
+      <button class="tb" data-p="coll">蔵 Colecionáveis</button>
       <button class="tb" data-p="snd">Som: ligado</button>
       <button class="tb" data-p="fs">Tela cheia</button>
       <button class="tb" data-p="ctl">Ver controles</button>
@@ -331,10 +347,21 @@ body.touch #prompt{bottom:calc(222px * var(--ps,1) + 16px)}
 </div>
 <div class="ov" id="invp" hidden>
   <div class="ip">
-    <div class="row"><h3>袋 Inventário</h3><button class="tb" id="invx">Fechar</button></div>
-    <h4>Armas (1 de 10)</h4><div class="wg" id="wg"></div>
-    <h4>Amuletos · até 3 peças, dentro dos entalhes</h4><div class="ag" id="ag"></div>
-    <div id="idesc">Toque num item para ver o que ele faz.</div>
+    <div class="row"><h3>袋 Bolsa</h3><button class="tb" id="invx">Fechar</button></div>
+    <div class="invtabs" role="tablist" aria-label="Seções da bolsa">
+      <button class="tb" role="tab" data-invtab="items" aria-selected="true">袋 Inventário</button>
+      <button class="tb" role="tab" data-invtab="coll" aria-selected="false">蔵 Colecionáveis</button>
+    </div>
+    <div id="invitems">
+      <h4>Armas (1 de 10)</h4><div class="wg" id="wg"></div>
+      <h4>Amuletos · até 3 peças, dentro dos entalhes</h4><div class="ag" id="ag"></div>
+      <div id="idesc">Toque num item para ver o que ele faz.</div>
+    </div>
+    <div id="invcoll" hidden>
+      <div class="collsum" id="collsum"></div>
+      <div id="collbody"></div>
+      <div id="colldesc">Toque num colecionável para ver os detalhes. Os que faltam mostram só a região.</div>
+    </div>
   </div>
 </div>
 
@@ -2607,9 +2634,47 @@ function updHud(){$('#hud').classList.toggle('lowhp',P.hp>0&&P.hp/P.hpMax<=.3);$
 
 /* ---------- inventory ---------- */
 const WEAP=[['w_katana','Katana amaldiçoada','A espada do Mukuro. Perde o fio a cada golpe; descansar afia de novo.'],['','Yari'],['','Kusarigama'],['','Nodachi'],['','Naginata'],['','Leque de ferro'],['','Kanabō'],['','Tantō duplas'],['','Yumi'],['','???']];
-function openInv(){if(G.state!=='play'||P.dead||DQ)return;sfx('uiOpen');G.paused=true;$('#invp').hidden=false;drawInv();}
+let invTab='items',collDetails={};
+function collRegion(roomId){const r=typeof MVBY!=='undefined'&&MVBY[roomId];return r?MVREG[r.reg].n:'Estrada de Kyoto';}
+function collCard(o){collDetails[o.id]=o.desc;return `<button class="ccard${o.own?'':' lock'}" data-coll="${o.id}" aria-label="${o.name}, ${o.own?'obtido':'ainda não encontrado'}"><span class="cico ${o.cls||''}" ${o.img?`style="background-image:url(assets/${o.img}.webp)"`:''}>${o.icon||''}</span><span class="cmeta"><b>${o.name}</b><small>${o.sub}</small>${o.tag?`<span class="ctag">${o.tag}</span>`:''}</span></button>`;}
+function drawColl(){
+ const S=G.mvS||{coll:{},keys:{},chests:{},fragV:0,fragF:0},coll=S.coll||{},keys=S.keys||{},chests=S.chests||{};
+ const flat=Object.entries(MVCOLL).flatMap(([room,ids])=>ids.map(id=>({room,id})));
+ const jizos=flat.filter(x=>x.id.startsWith('jizo')).sort((a,b)=>a.id.localeCompare(b.id));
+ const emas=flat.filter(x=>x.id.startsWith('ema')).sort((a,b)=>a.id.localeCompare(b.id));
+ const amuSrc={};Object.entries(MVCHEST).forEach(([room,items])=>items.forEach(it=>{if(it.kind==='amu')amuSrc[it.k]=room;}));
+ Object.entries(MVSHOP).forEach(([room,items])=>items.forEach(it=>{if(it.kind==='amu')amuSrc[it.k]=room;}));
+ const byRegion=(a,b)=>((MVBY[a]?.reg??99)-(MVBY[b]?.reg??99))||a.localeCompare(b);
+ const frags=kind=>Object.entries(MVCHEST).filter(([,items])=>items.some(it=>it.kind===kind)).map(([room])=>room).sort(byRegion);
+ const fragV=frags('fragV'),fragF=frags('fragF');
+ const keyList=[['chave_cha','Chave da casa de chá','Casa de chá','Abre o caminho da Ponte da névoa.'],['chave_porto','Chave do porto','Osaka','Abre o portão do chefe de Osaka.'],['chave_castelo','Chave do castelo','Kobe / Himeji','Abre o portão do chefe de Kobe / Himeji.'],['chave_templo','Chave do templo','Okayama / Onomichi','Abre o portão do chefe de Okayama / Onomichi.'],['chave_ponte','Chave da ponte','Iwakuni','Abre o portão do chefe de Iwakuni.'],['chave_santuario','Chave do santuário','Miyajima','Abre a entrada de Fukuoka.'],['chave_trono','Chave do trono','Fukuoka','Abre o portão do feiticeiro.']];
+ const powers=[['dj','蛍','Pulo do vaga-lume','Casa de chá','Aperte pular de novo no ar para dar o segundo pulo.'],['air','疾','Esquiva aérea','Osaka','Esquive também no ar, depois de vencer o chefe de Osaka.'],['wall','鴉','Garra do corvo','Kobe / Himeji','Pule encostado numa parede para subir por ela.'],['veil','裂','Corte do véu','Okayama / Onomichi','↑ + ataque de perto rompe a névoa roxa.'],['water','鶴','Passo da garça','Iwakuni','Ande sobre a água gastando fôlego.']];
+ const nJ=jizos.filter(x=>coll[x.id]).length,nE=emas.filter(x=>coll[x.id]).length,nA=Object.keys(AMU).filter(k=>G.amu.includes(k)).length;
+ const nK=keyList.filter(([k])=>keys[k]).length,nP=powers.filter(([k])=>mvHasPower(k)).length;
+ $('#collsum').innerHTML=[`地蔵 Jizō ${nJ}/12`,`絵馬 Ema ${nE}/8`,`守 Amuletos ${nA}/20`,`命 Vida ${S.fragV||0}/8 · 息 Fôlego ${S.fragF||0}/4`,`鍵 Chaves ${nK}/7`,`力 Poderes ${nP}/5`].map(x=>`<span>${x}</span>`).join('');
+ collDetails={};
+ const sec=(title,cards)=>`<h4>${title}</h4><div class="collgrid">${cards.join('')}</div>`;
+ const jizoCards=jizos.map((x,i)=>{const own=!!coll[x.id],reg=collRegion(x.room);return collCard({id:x.id,own,cls:'jizo',name:own?`Jizō ${String(i+1).padStart(2,'0')}`:'Jizō ???',sub:own?`${reg} · rezado`:`Falta · ${reg}`,desc:own?`Jizō ${i+1} de 12 — encontrado em ${reg}. Rezar nos 12 rende +1 entalhe permanente.`:`Um jizō ainda espera em ${reg}. A sala exata fica por sua conta.`});});
+ const emaCards=emas.map((x,i)=>{const own=!!coll[x.id],reg=collRegion(x.room);return collCard({id:x.id,own,cls:'ema',name:own?`Ema ${String(i+1).padStart(2,'0')}`:'Ema ???',sub:own?`${reg} · lida`:`Falta · ${reg}`,desc:own?`Ema ${i+1} de 8 — encontrada em ${reg}. Completar as 8 revela o mapa de todas as regiões e rende 2 ouros.`:`Uma ema ainda espera em ${reg}. A sala exata fica por sua conta.`});});
+ const amuCards=Object.keys(AMU).sort((a,b)=>byRegion(amuSrc[a]||'',amuSrc[b]||'')).map(k=>{const own=G.amu.includes(k),eq=G.eq.includes(k),reg=collRegion(amuSrc[k]);return collCard({id:k,own,cls:'amu',img:k,name:own?AMU[k].n:'Amuleto ???',sub:own?`${reg} · ${AMUCOST[k]||1} entalhe${(AMUCOST[k]||1)>1?'s':''}`:`Falta · ${reg}`,tag:own?(eq?'equipado':'guardado'):'',desc:own?`${AMU[k].n} — ${AMU[k].d} Custo: ${AMUCOST[k]||1} entalhe${(AMUCOST[k]||1)>1?'s':''}. ${eq?'Equipado agora.':'Guardado; equipe na aba Inventário.'}`:`Um amuleto ainda espera em ${reg}. Nome e efeito só depois de encontrar.`});});
+ const fragCards=(rooms,kind,label,icon,total,desc)=>rooms.map((room,i)=>{const own=!!chests[room],reg=collRegion(room);return collCard({id:kind+'_'+room,own,icon,name:own?`${label} ${i+1}`:`${label} ???`,sub:own?`${reg} · obtido`:`Falta · ${reg}`,desc:own?`${label} ${i+1} de ${total} — encontrado em ${reg}. ${desc}`:`Um ${label.toLowerCase()} ainda espera em ${reg}. ${desc}`});});
+ const keyCards=keyList.map(([k,name,reg,desc])=>{const own=!!keys[k];return collCard({id:k,own,icon:'鍵',name:own?name:'Chave ???',sub:own?`${reg} · obtida`:`Falta · ${reg}`,desc:own?`${name} — ${desc}`:`Uma chave de mini-chefe ainda espera em ${reg}. ${desc}`});});
+ const powerCards=powers.map(([k,icon,name,reg,desc])=>{const own=mvHasPower(k);return collCard({id:'pw_'+k,own,icon,name:own?name:'Poder ???',sub:own?`${reg} · obtido`:`Falta · ${reg}`,desc:own?`${name} — ${desc}`:`Um poder ainda espera em ${reg}. Vença o chefe da região para obtê-lo.`});});
+ $('#collbody').innerHTML=
+  sec(`地蔵 Jizō · ${nJ}/12`,jizoCards)+
+  sec(`絵馬 Ema · ${nE}/8`,emaCards)+
+  sec(`守 Amuletos · ${nA}/20`,amuCards)+
+  sec(`命 Fragmentos de vida · ${S.fragV||0}/8`,fragCards(fragV,'fragV','Fragmento de vida','命',8,'A cada 4 fragmentos, +25 de vida máxima.'))+
+  sec(`息 Fragmentos de fôlego · ${S.fragF||0}/4`,fragCards(fragF,'fragF','Fragmento de fôlego','息',4,'Com os 4 fragmentos, +25 de fôlego máximo.'))+
+  sec(`鍵 Chaves de mini-chefe · ${nK}/7`,keyCards)+
+  sec(`力 Poderes · ${nP}/5`,powerCards);
+ document.querySelectorAll('[data-coll]').forEach(b=>b.onclick=()=>{sfx('uiMove');$('#colldesc').textContent=collDetails[b.dataset.coll]||'';});
+}
+function openInv(tab){if(G.state!=='play'||P.dead||DQ)return;if(typeof tab==='string')invTab=tab;sfx('uiOpen');G.paused=true;$('#invp').hidden=false;drawInv();}
 function closeInv(){sfx('uiClose');$('#invp').hidden=true;if(!DQ&&$('#end').hidden)G.paused=false;}
-function drawInv(){const wg=$('#wg');wg.innerHTML=WEAP.map((w,i)=>`<button class="cell${w[0]?' sel':' lock'}" data-w="${i}" ${w[0]?`style="background-image:url(assets/${w[0]}.webp)"`:''}>${w[0]?'':'?'}</button>`).join('');
+function drawInv(){document.querySelectorAll('[data-invtab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.invtab===invTab?'true':'false'));
+ $('#invitems').hidden=invTab!=='items';$('#invcoll').hidden=invTab!=='coll';if(invTab==='coll')drawColl();
+ const wg=$('#wg');wg.innerHTML=WEAP.map((w,i)=>`<button class="cell${w[0]?' sel':' lock'}" data-w="${i}" ${w[0]?`style="background-image:url(assets/${w[0]}.webp)"`:''}>${w[0]?'':'?'}</button>`).join('');
  const ag=$('#ag');ag.innerHTML=Object.keys(AMU).map(k=>{const own=G.amu.includes(k);return `<button class="cell am${own?'':' lock'}${G.eq.includes(k)?' on':''}" data-a2="${k}" ${own?`style="background-image:url(assets/${k}.webp)"`:''}>${own?'':'?'}</button>`;}).join('');
  wg.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{sfx('uiMove');const i_=+b.dataset.w,w=WEAP[i_];$('#idesc').textContent=w[0]?`${w[1]} — ${w[2]} ${i_?'Bônus: +12% de dano na lâmina.':'Dano base 20 por corte.'} Fio atual: ${Math.round(P.sharp*100)}%.`:`${w[1]} — arma ainda não encontrada. Cada região da rota guarda uma.`;});
  ag.querySelectorAll('[data-a2]').forEach(b=>b.onclick=()=>{sfx('uiEquip');const k=b.dataset.a2;if(!G.amu.includes(k)){$('#idesc').textContent='Amuleto ainda não encontrado.';return;}
@@ -2624,13 +2689,22 @@ function closePause(){sfx('uiClose');$('#pausep').hidden=true;if(!DQ&&$('#end').
 $('#pauseb').addEventListener('click',()=>{if($('#pausep').hidden)openPause();else closePause();});
 document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.p;
  if(k==='cont')closePause();
- else if(k==='inv'){$('#pausep').hidden=true;openInv();}
+ else if(k==='inv'){$('#pausep').hidden=true;openInv('items');}
+ else if(k==='coll'){$('#pausep').hidden=true;openInv('coll');}
  else if(k==='snd'){$('#snd').click();b.textContent='Som: '+(G.snd?'ligado':'desligado');}
  else if(k==='fs'){$('#fsb').click();}
  else if(k==='gpt'){openGPT();}
  else if(k==='ctl'){const c=$('#pctl');c.hidden=!c.hidden;c.innerHTML=isTouch?'<b>Celular</b><br>Direcional: anda · baixo agacha · baixo + pular desce da plataforma<br>Espada: ataca · baixo + espada: golpe de chefe<br>Setas duplas: esquiva · Escudo: apara · Onigiri: cura<br>Fantasma: a Hotaru vira o fantasma gigante':'<b>Teclado</b><br>'+$('#keys').textContent.replace('Teclado: ','').split(' · ').join('<br>');}
  else if(k==='home'){location.reload();}}));
-$('#inv').addEventListener('click',openInv);$('#mapb').addEventListener('click',()=>{if(G.mapOpen)closeMap();else openMap();});cv.addEventListener('pointerdown',e=>{if(!G.mapOpen)return;const t=G.mapUI.find(u=>e.clientX>=u.x&&e.clientX<=u.x+u.w&&e.clientY>=u.y&&e.clientY<=u.y+u.h);if(t){G.mapZ=t.z;return;}closeMap();});$('#invx').addEventListener('click',closeInv);
+document.querySelectorAll('[data-invtab]').forEach(b=>b.addEventListener('click',()=>{invTab=b.dataset.invtab;sfx('uiMove');drawInv();}));
+addEventListener('keydown',e=>{if($('#invp').hidden)return;
+ const items=[...$('#invp').querySelectorAll('button')].filter(el=>el.getClientRects().length&&!el.disabled);if(!items.length)return;
+ if(['ArrowDown','ArrowRight','ArrowUp','ArrowLeft','Tab'].includes(e.code)){e.preventDefault();e.stopPropagation();
+  const back=e.code==='ArrowUp'||e.code==='ArrowLeft'||(e.code==='Tab'&&e.shiftKey),i=items.indexOf(document.activeElement);
+  items[(i<0?(back?items.length-1:0):(i+(back?-1:1)+items.length)%items.length)].focus();}
+ else if((e.code==='Enter'||e.code==='Space')&&items.includes(document.activeElement)){e.preventDefault();e.stopPropagation();document.activeElement.click();}
+},true);
+$('#inv').addEventListener('click',()=>openInv('items'));$('#mapb').addEventListener('click',()=>{if(G.mapOpen)closeMap();else openMap();});cv.addEventListener('pointerdown',e=>{if(!G.mapOpen)return;const t=G.mapUI.find(u=>e.clientX>=u.x&&e.clientX<=u.x+u.w&&e.clientY>=u.y&&e.clientY<=u.y+u.h);if(t){G.mapZ=t.z;return;}closeMap();});$('#invx').addEventListener('click',closeInv);
 
 /* ---------- start / loop ---------- */
 respawnRoad();
