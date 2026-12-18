@@ -918,7 +918,8 @@ function ambUpdate(z,dt){if(!AC)return;const t=AC.currentTime,on=G.snd&&G.state=
    Cada região tem modo, tônica, andamento, instrumento líder e melodia próprios (8 compassos),
    em clima de meio-termo: sombrio sem ser fúnebre, vivo sem ser alegre. Shamisen audível
    (destaque em Osaka/batalha/estrada/vila, textura nas outras), koto, shakuhachi, taiko e rin
-   cada um no seu papel. Batalha é faixa distinta e agitada (riff de shamisen + taiko a 146 bpm); cidade cheia
+   cada um no seu papel. Batalha/chefes são duelo Tsugaru (tantã, corridas, rajadas e paradas
+   dramáticas de shamisen + taiko a 146/156 bpm); cidade cheia
    (Osaka a 100 bpm, vila/Kobe/Okayama/Iwakuni na casa dos 86–90) tem groove e percussão presentes, chefe é
    a versão pesada dela e Yomikage tem tema próprio, o mais sombrio. Trilhas entram/saem por
    crossfade de peso e o andamento desliza entre contextos — sem corte seco. */
@@ -964,13 +965,41 @@ const MU_REG=[
 MU_REG.forEach(R=>{R.melMap={};let pos=0;R.mel.forEach(([d,du])=>{R.melMap[Math.round(pos*4)]=[d,du];pos+=du;});});
 /* batalha: riff de shamisen (graus relativos à raiz do acorde), 2 compassos que giram */
 const MU_RIFF=[0,0,-1,1,0,1,6,5,0,0,-1,1,3,1,1,0,0,0,-1,1,0,1,6,5,8,6,6,5,3,5,1,3];
-/* shamisen estilo Tsugaru: tantã tantã TAM — semicolcheias repetidas na corda solta,
-   bachi percussivo em cada batida e acento forte (3) no TAM, que empurra o compasso */
+/* shamisen estilo Tsugaru de duelo: tantã tantã TAM — semicolcheias repetidas na corda
+   solta, bachi percussivo em cada batida e acento forte (3) no TAM, que empurra o
+   compasso. Por cima do tantã entram corridas virtuosísticas curtas, rajadas/tremolo
+   de bachi na mesma nota e paradas dramáticas (silêncio e volta no TAM), com dinâmica
+   crescendo dentro do compasso. Gesto e energia de duelo; melodia é nossa. */
 const MU_TANTAN=[3,1,1,2,1,1,2,1,3,1,1,2,1,2,1,2];
-function shamHit(ts,f,vol,acc,pan){mpluck(ts,f,vol*(acc===3?1.55:acc===2?1.2:.78),'sham',pan);
- nz(ts,.035,'bandpass',acc===3?3400:2500,1400,2,vol*(acc===3?.6:.32),.001,AU.mus);
- if(acc===3){nz(ts,.1,'lowpass',750,260,.8,vol*.55,.001,AU.mus,true);
-  mpluck(ts,f/2,vol*.5,'sham',pan);}}/* TAM: corpo do instrumento + corda grave junto */
+/* golpe seco e na frente: pluck brilhante com buzz de corda (sawari), quase sem
+   reverb — o shamisen entra como impacto, não como textura ao fundo */
+function shamHit(ts,f,vol,acc,pan){
+ const s=AC.createBufferSource();s.buffer=ks(f,.98,.9935,1.5,1);
+ const g=AC.createGain();g.gain.value=vol*(acc===3?1.5:acc===2?1.18:.76);
+ const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=Math.min(5600,f*14+1800);
+ const p=AC.createStereoPanner?AC.createStereoPanner():null;
+ if(p){p.pan.value=pan||0;s.connect(lp).connect(g).connect(p);p.connect(AU.mus);
+  const send=AC.createGain();send.gain.value=.13;p.connect(send);send.connect(AU.revMus||AU.rev);}
+ else{s.connect(lp).connect(g);g.connect(AU.mus);}
+ s.start(ts);
+ /* bachi: ataque percussivo seco em cada golpe, mais forte no TAM */
+ nz(ts,.032,'bandpass',acc===3?3800:2700,1500,2,vol*(acc===3?.72:.4),.001,AU.mus);
+ nz(ts,.05,'highpass',5200,0,.7,vol*(acc===3?.3:.16),.001,AU.mus);
+ if(acc>=2)nz(ts,.07,'lowpass',950,320,.8,vol*(acc===3?.6:.3),.001,AU.mus);
+ if(acc===3){nz(ts,.11,'lowpass',750,260,.8,vol*.55,.001,AU.mus,true);
+  mpluck(ts,f/2,vol*.45,'sham',pan);}}/* TAM: corpo do instrumento + corda grave junto */
+/* corrida rápida de shamisen: n notas em `span` segundos subindo/descendo pela escala
+   da região, crescendo até o acento final — frase virtuosística entre os TAMs */
+function shamRun(ts,R,root,oct,vol,pan,dir,n,span){
+ const up=[0,1,2,3,5,6,7,8,10,11];
+ for(let i=0;i<n;i++){const k=n===1?0:Math.round(i*(up.length-1)/(n-1));
+  const deg=root+(dir>0?up[k]:up[up.length-1-k]);
+  shamHit(ts+span*i/n,nfR(R,deg,oct),vol*(.72+.5*i/Math.max(1,n-1)),
+   i===n-1?2:1,pan);}}
+/* rajada/tremolo de bachi: mesma nota repetida rápido, crescendo */
+function shamTrem(ts,f,vol,pan,n,span){
+ for(let i=0;i<n;i++)shamHit(ts+span*i/n,f,vol*(.7+.55*i/Math.max(1,n-1)),
+  i===n-1?2:1,pan);}
 const MU_BAT_CH=[0,0,1,0,0,0,1,3];
 const MU_TAIKO_BAT=['X...x...X...x...','X.....x.X...x...','X...x...X..xX...','X...x...XX..x...'];
 const MU_TAIKO_BOSS=['X...X...XX..X...','X..xX...X...X.x.','XX......X...X...','X...XX..X..xXX..'];
@@ -1019,9 +1048,16 @@ function musStep(s,ts){const bar=Math.floor(s/16)%8,b16=s%16,w=MU.w;
   if(b16===0)mpluck(ts,nfR(R,ch,-1),.26*v,'koto',0);
   if(b16===10&&bar%2)mpluck(ts+sw,nfR(R,ch+1,-1),.1*v,'koto',0);
   /* motor tantã: cidade cheia/lead = semicolcheia cheia; estrada/vila = denso;
-     região calma = só o gesto, espaçado, mas no caráter quando entra */
+     região calma = só o gesto, espaçado, mas no caráter quando entra.
+     Cidade cheia ganha corridinha ocasional no fim da frase (rua viva, não duelo);
+     região calma, uma corrida curta e espaçada quando o shamisen entra. */
   {const acc=MU_TANTAN[b16];
-   if(R.lead==='sham'||R.groove){
+   if(R.groove&&(bar===3||bar===7)&&b16>=12){
+    if(b16===12)shamRun(ts+sw,R,ch,0,(R.lead==='sham'?.13:.105)*v,.26,
+     bar===3?1:-1,6,MU.sd*4);}
+   else if(!R.groove&&R.sham&&bar===6&&b16>=12){
+    if(b16===12)shamRun(ts+sw,R,ch,0,R.sham*.95*v,.26,1,4,MU.sd*4);}
+   else if(R.lead==='sham'||R.groove){
     const deg=acc>=2?(b16%8===6?ch+4:b16===14?ch+2:ch):ch;
     if(!(R.lead==='sham'&&R.melMap[bar*16+b16])) /* acento da melodia já tocou */
      shamHit(ts+sw,nfR(R,deg,0),(R.lead==='sham'?.155:.125)*v,acc,.26);}
@@ -1038,16 +1074,34 @@ function musStep(s,ts){const bar=Math.floor(s/16)%8,b16=s%16,w=MU.w;
    mpluck(ts+MU.sd*4,nfR(R,6,0),.04*v,'koto',.35);}}
  /* ---- batalha / chefe: faixa própria ---- */
  const bw=w.bat+w.boss;
- if(bw>.03){const heavy=w.boss,root=MU_BAT_CH[bar];
+ if(bw>.03){const heavy=w.boss,root=MU_BAT_CH[bar],ph=bar%4;
   const rd=MU_RIFF[(bar%2)*16+b16],acc=MU_TANTAN[b16];
-  /* tantã tantã TAM na frente: corda solta repetida, contorno do riff só nos acentos */
-  shamHit(ts+sw,nfR(R,root+(acc>=2&&rd>=0?rd:0),0),(.175+.045*heavy)*bw,acc,.25);
-  if(b16%2===0)mpluck(ts+sw,nfR(R,root,-1),b16%4===0?.2*bw:.11*bw,'koto',-.2);/* baixo ostinato em colcheias */
-  if(b16===12&&bar%2)mpluck(ts+sw,nfR(R,root+6,-1),.11*bw,'koto',-.35);/* stab */
-  const pat=(heavy>.5?MU_TAIKO_BOSS:MU_TAIKO_BAT)[bar%4],c=pat[b16];
-  if(c==='X')taiko(ts+sw,(.42+.14*heavy)*bw,heavy>.5&&b16%8===0?1.75:1.3,AU.mus);
-  else if(c==='x')taiko(ts+sw,.26*bw,.95,AU.mus);
-  if(b16===6||b16===14)kaKi(ts+sw,.05*bw,AU.mus);
+  /* duelo Tsugaru: tantã na frente, dinâmica crescendo no compasso, corridas e
+     rajadas entre os TAMs e parada dramática no 4º compasso da frase — silêncio
+     curto (chefe: mais longo) e volta com TAM forte + tremolo de entrada */
+  const dyn=.8+.36*(b16/15)+(ph===3?.1:0);
+  const stop=ph===3&&b16>=(heavy>.5?6:8)&&b16<14;
+  const runUp=ph===1&&b16>=12,runDn=(ph===2||(heavy>.5&&ph===0))&&b16>=12;
+  if(stop){/* silêncio do duelo: só o drone segura a tensão */}
+  else if(ph===3&&b16===14){/* volta do silêncio: TAM de impacto com taiko */
+   shamHit(ts+sw,nfR(R,root,0),(.24+.06*heavy)*bw,3,.25);
+   taiko(ts+sw,(.5+.16*heavy)*bw,1.8,AU.mus);}
+  else if(ph===3&&b16===15)/* tremolo de bachi empurrando pro próximo compasso */
+   shamTrem(ts+sw,nfR(R,root,0),(.16+.04*heavy)*bw,.25,3,MU.sd);
+  else if(runUp){if(b16===12)shamRun(ts+sw,R,root,0,(.15+.04*heavy)*bw,.25,1,8,MU.sd*4);}
+  else if(runDn){if(b16===12)shamRun(ts+sw,R,root,heavy>.5?-1:0,
+    (.15+.04*heavy)*bw,.25,-1,8,MU.sd*4);}
+  else if(ph===0&&b16===8)/* rajada na mesma nota no meio do compasso */
+   shamTrem(ts+sw,nfR(R,root+(rd>=0?rd:0),0),(.17+.045*heavy)*bw*dyn,.25,4,MU.sd);
+  else shamHit(ts+sw,nfR(R,root+(acc>=2&&rd>=0?rd:0),0),
+   (.175+.045*heavy)*bw*dyn,acc,.25);
+  if(!stop&&b16%2===0)mpluck(ts+sw,nfR(R,root,-1),b16%4===0?.2*bw:.11*bw,'koto',-.2);/* baixo ostinato em colcheias */
+  if(!stop&&b16===12&&bar%2)mpluck(ts+sw,nfR(R,root+6,-1),.11*bw,'koto',-.35);/* stab */
+  const pat=(heavy>.5?MU_TAIKO_BOSS:MU_TAIKO_BAT)[ph],c=pat[b16];
+  if(!stop&&!(ph===3&&b16===14)){
+   if(c==='X')taiko(ts+sw,(.42+.14*heavy)*bw,heavy>.5&&b16%8===0?1.75:1.3,AU.mus);
+   else if(c==='x')taiko(ts+sw,.26*bw,.95,AU.mus);}
+  if(!stop&&(b16===6||b16===14))kaKi(ts+sw,.05*bw,AU.mus);
   /* grito curto da shakuhachi a cada 4 compassos: fragmento do tema, tenso */
   if(bar%4===3&&b16===0)shaku(ts,nfR(R,6,0),MU.sd*8,.11*bw,AU.mus,true);
   if(heavy>.5&&b16===0&&bar%4===0)rin(ts,.05*heavy,392,AU.mus);}
@@ -1055,11 +1109,26 @@ function musStep(s,ts){const bar=Math.floor(s/16)%8,b16=s%16,w=MU.w;
  if(w.fin>.03){const v=w.fin;
   const m=MU_FIN_MEL[bar*16+b16];
   if(m&&m[0]!=null)shaku(ts,nfR(R,m[0],-1),MU.sd*4*m[1]*.96,.155*v,AU.mus,true);
+  /* duelo sombrio: tantã grave e espaçado, corridas graves e paradas longas
+     (compassos 3 e 7) com volta no TAM — tensão segurada pelo drone */
+  const stop=(bar===3&&b16>=8&&b16<14)||(bar===7&&b16>=6&&b16<14);
+  const dyn=.82+.3*(b16/15);
   if(b16===0)taiko(ts,.48*v,1.9,AU.mus);/* coração odaiko */
-  if(b16===10&&bar%2)taiko(ts+sw,.26*v,1.45,AU.mus);
-  {const acc=MU_TANTAN[b16];
+  if(!stop&&b16===10&&bar%2)taiko(ts+sw,.26*v,1.45,AU.mus);
+  if(stop){/* silêncio longo do feiticeiro */}
+  else if((bar===3||bar===7)&&b16===14){/* TAM grave saindo do silêncio */
+   shamHit(ts+sw,nfR(R,0,-1),.21*v,3,.2);taiko(ts+sw,.52*v,1.9,AU.mus);}
+  else if((bar===3||bar===7)&&b16===15)
+   shamTrem(ts+sw,nfR(R,0,-1),.14*v,.2,3,MU.sd);
+  else if(bar===2&&b16>=12){if(b16===12)/* corrida grave descendente */
+    shamRun(ts+sw,R,0,-1,.135*v,.2,-1,6,MU.sd*4);}
+  else if(bar===6&&b16>=12){if(b16===12)/* corrida grave ascendente, ameaça subindo */
+    shamRun(ts+sw,R,0,-1,.135*v,.2,1,6,MU.sd*4);}
+  else if(bar===4&&b16===8)/* rajada grave na mesma nota */
+   shamTrem(ts+sw,nfR(R,0,-1),.15*v,.2,4,MU.sd);
+  else{const acc=MU_TANTAN[b16];
    if(b16%2===0||b16===7||b16===15)/* tantã pesado e espaçado, pulso mib/ré */
-    shamHit(ts+sw,nfR(R,b16%8<4?0:1,b16%8<4?-1:0),.13*v,acc,.2);}
+    shamHit(ts+sw,nfR(R,b16%8<4?0:1,b16%8<4?-1:0),.13*v*dyn,acc,.2);}
   if(b16===0&&bar%4===0)rin(ts,.06*v,311,AU.mus);
   if(bar===7&&b16===14)kaKi(ts+sw,.03*v,AU.mus);}}
 window.__mus={MU,MU_REG,setAC:v=>{AC=v;},getAU:()=>AU,sfx,SFX,ambStart,ambUpdate};
