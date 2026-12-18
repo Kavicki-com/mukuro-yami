@@ -612,18 +612,18 @@ function applyAmu(){const has=k=>G.eq.includes(k);P.stMax=100+15*(G.stUp||0)+((G
  ['eq0','eq1','eq2'].forEach((id,i)=>{$('#'+id).style.backgroundImage=G.eq[i]?`url(assets/${G.eq[i]}.webp)`:'none';});hudK='';}
 
 /* ---------- audio: synthesized japanese instruments, sfx, ambience, generative music ---------- */
-let AC=null;const AU={};
+let AC=null;const AU={};const MUS_VOL=.24;/* musica atras dos SFX (Jorge: tava muito alta); era .62 */
 const SC=[0,1,5,7,8];// miyako-bushi intervals from D
 function nf(d,o){const n=SC[((d%5)+5)%5]+12*(Math.floor(d/5)+(o||0));return 146.83*Math.pow(2,n/12);}// D3 base
 function auInit(){if(AC){if(AC.resume)AC.resume();return;}
  AC=new (window.AudioContext||window.webkitAudioContext)();const c=AC;
  AU.master=c.createGain();AU.master.gain.value=.9;const comp=c.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;AU.master.connect(comp).connect(c.destination);
- AU.mus=c.createGain();AU.mus.gain.value=.62;AU.mus.connect(AU.master);AU.sfx=c.createGain();AU.sfx.gain.value=1;AU.sfx.connect(AU.master);AU.amb=c.createGain();AU.amb.gain.value=.7;AU.amb.connect(AU.master);
+ AU.mus=c.createGain();AU.mus.gain.value=MUS_VOL;AU.mus.connect(AU.master);AU.sfx=c.createGain();AU.sfx.gain.value=1;AU.sfx.connect(AU.master);AU.amb=c.createGain();AU.amb.gain.value=.7;AU.amb.connect(AU.master);
  // reverb
  const L=c.sampleRate*1.4,ir=c.createBuffer(2,L,c.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/L,3.2);}
  AU.rev=c.createConvolver();AU.rev.buffer=ir;AU.revG=c.createGain();AU.revG.gain.value=.5;AU.rev.connect(AU.revG).connect(AU.master);
  const L2=c.sampleRate*1.8,ir2=c.createBuffer(2,L2,c.sampleRate);for(let ch=0;ch<2;ch++){const d=ir2.getChannelData(ch);let lp=0;for(let i=0;i<L2;i++){lp+=(Math.random()*2-1-lp)*.22;d[i]=lp*Math.pow(1-i/L2,2.6);}}
- AU.revMus=c.createConvolver();AU.revMus.buffer=ir2;AU.revMusG=c.createGain();AU.revMusG.gain.value=.55;const revLp=c.createBiquadFilter();revLp.type='lowpass';revLp.frequency.value=2000;AU.revMus.connect(revLp).connect(AU.revMusG).connect(AU.master);
+ AU.revMus=c.createConvolver();AU.revMus.buffer=ir2;AU.revMusG=c.createGain();AU.revMusG.gain.value=.22;/* reverb da musica acompanha a queda (era .55) */const revLp=c.createBiquadFilter();revLp.type='lowpass';revLp.frequency.value=2000;AU.revMus.connect(revLp).connect(AU.revMusG).connect(AU.master);
  AU.nb=nbuf(2);AU.cache={};ambStart();musStart();}
 function nbuf(sec){const b=AC.createBuffer(1,AC.sampleRate*sec,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b;}
 function out(node,bus,rev){node.connect(bus||AU.sfx);if(rev)node.connect(bus===AU.mus&&AU.revMus?AU.revMus:AU.rev);}
@@ -1098,7 +1098,7 @@ function musTick(){if(!AC)return;const t=AC.currentTime;
  /* intro: silencio total da musica gerada (o audio e o do video); sem isso
     o tema de exploracao tocava por cima e encobria a introducao */
  const duck=G.duck>0?.3:1;
- AU.mus.gain.setTargetAtTime(!G.snd||MU.ctx==='intro'?0:.62*duck,t,MU.ctx==='intro'?.03:.15);
+ AU.mus.gain.setTargetAtTime(!G.snd||MU.ctx==='intro'?0:MUS_VOL*duck,t,MU.ctx==='intro'?.03:.15);
  if(MU.ctx==='intro'){MU.w.exp=MU.w.bat=MU.w.boss=MU.w.fin=0;drone(false);}
  else drone(true,MU.ctx==='final'?.065:MU.ctx==='boss'?.052:R.dark?.045:R.n==='Casa de chá'?.022:
   MU.ctx==='title'?.035:.04,MU.ctx==='final'||R.dark);
