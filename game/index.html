@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style id="ui-v2">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style id="ui-v2">
 /* UI v2 (17/12): legibilidade sem trocar assets nem estrutura.
    Painel escuro atrás do HUD, barras maiores com marcas, alertas
    de vida baixa/Hotaru, barra de chefe segmentada, foco visível. */
@@ -49,7 +49,10 @@ button:focus-visible,.cell:focus-visible{outline:3px solid #ffd36b;outline-offse
 [hidden]{display:none!important}
 html,body{margin:0;height:100%;background:var(--deep);color:var(--ink);font:16px/1.5 var(--goth);overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 canvas#c{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;display:block;touch-action:none}
-button{font:inherit;color:inherit;cursor:pointer}
+html,body{touch-action:none;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+#pad,#padL,#padR{touch-action:none}
+.ip,.tmenu{touch-action:pan-y}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #boss{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);width:min(640px,80vw);z-index:6;text-align:center;font:600 15px var(--mincho);color:#f3e3ff;text-shadow:0 2px 6px #000}
 #boss .bb{height:12px;margin-top:6px;background:#0008;border:1px solid #b78cff88;border-radius:6px;overflow:hidden}#boss i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#7b2cff,#d2452b);transition:width .2s}
@@ -1250,6 +1253,14 @@ document.querySelectorAll('[data-a]').forEach(b=>{const a=b.dataset.a;
  const dn=e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch(_){}if(!K[a])JP[a]=1;K[a]=1;b.classList.add('on');};
  const up=e=>{e.preventDefault();K[a]=0;b.classList.remove('on');};
  b.addEventListener('pointerdown',dn);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('contextmenu',e=>e.preventDefault());});
+/* sem zoom do navegador: dois toques rapidos no ataque nao podem
+   virar double-tap zoom, nem a pinca do Safari dar zoom no jogo */
+['gesturestart','gesturechange','gestureend'].forEach(ev=>addEventListener(ev,e=>e.preventDefault(),{passive:false}));
+addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
+['touchstart','touchend'].forEach(ev=>addEventListener(ev,e=>{
+ if(e.target.closest&&e.target.closest('#pad,canvas#c'))e.preventDefault();
+},{passive:false}));
+addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault();},{passive:false});
 
 /* ---------- ui helpers ---------- */
 let tipT=null;
