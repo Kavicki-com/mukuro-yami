@@ -95,7 +95,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
       <div class="eq"><div class="slot" id="eqw"></div><div class="slot am" id="eq0"></div><div class="slot am" id="eq1"></div><div class="slot am" id="eq2"></div></div>
     </div>
   </div>
-  <div class="right"><div id="chap"></div><div style="display:flex;gap:6px"><button class="tb" id="pauseb" title="Pausa">止 Pausa<span class="lb">Pausa</span></button><button class="tb" id="mapb" title="Mapa">地図 Mapa<span class="lb">Mapa</span></button><button class="tb" id="inv" title="Inventário">袋 Inventário<span class="lb">Bolsa</span></button><button class="tb" id="snd" title="Som">音 Som<span class="lb">Som</span></button><button class="tb" id="fsb" title="Tela cheia">全 Tela cheia<span class="lb">Tela</span></button></div></div>
+  <div class="right"><div id="chap"></div><div style="display:flex;gap:6px"><button class="tb" id="pauseb" title="Pausa">Pausa<span class="lb">Pausa</span></button><button class="tb" id="mapb" title="Mapa">Mapa<span class="lb">Mapa</span></button><button class="tb" id="inv" title="Inventário">Bolsa<span class="lb">Bolsa</span></button><button class="tb" id="snd" title="Som">Som<span class="lb">Som</span></button><button class="tb" id="fsb" title="Tela cheia">Tela<span class="lb">Tela</span></button></div></div>
 </div>
 
 <style>
@@ -195,13 +195,13 @@ body.touch #prompt{bottom:calc(222px * var(--ps,1) + 16px)}
 <div id="pad">
   <div id="padL"><div id="dpad" role="group" aria-label="Direcional"><i class="u"></i><i class="d"></i><i class="l"></i><i class="r"></i><b></b></div></div>
   <div id="padR">
-  <button class="pb" data-a="atk" aria-label="Atacar"><svg viewBox="0 0 24 24"><path d="M5 19L19 5M15.5 3.5l5 5M7 13.5l3.5 3.5M3.5 20.5L6 18"/></svg><small>atacar</small></button>
-  <button class="pb" data-a="jump" aria-label="Pular"><svg viewBox="0 0 24 24"><path d="M12 20V5M5.5 11.5L12 5l6.5 6.5"/></svg><small>pular</small></button>
-  <button class="pb" data-a="dodge" aria-label="Esquivar"><svg viewBox="0 0 24 24"><path d="M4 7l5 5-5 5M11 7l5 5-5 5"/><path d="M19 6v12"/></svg><small>esquiva</small></button>
-  <button class="pb off" data-a="ghost" aria-label="Fantasma"><svg viewBox="0 0 24 24"><path d="M6 20V10a6 6 0 0112 0v10l-2-2-2 2-2-2-2 2-2-2z"/><path d="M9.5 11h.01M14.5 11h.01"/></svg><small>fantasma</small></button>
-  <button class="pb" data-a="parry" aria-label="Aparar"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></svg><small>aparar</small></button>
-  <button class="pb" data-a="heal" aria-label="Comer onigiri"><svg viewBox="0 0 24 24"><path d="M12 4c-2 0-8 9.5-8 12.5C4 19 6 20 12 20s8-1 8-3.5C20 13.5 14 4 12 4z"/><path d="M8.5 15h7v5h-7z"/></svg><small>cura</small><b class="cnt" id="healn">3</b></button>
-  <button class="pb" data-a="use" hidden aria-label="Usar"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.5 6.5l2 2M15.5 15.5l2 2M6.5 17.5l2-2M15.5 8.5l2-2"/></svg><small>usar</small></button>
+  <button class="pb" data-a="atk" aria-label="Atacar"><svg viewBox="0 0 24 24"><path d="M5 19L19 5M15.5 3.5l5 5M7 13.5l3.5 3.5M3.5 20.5L6 18"/></svg><small>Atacar</small></button>
+  <button class="pb" data-a="jump" aria-label="Pular"><svg viewBox="0 0 24 24"><path d="M12 20V5M5.5 11.5L12 5l6.5 6.5"/></svg><small>Pular</small></button>
+  <button class="pb" data-a="dodge" aria-label="Esquivar"><svg viewBox="0 0 24 24"><path d="M4 7l5 5-5 5M11 7l5 5-5 5"/><path d="M19 6v12"/></svg><small>Esquiva</small></button>
+  <button class="pb off" data-a="ghost" aria-label="Fantasma"><svg viewBox="0 0 24 24"><path d="M6 20V10a6 6 0 0112 0v10l-2-2-2 2-2-2-2 2-2-2z"/><path d="M9.5 11h.01M14.5 11h.01"/></svg><small>Fantasma</small></button>
+  <button class="pb" data-a="parry" aria-label="Aparar"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></svg><small>Aparar</small></button>
+  <button class="pb" data-a="heal" aria-label="Comer onigiri"><svg viewBox="0 0 24 24"><path d="M12 4c-2 0-8 9.5-8 12.5C4 19 6 20 12 20s8-1 8-3.5C20 13.5 14 4 12 4z"/><path d="M8.5 15h7v5h-7z"/></svg><small>Onigiri</small><b class="cnt" id="healn">3</b></button>
+  <button class="pb" data-a="use" hidden aria-label="Usar"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.5 6.5l2 2M15.5 15.5l2 2M6.5 17.5l2-2M15.5 8.5l2-2"/></svg><small>Usar</small></button>
   </div>
 </div>
 
@@ -240,8 +240,8 @@ body.touch #prompt{bottom:calc(222px * var(--ps,1) + 16px)}
       <button class="go alt" id="contg" hidden>Continuar</button>
       <button class="opt" id="chsb">Seleção de fases</button>
       <div id="chs" hidden></div>
-      <button class="opt" id="fst">全 Tela cheia</button>
-      <button class="opt" id="gptb">🎮 Testar controle</button>
+      <button class="opt" id="fst">Tela cheia</button>
+      <button class="opt" id="gptb">Testar controle</button>
       <button class="opt" id="flashopt">Piscar a tela nos especiais: ligado</button>
     </div></div>
     <div class="tlB">
@@ -308,7 +308,7 @@ body.touch #prompt{bottom:calc(222px * var(--ps,1) + 16px)}
 </style>
 <div class="ov" id="dojop" hidden>
   <div class="ip">
-    <div class="row"><h3>道場 Dojo</h3><button class="tb" id="djx">Sair</button></div>
+    <div class="row"><h3>Dojo</h3><button class="tb" id="djx">Sair</button></div>
     <p id="djm" class="djm"></p>
     <div id="djl"></div>
   </div>
@@ -321,7 +321,7 @@ body.touch #prompt{bottom:calc(222px * var(--ps,1) + 16px)}
 #gpt .row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 </style>
 <div class="ov" id="gpt" hidden><div class="ip">
- <div class="row"><h3>🎮 Teste do controle</h3><button class="tb" id="gptx">Fechar (+)</button></div>
+ <div class="row"><h3>Teste do controle</h3><button class="tb" id="gptx">Fechar (+)</button></div>
  <p id="gptn" style="margin:6px 0;font:600 14px var(--mincho)">Aperte qualquer botão do controle…</p>
  <canvas id="gptc" width="720" height="300"></canvas>
  <div id="gpta"></div>
@@ -330,15 +330,15 @@ body.touch #prompt{bottom:calc(222px * var(--ps,1) + 16px)}
 </div></div>
 <div class="ov" id="pausep" hidden>
   <div class="ip" style="max-width:420px">
-    <div class="row"><h3>止 Pausa</h3></div>
+    <div class="row"><h3>Pausa</h3></div>
     <div style="display:grid;gap:10px;margin-top:10px">
       <button class="tb" data-p="cont">Continuar</button>
-      <button class="tb" data-p="inv">袋 Inventário</button>
-      <button class="tb" data-p="coll">蔵 Colecionáveis</button>
+      <button class="tb" data-p="inv">Inventário</button>
+      <button class="tb" data-p="coll">Colecionáveis</button>
       <button class="tb" data-p="snd">Som: ligado</button>
       <button class="tb" data-p="fs">Tela cheia</button>
       <button class="tb" data-p="ctl">Ver controles</button>
-      <button class="tb" data-p="gpt">🎮 Testar controle</button>
+      <button class="tb" data-p="gpt">Testar controle</button>
       <button class="tb" data-p="home">Voltar ao início</button>
     </div>
     <div style="margin-top:10px;font:500 12px var(--goth);opacity:.65;text-align:center">versão 17/12 · música nova: shamisen tantã Tsugaru</div>
@@ -347,10 +347,10 @@ body.touch #prompt{bottom:calc(222px * var(--ps,1) + 16px)}
 </div>
 <div class="ov" id="invp" hidden>
   <div class="ip">
-    <div class="row"><h3>袋 Bolsa</h3><button class="tb" id="invx">Fechar</button></div>
+    <div class="row"><h3>Bolsa</h3><button class="tb" id="invx">Fechar</button></div>
     <div class="invtabs" role="tablist" aria-label="Seções da bolsa">
-      <button class="tb" role="tab" data-invtab="items" aria-selected="true">袋 Inventário</button>
-      <button class="tb" role="tab" data-invtab="coll" aria-selected="false">蔵 Colecionáveis</button>
+      <button class="tb" role="tab" data-invtab="items" aria-selected="true">Inventário</button>
+      <button class="tb" role="tab" data-invtab="coll" aria-selected="false">Colecionáveis</button>
     </div>
     <div id="invitems">
       <h4>Armas (1 de 10)</h4><div class="wg" id="wg"></div>
@@ -557,7 +557,7 @@ const BGS=['bg_shrine','bg_road','bg_bamboo','nbg_vila','nbg_tea_out','bg_mist']
 const NBG=['nbg_cemiterio','nbg_tea_in','npx_tea_mid','npx_tea_in_mid','npx_vila_mid','npx_cem_mid'];
 const $=s=>document.querySelector(s);
 const isTouch=('ontouchstart' in window)||matchMedia('(pointer:coarse)').matches;
-if(isTouch){document.body.classList.add('touch');$('#keys').textContent=innerHeight>innerWidth?'Dica: jogue com o celular na horizontal.':'Controles na tela: direcional anda · botão com seta pula · espada ataca · onigiri cura · 袋 inventário';}
+if(isTouch){document.body.classList.add('touch');$('#keys').textContent=innerHeight>innerWidth?'Dica: jogue com o celular na horizontal.':'Controles na tela: direcional anda · botão com seta pula · espada ataca · onigiri cura · Bolsa';}
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---------- assets ---------- */
@@ -609,7 +609,7 @@ const ITEMS=[{k:'am_omamori',x:4860,y:0,got:false},{k:'am_tsuru',x:-99999,y:0,go
 const ONI=[];const OBS=[{k:'spike',s:'stakes',x0:1700,x1:1810},{k:'hole',x0:3990,x1:4140},{k:'spike',s:'stakes',x0:5880,x1:5990}];
 function inHole(x){for(const o of OBS)if(o.k==='hole'&&x>o.x0+22&&x<o.x1-22)return o;return null;}
 function onSpike(x){for(const o of OBS)if(o.k==='spike'&&x>o.x0+8&&x<o.x1-8)return o;return null;}
-function giveAmu(k){const it=ITEMS.find(i=>i.k===k);if(it)it.got=true;if(G.amu.includes(k))return;G.amu.push(k);if(mvCanAutoEq(k))G.eq.push(k);applyAmu();sfx('item');burst(P.x,GY-P.y-200,24,'#ffd36b',300,1,5,-100);float(AMU[k].n,P.x,GY-P.y-360,'#ffd36b');tip(AMU[k].n+' equipado. Abra o 袋 inventário para trocar os amuletos.');}
+function giveAmu(k){const it=ITEMS.find(i=>i.k===k);if(it)it.got=true;if(G.amu.includes(k))return;G.amu.push(k);if(mvCanAutoEq(k))G.eq.push(k);applyAmu();sfx('item');burst(P.x,GY-P.y-200,24,'#ffd36b',300,1,5,-100);float(AMU[k].n,P.x,GY-P.y-360,'#ffd36b');tip(AMU[k].n+' equipado. Abra a Bolsa para trocar os amuletos.');}
 function applyAmu(){const has=k=>G.eq.includes(k);P.stMax=100+15*(G.stUp||0)+((G.mvS&&G.mvS.fragF>=4)?25:0);const hpMax=100+(has('am_omamori')?25:0)+(G.bonusHp||0)+((G.mvS&&G.mvS.fragV>=4)?25:0)+((G.mvS&&G.mvS.fragV>=8)?25:0)-(has('am_oni')?25:0);P.hp=Math.min(P.hp+(hpMax-P.hpMax),hpMax);P.hpMax=hpMax;HO.max=3+(has('am_firefly')?1:0);HO.hp=Math.min(HO.hp,HO.max);
  ['eq0','eq1','eq2'].forEach((id,i)=>{$('#'+id).style.backgroundImage=G.eq[i]?`url(assets/${G.eq[i]}.webp)`:'none';});hudK='';}
 
@@ -1233,7 +1233,7 @@ const GPC={n:0,hat:new Set()};window.GPC=GPC;let GPS={hatFlip:false,invX:false,i
  const prev={};let rest=null,restId='';
  const press=(a,v)=>{if(v&&!K['gp_'+a]){JP[a]=1;K[a]=1;}if(!v&&K['gp_'+a]){K[a]=0;}K['gp_'+a]=v?1:0;};
  const edge=(i,v)=>{const was=prev[i];prev[i]=v;return v&&!was;};
- addEventListener('gamepadconnected',e=>{rest=null;tip('🎮 Controle conectado. B pula, Y corta, A cura, X fantasma, L apara, R esquiva, ZR interage, − mapa, + pausa.');});
+ addEventListener('gamepadconnected',e=>{rest=null;tip('Controle conectado. B pula, Y corta, A cura, X fantasma, L apara, R esquiva, ZR interage, − mapa, + pausa.');});
  addEventListener('gamepaddisconnected',()=>{rest=null;tip('Controle desconectado.');});
  const loop=()=>{requestAnimationFrame(loop);const pads=navigator.getGamepads?navigator.getGamepads():[];let gp=null;for(const p of pads)if(p&&p.connected){gp=p;break;}if(!gp)return;
   const std=gp.mapping==='standard';let BM=std?STD:SW;if(GPS.map&&Object.keys(GPS.map).length)BM=GPS.map;
@@ -1478,7 +1478,7 @@ function triggers(dt){updCoins(dt);updPlanks(dt);if(MV.on){regionUpdate(dt);retu
  if(G.dropped&&Math.abs(P.x-G.dropped.x)<80&&Math.abs(P.y-(G.dropped.y||0))<150){P.mon+=G.dropped.mon;float(yen(G.dropped.mon)+' recuperados',P.x,GY-300,'#ffd36b');sfx('mon');G.dropped=null;}
  for(const o of ONI){if(o.got)continue;if(Math.abs(P.x-o.x)<70&&Math.abs(P.y-o.y)<110){o.got=true;G.heal=Math.min(G.healMax+2,G.heal+1);hudK='';sfx('item');burst(o.x,GY-o.y-40,20,'#c9ff8a',300,.8,5,-100);float('+1 onigiri',o.x,GY-o.y-120,'#c9ff8a');tipOnce('oni','Onigiri! Coma com o botão de cura (ou R) para recuperar vida. Descansar repõe até 3.');}}
  for(const it of ITEMS){if(it.got)continue;if(Math.abs(P.x-it.x)<70&&Math.abs(P.y-it.y)<110){it.got=true;G.amu.push(it.k);if(mvCanAutoEq(it.k))G.eq.push(it.k);applyAmu();sfx('item');burst(it.x,GY-it.y-30,24,'#ffd36b',300,1,5,-100);float(AMU[it.k].n,it.x,GY-it.y-80,'#ffd36b');
-   dialogue(it.k==='am_omamori'?D_OMA:D_TSURU,()=>tip(AMU[it.k].n+' equipado. Abra o 袋 inventário para trocar os amuletos.'));}}}
+   dialogue(it.k==='am_omamori'?D_OMA:D_TSURU,()=>tip(AMU[it.k].n+' equipado. Abra a Bolsa para trocar os amuletos.'));}}}
 
 /* ---------- player ---------- */
 const RUN=560,WALK=300,JV=1500,GUP=3000,GDN=4700,MAXF=1850,COY=.09,BUF=.12,DASH_T=.2,DASH_V=1380;
@@ -1529,7 +1529,7 @@ function updPlayer(dt,rdt){
  const inside=zoneAt(P.x)===6;
  const nearDoor=!inside&&G.entered&&!G.cut&&Math.abs(P.x-(DOOR+60))<170&&P.y<60;
  const nearKp=inside&&G.ch4done&&!G.cut&&Math.abs(P.x-G.kpX)<170&&P.y<60;
- let act=mvAct()||(ri>=0?['休 Descansar','E · Descansar',()=>rest(ri)]:nearDoor?['入 Entrar','E · Entrar na casa de chá',enterTea]:nearKp?['話 Conversar','E · Conversar com a dona',talkKeeper]:(chestAct()||dojoAct()));
+ let act=mvAct()||(ri>=0?['Descansar','E · Descansar',()=>rest(ri)]:nearDoor?['Entrar','E · Entrar na casa de chá',enterTea]:nearKp?['Conversar','E · Conversar com a dona',talkKeeper]:(chestAct()||dojoAct()));
  $('[data-a=use]').hidden=!act;
  const pr=$('#prompt');if(act){pr.hidden=false;pr.textContent=isTouch?act[0]:act[1];}else pr.hidden=true;
  if(act&&JP.use)act[2]();
@@ -2023,7 +2023,7 @@ function techUpd(dt){P.ripT=Math.max(0,(P.ripT||0)-dt);
 function plungeLand(){if(!P.plg)return;P.plg=false;G.shake=20;G.hitstop=.08;sfx('hit',1);burst(P.x,GY-P.y,30,'#d8c8a8',700,.6,7,500,false);
  for(const e of EN){if(e.dead||e.hide)continue;if(Math.abs(e.x-P.x)<260&&Math.abs((e.y||0)-P.y)<120){hitEnemy(e,40*P.sharp*(1+(G.wbonus||0)),Math.sign(e.x-P.x)||P.f);}}}
 function drawCharge(){if(G.tech.kaiten&&P.hold>.2&&!P.dead){const k=Math.min(1,(P.hold-.2)/.3);glowAt(P.x,GY-P.y-150,60+k*90,.25+k*.45,k>=1?'rgba(255,220,140,.95)':'rgba(255,200,120,.7)');}}
-function dojoAct(){const r=G.region;if(r<0||!REG[r]||REG[r].dojo==null||G.cut)return null;if(Math.abs(P.x-REG[r].dojo)<150&&P.y<60)return['道 Dojo','E · Entrar no dojo',()=>openDojo(r)];return null;}
+function dojoAct(){const r=G.region;if(r<0||!REG[r]||REG[r].dojo==null||G.cut)return null;if(Math.abs(P.x-REG[r].dojo)<150&&P.y<60)return['Dojo','E · Entrar no dojo',()=>openDojo(r)];return null;}
 function drawDojo(){if(MV.on)return;const r=G.region;if(r<0||REG[r].dojo==null)return;const x=REG[r].dojo,y=GY;
  if(sprObj('NDojoGate',x,y,1,.72)){
   ctx.fillStyle='#2a1a0e';ctx.font='800 44px "Shippori Mincho",serif';ctx.textAlign='center';
@@ -2038,7 +2038,7 @@ function drawDojo(){if(MV.on)return;const r=G.region;if(r<0||REG[r].dojo==null)r
 function openDojo(r){if(DQ)return;sfx('uiOpen');G.paused=true;const ov=$('#dojop');ov.hidden=false;
  const list=Object.entries(TECH).filter(([k,t])=>t.reg<=r);
  const money=v=>`<i class=cg></i>${Math.floor(v/100)}<i class=cs></i>${v%100}`;
- const draw=()=>{$('#djm').innerHTML='Você tem '+money(P.mon);$('#djl').innerHTML=list.map(([k,t])=>{const own=G.tech[k],can=P.mon>=t.price;return `<div class="dj${own?' own':''}"><div class="djk">${t.kj}</div><div class="djt"><b>${t.nm}</b><span>${t.desc}</span><em>Como usar: ${t.how}</em></div><button class="tb" data-t="${k}" ${own||!can?'disabled':''}>${own?'Aprendida':money(t.price)}</button></div>`;}).join('');
+ const draw=()=>{$('#djm').innerHTML='Você tem '+money(P.mon);$('#djl').innerHTML=list.map(([k,t])=>{const own=G.tech[k],can=P.mon>=t.price;return `<div class="dj${own?' own':''}"><div class="djk" style="--ic:url(assets/ui_ic_espadas.webp)" aria-hidden="true"></div><div class="djt"><b>${t.nm}</b><span>${t.desc}</span><em>Como usar: ${t.how}</em></div><button class="tb" data-t="${k}" ${own||!can?'disabled':''}>${own?'Aprendida':money(t.price)}</button></div>`;}).join('');
   $('#djl').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const k=b.dataset.t,t=TECH[k];if(G.tech[k]||P.mon<t.price)return;P.mon-=t.price;G.tech[k]=true;hudK='';sfx('buy');sfx('learn');tip(`${t.kj} ${t.nm} aprendida. ${t.how}`);draw();});};
  draw();$('#djx').onclick=()=>{ov.hidden=true;if(!DQ)G.paused=false;};}
 
@@ -2530,7 +2530,7 @@ const CHESTS=[{x:1270,h:690,g:3},{x:3580,h:800,g:4},{x:5000,h:900,g:5,amu:1},{x:
 function chestAt(){for(const c of CHESTS)if(!c.open&&Math.abs(P.x-c.x)<120&&Math.abs(P.y-c.h)<40)return c;return null;}
 function openChest(c){c.open=true;c.t=0;sfx('chest');G.shake=4;for(let i=0;i<c.g;i++)COINS.push({x:c.x,y:GY-c.h-60,vx:(Math.random()-.5)*360,vy:-600-Math.random()*200,t:0,v:100,g:true,fl:c.h});
  if(c.amu){const ks=Object.keys(AMU).filter(k=>!G.amu.includes(k));if(ks.length)giveAmu(ks[Math.floor(Math.random()*ks.length)]);}float('Baú aberto!',c.x,GY-c.h-200,'#ffd36b');}
-function chestAct(){const c=chestAt();return c?['箱 Abrir','E · Abrir o baú',()=>openChest(c)]:null;}
+function chestAct(){const c=chestAt();return c?['Abrir o baú','E · Abrir o baú',()=>openChest(c)]:null;}
 function drawChests(){if(MV.on)return;if(!G.dj&&G.region<0&&P.onG&&!G.paused)for(const c of CHESTS)if(!c.open&&Math.abs(P.x-c.x)<260&&c.h-P.y>380){tipOnce('chestHi','Esse baú está alto demais para um pulo normal. Depois da casa de chá, a Hotaru vai te ensinar o Pulo do vaga-lume.');break;}for(const c of CHESTS){if(Math.abs(c.x-cam.x)>1400)continue;let k='NChest0';if(c.open){c.t=(c.t||0)+1/60;k=c.t<.15?'NChest1':c.t<1.2?'NChest2':'NChest3';if(c.t<1.2)glowAt(c.x,GY-c.h-50,90,.5,'rgba(255,210,120,.9)');}
  else glowAt(c.x,GY-c.h-30,60,.18+.08*Math.sin(T*3),'rgba(255,210,120,.8)');spr(k,c.x,GY-c.h,1,1);}}
 function drawLanterns(){if(MV.on)return;for(const r of RESTS){if(r.x>=INX&&r.reg==null)continue;/* cha: lanterna desenhada no beacon */if(Math.abs(r.x-cam.x)>1400)continue;const lit=r.on;spr(lit?'NLant'+(1+Math.floor(T*8)%5):'NLant0',r.x+70,GY,1,1);if(lit)glowAt(r.x+70,GY-95,70+Math.sin(T*9)*6,.5,'rgba(255,190,110,.9)');}}
@@ -2545,7 +2545,7 @@ const MCELL=[ // prólogo: [x0,x1,nome,camada]
 function cellId(){if(MV.on)return MV.room.id;if(G.region>=0)return 'r'+G.region+'_'+Math.floor((P.x-RX(G.region))/3000);if(zoneAt(P.x)===6)return 'tea';
  const hi=P.y>520;for(let i=0;i<MCELL.length;i++){const c=MCELL[i];if(P.x>=c[0]&&P.x<c[1]&&(c[3]===1)===hi)return 'p'+i;}for(let i=0;i<5;i++)if(P.x>=MCELL[i][0]&&P.x<MCELL[i][1])return 'p'+i;return null;}
 function mapUpd(){const id=cellId();if(id&&!G.seen[id]){G.seen[id]=1;if(Object.keys(G.seen).length>1)float('Mapa atualizado',P.x,GY-P.y-360,'#e9dfc8');}}
-function openMap(){sfx('uiOpen','map');G.mapOpen=true;G.paused=true;G.mapZ=G.mapZ||0;document.body.classList.add('mapon');if(!A.art_map||!A.art_map.complete)loadImgs(['art_map'],()=>{});}
+function openMap(){sfx('uiOpen','map');G.mapOpen=true;G.paused=true;G.mapZ=G.mapZ||0;document.body.classList.add('mapon');loadImgs(['art_map','ui_panel','ui_button','ui_ic_mapa'],()=>{});}
 function closeMap(){sfx('uiClose');G.mapOpen=false;document.body.classList.remove('mapon');if(!DQ)G.paused=false;}
 let WASHI=null;function washi(){if(WASHI)return WASHI;const c=document.createElement('canvas');c.width=c.height=320;const x=c.getContext('2d');x.fillStyle='#e7dbbb';x.fillRect(0,0,320,320);
  for(let i=0;i<900;i++){x.strokeStyle=`rgba(${120+Math.random()*60|0},${90+Math.random()*40|0},50,${.04+Math.random()*.07})`;x.lineWidth=.4+Math.random()*.9;const a=Math.random()*7,l=6+Math.random()*26,px=Math.random()*320,py=Math.random()*320;x.beginPath();x.moveTo(px,py);x.quadraticCurveTo(px+Math.cos(a+1)*l*.5,py+Math.sin(a+1)*l*.5,px+Math.cos(a)*l,py+Math.sin(a)*l);x.stroke();}
@@ -2561,21 +2561,28 @@ G.mapUI=[];
 function drawMap(){if(!G.mapOpen)return;ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle='rgba(5,4,9,.86)';ctx.fillRect(0,0,W,H);G.mapUI=[];
  const mw=Math.min(W*.94,1180),my=Math.max(70,(H-640)/2),mh=Math.min(640,H-my-14),mx=(W-mw)/2;
  // painel de washi com moldura laqueada
- ctx.fillStyle='#120b08';inkRR(mx-10,my-10,mw+20,mh+20,8);ctx.fill();ctx.strokeStyle='#b8862f';ctx.lineWidth=1.5;inkRR(mx-5,my-5,mw+10,mh+10,6);ctx.stroke();
- ctx.fillStyle=washi();ctx.fillRect(mx,my,mw,mh);
+ const uip=A.ui_panel;
+ if(uip&&uip.complete&&uip.naturalWidth){ctx.fillStyle=washi();ctx.fillRect(mx,my,mw,mh);const sx=216,sy=192,dx=54,dy=48,sw=uip.naturalWidth,sh=uip.naturalHeight;
+  const d9=(x,y,w,h,ix,iy,iw,ih)=>ctx.drawImage(uip,ix,iy,iw,ih,x,y,w,h);
+  d9(mx,my,mw,mh,sx,sy,sw-2*sx,sh-2*sy);
+  d9(mx,my,dx,dy,0,0,sx,sy);d9(mx+mw-dx,my,dx,dy,sw-sx,0,sx,sy);
+  d9(mx,my+mh-dy,dx,dy,0,sh-sy,sx,sy);d9(mx+mw-dx,my+mh-dy,dx,dy,sw-sx,sh-sy,sx,sy);
+  d9(mx+dx,my,mw-2*dx,dy,sx,0,sw-2*sx,sy);d9(mx+dx,my+mh-dy,mw-2*dx,dy,sx,sh-sy,sw-2*sx,sy);
+  d9(mx,my+dy,dx,mh-2*dy,0,sy,sx,sh-2*sy);d9(mx+mw-dx,my+dy,dx,mh-2*dy,sw-sx,sy,sx,sh-2*sy);}
+ else{ctx.fillStyle='#120b08';inkRR(mx-10,my-10,mw+20,mh+20,8);ctx.fill();ctx.fillStyle=washi();ctx.fillRect(mx,my,mw,mh);}
  const vg=ctx.createRadialGradient(mx+mw/2,my+mh/2,mh*.3,mx+mw/2,my+mh/2,mw*.7);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(90,55,20,.28)');ctx.fillStyle=vg;ctx.fillRect(mx,my,mw,mh);
- ctx.strokeStyle='#d9b25a';ctx.lineWidth=3;[[mx,my,1,1],[mx+mw,my,-1,1],[mx,my+mh,1,-1],[mx+mw,my+mh,-1,-1]].forEach(([x,y,a,b])=>{ctx.beginPath();ctx.moveTo(x+a*4,y+b*34);ctx.lineTo(x+a*4,y+b*4);ctx.lineTo(x+a*34,y+b*4);ctx.stroke();ctx.beginPath();ctx.moveTo(x+a*10,y+b*22);ctx.lineTo(x+a*10,y+b*10);ctx.lineTo(x+a*22,y+b*10);ctx.stroke();});
+ /* cantos ornamentais vem da peca ui_panel em 9-slice */
  // cabeçalho
- const zone=MV.on?{name:MVREG[MV.room.reg].n,ch:MV.room.reg+1}:(G.region>=0?REG[G.region]:null);hanko(mx+44,my+46,52,'地図');
- ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.fillStyle='#2a1a0e';ctx.font=`800 ${Math.min(26,mw*.026)}px ${MF}`;ctx.fillText(G.mapZ?'日本 · A jornada até Fukuoka':(zone?zone.name:'A estrada de Kyoto'),mx+82,my+44);
- ctx.font=`600 13px ${MF}`;ctx.fillStyle='#6e4a2a';ctx.fillText(G.mapZ?'京都 Kyoto  →  福岡 Fukuoka':(zone?'Capítulo '+zone.ch:'Prólogo · 序章'),mx+84,my+64);
+ const zone=MV.on?{name:MVREG[MV.room.reg].n,ch:MV.room.reg+1}:(G.region>=0?REG[G.region]:null);if(A.ui_ic_mapa&&A.ui_ic_mapa.complete&&A.ui_ic_mapa.naturalWidth)ctx.drawImage(A.ui_ic_mapa,mx+30,my+28,52,52);else hanko(mx+56,my+54,52,'地図');
+ ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.fillStyle='#2a1a0e';ctx.font=`800 ${Math.min(26,mw*.026)}px ${MF}`;ctx.fillText(G.mapZ?'A jornada até Fukuoka':(zone?zone.name:'A estrada de Kyoto'),mx+88,my+58);
+ ctx.font=`600 13px ${MF}`;ctx.fillStyle='#6e4a2a';ctx.fillText(G.mapZ?'Kyoto  →  Fukuoka':(zone?'Capítulo '+zone.ch:'Prólogo'),mx+90,my+78);
  // abas
- const tabs=[['詳','Local',0],['全','Japão',1]];let tx=mx+mw-24;for(let i=tabs.length-1;i>=0;i--){const [k,l,z]=tabs[i],w=104,h=34;tx-=w;const on=G.mapZ===z;ctx.fillStyle=on?'#1a0f0a':'rgba(26,15,10,.08)';inkRR(tx,my+26,w,h,4);ctx.fill();ctx.strokeStyle=on?'#d9b25a':'#6e4a2a';ctx.lineWidth=1.5;ctx.stroke();
-  ctx.fillStyle=on?'#e45a3a':'#8a3a20';ctx.font=`800 17px ${MF}`;ctx.textAlign='left';ctx.fillText(k,tx+12,my+49);ctx.fillStyle=on?'#efe2c4':'#3a2414';ctx.font=`700 13px ${MF}`;ctx.fillText(l,tx+36,my+48);G.mapUI.push({x:tx,y:my+26,w,h,z});tx-=8;}
+ const tabs=[['','Local',0],['','Japão',1]];let tx=mx+mw-24;for(let i=tabs.length-1;i>=0;i--){const [k,l,z]=tabs[i],w=104,h=34;tx-=w;const on=G.mapZ===z;const uib=A.ui_button;if(uib&&uib.complete&&uib.naturalWidth){ctx.save();if(!on)ctx.globalAlpha=.55;ctx.drawImage(uib,0,0,92,uib.naturalHeight,tx,my+38,14,h);ctx.drawImage(uib,92,0,uib.naturalWidth-184,uib.naturalHeight,tx+14,my+38,w-28,h);ctx.drawImage(uib,uib.naturalWidth-92,0,92,uib.naturalHeight,tx+w-14,my+38,14,h);ctx.restore();}else{ctx.fillStyle=on?'#1a0f0a':'rgba(26,15,10,.08)';inkRR(tx,my+38,w,h,4);ctx.fill();ctx.strokeStyle=on?'#d9b25a':'#6e4a2a';ctx.lineWidth=1.5;ctx.stroke();}
+  ctx.fillStyle=on?'#e45a3a':'#8a3a20';ctx.font=`800 17px ${MF}`;ctx.textAlign='left';ctx.fillStyle=on?'#efe2c4':'#3a2414';ctx.font=`700 14px ${MF}`;ctx.textAlign='center';ctx.fillText(l,tx+w/2,my+60);ctx.textAlign='left';G.mapUI.push({x:tx,y:my+38,w,h,z});tx-=8;}
  // rodapé
- ctx.strokeStyle='rgba(60,35,15,.35)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(mx+26,my+mh-40);ctx.lineTo(mx+mw-26,my+mh-40);ctx.stroke();
- ctx.font=`600 12px ${MF}`;ctx.fillStyle='#4a2e18';ctx.textAlign='left';ctx.fillText('Z ou abas · trocar visão      M ou toque fora · fechar',mx+28,my+mh-18);
- const ax=mx+26,ay=my+86,aw=mw-52,ah=mh-86-52;
+ ctx.strokeStyle='rgba(60,35,15,.35)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(mx+40,my+mh-58);ctx.lineTo(mx+mw-40,my+mh-58);ctx.stroke();
+ ctx.font=`600 12px ${MF}`;ctx.fillStyle='#4a2e18';ctx.textAlign='left';ctx.fillText('Z ou abas · trocar visão      M ou toque fora · fechar',mx+42,my+mh-36);
+ const ax=mx+40,ay=my+100,aw=mw-80,ah=mh-100-72;
  if(G.mapZ)drawMapJapan(ax,ay,aw,ah);else drawMapLocal(ax,ay,aw,ah);}
 function drawMapLocal(ax,ay,aw,ah){if(MV.on){mvDrawMap(ax,ay,aw,ah);return;}const cur=cellId();let rooms=[],x0,x1,extra=[];
  if(G.region<0){x0=0;x1=7190;MCELL.forEach((c,i)=>rooms.push({id:'p'+i,a:c[0],b:c[1],lo:c[3]?560:0,hi:c[3]?1150:520,name:c[2]}));rooms.push({id:'tea',a:5450,b:5950,lo:-420,hi:-60,name:'Interior da casa de chá'});}
@@ -2601,8 +2608,8 @@ function drawMapLocal(ax,ay,aw,ah){if(MV.on){mvDrawMap(ax,ay,aw,ah);return;}cons
  // jogador
  if(cur&&P.x>=x0-50&&P.x<=x1+50){const py=cur==='tea'?Y(-240):Y(P.y||0)-12,px=X(Math.max(x0,Math.min(x1,P.x)));const pu=1+.12*Math.sin(T*5);ctx.save();ctx.globalAlpha=.3;ctx.fillStyle='#b3261e';ctx.beginPath();ctx.arc(px,py,16*pu,0,7);ctx.fill();ctx.restore();hanko(px,py,22,'骸');}
  // legenda
- ctx.textAlign='right';ctx.textBaseline='alphabetic';ctx.font=`600 12px ${MF}`;ctx.fillStyle='#4a2e18';const lx=ax+aw,ly=ay+ah+34;ctx.fillText('Lanterna',lx-2,ly);mapLantern(lx-62,ly-2,true);ctx.fillText('Baú',lx-82,ly);mapChest(lx-116,ly,false);ctx.fillText('Você',lx-134,ly);hanko(lx-168,ly-5,16,'骸');
- if(G.dj){ctx.fillStyle='#4f7a2a';ctx.fillText('蛍 Pulo do vaga-lume',lx-190,ly);}}
+ ctx.textAlign='right';ctx.textBaseline='alphabetic';ctx.font=`600 12px ${MF}`;ctx.fillStyle='#4a2e18';const lx=ax+aw,ly=ay+ah+30;ctx.fillText('Lanterna',lx-2,ly);mapLantern(lx-62,ly-2,true);ctx.fillText('Baú',lx-82,ly);mapChest(lx-116,ly,false);ctx.fillText('Você',lx-134,ly);hanko(lx-168,ly-5,16,'骸');
+ if(G.dj){ctx.fillStyle='#4f7a2a';ctx.fillText('Pulo do vaga-lume',lx-190,ly);}}
 function drawMapJapan(ax,ay,aw,ah){const im=A.art_map,iw=1536,ih=864,s=Math.min(aw/iw,ah/ih),w=iw*s,h=ih*s,ox=ax+(aw-w)/2,oy=ay+(ah-h)/2;
  ctx.save();inkRR(ox,oy,w,h,6);ctx.clip();if(im&&im.complete&&im.naturalWidth){ctx.globalAlpha=.92;ctx.drawImage(im,ox,oy,w,h);ctx.globalAlpha=1;ctx.fillStyle='rgba(236,225,196,.22)';ctx.fillRect(ox,oy,w,h);}
  else{ctx.fillStyle='#9fb3b0';ctx.fillRect(ox,oy,w,h);}ctx.restore();inkRR(ox,oy,w,h,6);inkStroke('#2a1a0e',2.2);
@@ -2636,7 +2643,7 @@ function updHud(){$('#hud').classList.toggle('lowhp',P.hp>0&&P.hp/P.hpMax<=.3);$
 const WEAP=[['w_katana','Katana amaldiçoada','A espada do Mukuro. Perde o fio a cada golpe; descansar afia de novo.'],['','Yari'],['','Kusarigama'],['','Nodachi'],['','Naginata'],['','Leque de ferro'],['','Kanabō'],['','Tantō duplas'],['','Yumi'],['','???']];
 let invTab='items',collDetails={};
 function collRegion(roomId){const r=typeof MVBY!=='undefined'&&MVBY[roomId];return r?MVREG[r.reg].n:'Estrada de Kyoto';}
-function collCard(o){collDetails[o.id]=o.desc;return `<button class="ccard${o.own?'':' lock'}" data-coll="${o.id}" aria-label="${o.name}, ${o.own?'obtido':'ainda não encontrado'}"><span class="cico ${o.cls||''}" ${o.img?`style="background-image:url(assets/${o.img}.webp)"`:''}>${o.icon||''}</span><span class="cmeta"><b>${o.name}</b><small>${o.sub}</small>${o.tag?`<span class="ctag">${o.tag}</span>`:''}</span></button>`;}
+function collCard(o){collDetails[o.id]=o.desc;return `<button class="ccard${o.own?'':' lock'}" data-coll="${o.id}" aria-label="${o.name}, ${o.own?'obtido':'ainda não encontrado'}"><span class="cico ${o.cls||''}" ${(o.img||(o.icon&&o.icon.startsWith('ui_')))?`style="background-image:url(assets/${o.img||o.icon}.webp)"`:''}>${o.icon&&o.icon.startsWith('ui_')?'':(o.icon||'')}</span><span class="cmeta"><b>${o.name}</b><small>${o.sub}</small>${o.tag?`<span class="ctag">${o.tag}</span>`:''}</span></button>`;}
 function drawColl(){
  const S=G.mvS||{coll:{},keys:{},chests:{},fragV:0,fragF:0},coll=S.coll||{},keys=S.keys||{},chests=S.chests||{};
  const flat=Object.entries(MVCOLL).flatMap(([room,ids])=>ids.map(id=>({room,id})));
@@ -2648,26 +2655,26 @@ function drawColl(){
  const frags=kind=>Object.entries(MVCHEST).filter(([,items])=>items.some(it=>it.kind===kind)).map(([room])=>room).sort(byRegion);
  const fragV=frags('fragV'),fragF=frags('fragF');
  const keyList=[['chave_cha','Chave da casa de chá','Casa de chá','Abre o caminho da Ponte da névoa.'],['chave_porto','Chave do porto','Osaka','Abre o portão do chefe de Osaka.'],['chave_castelo','Chave do castelo','Kobe / Himeji','Abre o portão do chefe de Kobe / Himeji.'],['chave_templo','Chave do templo','Okayama / Onomichi','Abre o portão do chefe de Okayama / Onomichi.'],['chave_ponte','Chave da ponte','Iwakuni','Abre o portão do chefe de Iwakuni.'],['chave_santuario','Chave do santuário','Miyajima','Abre a entrada de Fukuoka.'],['chave_trono','Chave do trono','Fukuoka','Abre o portão do feiticeiro.']];
- const powers=[['dj','蛍','Pulo do vaga-lume','Casa de chá','Aperte pular de novo no ar para dar o segundo pulo.'],['air','疾','Esquiva aérea','Osaka','Esquive também no ar, depois de vencer o chefe de Osaka.'],['wall','鴉','Garra do corvo','Kobe / Himeji','Pule encostado numa parede para subir por ela.'],['veil','裂','Corte do véu','Okayama / Onomichi','↑ + ataque de perto rompe a névoa roxa.'],['water','鶴','Passo da garça','Iwakuni','Ande sobre a água gastando fôlego.']];
+ const powers=[['dj','ui_ic_fantasma','Pulo do vaga-lume','Casa de chá','Aperte pular de novo no ar para dar o segundo pulo.'],['air','ui_ic_esquiva','Esquiva aérea','Osaka','Esquive também no ar, depois de vencer o chefe de Osaka.'],['wall','ui_ic_ataque','Garra do corvo','Kobe / Himeji','Pule encostado numa parede para subir por ela.'],['veil','ui_ic_espadas','Corte do véu','Okayama / Onomichi','↑ + ataque de perto rompe a névoa roxa.'],['water','ui_ic_folego','Passo da garça','Iwakuni','Ande sobre a água gastando fôlego.']];
  const nJ=jizos.filter(x=>coll[x.id]).length,nE=emas.filter(x=>coll[x.id]).length,nA=Object.keys(AMU).filter(k=>G.amu.includes(k)).length;
  const nK=keyList.filter(([k])=>keys[k]).length,nP=powers.filter(([k])=>mvHasPower(k)).length;
- $('#collsum').innerHTML=[`地蔵 Jizō ${nJ}/12`,`絵馬 Ema ${nE}/8`,`守 Amuletos ${nA}/20`,`命 Vida ${S.fragV||0}/8 · 息 Fôlego ${S.fragF||0}/4`,`鍵 Chaves ${nK}/7`,`力 Poderes ${nP}/5`].map(x=>`<span>${x}</span>`).join('');
+ $('#collsum').innerHTML=[`Jizō ${nJ}/12`,`Ema ${nE}/8`,`Amuletos ${nA}/20`,`Vida ${S.fragV||0}/8 · Fôlego ${S.fragF||0}/4`,`Chaves ${nK}/7`,`Poderes ${nP}/5`].map(x=>`<span>${x}</span>`).join('');
  collDetails={};
  const sec=(title,cards)=>`<h4>${title}</h4><div class="collgrid">${cards.join('')}</div>`;
  const jizoCards=jizos.map((x,i)=>{const own=!!coll[x.id],reg=collRegion(x.room);return collCard({id:x.id,own,cls:'jizo',name:own?`Jizō ${String(i+1).padStart(2,'0')}`:'Jizō ???',sub:own?`${reg} · rezado`:`Falta · ${reg}`,desc:own?`Jizō ${i+1} de 12 — encontrado em ${reg}. Rezar nos 12 rende +1 entalhe permanente.`:`Um jizō ainda espera em ${reg}. A sala exata fica por sua conta.`});});
  const emaCards=emas.map((x,i)=>{const own=!!coll[x.id],reg=collRegion(x.room);return collCard({id:x.id,own,cls:'ema',name:own?`Ema ${String(i+1).padStart(2,'0')}`:'Ema ???',sub:own?`${reg} · lida`:`Falta · ${reg}`,desc:own?`Ema ${i+1} de 8 — encontrada em ${reg}. Completar as 8 revela o mapa de todas as regiões e rende 2 ouros.`:`Uma ema ainda espera em ${reg}. A sala exata fica por sua conta.`});});
  const amuCards=Object.keys(AMU).sort((a,b)=>byRegion(amuSrc[a]||'',amuSrc[b]||'')).map(k=>{const own=G.amu.includes(k),eq=G.eq.includes(k),reg=collRegion(amuSrc[k]);return collCard({id:k,own,cls:'amu',img:k,name:own?AMU[k].n:'Amuleto ???',sub:own?`${reg} · ${AMUCOST[k]||1} entalhe${(AMUCOST[k]||1)>1?'s':''}`:`Falta · ${reg}`,tag:own?(eq?'equipado':'guardado'):'',desc:own?`${AMU[k].n} — ${AMU[k].d} Custo: ${AMUCOST[k]||1} entalhe${(AMUCOST[k]||1)>1?'s':''}. ${eq?'Equipado agora.':'Guardado; equipe na aba Inventário.'}`:`Um amuleto ainda espera em ${reg}. Nome e efeito só depois de encontrar.`});});
  const fragCards=(rooms,kind,label,icon,total,desc)=>rooms.map((room,i)=>{const own=!!chests[room],reg=collRegion(room);return collCard({id:kind+'_'+room,own,icon,name:own?`${label} ${i+1}`:`${label} ???`,sub:own?`${reg} · obtido`:`Falta · ${reg}`,desc:own?`${label} ${i+1} de ${total} — encontrado em ${reg}. ${desc}`:`Um ${label.toLowerCase()} ainda espera em ${reg}. ${desc}`});});
- const keyCards=keyList.map(([k,name,reg,desc])=>{const own=!!keys[k];return collCard({id:k,own,icon:'鍵',name:own?name:'Chave ???',sub:own?`${reg} · obtida`:`Falta · ${reg}`,desc:own?`${name} — ${desc}`:`Uma chave de mini-chefe ainda espera em ${reg}. ${desc}`});});
+ const keyCards=keyList.map(([k,name,reg,desc])=>{const own=!!keys[k];return collCard({id:k,own,icon:'ui_ic_chave',name:own?name:'Chave ???',sub:own?`${reg} · obtida`:`Falta · ${reg}`,desc:own?`${name} — ${desc}`:`Uma chave de mini-chefe ainda espera em ${reg}. ${desc}`});});
  const powerCards=powers.map(([k,icon,name,reg,desc])=>{const own=mvHasPower(k);return collCard({id:'pw_'+k,own,icon,name:own?name:'Poder ???',sub:own?`${reg} · obtido`:`Falta · ${reg}`,desc:own?`${name} — ${desc}`:`Um poder ainda espera em ${reg}. Vença o chefe da região para obtê-lo.`});});
  $('#collbody').innerHTML=
-  sec(`地蔵 Jizō · ${nJ}/12`,jizoCards)+
-  sec(`絵馬 Ema · ${nE}/8`,emaCards)+
-  sec(`守 Amuletos · ${nA}/20`,amuCards)+
-  sec(`命 Fragmentos de vida · ${S.fragV||0}/8`,fragCards(fragV,'fragV','Fragmento de vida','命',8,'A cada 4 fragmentos, +25 de vida máxima.'))+
-  sec(`息 Fragmentos de fôlego · ${S.fragF||0}/4`,fragCards(fragF,'fragF','Fragmento de fôlego','息',4,'Com os 4 fragmentos, +25 de fôlego máximo.'))+
-  sec(`鍵 Chaves de mini-chefe · ${nK}/7`,keyCards)+
-  sec(`力 Poderes · ${nP}/5`,powerCards);
+  sec(`Jizō · ${nJ}/12`,jizoCards)+
+  sec(`Ema · ${nE}/8`,emaCards)+
+  sec(`Amuletos · ${nA}/20`,amuCards)+
+  sec(`Fragmentos de vida · ${S.fragV||0}/8`,fragCards(fragV,'fragV','Fragmento de vida','ui_ic_vida',8,'A cada 4 fragmentos, +25 de vida máxima.'))+
+  sec(`Fragmentos de fôlego · ${S.fragF||0}/4`,fragCards(fragF,'fragF','Fragmento de fôlego','ui_ic_folego',4,'Com os 4 fragmentos, +25 de fôlego máximo.'))+
+  sec(`Chaves de mini-chefe · ${nK}/7`,keyCards)+
+  sec(`Poderes · ${nP}/5`,powerCards);
  document.querySelectorAll('[data-coll]').forEach(b=>b.onclick=()=>{sfx('uiMove');$('#colldesc').textContent=collDetails[b.dataset.coll]||'';});
 }
 function openInv(tab){if(G.state!=='play'||P.dead||DQ)return;if(typeof tab==='string')invTab=tab;sfx('uiOpen');G.paused=true;$('#invp').hidden=false;drawInv();}
@@ -2720,7 +2727,7 @@ $('#cont').addEventListener('click',()=>{$('#end').hidden=true;G.paused=false;if
 $('#again').addEventListener('click',()=>location.reload());
 {const canFS=()=>{const el=document.documentElement;return !!(el.requestFullscreen||el.webkitRequestFullscreen)&&document.fullscreenEnabled!==false;};
  const isFS=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
- const lab=()=>{const t=isFS()?'全 Sair da tela cheia':'全 Tela cheia';$('#fst').textContent=t;};
+ const lab=()=>{const t=isFS()?'Sair da tela cheia':'Tela cheia';$('#fst').textContent=t;};
  const ios=()=>tip('No iPhone, a tela cheia vem de outro jeito: toque em Compartilhar e depois em “Adicionar à Tela de Início”. Abrindo por lá, o jogo fica sem a barra do navegador.');
  const tog=()=>{if(isFS()){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return;}if(!canFS()){ios();if($('#title').hidden===false)$('.note').textContent='No iPhone: Compartilhar → Adicionar à Tela de Início, para jogar sem a barra do navegador.';return;}goFull();setTimeout(()=>{if(!isFS()){tip('O navegador não deixou entrar em tela cheia aqui. No celular, use “Adicionar à Tela de Início”.');}},700);};
  $('#fsb').addEventListener('click',tog);$('#fst').addEventListener('click',tog);addEventListener('fullscreenchange',lab);addEventListener('webkitfullscreenchange',lab);}
@@ -3019,10 +3026,10 @@ function mvShop(title,items){if(DQ)return;sfx('uiOpen');G.paused=true;const ov=$
  const money=v=>`<i class=cg></i>${Math.floor(v/100)}<i class=cs></i>${v%100}`;
  const draw=()=>{$('#djm').innerHTML='Você tem '+money(P.mon)+' · Entalhes '+mvEqUsed()+'/'+G.mvS.entalhes;
   $('#djl').innerHTML=items.map((it,i)=>{const own=it.owned(),can=!own&&P.mon>=it.price;
-   return `<div class="dj${own?' own':''}"><div class="djk">${it.kj||'買'}</div><div class="djt"><b>${it.nm}</b><span>${it.desc}</span>${it.how?`<em>Como usar: ${it.how}</em>`:''}</div><button class="tb" data-mi="${i}" ${can?'':'disabled'}>${own?'✓':money(it.price)}</button></div>`;}).join('');
+   const ic={'守':'ui_ic_amuleto','飯':'ui_ic_onigiri','刀':'ui_ic_espadas','図':'ui_ic_mapa','印':'ui_ic_mapa'}[it.kj]||'ui_ic_espadas';return `<div class="dj${own?' own':''}"><div class="djk" style="--ic:url(assets/${ic}.webp)" aria-hidden="true"></div><div class="djt"><b>${it.nm}</b><span>${it.desc}</span>${it.how?`<em>Como usar: ${it.how}</em>`:''}</div><button class="tb" data-mi="${i}" ${can?'':'disabled'}>${own?'Comprado':money(it.price)}</button></div>`;}).join('');
   $('#djl').querySelectorAll('[data-mi]').forEach(b=>b.onclick=()=>{const it=items[+b.dataset.mi];
    if(it.owned()||P.mon<it.price)return;P.mon-=it.price;it.buy();hudK='';sfx('buy');draw();saveGame();});};
- draw();$('#djx').onclick=()=>{ov.hidden=true;$('#dojop h3').textContent='道場 Dojo';if(!DQ)G.paused=false;};}
+ draw();$('#djx').onclick=()=>{ov.hidden=true;$('#dojop h3').textContent='Dojo';if(!DQ)G.paused=false;};}
 function mvShopItems(roomId){const items=[];
  for(const s of (MVSHOP[roomId]||[])){
   if(s.kind==='tech')items.push({kj:TECH[s.k].kj,nm:TECH[s.k].nm,desc:TECH[s.k].desc,how:TECH[s.k].how,
@@ -3084,26 +3091,26 @@ function mvAct(){if(!MV.on||G.cut||P.dead)return null;const r=MV.room;
  const cand=[];const add=(x,y,tolX,tolY,act)=>{const dx=Math.abs(P.x-x),dy=Math.abs(P.y-y);
   if(dx<tolX&&dy<tolY)cand.push({d:dx+dy*.6,act});};
  if(r.tipo==='descanso')add(mvObsX(r,.5),0,170,80,
-  ['休 Descansar','E · Descansar na lanterna',()=>mvRest(r)]);
+  ['Descansar','E · Descansar na lanterna',()=>mvRest(r)]);
  if((MVCHEST[r.id]!==undefined||r.conteudo.includes('baú'))&&!G.mvS.chests[r.id])
-  add(mvObsX(r,.72),0,150,300,['箱 Abrir','E · Abrir o baú',()=>mvOpenChest(r)]);
+  add(mvObsX(r,.72),0,150,300,['Abrir o baú','E · Abrir o baú',()=>mvOpenChest(r)]);
  for(const id of (MVCOLL[r.id]||[]))if(!G.mvS.coll[id])
   add(mvObsX(r,.3),0,150,120,[id.startsWith('jizo')?'地 Rezar':'絵 Ler',
    'E · '+(id.startsWith('jizo')?'Rezar no jizō':'Ler a ema'),()=>mvCollect(r,id)]);
  for(const npc of mvNpcAt(r)){
-  if(npc.k==='dojo')add(npc.x,0,170,100,['道 Dojo','E · Entrar no dojo',
-   ()=>mvShop('道場 Dojo de '+MVREG[r.reg].n,mvShopItems(r.id))]);
-  else if(npc.k==='cart')add(npc.x,0,170,100,['図 Cartógrafo','E · Falar com o cartógrafo',
-   ()=>mvShop('図 Cartógrafo',mvCartItems(r))]);
+  if(npc.k==='dojo')add(npc.x,0,170,100,['Dojo','E · Entrar no dojo',
+   ()=>mvShop('Dojo de '+MVREG[r.reg].n,mvShopItems(r.id))]);
+  else if(npc.k==='cart')add(npc.x,0,170,100,['Cartógrafo','E · Falar com o cartógrafo',
+   ()=>mvShop('Cartógrafo',mvCartItems(r))]);
   else add(npc.x,0,170,100,['話 '+npc.label,'E · Falar com o '+npc.label.toLowerCase(),
    ()=>mvShop(npc.label,mvShopItems(r.id))]);}
  if(MVLEVER.includes(r.id)){
-  if(!G.mvS.lever[r.id])add(mvLeverX(r),0,150,100,['引 Alavanca','E · Puxar a alavanca',()=>{
+  if(!G.mvS.lever[r.id])add(mvLeverX(r),0,150,100,['Puxar a alavanca','E · Puxar a alavanca',()=>{
    G.mvS.lever[r.id]=1;MV.leverAt=T;sfx('lever');G.shake=6;
    float('Portão aberto!',mvLeverX(r),GY-220,'#ffd36b');
    tip('A alavanca abriu o atalho para a lanterna da região. Puxe de novo para usar.');saveGame();}]);
   else{const lant=MVROOMS.find(q=>q.reg===r.reg&&q.tipo==='descanso');
-   if(lant)add(mvLeverX(r),0,150,100,['道 Atalho','E · Atalho para a lanterna',()=>{
+   if(lant)add(mvLeverX(r),0,150,100,['Atalho','E · Atalho para a lanterna',()=>{
     fade(true,()=>{mvEnter(lant.id,null,{x:lant.ox+lant.W*.5,y:0,f:1});fade(false);});}]);}}
  for(const e of r.exits){const d=mvDoorPos(r,e);
   if(d.dir==='N'||d.dir==='S')add(d.x,d.y,240,240,
@@ -3757,6 +3764,402 @@ button.gpf::after,.ip .tb.gpf::after,#title .opt.gpf::after,#title .go.gpf::afte
  .ag{grid-template-columns:repeat(6,minmax(0,1fr))}
 }
 </style>
+<style id="ui-aprovada">
+/* UI aprovada 18/12 (conceitos A2/B2/C6/menu principal 3/pausa 3):
+   laca, ouro e washi com as pecas geradas. Molduras em 9-slice via
+   border-image (cantos proporcionais, nunca esticados), icones
+   reconheciveis com rotulo em portugues, retrato do Mukuro no HUD e
+   de quem fala no dialogo, logo oficial da intro no menu principal. */
+:root{--ui-ink:#2a1a0e;--ui-cream:#efe2c4;--ui-gold:#d9b25a;--ui-red:#b3261e}
+button{font-family:var(--mincho)}
+button:focus-visible,.cell:focus-visible,.ccard:focus-visible{outline:3px solid #ffd36b!important;outline-offset:3px}
+
+/* ---------- botoes-placa (menu, pausa, bolsa, lojas, fim) ---------- */
+.ip .tb,#title .go,#title .opt,#title #chs button,.story .go,#end .go{
+ position:relative;display:flex;align-items:center;justify-content:center;text-align:center;
+ border:0 solid transparent!important;border-width:0 18px!important;
+ border-image:url(assets/ui_button.webp) 0 92 fill/0 18px stretch!important;
+ background:transparent!important;clip-path:none!important;border-radius:0!important;
+ box-shadow:none!important;
+ color:var(--ui-cream)!important;font:700 16px/1.25 var(--mincho)!important;
+ min-height:50px;padding:10px 30px 10px 58px!important;cursor:pointer}
+body .ip .tb.tb.tb::before,body #title .go.go.go::before,body #title .opt.opt.opt::before,
+body #title #chs button::before,body .story .go.go.go::before,body #end .go.go.go::before{
+ content:''!important;display:block!important;position:absolute!important;left:12px!important;top:50%!important;
+ width:30px!important;height:30px!important;transform:translateY(-50%)!important;border-radius:0!important;
+ background:var(--ic,none) center/contain no-repeat!important;box-shadow:none!important}
+.ip .tb::after,#title .go::after,#title .opt::after,.story .go::after,#end .go::after{
+ content:none!important;display:none!important}
+.ip .tb:hover,#title .go:hover,#title .opt:hover,.story .go:hover,#end .go:hover{
+ filter:brightness(1.22)}
+.ip .tb.gpf,#title .go.gpf,#title .opt.gpf{outline:none!important;box-shadow:none!important;
+ filter:brightness(1.32)}
+.ip .tb:focus-visible,#title .go:focus-visible,#title .opt:focus-visible,
+.story .go:focus-visible,#end .go:focus-visible{outline:none!important;
+ filter:brightness(1.38)}
+.ip .tb:disabled,#title .go:disabled{opacity:.45;filter:grayscale(.6)}
+body #title .go:not(.alt),body .story .go:not(.alt),body #end .go:not(.alt){
+ background:transparent!important;color:#ffe3a0!important;font-size:18px!important}
+#start{--ic:url(assets/ui_ic_play.webp)}#contg{--ic:url(assets/ui_ic_play.webp)}
+#chsb{--ic:url(assets/ui_ic_mapa.webp)}#fst{--ic:url(assets/ui_ic_tela.webp)}
+#gptb{--ic:url(assets/ui_ic_controle.webp)}#flashopt{--ic:url(assets/ui_ic_raio.webp)}
+#title #chs button{--ic:url(assets/ui_ic_torii.webp);min-height:44px;font-size:15px!important}
+#skip{--ic:url(assets/ui_ic_play.webp)}#endbtn{--ic:url(assets/ui_ic_novo.webp)}
+#cont{--ic:url(assets/ui_ic_play.webp)}#again{--ic:url(assets/ui_ic_novo.webp)}
+[data-p=cont]{--ic:url(assets/ui_ic_play.webp)}[data-p=inv]{--ic:url(assets/ui_ic_bolsa.webp)}
+[data-p=coll]{--ic:url(assets/ui_ic_jizo.webp)}[data-p=snd]{--ic:url(assets/ui_ic_som.webp)}
+[data-p=fs]{--ic:url(assets/ui_ic_tela.webp)}[data-p=ctl]{--ic:url(assets/ui_ic_controle.webp)}
+[data-p=gpt]{--ic:url(assets/ui_ic_controle.webp)}[data-p=home]{--ic:url(assets/ui_ic_casa.webp)}
+[data-invtab=items]{--ic:url(assets/ui_ic_bolsa.webp)}[data-invtab=coll]{--ic:url(assets/ui_ic_jizo.webp)}
+#invx{--ic:url(assets/ui_ic_fechar.webp)}#djx{--ic:url(assets/ui_ic_voltar.webp)}
+#gptx{--ic:url(assets/ui_ic_fechar.webp)}
+#gpt .row2 .tb{--ic:url(assets/ui_ic_controle.webp);font-size:14px!important;min-height:44px}
+[data-bm]{--ic:url(assets/ui_ic_espadas.webp)}
+.dj .tb{--ic:none;padding:8px 14px!important;min-width:96px;font-size:15px!important}
+body .ip .invtabs .tb[aria-selected=true]{background:transparent!important;color:#ffe3a0!important;
+ filter:brightness(1.35) saturate(1.3)}
+
+/* ---------- paineis washi em 9-slice ---------- */
+.ip{border:0 solid transparent!important;border-width:34px 38px!important;
+ border-image:url(assets/ui_panel.webp) 192 216 fill/34px 38px stretch!important;
+ background:radial-gradient(ellipse at 50% 42%,#f4ead2 30%,#e7d7ae 78%,#dcc898 100%)!important;
+ outline:none!important;border-radius:0!important;
+ box-shadow:none!important;box-shadow:0 18px 38px rgba(0,0,0,.45)!important;
+ color:var(--ui-ink)!important;padding:8px 14px 14px!important}
+.ip h3{display:flex;align-items:center;justify-content:center;gap:12px;flex:1;
+ font:800 26px var(--mincho)!important;color:var(--ui-ink)!important;text-align:center;
+ margin:0 8px 6px!important;padding-bottom:8px!important;
+ border-bottom:2px solid rgba(160,120,70,.75)!important}
+.ip h3::before{content:'';width:34px;height:34px;flex:none;
+ background:var(--ic,none) center/contain no-repeat}
+#invp .ip h3{--ic:url(assets/ui_ic_bolsa.webp)}
+#pausep .ip h3{--ic:url(assets/ui_ic_pausa.webp)}
+#pausep .ip h3::before{filter:brightness(.42) sepia(1) saturate(2.4)}
+#dojop .ip h3{--ic:url(assets/ui_ic_espadas.webp)}
+#gpt .ip h3{--ic:url(assets/ui_ic_controle.webp)}
+.ip h4{display:flex;align-items:center;gap:9px;color:#8a2a1a!important;
+ font:800 16px var(--mincho)!important;margin:16px 0 8px!important}
+.ip h4::before{content:'';width:26px;height:26px;flex:none;
+ background:var(--ic,none) center/contain no-repeat}
+#invitems h4:nth-of-type(1){--ic:url(assets/ui_ic_espadas.webp)}
+#invitems h4:nth-of-type(2){--ic:url(assets/ui_ic_amuleto.webp)}
+#collbody h4:nth-of-type(1){--ic:url(assets/ui_ic_jizo.webp)}
+#collbody h4:nth-of-type(2){--ic:url(assets/ui_ic_ema.webp)}
+#collbody h4:nth-of-type(3){--ic:url(assets/ui_ic_amuleto.webp)}
+#collbody h4:nth-of-type(4){--ic:url(assets/ui_ic_vida.webp)}
+#collbody h4:nth-of-type(5){--ic:url(assets/ui_ic_folego.webp)}
+#collbody h4:nth-of-type(6){--ic:url(assets/ui_ic_chave.webp)}
+#collbody h4:nth-of-type(7){--ic:url(assets/ui_ic_espadas.webp)}
+#pausep .ip{max-width:470px!important;width:min(94vw,470px)}
+#pausep .ip .tb{width:100%;min-height:52px}
+#invp,#dojop,#pausep,#gpt{background:rgba(5,4,10,.72)!important}
+#istat{background:rgba(255,248,230,.55)!important;border:1px solid rgba(110,74,42,.45)!important;
+ border-radius:3px!important;color:var(--ui-ink)!important}
+#idesc,#colldesc{background:#e9dcbc!important;color:var(--ui-ink)!important;
+ border-left:4px solid var(--ui-red)!important;border-radius:2px}
+.wg,.ag{max-width:640px;margin-left:auto;margin-right:auto}
+.cell{background-color:#17100b!important;border:2px solid #8a611e!important;border-radius:6px!important;
+ box-shadow:inset 0 0 0 2px #0d0806,inset 0 0 18px rgba(0,0,0,.75)!important}
+.cell.am{border-radius:50%!important}
+.cell.lock{color:rgba(239,226,196,.4)!important}
+.cell.sel{border-color:#e45a3a!important}
+.cell.on::after{color:#c9ff8a!important}
+.collsum span{position:relative;background:#17100b!important;color:var(--ui-cream)!important;
+ border:1px solid var(--ui-gold)!important;border-radius:3px!important;
+ padding:7px 8px 7px 34px!important;display:flex;align-items:center;justify-content:center;min-height:38px}
+.collsum span::before{content:'';position:absolute;left:7px;top:50%;width:22px;height:22px;
+ transform:translateY(-50%);background:var(--ic,none) center/contain no-repeat}
+.collsum span:nth-child(1){--ic:url(assets/ui_ic_jizo.webp)}
+.collsum span:nth-child(2){--ic:url(assets/ui_ic_ema.webp)}
+.collsum span:nth-child(3){--ic:url(assets/ui_ic_amuleto.webp)}
+.collsum span:nth-child(4){--ic:url(assets/ui_ic_vida.webp)}
+.collsum span:nth-child(5){--ic:url(assets/ui_ic_chave.webp)}
+.collsum span:nth-child(6){--ic:url(assets/ui_ic_espadas.webp)}
+.ccard{background:rgba(255,248,230,.78)!important;border:1px solid rgba(110,74,42,.55)!important;
+ border-radius:3px!important;color:var(--ui-ink)!important}
+.ccard:hover,.ccard:focus-visible{background:#fff3cf!important;border-color:var(--ui-red)!important}
+.ccard.lock{background:rgba(58,44,28,.16)!important;color:#5a4632!important}
+.dj{background:rgba(255,248,230,.62)!important;border:1px solid rgba(110,74,42,.5)!important;
+ border-radius:3px;color:var(--ui-ink)!important}
+.djk{width:54px;height:54px;flex:none;min-width:54px!important;font-size:0!important;color:transparent!important;
+ background:var(--ic,url(assets/ui_ic_espadas.webp)) center/contain no-repeat}
+#djm{font:700 15px var(--mincho);color:var(--ui-ink)}
+#gptc{border:2px solid #8a611e!important;border-radius:3px}
+#gpta span{background:#17100b!important;color:var(--ui-cream)!important;border:1px solid var(--ui-gold)!important;border-radius:3px!important}
+#gpta span.on{background:var(--ui-red)!important;color:#fff!important}
+#gptr{background:rgba(255,248,230,.72)!important;border:1px solid rgba(110,74,42,.45);border-radius:3px}
+
+/* ---------- HUD ---------- */
+#hud .me{background:transparent!important;border:0!important;box-shadow:none!important;
+ padding:2px 4px!important;align-items:flex-start!important}
+#hud .face{width:72px!important;height:72px!important;border:0!important;border-radius:50%;
+ background-color:#141a33;background-position:center 18%!important;background-size:cover!important;
+ box-shadow:0 6px 16px rgba(0,0,0,.6)!important;position:relative;flex:none}
+#hud .face::after{content:''!important;display:block!important;position:absolute;inset:-9px;
+ border-radius:0;background:url(assets/ui_ring.webp) center/contain no-repeat;pointer-events:none}
+#hud .face::before{content:none!important;display:none!important}
+#hud.lowhp .face{filter:drop-shadow(0 0 12px rgba(224,69,47,.85))}
+#hud .bars{gap:2px!important;padding-top:0!important}
+#hud .bar{position:relative;border:0 solid transparent!important;border-width:0 20px 0 42px!important;
+ border-image:url(assets/ui_bar.webp) 0 88 0 184 fill/0 20px 0 42px stretch!important;
+ background:transparent!important;box-shadow:none!important;clip-path:none!important;
+ border-radius:0!important;overflow:visible!important}
+#hud #whp{width:min(34vw,340px)!important;height:31px!important}
+#hud #wst{width:min(29vw,292px)!important;height:27px!important}
+#hud .bar i{position:absolute;left:0;top:31%;height:38%!important;border-radius:2px}
+#hud #wmp{width:min(22vw,220px)!important;height:17px!important;margin:3px 0 0 42px;
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;
+ border:0!important;border-image:none!important;background:none!important}
+#hud .mp b{background:#120b08cc!important;border:1px solid var(--ui-gold)!important;border-radius:2px;
+ clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 50%,calc(100% - 7px) 100%,7px 100%,0 50%)}
+#hud .mp b.on{background:linear-gradient(180deg,#d9c2ff,#8659d8)!important;box-shadow:0 0 9px #b48cff}
+#hud .info{margin:5px 0 0 8px!important;font:700 15px var(--mincho)!important;gap:3px 16px!important;
+ color:var(--ui-cream);text-shadow:0 2px 5px #000,0 0 12px rgba(0,0,0,.8)}
+#hud .info span{background:transparent!important;padding:0!important;display:inline-flex;align-items:center;gap:5px}
+#sharp::before{content:''!important;width:21px;height:21px;display:inline-block;
+ background:url(assets/ui_ic_espadas.webp) center/contain no-repeat}
+#healh .oni{width:22px!important;height:22px!important;background-image:url(assets/ui_ic_onigiri.webp)!important}
+#hud .eq{margin:5px 0 0 8px!important;gap:7px!important}
+#hud .slot{position:relative;width:37px;height:37px;border:0!important;border-radius:50%;
+ background-color:#120b08cc;box-shadow:0 4px 10px rgba(0,0,0,.55)!important}
+#hud .slot.am{width:34px;height:34px;margin-top:2px}
+#hud .slot::after{content:'';position:absolute;inset:-5px;
+ background:url(assets/ui_ring.webp) center/contain no-repeat;pointer-events:none}
+#hud .right{display:flex!important;flex-direction:column;align-items:flex-end;gap:8px!important}
+#hud .right>div:last-child{order:1}
+#chap{order:2;margin-top:13px}
+#chap{background:linear-gradient(270deg,rgba(125,26,18,.92),rgba(179,38,30,.72) 62%,transparent)!important;
+ color:#fff3e0!important;font:800 16px var(--mincho)!important;padding:5px 18px 5px 34px!important;
+ clip-path:polygon(0 8%,100% 0,100% 100%,0 92%,5% 50%)!important;-webkit-mask:none!important;mask:none!important}
+#hud .right .tb{position:relative;width:56px!important;height:56px!important;min-height:0!important;
+ padding:0!important;border:0!important;border-image:none!important;clip-path:none!important;
+ background:url(assets/ui_medallion.webp) center/contain no-repeat!important;
+ box-shadow:none!important;font-size:0!important;color:transparent!important;
+ }
+body #hud .right .tb::before{content:''!important;display:block!important;position:absolute!important;
+ left:50%!important;top:50%!important;width:32px!important;height:32px!important;transform:translate(-50%,-50%)!important;
+ background:var(--ic,none) center/contain no-repeat!important;border-radius:0!important;box-shadow:none!important}
+#hud .right .tb::after{content:none!important;display:none!important}
+#hud .right .tb span.lb{position:absolute;left:50%;top:calc(100% - 3px);transform:translateX(-50%);
+ font:700 11.5px var(--mincho)!important;color:var(--ui-cream)!important;
+ text-shadow:0 2px 4px #000,0 0 10px #000;white-space:nowrap;margin:0!important}
+#pauseb{--ic:url(assets/ui_ic_pausa.webp)}#mapb{--ic:url(assets/ui_ic_mapa.webp)}
+#inv{--ic:url(assets/ui_ic_bolsa.webp)}#snd{--ic:url(assets/ui_ic_som.webp)}
+#fsb{--ic:url(assets/ui_ic_tela.webp)}
+#snd.off{opacity:.5;filter:grayscale(.7)}
+
+/* ---------- prompt, dica, capitulo, chefe ---------- */
+#prompt{display:flex;align-items:center;gap:12px;border:0 solid transparent!important;
+ border-width:0 18px!important;border-image:url(assets/ui_button.webp) 0 92 fill/0 18px stretch!important;
+ background:transparent!important;border-radius:0!important;box-shadow:none!important;
+ color:#ffe3a0!important;
+ font:700 19px var(--mincho)!important;padding:12px 34px 12px 24px!important}
+#prompt::before{content:'';width:30px;height:30px;flex:none;
+ background:url(assets/ui_ic_usar.webp) center/contain no-repeat}
+#tip{border:0 solid transparent!important;border-width:0 18px!important;
+ border-image:url(assets/ui_button.webp) 0 92 fill/0 18px stretch!important;
+ background:transparent!important;border-radius:0!important;box-shadow:none!important;
+ -webkit-mask:none!important;mask:none!important;clip-path:none!important;
+ color:var(--ui-cream)!important;font:600 15.5px var(--mincho)!important;
+ padding:11px 38px!important}
+#tip::before{content:none!important;display:none!important}
+#card b{color:#e8613f!important;letter-spacing:.35em}
+#card h2{color:#fff6df;text-shadow:0 4px 22px #000,0 0 42px rgba(0,0,0,.85)}
+#card p{color:#efe2c4;text-shadow:0 2px 10px #000}
+#boss{background:transparent!important;padding:0!important;width:min(720px,84vw)!important;
+ font:800 18px var(--mincho)!important;color:#ffe3c4!important}
+#bossn{text-shadow:0 2px 8px #000,0 0 16px rgba(0,0,0,.9)!important}
+#boss .bb{position:relative;height:40px!important;margin-top:2px!important;
+ border:0 solid transparent!important;border-width:0 24px 0 50px!important;
+ border-image:url(assets/ui_bar.webp) 0 88 0 184 fill/0 24px 0 50px stretch!important;
+ background:transparent!important;border-radius:0!important;clip-path:none!important;overflow:visible!important}
+#boss .bb::after{content:none!important}
+#boss i{position:absolute;left:0;top:31%;height:38%!important;border-radius:2px;
+ background:linear-gradient(90deg,#ffb03a,#c2341f 70%,#7d1a10)!important}
+
+/* ---------- dialogo: retrato de quem fala + moldura washi ---------- */
+#dlg{width:min(95vw,920px)!important;gap:0!important;align-items:flex-end!important}
+#por{width:132px!important;height:166px!important;flex:none;position:relative;z-index:2;
+ margin-right:-16px;background-position:center bottom!important;background-size:contain!important;
+ }
+#dlg .box{flex:1;margin:0!important;border:0 solid transparent!important;border-width:28px 32px!important;
+ border-image:url(assets/ui_panel.webp) 192 216 fill/28px 32px stretch!important;
+ background:radial-gradient(ellipse at 50% 45%,#f6eed6 35%,#e9dcbc 80%,#ddcb9e 100%)!important;
+ border-radius:0!important;box-shadow:none!important;
+ box-shadow:0 14px 28px rgba(0,0,0,.45)!important;padding:6px 30px 12px 42px!important;color:var(--ui-ink)!important}
+#dlg .box::before,#dlg .box::after{content:none!important;display:none!important}
+#who{font:800 20px var(--mincho)!important;border-bottom:2px solid rgba(160,120,70,.8)!important;
+ padding:0 34px 3px 0!important;margin-bottom:6px!important}
+#say{font:600 19px/1.45 var(--mincho)!important;color:var(--ui-ink)!important}
+#dlg .box small{right:16px!important;bottom:12px!important}
+#dlg.bub{width:min(380px,88vw)!important}
+#dlg.bub .box{border-width:20px 23px!important;
+ border-image:url(assets/ui_panel.webp) 192 216 fill/20px 23px stretch!important;
+ padding:2px 16px 8px!important}
+#dlg.bub .box::before{content:''!important;display:block!important;position:absolute;right:auto;top:auto;
+ width:0;height:0;border-radius:0;background:none!important;box-shadow:none!important;border-style:solid;
+ border-color:transparent;left:calc(50% + var(--tx,0px) - 13px);bottom:-42px;
+ border-width:22px 13px 0 13px;border-top-color:#3a2414}
+#dlg.bub .box::after{content:''!important;display:block!important;position:absolute;right:auto;top:auto;
+ width:0;height:0;border-radius:0;background:none!important;box-shadow:none!important;border-style:solid;
+ border-color:transparent;left:calc(50% + var(--tx,0px) - 9px);bottom:-34px;
+ border-width:17px 9px 0 9px;border-top-color:#efe3c4}
+
+/* ---------- toque: medalhao + icone + rotulo ---------- */
+.pb{border:0!important;background:url(assets/ui_medallion.webp) center/contain no-repeat!important;
+ opacity:.96!important;box-shadow:none!important;
+ color:var(--ui-cream)!important}
+.pb svg{display:none!important}
+.pb::before{content:'';position:absolute;left:50%;top:44%;width:56%;height:56%;
+ transform:translate(-50%,-50%);background:var(--ic,none) center/contain no-repeat}
+.pb small{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);
+ font:700 11px var(--mincho)!important;color:var(--ui-cream)!important;
+ text-shadow:0 2px 4px #000;white-space:nowrap;margin:0!important;opacity:1!important}
+.pb.on{filter:brightness(1.5);opacity:1!important}
+.pb[data-a=atk]{--ic:url(assets/ui_ic_ataque.webp)}
+.pb[data-a=jump]{--ic:url(assets/ui_ic_pulo.webp)}
+.pb[data-a=dodge]{--ic:url(assets/ui_ic_esquiva.webp)}
+.pb[data-a=ghost]{--ic:url(assets/ui_ic_fantasma.webp)}
+.pb[data-a=parry]{--ic:url(assets/ui_ic_aparar.webp)}
+.pb[data-a=heal]{--ic:url(assets/ui_ic_onigiri.webp)}
+.pb[data-a=use]{--ic:url(assets/ui_ic_usar.webp)}
+.pb .cnt{background:#c9ff8a!important;border:2px solid #2a1a0e}
+#dpad{background:url(assets/ui_medallion.webp) center/contain no-repeat!important;
+ opacity:.96!important}
+#dpad::before{content:none!important;display:none!important}
+#dpad::after{content:'Mover';position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);
+ width:auto;height:auto;background:none!important;box-shadow:none!important;border-radius:0!important;
+ font:700 12px var(--mincho);color:var(--ui-cream);text-shadow:0 2px 4px #000;white-space:nowrap}
+#dpad b{display:none!important}
+#dpad i{border-width:13px!important}
+#dpad i.u{left:65px!important;top:17px!important;border-bottom:17px solid #e8c877!important;border-top:0!important}
+#dpad i.d{left:65px!important;bottom:25px!important;border-top:17px solid #e8c877!important;border-bottom:0!important}
+#dpad i.l{top:65px!important;left:17px!important;border-right:17px solid #e8c877!important;border-left:0!important}
+#dpad i.r{top:65px!important;right:17px!important;border-left:17px solid #e8c877!important;border-right:0!important}
+
+/* ---------- titulo / menus / morte / final / historia ---------- */
+#title .tlL p{font:600 16px/1.65 var(--mincho)!important;color:#f2e6ca!important}
+#title .tmenu{gap:13px!important}
+#title .tmenu .go,#title .tmenu .opt{min-height:54px}
+#title .keys,#title .note{display:inline-block;background:rgba(10,7,6,.55);
+ border:1px solid rgba(217,178,90,.4);border-radius:3px;padding:5px 16px;color:#e8dcc0!important}
+#title .note{margin-top:7px}
+#over{background:rgba(5,3,8,.55)!important}
+#over .big{width:190px;height:190px;margin:0 auto;display:grid;place-items:center;
+ background:url(assets/ui_medallion.webp) center/contain no-repeat;
+ font-size:104px!important;color:#e0452f!important;text-shadow:0 0 26px rgba(0,0,0,.9)!important}
+#over p{display:inline-block;margin-top:14px!important;padding:10px 34px;
+ border:0 solid transparent;border-width:0 18px;
+ border-image:url(assets/ui_button.webp) 0 92 fill/0 18px stretch;
+ color:var(--ui-cream)!important;font:700 19px var(--mincho)!important}
+#end>div{background:radial-gradient(ellipse at 50% 42%,#f4ead2 30%,#e7d7ae 80%,#dcc898 100%);
+ border:0 solid transparent;border-width:34px 38px;
+ border-image:url(assets/ui_panel.webp) 192 216 fill/34px 38px stretch;
+ padding:14px 34px 22px;box-shadow:0 18px 38px rgba(0,0,0,.45)!important;color:var(--ui-ink)}
+#end h2{color:var(--ui-ink)!important}
+#end p{color:#4a2e18!important}
+#end .go{width:min(330px,84%);margin:12px auto 0!important}
+.story .go{position:absolute!important}
+#endbtn{left:50%!important;right:auto!important;transform:translateX(-50%);width:min(330px,84vw)}
+.story p{background:rgba(10,7,6,.5);border-top:1px solid rgba(217,178,90,.55);
+ border-bottom:1px solid rgba(217,178,90,.55);padding:12px 26px;border-radius:2px}
+#mapov{background:rgba(5,4,10,.78)!important}
+#mapov .mb{background:radial-gradient(ellipse at 50% 42%,#f4ead2 30%,#e7d7ae 80%,#dcc898 100%);
+ border:0 solid transparent;border-width:30px 34px;
+ border-image:url(assets/ui_panel.webp) 192 216 fill/30px 34px stretch;
+ padding:4px 8px 10px;box-shadow:0 18px 38px rgba(0,0,0,.45)}
+#mapc{border:2px solid #8a611e!important;border-radius:2px!important;box-shadow:none!important}
+#mapt{color:var(--ui-ink)!important;margin-top:12px!important}
+#mapt small{color:#6e4a2a!important;opacity:1!important}
+
+/* ---------- fallback sem assets: painel/botao continuam legiveis ---------- */
+html.ui-noassets .ip,html.ui-noassets #dlg .box,html.ui-noassets #end>div,html.ui-noassets #mapov .mb{
+ border-image:none!important;background:linear-gradient(180deg,#f2e8cf,#e2d0a4)!important;
+ border:3px solid #8a611e!important;box-shadow:0 18px 38px rgba(0,0,0,.65)!important}
+html.ui-noassets .ip .tb,html.ui-noassets #title .go,html.ui-noassets #title .opt,
+html.ui-noassets .story .go,html.ui-noassets #end .go,html.ui-noassets #prompt,html.ui-noassets #tip{
+ border-image:none!important;background:linear-gradient(180deg,#261a12,#0a0605)!important;
+ border:2px solid var(--ui-gold)!important}
+html.ui-noassets #hud .bar,html.ui-noassets #boss .bb{
+ border-image:none!important;background:#120b08cc!important;border:1px solid var(--ui-gold)!important}
+html.ui-noassets #hud .right .tb,html.ui-noassets .pb,html.ui-noassets #dpad{
+ background:radial-gradient(circle,#1a0f06 58%,#d9b25a 60%,#120b08 66%)!important;border-radius:50%}
+
+/* ---------- celular compacto e legivel ---------- */
+@media (max-width:760px),(max-height:500px){
+ #hud .face{width:44px!important;height:44px!important}
+ #hud .face::after{inset:-6px}
+ #hud #whp{width:min(38vw,196px)!important;height:26px!important}
+ #hud #wst{width:min(32vw,166px)!important;height:23px!important}
+ #hud .bar{border-width:0 15px 0 32px!important;
+  border-image:url(assets/ui_bar.webp) 0 88 0 184 fill/0 15px 0 32px stretch!important}
+ #hud #wmp{width:min(24vw,124px)!important;height:13px!important;margin-left:32px}
+ #hud .info{font-size:11.5px!important;margin-left:4px!important;gap:2px 10px!important}
+ #sharp::before{width:16px;height:16px}
+ #healh .oni{width:17px!important;height:17px!important}
+ #hud .eq{margin-left:4px!important;gap:5px!important}
+ #hud .slot{width:24px;height:24px}
+ #hud .slot.am{width:21px;height:21px}
+ #hud .slot::after{inset:-3px}
+ #hud .right .tb{width:42px!important;height:42px!important}
+ #hud .right .tb::before{width:24px;height:24px}
+ #hud .right .tb span.lb{font-size:9px!important;top:calc(100% - 2px)}
+ #chap{font-size:12px!important;padding:3px 24px 3px 18px!important}
+ #prompt{font-size:15px!important;padding:9px 24px 9px 18px!important}
+ #prompt::before{width:24px;height:24px}
+ #tip{font-size:13px!important;padding:8px 28px!important;top:66px}
+ #boss{font-size:14px!important;bottom:10px}
+ #boss .bb{height:30px!important;border-width:0 18px 0 38px!important;
+  border-image:url(assets/ui_bar.webp) 0 88 0 184 fill/0 18px 0 38px stretch!important}
+ #dlg{width:min(97vw,680px)!important}
+ #por{width:76px!important;height:96px!important;margin-right:-10px}
+ #dlg .box{border-width:21px 24px!important;
+  border-image:url(assets/ui_panel.webp) 192 216 fill/21px 24px stretch!important;
+  padding:2px 20px 8px 28px!important}
+ #who{font-size:15px!important;margin-bottom:3px!important}
+ #say{font-size:15px!important;line-height:1.38!important;min-height:2.7em}
+ #dlg .box small{width:22px;height:22px;right:10px!important;bottom:8px!important}
+ .ip{border-width:24px 27px!important;
+  border-image:url(assets/ui_panel.webp) 192 216 fill/24px 27px stretch!important;
+  padding:2px 8px 10px!important;width:min(97vw,720px);max-height:95dvh}
+ .ip h3{font-size:20px!important}
+ .ip h3::before{width:27px;height:27px}
+ .ip .tb,#title .go,#title .opt{min-height:44px;font-size:14.5px!important;
+  padding:7px 22px 7px 48px!important}
+ .ip .tb::before,#title .go::before,#title .opt::before{width:25px;height:25px;left:7px}
+ #pausep .ip{width:min(94vw,430px)}
+ #pausep .ip .tb{min-height:46px}
+ #end>div{border-width:24px 27px;padding:8px 18px 16px}
+ #mapov .mb{border-width:21px 24px;padding:2px 4px 6px}
+ #over .big{width:132px;height:132px;font-size:74px!important}
+ #over p{font-size:15px!important;padding:8px 24px}
+ .pb small{font-size:10px!important}
+}
+@media (max-height:500px){
+ #hud .eq{display:none!important}
+ #hud .me>div:last-child{grid-template-areas:"bars" "info"!important}
+ #hud .right{flex-direction:row-reverse!important;align-items:center!important}
+ #chap{order:0;margin-top:0}
+ body.touch #boss{bottom:calc(158px * var(--ps,1))!important;width:min(54vw,520px)!important}
+}
+@media (max-width:520px){
+ #hud .face{width:38px!important;height:38px!important}
+ #hud #whp{width:142px!important}
+ #hud #wst{width:120px!important}
+ #hud #wmp{width:92px!important}
+ #hud .right .tb{width:38px!important;height:38px!important}
+ #hud .right .tb::before{width:21px;height:21px}
+ #por{width:64px!important;height:82px!important}
+ #say{font-size:14.5px!important}
+}
+</style>
+<script>
+/* fallback da UI: se as pecas nao carregarem, volta o desenho em codigo */
+(function(){var ok=0,n=0;['ui_panel','ui_button','ui_bar','ui_medallion'].forEach(function(k){
+ n++;var im=new Image();im.onload=function(){ok++;};im.onerror=function(){
+ document.documentElement.classList.add('ui-noassets');};im.src='assets/'+k+'.webp';});})();
+</script>
+
 </body>
 </html>
 
