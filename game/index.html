@@ -244,7 +244,7 @@ body.touch #prompt{bottom:calc(222px * var(--ps,1) + 16px)}
     </div></div>
     <div class="tlB">
       <div class="keys" id="keys">Teclado: A/D ou setas andam · W ou espaço pula · S ou ↓ agacha · ↓ + pulo desce da plataforma · J ataca · ↓ + J golpe de chefe · K esquiva · L fantasma · U apara · O come onigiri · E usa · I inventário · Esc pausa</div>
-      <div class="note">Protótipo 2 · versão 18/12 · abertura em vídeo inteiro · texturas por região</div>
+      <div class="note">Protótipo 2 · versão 18/12 · geometria primeiro · cena de cada região</div>
     </div>
   </div>
 </div>
@@ -339,7 +339,7 @@ body.touch #prompt{bottom:calc(222px * var(--ps,1) + 16px)}
       <button class="tb" data-p="gpt">Testar controle</button>
       <button class="tb" data-p="home">Voltar ao início</button>
     </div>
-    <div style="margin-top:10px;font:500 12px var(--goth);opacity:.65;text-align:center">versão 18/12 · abertura em vídeo inteiro · texturas por região</div>
+    <div style="margin-top:10px;font:500 12px var(--goth);opacity:.65;text-align:center">versão 18/12 · geometria primeiro · cena de cada região</div>
     <div id="pctl" hidden style="margin-top:12px;font:500 14px/1.5 var(--goth);text-align:left;opacity:.9"></div>
   </div>
 </div>
@@ -3068,41 +3068,83 @@ function mvLayoutTry(r,wmul,orderSeed){
   if(!improved)break;}
  const pref=movable.reduce((t,e)=>t+Math.abs(e.x-e.pref),0);
  return{W,heights,water,ents,viol:violTotal(),pref};}
+/* GEOMETRIA PRIMEIRO (18/12, escolha do Jorge): o mapa e desenhado como
+   geometria jogavel e a arte veste essa geometria. Nada de plataforma
+   aleatoria: cada sala tem terraco principal por nivel, degraus de ligacao
+   com subida <=150px e vao horizontal <=240px (pulo simples sobe ~375px e
+   alcanca ~500px), rota de cima e de baixo, e acesso na altura de cada
+   saida. Auditoria de alcancabilidade em mvGeoAudit(). */
 function mvBuildPlats(r,lay){
- const seed=bgSeed(r.id),prof=MVPROF[r.reg],W=lay.W,heights=lay.heights,ps=[];
- const typeMul=r.tipo==='vertical'?.78:(r.tipo==='salao'||r.tipo==='arena'||r.tipo==='chefe')?1.18:
-  (r.tipo==='loja'||r.tipo==='descanso')?1.1:r.tipo==='secreta'?.85:1;
- const pwAt=(lv,extra)=>Math.round((prof.pw[0]+bgHash(seed+47+lv*13+(extra||0))*(prof.pw[1]-prof.pw[0]))*typeMul);
- const clampCx=(cx,pw)=>Math.max(pw/2+20,Math.min(W-pw/2-20,cx));
- const push=(cx,pw,h)=>{cx=clampCx(cx,pw);ps.push({x0:Math.round(cx-pw/2),x1:Math.round(cx+pw/2),h:Math.round(h+(bgHash(seed+cx*.13+h)-.5)*30)});};
- const base=.3+bgHash(seed+41)*.4,dirn=bgHash(seed+43)<.5?1:-1;
- for(let lv=1;lv<r.h;lv++){const pw=pwAt(lv);
-  const cx=W*base+(lv===1?0:dirn*prof.shift*(lv%2===0?.5:-.5));
-  push(cx,pw,heights[lv]);
-  /* segunda camada: Osaka telhados, Miyajima palafita, Iwakuni arco */
-  if(r.reg===5||r.reg===9||r.reg===8){
-   const dh=r.reg===5?28:r.reg===9?-24:36;
-   push(W-cx,pw*.72,heights[lv]+dh);}
-  /* degrau intermediário estreito: Bambuzal, Fukuoka, Kobe, ladeira */
-  if(r.reg===1||r.reg===10||r.reg===6||r.reg===7){
-   const mh=Math.round((heights[lv-1]+heights[lv])/2);
-   push(cx-dirn*prof.shift*.72,Math.max(260,pw*.62),mh);}}
- /* desnível baixo de corredor/terraço (Kyoto, Vila, Casa de chá, Ponte) */
- if((r.reg===0||r.reg===2||r.reg===3||r.reg===4)&&
-    (r.tipo==='corredor'||r.tipo==='salao')&&bgHash(seed+53)<.8){
-  const pw=pwAt(1,7)*1.15;
-  push(W*(.25+bgHash(seed+59)*.5),pw,Math.round(heights[1]*.52));}
- /* passarela sobre a água */
+ const W=lay.W,heights=lay.heights,ps=[];
+ const flip=(bgHash(bgSeed(r.id)+7)<.5)?1:-1;
+ const add=(x0,x1,h,kind)=>{x0=Math.max(4,Math.round(x0));x1=Math.min(W-4,Math.round(x1));
+  if(x1-x0<120)return;ps.push({x0,x1,h:Math.round(h),kind:kind||'terraco'});};
+ /* terraco principal de cada nivel: largo, encostando num lado e deixando
+    vao do outro (rota vertical aberta), alternando o lado por nivel */
+ const broad=['salao','arena','chefe','loja','descanso'].includes(r.tipo);
+ for(let lv=1;lv<r.h;lv++){
+  const h=heights[lv],side=((lv%2===0)?flip:-flip);
+  const frac=r.tipo==='vertical'?.52:broad?.66:.68;
+  const tw=W*frac;
+  if(side>0)add(W-tw-10,W-10,h);else add(10,10+tw,h);
+  /* degrau de ligacao no meio da subida, do lado do vao */
+  const mh=(heights[lv-1]+h)/2,dw=Math.min(380,Math.max(280,W*.24));
+  if(side>0)add(10,10+dw,mh,'degrau');else add(W-dw-10,W-10,mh,'degrau');
+}
+ /* sala de 1 nivel: desnivel baixo desenhado (terraco de leitura do cenario) */
+ if(r.h===1&&W>=2100&&r.tipo==='corredor'){const tw=W*.44;
+  if(flip>0)add(W-tw-10,W-10,150);else add(10,10+tw,150);
+  add(W*.36,W*.64,86,'degrau');}
+ /* passarela sobre a agua, na altura do caminho */
  if(lay.water){const wc=(lay.water[0]+lay.water[1])/2,ww=lay.water[1]-lay.water[0];
-  push(wc,Math.max(420,Math.min(pwAt(1,3),ww*.85)),heights[1]-15);}
- /* plataforma de acesso de cada porta alta, na altura da porta */
+  add(wc-Math.max(300,ww*.62),wc+Math.max(300,ww*.62),150,'passarela');
+  add(lay.water[0]-330,lay.water[0]+60,84,'degrau');
+  add(lay.water[1]-60,lay.water[1]+330,84,'degrau');}
+ /* acesso na altura de cada saida alta, ligado ao terraco do nivel */
  for(const e of lay.ents){if(e.k!=='door'||e.y<=0)continue;
-  const pw=Math.max(340,pwAt(1,61+e.label.length));
-  if(e.x<100)ps.push({x0:6,x1:6+pw,h:e.y});
-  else if(e.x>W-100)ps.push({x0:W-6-pw,x1:W-6,h:e.y});
-  else{const x0=Math.max(10,Math.min(W-10-pw,Math.round(e.x-pw/2)));
-   ps.push({x0,x1:x0+pw,h:e.y});}}
- return ps;}
+  const pw=460;
+  if(e.x<100)add(6,6+pw,e.y,'acesso');
+  else if(e.x>W-100)add(W-6-pw,W-6,e.y,'acesso');
+  else add(e.x-pw/2,e.x+pw/2,e.y,'acesso');}
+ /* vao de descida (saida S): ponte no nivel do chao sobre o buraco —
+    atravessa andando e desce com baixo+pulo; sem isso o caminho principal
+    derruba o jogador para a sala de baixo */
+ for(const e of lay.ents){if(e.k==='door'&&e.dir==='S')
+  add(e.x-280,e.x+280,0,'ponte');}
+ /* poco de subida (saida N): nenhum terraco tampando o vao do teto */
+ for(const e of lay.ents){if(e.k!=='door'||e.dir!=='N')continue;
+  for(let i=ps.length-1;i>=0;i--){const q=ps[i];
+   if(q.h<heights[r.h-1]-40)continue;
+   if(q.x1<=e.x-250||q.x0>=e.x+250)continue;
+   const left={...q,x1:e.x-250},right={...q,x0:e.x+250};
+   ps.splice(i,1);
+   if(left.x1-left.x0>=140)ps.push(left);
+   if(right.x1-right.x0>=140)ps.push(right);}}
+ /* funde sobrepostas na mesma altura: uma estrutura so, sem emenda */
+ ps.sort((a,b)=>a.h-b.h||a.x0-b.x0);const out=[];
+ for(const q of ps){const m=out.find(o=>Math.abs(o.h-q.h)<24&&q.x0<=o.x1+40&&q.x1>=o.x0-40);
+  if(m){m.x0=Math.min(m.x0,q.x0);m.x1=Math.max(m.x1,q.x1);}else out.push({...q});}
+ return out;}
+/* auditoria da geometria: grafo de superficies (chao, terraco, degrau,
+   acesso de saida) com aresta quando subida<=240 e vao<=320, ou queda livre.
+   Toda saida tem que ser alcancavel a partir do chao da sala. */
+function mvGeoAudit(){let bad=[],rooms=0,surfs=0;
+ for(const r of MVROOMS){rooms++;const lay=mvLayout(r);
+  const nodes=[{x0:0,x1:lay.W,h:0}];
+  for(const q of lay.plats)nodes.push({x0:q.x0,x1:q.x1,h:q.h});
+  surfs+=nodes.length;
+  const gap=(a,b)=>Math.max(0,Math.max(a.x0,b.x0)-Math.min(a.x1,b.x1));
+  const reach=new Set([0]);let grew=true;
+  while(grew){grew=false;
+   for(let i=0;i<nodes.length;i++){if(reach.has(i))continue;
+    for(const j of reach){const a=nodes[j],b=nodes[i];
+     if((b.h-a.h<=240&&gap(a,b)<=320)||(b.h<a.h&&gap(a,b)<=420)){
+      reach.add(i);grew=true;break;}}}}
+  for(const e of lay.ents){if(e.k!=='door')continue;
+   const ok=[...reach].some(i=>{const n=nodes[i];
+    return Math.abs(n.h-e.y)<=240&&e.x>=n.x0-320&&e.x<=n.x1+320;});
+   if(!ok)bad.push(r.id+':'+e.label);}}
+ return{salas:rooms,superficies:surfs,saidasInalcancaveis:bad};}
 function mvLayout(r){if(r._lay)return r._lay;
  let best=null;
  for(let os=0;os<16;os++){const res=mvLayoutTry(r,1,os);
@@ -3497,11 +3539,10 @@ function mvBgKey(r){if(MVINT[r.id])return MVINT[r.id];
  /* iwakuni: o "meio" veio como plate opaco (sem magenta) — alterna os dois plates */
  if(ar==='iwakuni-ponte')return bgHash(bgSeed(r.id))<.5?'dbg_iwakuni-ponte':'dmid_iwakuni-ponte';
  return'dbg_'+ar;}
-function mvRoomAssets(r){const ar=mvArea(r),out=[mvBgKey(r),MVTILE[r.reg],'tex_reg'+r.reg,'porta_transicao','bar_portao_chave',
- 'bar_maldicao','bar_agua','bar_parede_escalar','world_reg'+r.reg,'world_mid'+r.reg];
- if(!MVINT[r.id]&&ar!=='iwakuni-ponte')out.push('dmid_'+ar);
+function mvRoomAssets(r){const out=[MVTILE[r.reg],'tex_reg'+r.reg,
+ 'bar_maldicao','bar_agua','bar_parede_escalar','cena_reg'+r.reg,'at_terreno','at_estruturas'];
  for(const p of mvPassages()){const o=p.ra===r?p.rb:p.rb===r?p.ra:null;
-  if(o&&o.reg!==r.reg)out.push('world_reg'+o.reg,'world_mid'+o.reg,mvBgKey(o));}
+  if(o&&o.reg!==r.reg)out.push('cena_reg'+o.reg);}
  return[...new Set(out)];}
 /* (mvDrawMid removido: camada do meio agora e world_mid<reg> em mvStrip) */
 /* portas contextuais (pedido do Jorge): porta de predio so onde ha predio;
@@ -3557,23 +3598,88 @@ function mvTile(r,idx,x,y,w,h){const im=A[MVTILE[r.reg]],rc=(MVRECT[MVTILE[r.reg
    rolando com a camera em parallax; world_mid<reg> como camada do meio.
    Sem faixa (ainda gerando), fallback: plates dbg_ dos segmentos visiveis.
    Transicao entre regioes: crossfade pela proximidade da fronteira fisica. */
-function mvStrip(reg,x0,x1,mid){const im=A[(mid?'world_mid':'world_reg')+reg];
- if(!im||!im.naturalWidth)return false;
- const R=MVREGRECT[reg],f=mid?.88:.84,Hh=mid?940:1010,
-  Ww=im.naturalWidth*Hh/im.naturalHeight,step=Ww-180,
-  shift=cam.x*(1-f),base=R.x0-520-R.x0*(1-f),
-  dy=cam.y-Hh/2+(mid?-150:-195)+Math.max(-100,Math.min(100,((R.e0+R.e1)/2-P.y)*.09)),
-  dx=P.x<R.x0?R.x0-P.x:P.x>R.x1?P.x-R.x1:0,
+/* ARTE ENCAIXADA NA GEOMETRIA: a cena que o Jorge gerou para a regiao
+   (cena_reg<reg>) entra UMA vez, cobrindo o retangulo inteiro da regiao com
+   parallax leve — sem faixa repetida, sem espelho, sem camada do meio.
+   A geometria jogavel e desenhada por cima vestida com a textura de
+   material da regiao (mvStruct). Transicao entre regioes: crossfade na fronteira. */
+function mvCena(reg){const im=A['cena_reg'+reg];
+ return(im&&im.naturalWidth)?im:null;}
+function mvStrip(reg,x0,x1,mid){if(mid)return true;
+ const im=mvCena(reg);if(!im)return false;
+ const R=MVREGRECT[reg],rw=R.x1-R.x0,rh=Math.max(720,R.e1-R.e0);
+ const Ww=4300,Hh=Ww*im.naturalHeight/im.naturalWidth;
+ const prog=Math.max(0,Math.min(1,(P.x-R.x0)/Math.max(1,rw)));
+ const cx=cam.x+(prog-.5)*1500;
+ const cy=cam.y-60+Math.max(-160,Math.min(160,((R.e0+R.e1)/2-P.y)*.06));
+ const dx=P.x<R.x0?R.x0-P.x:P.x>R.x1?P.x-R.x1:0,
   de=P.y<R.e0?R.e0-P.y:P.y>R.e1?P.y-R.e1:0,
-  a=Math.max(0,Math.min(1,1-Math.max(dx,de)/950));
+  a=Math.max(0,Math.min(1,1-Math.max(dx,de)/1100));
  if(a<=0)return true;
- const n0=Math.floor((x0-base-shift)/step),n1=Math.ceil((x1-base-shift)/step);
- ctx.save();ctx.globalAlpha=a*(mid?.68:1);
- for(let n=n0;n<=n1;n++){const bx=base+n*step+shift;if(bx+Ww<x0||bx>x1)continue;
-  if(((n%2)+2)%2){ctx.save();ctx.translate(bx+Ww,0);ctx.scale(-1,1);
-   ctx.drawImage(im,0,dy,Ww,Hh);ctx.restore();}
-  else ctx.drawImage(im,bx,dy,Ww,Hh);}
+ ctx.save();ctx.globalAlpha=a;
+ ctx.drawImage(im,cx-Ww/2,cy-Hh/2,Ww,Hh);
+ /* empurra a cena para tras: a geometria e quem se le como caminho */
+ ctx.fillStyle='rgba(6,8,16,.16)';ctx.fillRect(cx-Ww/2,cy-Hh/2,Ww,Hh);
  ctx.restore();return true;}
+/* estrutura da geometria vestida com a textura de material da regiao
+   (tex_reg, recortada dos fundos): pedra/madeira/bambu em escala de
+   material, nunca um pedaco de cena colado. A cena fica atras, inteira. */
+function mvStruct(reg,x,y,w,h,band){const pat=regTexPat(band==null?2:band,reg);
+ ctx.save();
+ if(pat){ctx.translate(x,y);ctx.fillStyle=pat;
+  if(band===1){ctx.scale(w/64,1);ctx.fillRect(0,0,64,h);}
+  else{ctx.scale(1,h/48);ctx.fillRect(0,0,w,48);}}
+ else{ctx.fillStyle='#2a1e12';ctx.fillRect(x,y,w,h);}
+ ctx.restore();
+ ctx.fillStyle='rgba(5,7,14,.34)';ctx.fillRect(x,y,w,h);
+ ctx.fillStyle='rgba(255,232,190,.16)';ctx.fillRect(x,y,w,3);
+ ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(x,y+h-5,w,5);
+ return true;}
+
+/* folhas geradas pelo Jorge (18/12): terreno lateral (5 materiais x
+   reta/cantos/inferior) e estruturas soltas, magenta recortado em
+   at_terreno/at_estruturas. Vestem a geometria; nada mais gerado. */
+const MVTERR={"pedra_reta": [0, 0, 291, 212], "pedra_cantoE": [295, 0, 249, 214], "pedra_cantoD": [548, 0, 249, 214], "pedra_inferior": [801, 0, 292, 172], "terra_reta": [1097, 0, 291, 236], "terra_cantoE": [1392, 0, 253, 219], "terra_cantoD": [1649, 0, 250, 225], "terra_inferior": [0, 240, 291, 212], "madeira_reta": [295, 240, 291, 149], "madeira_cantoE": [590, 240, 249, 215], "madeira_cantoD": [843, 240, 250, 215], "madeira_inferior": [1097, 240, 292, 238], "bambu_reta": [1393, 240, 291, 157], "bambu_cantoE": [1688, 240, 258, 196], "bambu_cantoD": [0, 482, 259, 197], "bambu_inferior": [263, 482, 291, 238], "telha_reta": [558, 482, 292, 165], "telha_cantoE": [854, 482, 275, 184], "telha_cantoD": [1133, 482, 275, 184], "telha_inferior": [1412, 482, 291, 160]};
+const MVESTR={"casaPalha": [0, 0, 426, 312], "casaCidade": [430, 0, 484, 364], "templo": [918, 0, 423, 345], "telhadoTelha": [1345, 0, 366, 137], "telhadoPalha": [0, 368, 354, 150], "ponte": [358, 368, 351, 152], "escadaria": [713, 368, 321, 167], "pinheiro": [1038, 368, 358, 344], "bordo": [1400, 368, 364, 335], "morta": [0, 716, 299, 337], "moita": [303, 716, 373, 189]};
+const MVMAT=['terra','bambu','terra','telha','madeira','madeira','pedra','pedra','madeira','madeira','pedra'];
+function mvPiece(atlas,meta,name,x,y,w,h,flip){const im=A[atlas],rc=meta[name];
+ if(!im||!im.naturalWidth||!rc)return false;
+ ctx.save();
+ if(flip){ctx.translate(x+w,y);ctx.scale(-1,1);ctx.drawImage(im,rc[0],rc[1],rc[2],rc[3],0,0,w,h);}
+ else ctx.drawImage(im,rc[0],rc[1],rc[2],rc[3],x,y,w,h);
+ ctx.restore();return true;}
+/* barra de terreno sobre a geometria: canto esquerdo, retas repetidas na
+   proporcao da peca e canto direito — superficie jogavel no topo */
+function mvTerrenoBar(reg,x,y,w,h,kind){
+ let mat=MVMAT[reg];
+ if(kind==='passarela'||kind==='ponte')mat=(reg===1?'bambu':'madeira');
+ if(kind==='degrau'&&(reg===3||reg===5||reg===6||reg===9))mat='telha';
+ const ce=MVTERR[mat+'_cantoE'],cd=MVTERR[mat+'_cantoD'],rt=MVTERR[mat+'_reta'];
+ if(!A.at_terreno||!A.at_terreno.naturalWidth||!ce)return false;
+ const cw=Math.min(w*.42,h*ce[2]/ce[3]),dw=Math.min(w*.42,h*cd[2]/cd[3]);
+ const rw=h*rt[2]/rt[3];
+ mvPiece('at_terreno',MVTERR,mat+'_cantoE',x,y,cw,h);
+ mvPiece('at_terreno',MVTERR,mat+'_cantoD',x+w-dw,y,dw,h);
+ let mx=x+cw*.82;const mend=x+w-dw*.82;
+ while(mx<mend-10){const ww=Math.min(rw,mend-mx+rw*.18);
+  mvPiece('at_terreno',MVTERR,mat+'_reta',mx,y,ww,h);mx+=rw*.94;}
+ return true;}
+/* estruturas soltas atras do caminho, por regiao/tipo, posicao da sala */
+function mvEstruturas(r,x0,x1){const GYr=GY-r.E,seed=bgSeed(r.id);
+ const pool={0:['pinheiro','moita'],1:['moita','pinheiro'],2:['casaPalha','moita'],
+  3:['templo','pinheiro'],4:['morta','moita'],5:['casaCidade','casaCidade'],
+  6:['casaCidade','pinheiro'],7:['templo','bordo'],8:['pinheiro','casaPalha'],
+  9:['templo','bordo'],10:['morta','casaCidade']}[r.reg];
+ const main=(r.tipo==='loja'||r.tipo==='descanso'||r.tipo==='salao')?pool[0]
+  :(bgHash(seed+91)<.5?pool[0]:pool[1]);
+ const items=[[main,.5,main==='moita'?230:400]];
+ if(bgHash(seed+93)<.7)items.push([pool[1],bgHash(seed+95)<.5?.18:.82,pool[1]==='moita'?210:270]);
+ for(const [name,frac,hh] of items){const rc=MVESTR[name];if(!rc)continue;
+  const w=hh*rc[2]/rc[3],x=r.ox+r.W*frac-w/2;
+  if(x+w<x0-80||x>x1+80)continue;
+  ctx.save();ctx.globalAlpha=.94;
+  mvPiece('at_estruturas',MVESTR,name,x,GYr-hh+8,w,hh,bgHash(seed+frac*100)<.5);
+  ctx.restore();}}
 function mvPlateRoom(r,alpha){const im=A[mvBgKey(r)];if(!im||!im.naturalWidth)return;
  const x=r.ox-50,y=GY-r.top-70,w=r.W+100,h=r.h*MVCH+190;
  ctx.save();ctx.globalAlpha=alpha;
@@ -3584,35 +3690,27 @@ function mvPlateRoom(r,alpha){const im=A[mvBgKey(r)];if(!im||!im.naturalWidth)re
  eg.addColorStop(0,'rgba(5,4,10,.55)');eg.addColorStop(.08,'rgba(5,4,10,0)');
  eg.addColorStop(.92,'rgba(5,4,10,0)');eg.addColorStop(1,'rgba(5,4,10,.55)');
  ctx.fillStyle=eg;ctx.fillRect(x,y,w,h);ctx.restore();}
-function mvSign(x,y,text,sub){if(Math.abs(x-P.x)>1080)return;ctx.save();ctx.font='700 16px "Shippori Mincho",serif';
- const tw=Math.max(ctx.measureText(text).width,sub?ctx.measureText(sub).width*.82:0)+30;
- ctx.fillStyle='rgba(233,223,200,.93)';ctx.fillRect(x-tw/2,y-(sub?58:36),tw,sub?58:36);
- ctx.strokeStyle='#6e4a2a';ctx.lineWidth=2;ctx.strokeRect(x-tw/2,y-(sub?58:36),tw,sub?58:36);
- ctx.fillStyle='#2a1a0e';ctx.textAlign='center';ctx.fillText(text,x,y-(sub?34:12));
- if(sub){ctx.font='600 15px "Shippori Mincho",serif';ctx.fillStyle='#6e4a2a';
-  ctx.fillText(sub,x,y-12);}
- ctx.restore();}
+function mvSign(x,y,text,sub){/* sem placa flutuante: a passagem se le no desenho */}
 function mvDrawWalls(x0,x1,vh){const eTop=GY-(cam.y-vh/2),eBot=GY-(cam.y+vh/2);
  for(const seg of mvWallsNear((x0+x1)/2,Math.ceil((x1-x0)/2/MVCW)+1)){if(seg.pass)continue;
   if(seg.x<x0-80||seg.x>x1+80||seg.elev+MVCH<eBot||seg.elev>eTop)continue;
   const r=mvRoom(seg.east||seg.west);if(!r)continue;
   const top=GY-seg.elev-MVCH;
-  ctx.save();ctx.globalAlpha=.94;
-  if(!mvTile(r,1,seg.x-27,top,54,MVCH)){ctx.fillStyle='#241a12';
-   ctx.fillRect(seg.x-27,top,54,MVCH);}
-  ctx.fillStyle='rgba(0,0,0,.34)';ctx.fillRect(seg.x-27,top,54,MVCH);
-  ctx.fillStyle='rgba(255,230,190,.14)';ctx.fillRect(seg.x-27,top,54,4);
+  ctx.save();
+  mvStruct(r.reg,seg.x-19,top,38,MVCH,1);
+  ctx.fillStyle='rgba(255,230,190,.13)';ctx.fillRect(seg.x-19,top,38,4);
+  ctx.fillStyle='rgba(0,0,0,.4)';ctx.fillRect(seg.x-19,top+MVCH-6,38,6);
   ctx.restore();}}
 function mvDrawPassages(x0,x1,vh){const eTop=GY-(cam.y-vh/2),eBot=GY-(cam.y+vh/2);
  for(const p of mvPassNear((x0+x1)/2,Math.ceil((x1-x0)/2/MVCW)+1)){
   if(p.x<x0-560||p.x>x1+560||p.elev<eBot-420||p.elev>eTop+420)continue;
-  const gy=GY-p.elev,kind=mvPassKind(p);
+  const gy=GY-p.elev;
   const secRoom=[p.ra,p.rb].find(q=>q.tipo==='secreta'&&
    !G.mvS.open['false_'+q.id]&&!G.mvS.visited[q.id]);
-  if(secRoom){ /* secreta: sem porta, parede falsa com vaga-lumes */
+  if(secRoom){ /* secreta: parede falsa da propria estrutura, vaga-lumes */
    const r=p.ra===secRoom?p.rb:p.ra;
-   ctx.save();if(!mvTile(r,6,p.x-34,gy-MVCH,68,MVCH)){
-    ctx.fillStyle='#3a332a';ctx.fillRect(p.x-34,gy-MVCH,68,MVCH);}
+   ctx.save();
+   mvStruct(r.reg,p.x-36,gy-MVCH,72,MVCH,2);
    ctx.strokeStyle='rgba(0,0,0,.75)';ctx.lineWidth=3;ctx.beginPath();
    ctx.moveTo(p.x-18,gy-MVCH+30);ctx.lineTo(p.x+8,gy-130);ctx.lineTo(p.x-12,gy-40);
    ctx.stroke();ctx.restore();
@@ -3620,78 +3718,53 @@ function mvDrawPassages(x0,x1,vh){const eTop=GY-(cam.y-vh/2),eBot=GY-(cam.y+vh/2
    continue;}
   const bA=mvPassBlocked(p,p.a,p.b),bB=mvPassBlocked(p,p.b,p.a);
   const gate=(bA&&bA.k!=='false')?bA:(bB&&bB.k!=='false')?bB:null;
-  if(p.vert){ /* escada fisica no vao entre niveis */
-   const stone=[5,6,7,10].includes(p.upper.reg);
-   ctx.save();ctx.strokeStyle='rgba(42,25,12,.9)';ctx.lineWidth=10;ctx.lineCap='round';
-   ctx.beginPath();ctx.moveTo(p.x-190,gy+8);ctx.lineTo(p.x+190,gy+MVCH-16);ctx.stroke();
+  const reg=(p.left||p.upper||p.ra).reg;
+  if(p.vert){ /* escada desenhada na geometria, degraus fisicos */
+   ctx.save();ctx.strokeStyle='rgba(30,18,8,.92)';ctx.lineWidth=12;ctx.lineCap='round';
+   ctx.beginPath();ctx.moveTo(p.x-195,gy+10);ctx.lineTo(p.x+195,gy+MVCH-14);ctx.stroke();
    ctx.restore();
    for(const dy of[80,160]){const sy=gy+dy;
-    if(stone&&mvTile(p.upper,0,p.x-175,sy-4,350,34)){}
-    else woodBeam(p.x-175,sy-2,350,28,p.upper.reg);
-    ctx.fillStyle='rgba(255,225,180,.18)';ctx.fillRect(p.x-175,sy-2,350,3);}
-   ctx.save();ctx.strokeStyle='rgba(200,176,136,.75)';ctx.lineWidth=5;
-   for(const px of[p.x-165,p.x+165]){ctx.beginPath();
-    ctx.moveTo(px,gy-120);ctx.lineTo(px,gy+MVCH-30);ctx.stroke();}
-   ctx.beginPath();ctx.moveTo(p.x-165,gy-120);ctx.lineTo(p.x+165,gy+MVCH-150);ctx.stroke();
+    mvStruct(reg,p.x-175,sy-4,350,34,0);
+    ctx.fillStyle='rgba(255,225,180,.22)';ctx.fillRect(p.x-175,sy-4,350,3);}
+   ctx.save();ctx.globalAlpha=.92;mvPiece('at_estruturas',MVESTR,'escadaria',p.x-155,gy+42,310,162,Math.floor(p.x/700)%2<1);ctx.restore();
+   ctx.save();ctx.strokeStyle='rgba(210,185,145,.8)';ctx.lineWidth=5;
+   for(const px of[p.x-168,p.x+168]){ctx.beginPath();
+    ctx.moveTo(px,gy-130);ctx.lineTo(px,gy+MVCH-30);ctx.stroke();}
    ctx.restore();
-   const sx=p.x+(p.x<p.upper.ox+p.upper.W/2?350:-350);
-   glowAt(sx,gy-150,110,.26+Math.sin(T*2.4)*.06,'rgba(255,230,160,.8)');
-   if(kind)mvDrawExitKind(kind,sx,gy,.8);
-   mvSign(p.x-300,gy-190,p.lower.name,mvExitLabel(p.upper,
-    p.upper.exits.find(e=>e[2]===p.lower.id)||['S',1,p.lower.id,0]));
-   mvSign(p.x+300,gy+MVCH-190,p.upper.name,mvExitLabel(p.lower,
-    p.lower.exits.find(e=>e[2]===p.upper.id)||['N',1,p.upper.id,0]));
-  }else{ /* passagem lateral: UMA estrutura do desenho + placas dos destinos */
-   glowAt(p.x,gy-160,130,.28+Math.sin(T*2.4)*.06,'rgba(255,230,160,.8)');
-   if(kind){if(!mvDrawExitKind(kind,p.x,gy,.95)){
-     ctx.fillStyle='#5a2418';ctx.fillRect(p.x-70,gy-300,18,300);
-     ctx.fillRect(p.x+52,gy-300,18,300);ctx.fillRect(p.x-96,gy-326,192,22);}}
-   else{const dim=A.porta_transicao;
-    if(dim&&dim.naturalWidth){const dh=290,dw=Math.max(180,dh*dim.naturalWidth/dim.naturalHeight);
-     ctx.drawImage(dim,p.x-dw/2,gy-dh,dw,dh);}
-    else{ctx.fillStyle='#3a2a1a';ctx.fillRect(p.x-56,gy-300,16,300);
-     ctx.fillRect(p.x+40,gy-300,16,300);ctx.fillRect(p.x-78,gy-322,156,20);}}
-   if(p.left&&p.right){
-    mvSign(p.x-215,gy-300,p.right.name,mvExitLabel(p.left,
-     p.left.exits.find(e=>e[2]===p.right.id)||['L',1,p.right.id,0]));
-    mvSign(p.x+215,gy-300,p.left.name,mvExitLabel(p.right,
-     p.right.exits.find(e=>e[2]===p.left.id)||['O',1,p.left.id,0]));}}
-  if(gate){ /* portao fisico sinalizado: chave/poder/atalho/arena */
+   glowAt(p.x,gy-60,120,.2+Math.sin(T*2.4)*.05,'rgba(255,230,160,.8)');
+  }else{ /* abertura lateral: vao na estrutura, moldura da geometria */
+   glowAt(p.x,gy-150,140,.24+Math.sin(T*2.4)*.05,'rgba(255,230,160,.8)');
+   ctx.save();
+   for(const px of[p.x-86,p.x+58])mvStruct(reg,px,gy-310,28,310,1);
+   mvStruct(reg,p.x-112,gy-344,224,36,0);
+   ctx.fillStyle='rgba(255,230,190,.18)';ctx.fillRect(p.x-112,gy-344,224,4);
+   ctx.restore();}
+  if(gate){ /* barreira fisica na abertura: chave/poder/atalho/arena */
    const gy2=p.vert?gy+40:gy;
-   if(gate.k==='key'){const dim=A.bar_portao_chave;
-    if(dim&&dim.naturalWidth){const dh=300,dw=Math.max(220,dh*dim.naturalWidth/dim.naturalHeight);
-     ctx.drawImage(dim,p.x-dw/2,gy2-dh,dw,dh);}
-    else{ctx.fillStyle='rgba(30,20,12,.88)';ctx.fillRect(p.x-80,gy2-300,160,300);}
-    ctx.fillStyle='#ffd36b';ctx.font='800 40px "Shippori Mincho",serif';
-    ctx.textAlign='center';ctx.fillText('鍵',p.x,gy2-160);
-    mvSign(p.x,gy2-330,'Portão trancado','falta a chave');}
-   else if(gate.k==='power'){const cim=A.bar_maldicao;
-    glowAt(p.x,gy2-150,170,.5+Math.sin(T*3)*.1,'rgba(170,80,255,.85)');
-    if(cim&&cim.naturalWidth)ctx.drawImage(cim,p.x-85,gy2-320,170,320);
-    else{ctx.fillStyle='rgba(140,70,230,.4)';ctx.fillRect(p.x-60,gy2-320,120,320);}
-    mvSign(p.x,gy2-350,MVPWN[gate.pw],'poder necessário');}
+   if(gate.k==='key'){
+    ctx.save();
+    for(let bx=-66;bx<=66;bx+=33)mvStruct(reg,p.x+bx-8,gy2-300,16,300,1);
+    ctx.fillStyle='rgba(20,12,6,.92)';ctx.fillRect(p.x-88,gy2-300,176,18);
+    ctx.fillRect(p.x-88,gy2-64,176,16);ctx.restore();
+    glowAt(p.x,gy2-170,80,.4+Math.sin(T*3)*.08,'rgba(255,211,107,.85)');
+    ctx.fillStyle='#ffd36b';ctx.font='800 42px "Shippori Mincho",serif';
+    ctx.textAlign='center';ctx.fillText('鍵',p.x,gy2-150);}
+   else if(gate.k==='power'||gate.k==='boss'){const cim=A.bar_maldicao;
+    glowAt(p.x,gy2-150,175,.5+Math.sin(T*3)*.1,'rgba(170,80,255,.85)');
+    if(cim&&cim.naturalWidth)ctx.drawImage(cim,p.x-85,gy2-325,170,325);
+    else{ctx.fillStyle='rgba(140,70,230,.4)';ctx.fillRect(p.x-60,gy2-325,120,325);}}
    else if(gate.k==='one'){
-    ctx.save();ctx.fillStyle='rgba(24,16,10,.9)';
-    for(let bx=-72;bx<=72;bx+=36)ctx.fillRect(p.x+bx-7,gy2-290,14,290);
-    ctx.fillRect(p.x-92,gy2-290,184,20);ctx.fillRect(p.x-92,gy2-60,184,16);
-    ctx.restore();mvSign(p.x,gy2-320,'Atalho','abre pelo outro lado');}
-   else if(gate.k==='boss'){const cim=A.bar_maldicao;
-    glowAt(p.x,gy2-150,180,.55+Math.sin(T*3)*.1,'rgba(170,80,255,.9)');
-    if(cim&&cim.naturalWidth)ctx.drawImage(cim,p.x-85,gy2-330,170,330);
-    mvSign(p.x,gy2-360,'Arena selada','derrote o guardião');}}
-  else if(p.one&&G.mvS.open['one_'+p.one.from+'_'+p.one.to])
-   mvSign(p.x,(p.vert?gy+40:gy)-340,'Atalho aberto','ida e volta');}}
+    ctx.save();ctx.fillStyle='rgba(24,16,10,.92)';
+    for(let bx=-66;bx<=66;bx+=33)ctx.fillRect(p.x+bx-7,gy2-292,14,292);
+    ctx.fillRect(p.x-88,gy2-292,176,18);ctx.fillRect(p.x-88,gy2-62,176,16);
+    ctx.restore();}}}}
 function mvDrawBg(x0,x1,vh){const r=MV.room;if(!r)return;
  drawBgBase(x0,x1,vh,false);
  const eTop=GY-(cam.y-vh/2),eBot=GY-(cam.y+vh/2);
  const vis=MVROOMS.filter(q=>q.ox+q.W>x0-200&&q.ox<x1+200&&q.top>eBot-320&&q.E<eTop+320);
  const regs=[...new Set(vis.map(q=>q.reg))].sort((a,b)=>
   Math.abs(a-r.reg)-Math.abs(b-r.reg));
- const stripOk={};
- for(const reg of regs)stripOk[reg]=mvStrip(reg,x0,x1,false);
- for(const q of vis)if(!stripOk[q.reg]&&!MVINT[q.id])mvPlateRoom(q,.97);
- for(const reg of regs)mvStrip(reg,x0,x1,true);
- if(MVINT[r.id]||r.name.includes('Poço'))mvPlateRoom(r,.97);
+ for(const reg of regs)mvStrip(reg,x0,x1,false);
  ctx.fillStyle=MVREG[r.reg].tint;ctx.fillRect(x0,cam.y-vh/2-60,x1-x0,vh+120);
  for(const q of vis)mvDrawRoom(q,x0,x1);
  mvDrawWalls(x0,x1,vh);
@@ -3705,9 +3778,11 @@ function mvDrawRoom(r,x0,x1){const R=MVREG[r.reg],GYr=GY-r.E,rseed=bgSeed(r.id);
  for(const seg of mvGroundSegs(r)){if(seg.x1<x0-60||seg.x0>x1+60)continue;
   ctx.save();ctx.globalAlpha=.38;ctx.fillStyle='#14100c';
   ctx.fillRect(seg.x0,GYr,seg.x1-seg.x0,MVCH);ctx.restore();
-  const gp=regTexPat(2,r.reg);
-  if(gp){ctx.save();ctx.globalAlpha=.48;ctx.translate(seg.x0,GYr);
-   ctx.fillStyle=gp;ctx.scale(1,MVCH/48);ctx.fillRect(0,0,seg.x1-seg.x0,48);ctx.restore();}
+  if(!mvTerrenoBar(r.reg,seg.x0,GYr-24,seg.x1-seg.x0,172,'chao'))
+   mvStruct(r.reg,seg.x0,GYr,seg.x1-seg.x0,46,2);
+  const fg=ctx.createLinearGradient(0,GYr+150,0,GYr+MVCH);
+  fg.addColorStop(0,'rgba(5,7,14,.3)');fg.addColorStop(1,'rgba(5,7,14,0)');
+  ctx.fillStyle=fg;ctx.fillRect(seg.x0,GYr+150,seg.x1-seg.x0,MVCH-150);
   ctx.save();ctx.globalAlpha=interior?.4:.62;ctx.fillStyle=g;
   ctx.fillRect(seg.x0,GYr-30,seg.x1-seg.x0,255);ctx.restore();
   ctx.fillStyle='rgba(255,230,190,.16)';ctx.fillRect(seg.x0,GYr-2,seg.x1-seg.x0,3);}
@@ -3722,6 +3797,7 @@ function mvDrawRoom(r,x0,x1){const R=MVREG[r.reg],GYr=GY-r.E,rseed=bgSeed(r.id);
    for(let b=0;b<4;b++){const bx2=px+(b-1.5)*7;
     ctx.moveTo(bx2,GYr+4);ctx.quadraticCurveTo(bx2+(hh-.5)*16,GYr-14-hh*16,bx2+(hh-.5)*30,GYr-24-hh*22);}
    ctx.stroke();}}
+ mvEstruturas(r,x0,x1);
  // plataformas apoiadas no desenho: laje de pedra/telhado/passarela da
  // regiao com pilares ate o chao/apoio abaixo — nada flutuando generico
  {const merged=[];for(const p of[...mvPlatsFor(r)].sort((a,b)=>a.h-b.h||a.x0-b.x0)){
@@ -3735,15 +3811,12 @@ function mvDrawRoom(r,x0,x1){const R=MVREG[r.reg],GYr=GY-r.E,rseed=bgSeed(r.id);
     ctx.save();ctx.globalAlpha=.62;
     for(const x of pxs){if(stone)mvTile(r,1,x-15,top+24,30,postH-24);
      else woodPost(x-9,top+16,18,postH-16,r.reg);}
-    ctx.restore();
-    ctx.save();ctx.globalAlpha=.16;ctx.strokeStyle='#2a190c';ctx.lineWidth=5;ctx.lineCap='round';
-    for(let k=0;k<pxs.length-1;k++){ctx.beginPath();
-     ctx.moveTo(pxs[k],top+30);ctx.lineTo(pxs[k+1],top+postH-16);ctx.stroke();
-     ctx.beginPath();ctx.moveTo(pxs[k+1],top+30);ctx.lineTo(pxs[k],top+postH-16);ctx.stroke();}
     ctx.restore();}
-   woodBeam(p.x0-6,top-2,pw+12,30,r.reg);
-   ctx.fillStyle='rgba(255,225,180,.20)';ctx.fillRect(p.x0-6,top-2,pw+12,3);
-   ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(p.x0-6,top+24,pw+12,4);}}
+   const ph=p.kind==='degrau'?88:108;
+   if(p.kind==='ponte')
+    mvPiece('at_estruturas',MVESTR,'ponte',p.x0-10,top-86,pw+20,150);
+   if(!mvTerrenoBar(r.reg,p.x0-6,top-24,pw+12,ph,p.kind))
+    mvStruct(r.reg,p.x0-6,top-2,pw+12,34,2);}}
  // elevador
  if(MVELEV.includes(r.id)){const ex=mvPos(r,'elev'),ey=mvElevY(r);
   ctx.strokeStyle='rgba(220,200,160,.7)';ctx.lineWidth=3;
@@ -3849,21 +3922,12 @@ function mvDrawRoom(r,x0,x1){const R=MVREG[r.reg],GYr=GY-r.E,rseed=bgSeed(r.id);
   const seq=META[base+'5']?[0,1,2,3,4,5,4,3,2,1]:[0,1,2,3,2,1];
   const fr=base+seq[Math.floor(T*2.2+nx*.01)%seq.length];
   spr(fr,nx,GYr,P.x>=nx?1:-1,1);
-  ctx.save();ctx.font='700 19px "Shippori Mincho",serif';ctx.textAlign='center';
-  const tw=ctx.measureText(npc.label).width+26;
-  ctx.fillStyle='rgba(233,223,200,.92)';ctx.fillRect(nx-tw/2,GYr-322,tw,34);
-  ctx.strokeStyle='#6e4a2a';ctx.lineWidth=2;ctx.strokeRect(nx-tw/2,GYr-322,tw,34);
-  ctx.fillStyle='#2a1a0e';ctx.fillText(npc.label,nx,GYr-298);ctx.restore();
   glowAt(nx,GYr-170,70,.22,'rgba(255,220,170,.8)');}
  /* NPCs do Drive ambientes (medium/monge) + objetos de vila */
 const AMB=MVAMB[r.id];
  if(AMB){const ax2=mvPos(r,'amb');shadow(ax2,42,.3,GYr);
   spr(AMB[0]+[0,1,2,3,2,1][Math.floor(T*1.6+ax2*.01)%6],ax2,GYr,P.x>=ax2?1:-1,1);
-  ctx.save();ctx.font='700 17px "Shippori Mincho",serif';ctx.textAlign='center';
-  const tw2=ctx.measureText(AMB[1]).width+22;ctx.fillStyle='rgba(233,223,200,.85)';
-  ctx.fillRect(ax2-tw2/2,GYr-308,tw2,30);ctx.strokeStyle='#6e4a2a';ctx.lineWidth=2;
-  ctx.strokeRect(ax2-tw2/2,GYr-308,tw2,30);ctx.fillStyle='#2a1a0e';
-  ctx.fillText(AMB[1],ax2,GYr-286);ctx.restore();}
+}
  const PROP={VI02:'NEcarroca',VI07:'NEcaixas',VI08:'NEcerca',OS03:'NEbarris',OS04:'NEbarris',OS07:'NEcaixas',ON04:'NEcarroca',ON11:'NEcerca',IW03:'NEbarris',KO01:'NEbambu'}[r.id];
  if(PROP){const px2=mvObsX(r,.86);shadow(px2,52,.28,GYr);sprObj(PROP,px2,GYr,1,1);}
  if(r.id==='PO02'||r.id==='PO10'||r.id==='FU02'||r.id==='FU05'){
@@ -3883,9 +3947,7 @@ const AMB=MVAMB[r.id];
     else if(k==='NEma'){shadow(cx,44,.26,GYr);sprObj(k,cx,GYr,i%2?-1:1,.58,{dk:.55,a:.92});}
     else{shadow(cx,52,.3,GYr);sprObj(k,cx,GYr,i%2?-1:1,1);
      glowAt(cx,GYr-150,76,.35+Math.sin(T*3+i)*.07,'rgba(255,205,130,.85)');}});}}
- // nome da sala
- if(r===MV.room){ctx.fillStyle='rgba(233,223,200,.66)';ctx.font='600 23px "Shippori Mincho",serif';
-  ctx.textAlign='left';ctx.fillText(r.name,r.ox+70,GY-r.top+44);}}
+}
 function mvDrawMap(ax,ay,aw,ah){const GW=48,GH=24;
  const cw=Math.min(aw/GW,ah/GH*1.55),ch=cw/1.55;
  const ox=ax+(aw-cw*GW)/2,oy=ay+(ah-ch*GH)/2;
@@ -4072,7 +4134,7 @@ function loop(now){requestAnimationFrame(loop);const rawMs=now-last;
  updFx(rdt*(G.hitstop>0?.15:1));render(rdt);
  for(const k in JP)delete JP[k];}
 requestAnimationFrame(loop);
-window.__G={G,P,EN:()=>EN,HO,ITEMS,DOOR,INX,DQ:()=>DQ,REG,hit:(e,d)=>hitEnemy(e,d,1),mk:makeEnemy,OBS,RX,STEP,enter:enterRegion,MV,MVROOMS,mvEnter,mvEnterPrologue,mvGivePower,mvAct,mvDoorPos,mvRoom,mvElevY,mvExitKind,mvExitLabel,MVREG,startAt,mvLayout,mvPlatsFor,mvPos,die,respawn,mvPassages,mvAudit,mvRoomAt,mvWalls,mvPassBlocked,mvFloor,mvSetRoom,MVCW,MVCH,MVWX};
+window.__G={G,P,EN:()=>EN,HO,ITEMS,DOOR,INX,DQ:()=>DQ,REG,hit:(e,d)=>hitEnemy(e,d,1),mk:makeEnemy,OBS,RX,STEP,enter:enterRegion,MV,MVROOMS,mvEnter,mvEnterPrologue,mvGivePower,mvAct,mvDoorPos,mvRoom,mvElevY,mvExitKind,mvExitLabel,MVREG,startAt,mvLayout,mvPlatsFor,mvPos,die,respawn,mvPassages,mvAudit,mvGeoAudit,mvRoomAt,mvWalls,mvPassBlocked,mvFloor,mvSetRoom,MVCW,MVCH,MVWX};
 }
 </script>
 <style>
