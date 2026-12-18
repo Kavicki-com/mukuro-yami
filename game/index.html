@@ -244,7 +244,7 @@ body.touch #prompt{bottom:calc(222px * var(--ps,1) + 16px)}
     </div></div>
     <div class="tlB">
       <div class="keys" id="keys">Teclado: A/D ou setas andam · W ou espaço pula · S ou ↓ agacha · ↓ + pulo desce da plataforma · J ataca · ↓ + J golpe de chefe · K esquiva · L fantasma · U apara · O come onigiri · E usa · I inventário · Esc pausa</div>
-      <div class="note">Protótipo 2 · versão 17/12 · música nova: shamisen tantã Tsugaru · arte provisória gerada a partir das concept arts</div>
+      <div class="note">Protótipo 2 · versão 18/12 · intro em vídeo · texturas por região</div>
     </div>
   </div>
 </div>
@@ -339,7 +339,7 @@ body.touch #prompt{bottom:calc(222px * var(--ps,1) + 16px)}
       <button class="tb" data-p="gpt">Testar controle</button>
       <button class="tb" data-p="home">Voltar ao início</button>
     </div>
-    <div style="margin-top:10px;font:500 12px var(--goth);opacity:.65;text-align:center">versão 17/12 · música nova: shamisen tantã Tsugaru</div>
+    <div style="margin-top:10px;font:500 12px var(--goth);opacity:.65;text-align:center">versão 18/12 · intro em vídeo · texturas por região</div>
     <div id="pctl" hidden style="margin-top:12px;font:500 14px/1.5 var(--goth);text-align:left;opacity:.9"></div>
   </div>
 </div>
@@ -1882,13 +1882,20 @@ const VST=[0,10,15,24,26,28.45,38.48];
 function playIntro(cb){const ov=$('#intro'),tx=$('#introtxt'),v=$('#ivid'); // sem logo sobreposto: o video da abertura ja tem logo
  G.state='intro';if(AC&&AU.mus){AU.mus.gain.setTargetAtTime(0,AC.currentTime,.03);
   MU.w.exp=MU.w.bat=MU.w.boss=MU.w.fin=0;drone(false);}
- if(v&&!v.error&&!G.noVid){let done=false,cur=-1;IN={vid:1,cb};G.state='intro';ov.hidden=false;ov.classList.add('vid');tx.style.opacity=0;
+ if(v&&!G.noVid){let done=false,cur=-1,tries=0;IN={vid:1,cb};G.state='intro';ov.hidden=false;ov.classList.add('vid');tx.style.opacity=0;
+  /* regressao 18/12: erro de preload (rede/cache/iOS) marcava v.error antes
+     do clique e a abertura caia nos slides sem tentar o video. Agora tenta
+     de verdade: recarrega e toca; slides so se o video falhar na tentativa. */
   const fin=()=>{if(done)return;done=true;v.pause();v.ontimeupdate=v.onended=v.onerror=null;endIntro();};
+  const slides=()=>{if(done)return;done=true;ov.classList.remove('vid');G.noVid=1;IN=null;playIntro(cb);};
   v.ontimeupdate=()=>{const t=v.currentTime;let i=0;while(i<VST.length-1&&t>=VST[i+1])i++;if(i!==cur){cur=i;tx.style.opacity=0;tx.style.opacity=0;}
    if(t>v.duration-3.2)tx.style.opacity=0;};
   v.onended=()=>{tx.style.opacity=0;setTimeout(fin,400);};
-  v.onerror=()=>{if(done)return;done=true;ov.classList.remove('vid');G.noVid=1;IN=null;playIntro(cb);};
-  try{v.currentTime=0;}catch(_){}const pr=v.play();if(pr)pr.catch(()=>{v.muted=true;v.play().catch(()=>v.onerror());});
+  const attempt=()=>{tries++;try{v.currentTime=0;}catch(_){}
+   const pr=v.play();if(pr)pr.catch(()=>{v.muted=true;const p2=v.play();if(p2)p2.catch(()=>{if(tries<2){v.load();setTimeout(attempt,350);}else slides();});});};
+  v.onerror=()=>{if(done||v.readyState>=2)return;if(tries<2){setTimeout(()=>{v.load();attempt();},350);}else slides();};
+  if(v.error||v.networkState===3)v.load();
+  attempt();
   $('#skip').onclick=()=>fin();ov.onclick=e=>{if(e.target===ov||e.target===v){const t=v.currentTime;const nx=VST.find(s=>s>t+.2);if(nx!=null)v.currentTime=nx;else fin();}};return;}
  ov.classList.remove('vid');
  loadImgs(INTRO.map(s=>s.bg),()=>{IN={i:0,t:0,cb,fx:[]};G.state='intro';ov.hidden=false;tx.textContent=INTRO[0].t;tx.style.opacity=1;});
@@ -2204,11 +2211,15 @@ function regTexPat(band){if(typeof MV==='undefined'||!MV.on||!MV.room)return nul
  const reg=MV.room.reg,k=reg+'_'+band;if(TEXC[k])return TEXC[k];
  const im=A['tex_reg'+reg];if(!im||!im.naturalWidth)return null;
  const c=document.createElement('canvas');
- if(band===1){c.width=64;c.height=512;c.getContext('2d').drawImage(im,128,128,64,128,0,0,64,512);}
- else{c.width=512;c.height=64;c.getContext('2d').drawImage(im,0,band*128,1024,128,0,0,512,64);}
+ /* regressao 18/12: poste era recorte 64x128 esticado pra 512 de altura
+    (4x) e viga espremia a faixa inteira de 128px — textura estranha.
+    Agora recorte na proporcao natural, repetindo sem esticar. */
+ if(band===1){c.width=64;c.height=128;c.getContext('2d').drawImage(im,480,128,64,128,0,0,64,128);}
+ else{c.width=512;c.height=48;c.getContext('2d').drawImage(im,0,band*128+8,1024,96,0,0,512,48);}
+ if(band===0){const x=c.getContext('2d');x.fillStyle='rgba(255,220,170,.13)';x.fillRect(0,0,512,48);}
  TEXC[k]=ctx.createPattern(c,band===1?'repeat-y':'repeat-x');return TEXC[k];}
 function woodBeam(x0,y,w,h){const pat=regTexPat(0);
- if(pat){ctx.save();ctx.translate(x0,y);ctx.fillStyle=pat;ctx.scale(1,h/64);ctx.fillRect(0,0,w,64);ctx.restore();return;}
+ if(pat){ctx.save();ctx.translate(x0,y);ctx.fillStyle=pat;ctx.scale(1,h/48);ctx.fillRect(0,0,w,48);ctx.restore();return;}
  const T_=woodTex();ctx.save();ctx.translate(x0,y);ctx.fillStyle=T_.beam;ctx.scale(1,h/26);ctx.fillRect(0,0,w,26);ctx.restore();}
 function woodPost(x,y0,w,h){const pat=regTexPat(1);
  if(pat){ctx.save();ctx.translate(x,y0);ctx.fillStyle=pat;ctx.scale(w/64,1);ctx.fillRect(0,0,64,h);ctx.restore();return;}
@@ -3425,8 +3436,8 @@ function mvDrawBg(x0,x1,vh){const r=MV.room;if(!r)return;const R=MVREG[r.reg],bg
  ctx.save();if(interior)ctx.globalAlpha=.45;ctx.fillStyle=g;
  ctx.fillRect(Math.max(r.ox-PW,x0-60),GY-30,Math.min(r.ox+r.W+PW,x1+60)-Math.max(r.ox-PW,x0-60),PH+400);ctx.restore();
  ctx.fillStyle='rgba(255,230,190,.10)';ctx.fillRect(r.ox,GY-2,r.W,2);
- {const gp=regTexPat(2);if(gp){ctx.save();ctx.globalAlpha=interior?.35:.8;ctx.translate(r.ox,GY);
-  ctx.fillStyle=gp;ctx.scale(1,110/64);ctx.fillRect(0,0,r.W,64);ctx.restore();
+ {const gp=regTexPat(2);if(gp){ctx.save();ctx.globalAlpha=interior?.3:.55;ctx.translate(r.ox,GY);
+  ctx.fillStyle=gp;ctx.scale(1,96/48);ctx.fillRect(0,0,r.W,48);ctx.restore();
   ctx.fillStyle='rgba(255,230,190,.14)';ctx.fillRect(r.ox,GY-2,r.W,2);}}
  // detalhe do chao: pedras/tufos esparsos e irregulares (sem cadencia)
  for(let gx=Math.floor(Math.max(r.ox,x0)/173)*173;gx<Math.min(r.ox+r.W,x1);gx+=173){
@@ -3465,11 +3476,7 @@ function mvDrawBg(x0,x1,vh){const r=MV.room;if(!r)return;const R=MVREG[r.reg],bg
    woodBeam(p.x0-6,top-2,pw+12,30);
    ctx.fillStyle='rgba(255,225,180,.20)';ctx.fillRect(p.x0-6,top-2,pw+12,3);
    ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(p.x0-6,top+24,pw+12,4);
-   let ok=true;for(let x=p.x0;x<p.x1;){const hh=bgHash(x*.67+top),seg=Math.min(p.x1-x,148+hh*118);
-    ctx.save();ctx.globalAlpha=.86+hh*.14;
-    if(hh>.55){ctx.translate(x+seg,0);ctx.scale(-1,1);ok=mvTile(r,5,0,top-16,seg,26)&&ok;}
-    else ok=mvTile(r,5,x,top-16,seg,26)&&ok;
-    ctx.restore();x+=seg;}}}
+   /* sem camada dupla de tileset sobre a viga: era textura sobre textura */}}
  // elevador
  if(MVELEV.includes(r.id)){const ex=mvPos(r,'elev'),ey=mvElevY(r);
   ctx.strokeStyle='rgba(220,200,160,.7)';ctx.lineWidth=3;
