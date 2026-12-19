@@ -1,0 +1,21 @@
+id,nome,nome_jp,tipo,efeito,numeros,custo,preco_prata,onde,requisito,obrigatorio
+jizo_01,Jizō escondido 1 de 12,地蔵,colecionável,estátua de pedra com babador vermelho; rezar (interagir) registra a coleção,completar os 12: +1 entalhe permanente e cena da Hotaru,0,0,KY04,exploração,nao
+jizo_02,Jizō escondido 2 de 12,地蔵,colecionável,estátua de pedra com babador vermelho; rezar (interagir) registra a coleção,completar os 12: +1 entalhe permanente e cena da Hotaru,0,0,KY10,exploração,nao
+jizo_03,Jizō escondido 3 de 12,地蔵,colecionável,estátua de pedra com babador vermelho; rezar (interagir) registra a coleção,completar os 12: +1 entalhe permanente e cena da Hotaru,0,0,BB04,exploração,nao
+jizo_04,Jizō escondido 4 de 12,地蔵,colecionável,estátua de pedra com babador vermelho; rezar (interagir) registra a coleção,completar os 12: +1 entalhe permanente e cena da Hotaru,0,0,VI04,exploração,nao
+jizo_05,Jizō escondido 5 de 12,地蔵,colecionável,estátua de pedra com babador vermelho; rezar (interagir) registra a coleção,completar os 12: +1 entalhe permanente e cena da Hotaru,0,0,CH05,exploração,nao
+jizo_06,Jizō escondido 6 de 12,地蔵,colecionável,estátua de pedra com babador vermelho; rezar (interagir) registra a coleção,completar os 12: +1 entalhe permanente e cena da Hotaru,0,0,PO07,exploração,nao
+jizo_07,Jizō escondido 7 de 12,地蔵,colecionável,estátua de pedra com babador vermelho; rezar (interagir) registra a coleção,completar os 12: +1 entalhe permanente e cena da Hotaru,0,0,OS07,exploração,nao
+jizo_08,Jizō escondido 8 de 12,地蔵,colecionável,estátua de pedra com babador vermelho; rezar (interagir) registra a coleção,completar os 12: +1 entalhe permanente e cena da Hotaru,0,0,KO05,exploração,nao
+jizo_09,Jizō escondido 9 de 12,地蔵,colecionável,estátua de pedra com babador vermelho; rezar (interagir) registra a coleção,completar os 12: +1 entalhe permanente e cena da Hotaru,0,0,ON09,exploração,nao
+jizo_10,Jizō escondido 10 de 12,地蔵,colecionável,estátua de pedra com babador vermelho; rezar (interagir) registra a coleção,completar os 12: +1 entalhe permanente e cena da Hotaru,0,0,IW08,exploração,nao
+jizo_11,Jizō escondido 11 de 12,地蔵,colecionável,estátua de pedra com babador vermelho; rezar (interagir) registra a coleção,completar os 12: +1 entalhe permanente e cena da Hotaru,0,0,MI07,exploração,nao
+jizo_12,Jizō escondido 12 de 12,地蔵,colecionável,estátua de pedra com babador vermelho; rezar (interagir) registra a coleção,completar os 12: +1 entalhe permanente e cena da Hotaru,0,0,FU04,exploração,nao
+ema_01,Ema de oração 1 de 8,絵馬,colecionável,plaquinha de madeira com um desejo escrito; cada uma conta um pedaço da história da estrada,completar as 8: mapa de todas as regiões revelado e 5 ouros,0,0,BB07,exploração,nao
+ema_02,Ema de oração 2 de 8,絵馬,colecionável,plaquinha de madeira com um desejo escrito; cada uma conta um pedaço da história da estrada,completar as 8: mapa de todas as regiões revelado e 5 ouros,0,0,VI08,exploração,nao
+ema_03,Ema de oração 3 de 8,絵馬,colecionável,plaquinha de madeira com um desejo escrito; cada uma conta um pedaço da história da estrada,completar as 8: mapa de todas as regiões revelado e 5 ouros,0,0,CH01,exploração,nao
+ema_04,Ema de oração 4 de 8,絵馬,colecionável,plaquinha de madeira com um desejo escrito; cada uma conta um pedaço da história da estrada,completar as 8: mapa de todas as regiões revelado e 5 ouros,0,0,PO08,exploração,nao
+ema_05,Ema de oração 5 de 8,絵馬,colecionável,plaquinha de madeira com um desejo escrito; cada uma conta um pedaço da história da estrada,completar as 8: mapa de todas as regiões revelado e 5 ouros,0,0,OS09,exploração,nao
+ema_06,Ema de oração 6 de 8,絵馬,colecionável,plaquinha de madeira com um desejo escrito; cada uma conta um pedaço da história da estrada,completar as 8: mapa de todas as regiões revelado e 5 ouros,0,0,KO11,exploração,nao
+ema_07,Ema de oração 7 de 8,絵馬,colecionável,plaquinha de madeira com um desejo escrito; cada uma conta um pedaço da história da estrada,completar as 8: mapa de todas as regiões revelado e 5 ouros,0,0,MI10,exploração,nao
+ema_08,Ema de oração 8 de 8,絵馬,colecionável,plaquinha de madeira com um desejo escrito; cada uma conta um pedaço da história da estrada,completar as 8: mapa de todas as regiões revelado e 5 ouros,0,0,FU11,exploração,nao

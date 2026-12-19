@@ -1,0 +1,12 @@
+id,nome,nome_jp,tipo,efeito,numeros,custo,preco_prata,onde,requisito,obrigatorio
+tsubame,Tsubame-gaeshi,燕返し,técnica existente,ataque depois do 3º corte,dano 24,0,150,VI02,dojo da Vila,nao
+senko,Senkō,閃光,técnica existente,ataque durante a esquiva,dano 20,0,250,OS02,dojo de Osaka,nao
+kabuto,Kabuto-wari,兜割り,técnica existente,ataque no ar bem alto,dano 28,0,300,KO02,dojo de Himeji,nao
+kaeshi,Kaeshi-waza,返し技,técnica existente,ataque logo após aparar,dano 26,0,400,IW03,dojo de Iwakuni,nao
+kaiten,Kaiten-giri,回転斬り,técnica existente,segurar o ataque e soltar,dano 34,0,600,MI02,dojo da ilha,nao
+nagare,Nagare (correnteza),流れ,técnica nova,ataque ao pousar do pulo vira corte rasteiro que avança,dano 18; avança 200 px,0,100,KY09,sensei viajante no Portão de Kyoto,nao
+takewari,Take-wari (corta-bambu),竹割り,técnica nova,↑ + ataque corta projéteis no ar,dano 16; destrói projéteis,0,200,BB10,lenhador ex-samurai na Cabana do lenhador,nao
+chasen,Chasen (batedor de chá),茶筅,técnica nova,↓ + ataque no ar: giro descendente que acerta em volta,dano 22 em área de 180 px,0,350,CH10,mestra do chá no Depósito de chá,nao
+namigaeshi,Nami-gaeshi (devolve a onda),波返し,técnica nova,aparar projétil devolve o projétil ao dono,dano do projétil +10,0,450,PO09,pescador no Píer dos pescadores,nao
+kagenui,Kage-nui (costura a sombra),影縫い,técnica nova,especial com meia barra: some e reaparece atrás do inimigo cortando,dano 30; custa metade da barra especial,0,700,ON03,dojo de Onomichi reaberto,nao
+honoogaeshi,Honoo-gaeshi (devolve a chama),炎返し,técnica nova,"com a barra especial cheia, ataque vira corte de chama sem gastar a barra",dano 40; recarga 5 s,0,1000,FU09,ferreiro prisioneiro libertado,nao
