@@ -2540,10 +2540,11 @@ function render(rdt){if(G.state==='intro'){drawIntro(rdt);return;}
  const base=Math.max(Math.min(H/PH,W/1000),W/1750); // cover: sem faixa vazia em tela larga
  // camera
  let tx,ty,tz;const vw0=W/base;
- if(G.cineTarget){tx=G.cineTarget.x;ty=G.cineTarget.y;tz=G.cineTarget.z;}
+ if(G.bpCam){tx=G.bpCam.x;ty=G.bpCam.y;tz=G.bpCam.z;cam.x=tx;cam.y=ty;cam.z=tz;}
+ else if(G.cineTarget){tx=G.cineTarget.x;ty=G.cineTarget.y;tz=G.cineTarget.z;}
  else{tx=P.x+P.f*140;ty=(typeof MV!=='undefined'&&MV.on)?GY-(P.y||0)-150:PH/2-Math.max(0,(P.y||0)-220)*.85;tz=1;if(G.state!=='play'){tx=900;}else if(G.arenaLock){const b=EN.find(e=>e.group==='boss'&&!e.dead);if(b){const dx=Math.abs(b.x-P.x),dy=Math.abs((b.y||0)-(P.y||0));tx=(P.x+b.x)/2;tz=Math.max(.68,Math.min(1,vw0/(dx+900)));
   if(MV.on){ty=GY-((P.y||0)+(b.y||0))/2-170;if(dy>300)tz=Math.min(tz,.74);}}}}
- const vwz=vw0/tz;const vh0=H/(base*tz);if(vh0<PH&&G.state==='play')ty=Math.max(ty,GY-(P.y||0)+70-vh0/2);const ins=zoneAt(P.x)===6&&G.state==='play';if(ins){tx=vwz>=PW?INX+PW/2:Math.max(INX+vwz/2,Math.min(INX+PW-vwz/2,tx));if(Math.abs(cam.x-tx)>2000)cam.x=tx;}else{const rc=MV.on?mvCam(tx,vwz):regionCam(tx,vwz);tx=rc!==null?rc:Math.max(vwz/2,Math.min(WEND-vwz/2,tx));if(Math.abs(cam.x-tx)>2000)cam.x=tx;}
+ const vwz=vw0/tz;const vh0=H/(base*tz);if(vh0<PH&&G.state==='play')ty=Math.max(ty,GY-(P.y||0)+70-vh0/2);const ins=zoneAt(P.x)===6&&G.state==='play';if(ins){tx=vwz>=PW?INX+PW/2:Math.max(INX+vwz/2,Math.min(INX+PW-vwz/2,tx));if(Math.abs(cam.x-tx)>2000)cam.x=tx;}else{const rc=G.bpCam?tx:MV.on?mvCam(tx,vwz):regionCam(tx,vwz);tx=rc!==null?rc:Math.max(vwz/2,Math.min(WEND-vwz/2,tx));if(Math.abs(cam.x-tx)>2000)cam.x=tx;}
  const k=1-Math.exp(-rdt*(G.cineTarget?7:5));cam.x+=(tx-cam.x)*k;cam.y+=(ty-cam.y)*k;cam.z+=(tz-cam.z)*(1-Math.exp(-rdt*6));
  cam.rot+=((G.cineTarget?(P.f*.025):0)-cam.rot)*k;cam.bars+=((G.cineTarget?1:0)-cam.bars)*(1-Math.exp(-rdt*8));
  const s=base*cam.z;CAMS=s;let sx=0,sy=0;if(G.shake>0&&!RM){sx=(Math.random()*2-1)*G.shake;sy=(Math.random()*2-1)*G.shake;}G.shake=Math.max(0,G.shake-rdt*60);
@@ -4274,6 +4275,24 @@ function mvDrawPassages(x0,x1,vh){const eTop=GY-(cam.y-vh/2),eBot=GY-(cam.y+vh/2
     for(let bx=-66;bx<=66;bx+=33)ctx.fillRect(p.x+bx-7,gy2-292,14,292);
     ctx.fillRect(p.x-88,gy2-292,176,18);ctx.fillRect(p.x-88,gy2-62,176,16);
     ctx.restore();}}}}
+/* PLANTA (19/12): grade de coordenadas da sala para o Jorge marcar onde vao
+   plataformas. x = px a partir da borda esquerda da sala; y = altura acima do
+   chao da sala. Saidas marcadas com a sala de destino. Liga com G.bp=1. */
+function mvDrawBlueprint(r){const L=r.ox,R=r.ox+r.W,F=GY-r.E,Tp=GY-r.top,z=1/Math.max(.2,cam.z);
+ ctx.save();ctx.lineWidth=1.5*z;ctx.font=`700 ${Math.round(15*z)}px sans-serif`;
+ for(let x=0;x<=r.W;x+=100){const X=L+x,major=x%500===0;ctx.strokeStyle=major?'rgba(255,255,255,.55)':'rgba(255,255,255,.18)';
+  ctx.beginPath();ctx.moveTo(X,Tp);ctx.lineTo(X,F);ctx.stroke();
+  if(major){ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText('x'+x,X,F+22*z);}}
+ for(let y=0;y<=r.top-r.E;y+=60){const Y=F-y,major=y%240===0;ctx.strokeStyle=major?'rgba(255,220,90,.7)':'rgba(255,220,90,.2)';
+  ctx.beginPath();ctx.moveTo(L,Y);ctx.lineTo(R,Y);ctx.stroke();
+  ctx.fillStyle='#ffd65a';ctx.textAlign='left';ctx.fillText('y'+y,L+6*z,Y-4*z);}
+ ctx.strokeStyle='#ff4d4d';ctx.lineWidth=4*z;ctx.strokeRect(L,Tp,r.W,F-Tp);
+ for(const pa of mvPassages()){if(pa.ra!==r&&pa.rb!==r)continue;const o=pa.ra===r?pa.rb:pa.ra,X=pa.x,Y=GY-pa.elev;
+  ctx.fillStyle='rgba(0,200,255,.9)';
+  if(pa.vert){const up=pa.lower===r;ctx.fillRect(X-90,(up?Tp:F)-6*z,180,12*z);ctx.textAlign='center';ctx.fillText((up?'↑ ':'↓ ')+o.id,X,(up?Tp+26*z:F+46*z));}
+  else{ctx.fillRect(X-6*z,Y-300,12*z,300);ctx.textAlign=X<=L+5?'left':'right';ctx.fillText((X<=L+5?'← ':'')+o.id+(X<=L+5?'':' →'),X+(X<=L+5?14:-14)*z,Y-310);}}
+ ctx.fillStyle='#fff';ctx.textAlign='left';ctx.font=`800 ${Math.round(24*z)}px sans-serif`;ctx.fillText(r.id+' · '+r.name+'  (largura '+r.W+', altura '+(r.top-r.E)+')',L+6*z,Tp-12*z);
+ ctx.restore();}
 function mvDrawBg(x0,x1,vh){const r=MV.room;if(!r)return;
  drawBgBase(x0,x1,vh,false);
  const eTop=GY-(cam.y-vh/2),eBot=GY-(cam.y+vh/2);
@@ -4285,6 +4304,7 @@ function mvDrawBg(x0,x1,vh){const r=MV.room;if(!r)return;
  for(const q of vis)mvDrawRoom(q,x0,x1);
  mvDrawWalls(x0,x1,vh);
  mvDrawPassages(x0,x1,vh);
+ if(G.bp)mvDrawBlueprint(r);
  /* arena selada: selo roxo visivel nas duas bordas da sala do chefe */
  if(MV.bossLock&&MV.arenaR){const A_=MV.arenaR,cim=A.bar_maldicao,top=GY-A_.top-40,bot=GY-A_.E+20;
   for(const ex of[A_.ox+40,A_.ox+A_.W-40]){if(ex<x0-200||ex>x1+200)continue;
@@ -4746,7 +4766,7 @@ function loop(now){requestAnimationFrame(loop);const rawMs=now-last;
  updFx(rdt*(G.hitstop>0?.15:1));render(rdt);
  for(const k in JP)delete JP[k];}
 requestAnimationFrame(loop);
-window.__G={G,P,mvObsFor,mvNpcAt,startAtRoom,mvVeilCut,EN:()=>EN,HO,ITEMS,DOOR,INX,DQ:()=>DQ,REG,hit:(e,d)=>hitEnemy(e,d,1),mk:makeEnemy,OBS,RX,STEP,enter:enterRegion,MV,MVROOMS,mvEnter,mvEnterPrologue,mvGivePower,mvAct,mvDoorPos,mvRoom,mvElevY,mvExitKind,mvExitLabel,MVREG,startAt,mvLayout,mvPlatsFor,mvPos,die,respawn,mvPassages,mvAudit,mvGeoAudit,mvRoomAt,mvWalls,mvPassBlocked,mvFloor,mvSetRoom,MVCW,MVCH,MVWX};
+window.__G={G,P,GY,mvObsFor,mvNpcAt,startAtRoom,mvVeilCut,EN:()=>EN,HO,ITEMS,DOOR,INX,DQ:()=>DQ,REG,hit:(e,d)=>hitEnemy(e,d,1),mk:makeEnemy,OBS,RX,STEP,enter:enterRegion,MV,MVROOMS,mvEnter,mvEnterPrologue,mvGivePower,mvAct,mvDoorPos,mvRoom,mvElevY,mvExitKind,mvExitLabel,MVREG,startAt,mvLayout,mvPlatsFor,mvPos,die,respawn,mvPassages,mvAudit,mvGeoAudit,mvRoomAt,mvWalls,mvPassBlocked,mvFloor,mvSetRoom,MVCW,MVCH,MVWX};
 }
 </script>
 <style>
