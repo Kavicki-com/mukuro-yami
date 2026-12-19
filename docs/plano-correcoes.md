@@ -38,7 +38,7 @@ Legenda: **feito** = mudou nesta rodada · **conferido** = já funcionava, testa
 | Ataques variados; grandes mais rápidos que o Mukuro; inimigos que pulam | feito | `4818011` |
 | Impedir atravessar correndo sem dano | conferido (já existia bloqueio por corpo; duplicata revertida) | `8cb4879` → `b65f6f6` |
 | Menos inimigos + espinhos, espinhas de peixe (Osaka), alçapões, tábuas que quebram | feito (296 → 155 inimigos) | `99daa5c` |
-| Alongar as regiões | **pendente** (exige redesenhar a grade do mapa e refazer o teste das 121 salas) | — |
+| Alongar as regiões | feito (19/12, 2ª rodada): célula do mapa 700 → 1050 px, todas as 121 salas e as 11 regiões ficam 50% mais longas sem mudar a grade nem as conexões; 121 salas sem erro e as 420 entradas (210 passagens, nos dois sentidos) caem na sala certa, vivas; violações de layout 4184 → 3131 | branch `claude/regioes-e-artes` |
 | Inimigos longe de dojos/santuários; descansos espaçados | feito (descanso de Osaka saiu de OS03 para OS09) | `3342929` |
 | Lanceiro arremessador na torre e arqueiro com arco; aparar flechas | feito | `87e333b` |
 | Chefes sem canto, mais rápidos, capangas | feito | `8496716` |

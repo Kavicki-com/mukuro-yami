@@ -3063,7 +3063,7 @@ const MVBY={};
    andando, sem fade/teleporte. Circulacao livre: voltar regioes, rotas por
    cima/baixo, atalhos de mao unica que abrem por dentro e ficam reutilizaveis,
    portao so por poder/chave/parede falsa/arena selada (fisico e sinalizado). */
-const MVCW=700,MVCH=240,MVWX=300000,MVWW=48*MVCW;
+const MVCW=1050,MVCH=240,MVWX=300000,MVWW=48*MVCW;
 MVROOMS.forEach((r,i)=>{r.i=i;r.ox=MVWX+r.x*MVCW;r.W=r.w*MVCW;r.E=(24-r.y-r.h)*MVCH;r.top=r.E+r.h*MVCH;MVBY[r.id]=r;});
 const MVCELL={};MVROOMS.forEach(r=>{for(let cx=r.x;cx<r.x+r.w;cx++)for(let cy=r.y;cy<r.y+r.h;cy++)MVCELL[cx+','+cy]=r;});
 const MVREGRECT=[];for(let reg=0;reg<11;reg++){const rs=MVROOMS.filter(r=>r.reg===reg);
