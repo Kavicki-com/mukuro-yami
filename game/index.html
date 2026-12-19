@@ -2301,7 +2301,7 @@ function playerFrame(){
 function drawPlate(im,bx,by,w,h,x0,x1){const ix0=Math.max(bx,x0),ix1=Math.min(bx+w,x1);
  if(ix1<=ix0)return;const iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height;
  ctx.drawImage(im,(ix0-bx)/w*iw,0,(ix1-ix0)/w*iw,ih,ix0,by,ix1-ix0,h);}
-function drawNewLayers(){if(MV.on||G.region>=0)return;
+function drawNewLayers(){if(MV.on||G.region>=0||PROON)return;
  const L=[['npx_cem_mid',0,1800],['npx_vila_mid',3400,5300],['npx_tea_mid',5300,6100]];
  for(const[k,a,b]of L){const im=A[k];if(!im||!im.complete||!im.width)continue;
   const zx=(a+b)/2,off=Math.max(-460,Math.min(460,(cam.x-zx)*.32));
@@ -2536,6 +2536,34 @@ function drawBgDepth(im,anchor,x0,x1,vh,o){o=o||{};
 function skyMirror(cv_,bx,ytop,fe){/* compat: sem espelho, so o ceu novo */
  drawBgDepth(cv_,bx+PW/2,bx,bx+PW,2*(PH/2-ytop),{band:0,off:fe||0});}
 
+
+/* prologo nas regras novas: a cena pintada de cada trecho (mesmas cenas do
+   mapa), chao da pintura = chao do jogo, troca suave entre um trecho e outro */
+let PROON=false;const PROZ=[[-2000,1800,0],[1800,3400,1],[3400,5300,2],[5300,6100,3],[6100,9000,4]],PROB=420;
+function proTiles(S,ox,a,b){const im=A[S.img],iw=im.naturalWidth,ih=im.naturalHeight,k=S.w/iw,hh=ih*k,top=GY-S.walk*hh;
+ /* ceu acima da pintura: a primeira faixa esticada para cima, sem buraco */
+ if(top>cam.y-1400)for(let i=Math.floor((a-ox)/S.w);ox+i*S.w<b;i++)ctx.drawImage(im,0,0,iw,4,ox+i*S.w,cam.y-1400,S.w+1,top-cam.y+1402);
+ for(let i=Math.floor((a-ox)/S.w);ox+i*S.w<b;i++){const tx=ox+i*S.w;
+  if(i%2){ctx.save();ctx.translate(tx+S.w,0);ctx.scale(-1,1);ctx.drawImage(im,0,top,S.w+1,hh);ctx.restore();}
+  else ctx.drawImage(im,tx,top,S.w+1,hh);}
+ const sy=S.walk*ih,sh=ih-sy,dh=sh*k,bot=top+hh;
+ for(let n=0;n<3;n++)for(let i=Math.floor((a-ox)/S.w);ox+i*S.w<b;i++){const tx=ox+i*S.w;
+  ctx.save();ctx.translate(i%2?tx+S.w:tx,bot-1+n*(dh-1)+(n%2?0:dh));ctx.scale(i%2?-1:1,n%2?1:-1);
+  ctx.drawImage(im,0,sy,iw,sh,0,0,S.w+1,dh);ctx.restore();}}
+function proScene(x0,x1){const vis=PROZ.filter(z=>z[1]+PROB>x0&&z[0]-PROB<x1);
+ if(!proScene.ld){proScene.ld=1;loadImgs([0,1,2,3,4].map(i=>MVSCENE[i].img),()=>{});}
+ for(const z of vis){const S=MVSCENE[z[2]],im=S&&A[S.img];if(!im||!im.naturalWidth)return false;}
+ const yt=cam.y-2000;
+ vis.forEach((z,zi)=>{const S=MVSCENE[z[2]];const first=z[0]<=PROZ[0][0];
+  const a=Math.max(x0-60,first?x0-60:z[0]-PROB),b=Math.min(x1+60,z[1]+PROB);if(b<=a)return;
+  if(first||z[0]-PROB>=x1+60||z[0]+PROB<=x0-60&&zi>0){ctx.save();ctx.beginPath();ctx.rect(a,yt,b-a,6000);ctx.clip();proTiles(S,z[0],a,b);ctx.restore();return;}
+  /* rampa de entrada: faixas com alfa crescente sobre o trecho anterior */
+  const N=14,w=(2*PROB)/N;
+  for(let j=0;j<N;j++){const sa=z[0]-PROB+j*w,sb=sa+w+1;if(sb<x0-60||sa>x1+60)continue;
+   ctx.save();ctx.globalAlpha=(j+.5)/N;ctx.beginPath();ctx.rect(sa,yt,sb-sa,6000);ctx.clip();proTiles(S,z[0],sa,sb);ctx.restore();}
+  const c0=Math.max(a,z[0]+PROB);if(b>c0){ctx.save();ctx.beginPath();ctx.rect(c0,yt,b-c0,6000);ctx.clip();proTiles(S,z[0],c0,b);ctx.restore();}});
+ const g=ctx.createLinearGradient(0,GY+40,0,GY+460);g.addColorStop(0,'rgba(5,6,10,.25)');g.addColorStop(1,'rgba(5,6,10,.97)');
+ ctx.fillStyle=g;ctx.fillRect(x0-60,GY+40,x1-x0+120,3000);return true;}
 function render(rdt){if(G.state==='intro'){drawIntro(rdt);return;}
  const base=Math.max(Math.min(H/PH,W/1000),W/1750); // cover: sem faixa vazia em tela larga
  // camera
@@ -2552,7 +2580,9 @@ function render(rdt){if(G.state==='intro'){drawIntro(rdt);return;}
  ctx.save();ctx.translate(W/2,H/2);ctx.rotate(cam.rot);ctx.scale(s,s);ctx.translate(-cam.x+sx,-cam.y+sy);
  const vw=W/s,vh=H/s,x0=cam.x-vw/2-50,x1=cam.x+vw/2+50;
  // backgrounds (plus stretch above/below for tall screens)
- if(FEA.length){drawBgBase(x0,x1,vh,false);
+ PROON=!MV.on&&G.region<0&&x0<XMAX+900&&proScene(x0,x1);
+ if(PROON){}
+ else if(FEA.length){drawBgBase(x0,x1,vh,false);
   for(let bi=0;bi<3;bi++)for(let i=0;i<6;i++){const bx=i*STEP;
    if(bx+PW<x0-620||bx>x1+620)continue;
    drawBgDepth(FEA[i],bx+PW/2,x0,x1,vh,{band:bi,single:true,seed:i});}
@@ -2751,9 +2781,11 @@ $('#gptb').onclick=openGPT;
 G.dj=G.dj||false;G.seen=G.seen||{};
 // camadas altas do prólogo (só com pulo duplo: >375 acima do mais alto alcançável)
 const HIPL=[{x0:880,x1:1000,h:300},{x0:1060,x1:1330,h:690},{x0:2520,x1:2800,h:740},{x0:2980,x1:3260,h:860},{x0:3420,x1:3640,h:800},{x0:4180,x1:4440,h:760},{x0:4760,x1:5060,h:900},{x0:6300,x1:6560,h:640}];
-const HI0=PLATS.length;HIPL.forEach(p=>PLATS.push(p));
-ROAD.push(['fantasma',2650,HI0+2],['fantasma',4900,HI0+6]);
-const CHESTS=[{x:1270,h:690,g:3},{x:3580,h:800,g:4},{x:5000,h:900,g:5,amu:1},{x:6500,h:640,g:3}];
+const HI0=PLATS.length;
+/* prologo sem plataformas soltas: tudo no chao da pintura */
+for(let i=PLATS.length-1;i>=0;i--)if(PLATS[i].x1<=XMAX+200)PLATS.splice(i,1);
+ROAD.push(['fantasma',2650],['fantasma',4900]);ROAD.forEach(e=>{e.length=2;});
+const CHESTS=[{x:1270,h:0,g:3},{x:3580,h:0,g:4},{x:5000,h:0,g:5,amu:1},{x:6500,h:0,g:3}];
 function chestAt(){for(const c of CHESTS)if(!c.open&&Math.abs(P.x-c.x)<120&&Math.abs(P.y-c.h)<40)return c;return null;}
 function openChest(c){c.open=true;c.t=0;sfx('chest');G.shake=4;COINS.push({x:c.x,y:GY-c.h-60,vx:0,vy:-620,t:0,v:c.g*10,g:false,fl:c.h});float(c.g*10+' prata!',c.x,GY-c.h-260,'#e4e8f0');
  if(c.amu){const ks=Object.keys(AMU).filter(k=>!G.amu.includes(k));if(ks.length)giveAmu(ks[Math.floor(Math.random()*ks.length)]);}float('Baú aberto!',c.x,GY-c.h-200,'#ffd36b');}
@@ -2767,8 +2799,7 @@ function tryDoubleJump(){if(!G.dj||P.onG||P.djUsed||P.coy>0||P.dash>0||P.hurt)re
 function giveDJ(){if(G.dj)return;dialogue([['Hotaru','Mukuro, espera! Os vaga-lumes querem ajudar você.'],['Hotaru','Segura minha luz… Agora você pode dar um segundo pulo no ar!'],['Mukuro','…Os telhados e o alto do bambuzal. Lugares onde eu não alcançava.']],()=>{G.dj=true;tip('Novo poder: Pulo do vaga-lume. Aperte pular de novo no ar. Volte aos lugares altos que você não alcançava.');sfx('power');});}
 // mapa
 const MCELL=[ // prólogo: [x0,x1,nome,camada]
- [0,1800,'Estrada de Kyoto',0],[1800,3400,'Bambuzal',0],[3400,5300,'Vila',0],[5300,6100,'Casa de chá',0],[6100,7190,'Ponte da névoa',0],
- [850,1400,'Pinheiro alto',1],[2450,3700,'Copa do bambu',1],[4250,5100,'Telhados',1],[6250,6600,'Torre da ponte',1]];
+ [0,1800,'Estrada de Kyoto',0],[1800,3400,'Bambuzal',0],[3400,5300,'Vila',0],[5300,6100,'Casa de chá',0],[6100,7190,'Ponte da névoa',0]];
 function cellId(){if(MV.on)return MV.room.id;if(G.region>=0)return 'r'+G.region+'_'+Math.floor((P.x-RX(G.region))/3000);if(zoneAt(P.x)===6)return 'tea';
  const hi=P.y>520;for(let i=0;i<MCELL.length;i++){const c=MCELL[i];if(P.x>=c[0]&&P.x<c[1]&&(c[3]===1)===hi)return 'p'+i;}for(let i=0;i<5;i++)if(P.x>=MCELL[i][0]&&P.x<MCELL[i][1])return 'p'+i;return null;}
 function mapUpd(){const id=cellId();if(id&&!G.seen[id]){G.seen[id]=1;if(Object.keys(G.seen).length>1)float('Mapa atualizado',P.x,GY-P.y-360,'#e9dfc8');}}
@@ -4813,7 +4844,7 @@ function loop(now){requestAnimationFrame(loop);const rawMs=now-last;
  updFx(rdt*(G.hitstop>0?.15:1));render(rdt);
  for(const k in JP)delete JP[k];}
 requestAnimationFrame(loop);
-window.__G={mvPortsOf,G,P,GY,mvObsFor,mvNpcAt,startAtRoom,mvVeilCut,EN:()=>EN,HO,ITEMS,DOOR,INX,DQ:()=>DQ,REG,hit:(e,d)=>hitEnemy(e,d,1),mk:makeEnemy,OBS,RX,STEP,enter:enterRegion,MV,MVROOMS,mvEnter,mvEnterPrologue,mvGivePower,mvAct,mvDoorPos,mvRoom,mvElevY,mvExitKind,mvExitLabel,MVREG,startAt,mvLayout,mvPlatsFor,mvPos,die,respawn,mvPassages,mvAudit,mvGeoAudit,mvRoomAt,mvWalls,mvPassBlocked,mvFloor,mvSetRoom,MVCW,MVCH,MVWX};
+window.__G={endIntro,mvPortsOf,G,P,GY,mvObsFor,mvNpcAt,startAtRoom,mvVeilCut,EN:()=>EN,HO,ITEMS,DOOR,INX,DQ:()=>DQ,REG,hit:(e,d)=>hitEnemy(e,d,1),mk:makeEnemy,OBS,RX,STEP,enter:enterRegion,MV,MVROOMS,mvEnter,mvEnterPrologue,mvGivePower,mvAct,mvDoorPos,mvRoom,mvElevY,mvExitKind,mvExitLabel,MVREG,startAt,mvLayout,mvPlatsFor,mvPos,die,respawn,mvPassages,mvAudit,mvGeoAudit,mvRoomAt,mvWalls,mvPassBlocked,mvFloor,mvSetRoom,MVCW,MVCH,MVWX};
 }
 </script>
 <style>
