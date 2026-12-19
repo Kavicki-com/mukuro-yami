@@ -4367,7 +4367,7 @@ function mvTower(r,p,top){if(mvTowerPiece(r,p,top))return true;const im=A.at_obj
    chao pintado da propria cena na linha do chao da sala. Abaixo do chao, o
    muro de pedra da mesma imagem. Sem plataformas soltas (ele decide depois).
    walk = linha onde o Mukuro pisa (fracao da altura); w = largura no mundo. */
-const MVSCENE={0:{img:'cena_kyoto',muro:'cena_kyoto_muro',walk:0.8600,w:1828},1:{img:'cena_bambuzal',muro:'cena_bambuzal_muro',walk:0.8200,w:1828},2:{img:'cena_vila',muro:'cena_vila_muro',walk:0.8800,w:1828},3:{img:'cena_casacha',muro:'cena_casacha_muro',walk:0.8600,w:1828},4:{img:'cena_ponte',muro:'cena_ponte_muro',walk:0.5050,w:3084},5:{img:'cena_osaka',muro:'cena_osaka_muro',walk:0.8796,w:1828},6:{img:'cena_himeji',muro:'cena_himeji_muro',walk:0.8700,w:1828},7:{img:'cena_onomichi',muro:'cena_onomichi_muro',walk:0.8800,w:1828},8:{img:'cena_iwakuni',muro:'cena_iwakuni_muro',walk:0.8700,w:1828},9:{img:'cena_miyajima',muro:'cena_miyajima_muro',walk:0.9300,w:3084},10:{img:'cena_fukuoka',muro:'cena_fukuoka_muro',walk:0.8800,w:1828}};
+const MVSCENE={0:{img:'cena_kyoto',muro:'cena_kyoto_muro',walk:0.8600,w:1828},1:{img:'cena_bambuzal',muro:'cena_bambuzal_muro',walk:0.8200,w:1828},2:{img:'cena_vila',muro:'cena_vila_muro',walk:0.8800,w:1828},3:{img:'cena_casacha',muro:'cena_casacha_muro',walk:0.8600,w:1828},4:{img:'cena_ponte',muro:'cena_ponte_muro',walk:0.5050,w:3084},5:{img:'cena_osaka',muro:'cena_osaka_muro',walk:0.8796,w:1828},6:{img:'cena_himeji',muro:'cena_himeji_muro',walk:0.8700,w:1828},7:{img:'cena_onomichi',muro:'cena_onomichi_muro',walk:0.8800,w:1828},8:{img:'cena_iwakuni',muro:'cena_iwakuni_muro',walk:0.8700,w:1828},9:{img:'cena_miyajima',muro:'cena_miyajima_muro',walk:0.9300,w:3084,mw:.55},10:{img:'cena_fukuoka',muro:'cena_fukuoka_muro',walk:0.8800,w:1828}};
 function mvSceneOf(reg){const S=MVSCENE[reg];if(!S)return null;
  const im=A[S.img];if(!im){loadImgs([S.img,S.muro],()=>{});return null;}
  return im.complete&&im.naturalWidth?S:null;}
@@ -4379,10 +4379,21 @@ function mvDrawScene(r,x0,x1){const S=mvSceneOf(r.reg);if(!S)return false;
   if(i%2){ctx.save();ctx.translate(tx+S.w,0);ctx.scale(-1,1);ctx.drawImage(im,0,top,S.w+1,hh);ctx.restore();}
   else ctx.drawImage(im,tx,top,S.w+1,hh);}
  /* do pe da pintura ate o nivel de baixo: muro de pedra do cais */
- const mu=A[S.muro],bot=top+hh;
- if(mu&&mu.naturalWidth){const mh=mu.naturalHeight*k;for(let y=bot-2;y<GYr+MVCH;y+=mh-1)
-  for(let i=Math.floor((a-MVWX)/S.w);MVWX+i*S.w<b;i++)ctx.drawImage(mu,MVWX+i*S.w,y,S.w+1,mh);}
- else{ctx.fillStyle='#15161b';ctx.fillRect(a,bot,b-a,GYr+MVCH-bot);}
+ const bot=top+hh;
+ /* subsolo: o pe da propria pintura refletido de cabeca pra baixo (sem
+    fileiras repetidas), escurecendo ate o nivel de baixo */
+ {const sy=S.walk*ih,sh=ih-sy,dh=sh*k;let y=bot-1,n=0;
+  while(y<GYr+MVCH&&n<6){for(let i=Math.floor((a-MVWX)/S.w);MVWX+i*S.w<b;i++){const tx=MVWX+i*S.w;
+    ctx.save();ctx.translate(i%2?tx+S.w:tx,y+(n%2?0:dh));ctx.scale(i%2?-1:1,n%2?1:-1);
+    ctx.drawImage(im,0,sy,iw,sh,0,0,S.w+1,dh);ctx.restore();}y+=dh-1;n++;}
+  const g=ctx.createLinearGradient(0,bot,0,Math.min(GYr+MVCH,bot+420));g.addColorStop(0,'rgba(5,6,10,.35)');g.addColorStop(1,'rgba(5,6,10,.97)');
+  ctx.fillStyle=g;ctx.fillRect(a,bot,b-a,GYr+MVCH-bot);}
+ const yT=GY-r.top-2,yB=GYr+MVCH,F=220;
+ for(const[ex,dir]of[[r.ox,1],[r.ox+r.W,-1]]){if(ex<x0-F||ex>x1+F)continue;
+  const g=ctx.createLinearGradient(ex,0,ex+dir*F,0);g.addColorStop(0,'rgba(6,7,12,.85)');g.addColorStop(1,'rgba(6,7,12,0)');
+  ctx.fillStyle=g;ctx.fillRect(dir>0?ex:ex-F,yT,F,yB-yT);}
+ {const g=ctx.createLinearGradient(0,yT,0,yT+F);g.addColorStop(0,'rgba(6,7,12,.85)');g.addColorStop(1,'rgba(6,7,12,0)');
+  ctx.fillStyle=g;ctx.fillRect(a,yT,b-a,F);}
  ctx.restore();return true;}
 function mvDrawRoom(r,x0,x1){const R=MVREG[r.reg],GYr=GY-r.E,rseed=bgSeed(r.id);
  const full=!MV.room||r===MV.room||Math.abs(r.E-MV.room.E)<10;
