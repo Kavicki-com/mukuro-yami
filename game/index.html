@@ -4373,8 +4373,9 @@ function mvSceneOf(reg){const S=MVSCENE[reg];if(!S)return null;
  return im.complete&&im.naturalWidth?S:null;}
 function mvDrawScene(r,x0,x1){const S=mvSceneOf(r.reg);if(!S)return false;
  const im=A[S.img],iw=im.naturalWidth,ih=im.naturalHeight,k=S.w/iw,hh=ih*k,GYr=GY-r.E,top=GYr-S.walk*hh;
- const a=Math.max(r.ox,x0-40),b=Math.min(r.ox+r.W,x1+40);if(b<=a)return true;
- ctx.save();ctx.beginPath();ctx.rect(a,GY-r.top-2,b-a,r.top-r.E+MVCH+4);ctx.clip();
+ if(MV.room&&r!==MV.room&&MV.room.reg===r.reg)return true; /* a cena da sala atual ja cobre a tela */
+ const a=x0-60,b=x1+60;
+ ctx.save();
  for(let i=Math.floor((a-MVWX)/S.w);MVWX+i*S.w<b;i++){const tx=MVWX+i*S.w;
   if(i%2){ctx.save();ctx.translate(tx+S.w,0);ctx.scale(-1,1);ctx.drawImage(im,0,top,S.w+1,hh);ctx.restore();}
   else ctx.drawImage(im,tx,top,S.w+1,hh);}
@@ -4383,17 +4384,11 @@ function mvDrawScene(r,x0,x1){const S=mvSceneOf(r.reg);if(!S)return false;
  /* subsolo: o pe da propria pintura refletido de cabeca pra baixo (sem
     fileiras repetidas), escurecendo ate o nivel de baixo */
  {const sy=S.walk*ih,sh=ih-sy,dh=sh*k;let y=bot-1,n=0;
-  while(y<GYr+MVCH&&n<6){for(let i=Math.floor((a-MVWX)/S.w);MVWX+i*S.w<b;i++){const tx=MVWX+i*S.w;
+  while(y<GYr+2600&&n<8){for(let i=Math.floor((a-MVWX)/S.w);MVWX+i*S.w<b;i++){const tx=MVWX+i*S.w;
     ctx.save();ctx.translate(i%2?tx+S.w:tx,y+(n%2?0:dh));ctx.scale(i%2?-1:1,n%2?1:-1);
     ctx.drawImage(im,0,sy,iw,sh,0,0,S.w+1,dh);ctx.restore();}y+=dh-1;n++;}
   const g=ctx.createLinearGradient(0,bot,0,Math.min(GYr+MVCH,bot+420));g.addColorStop(0,'rgba(5,6,10,.35)');g.addColorStop(1,'rgba(5,6,10,.97)');
-  ctx.fillStyle=g;ctx.fillRect(a,bot,b-a,GYr+MVCH-bot);}
- const yT=GY-r.top-2,yB=GYr+MVCH,F=220;
- for(const[ex,dir]of[[r.ox,1],[r.ox+r.W,-1]]){if(ex<x0-F||ex>x1+F)continue;
-  const g=ctx.createLinearGradient(ex,0,ex+dir*F,0);g.addColorStop(0,'rgba(6,7,12,.85)');g.addColorStop(1,'rgba(6,7,12,0)');
-  ctx.fillStyle=g;ctx.fillRect(dir>0?ex:ex-F,yT,F,yB-yT);}
- {const g=ctx.createLinearGradient(0,yT,0,yT+F);g.addColorStop(0,'rgba(6,7,12,.85)');g.addColorStop(1,'rgba(6,7,12,0)');
-  ctx.fillStyle=g;ctx.fillRect(a,yT,b-a,F);}
+  ctx.fillStyle=g;ctx.fillRect(a,bot,b-a,2600);}
  ctx.restore();return true;}
 function mvDrawRoom(r,x0,x1){const R=MVREG[r.reg],GYr=GY-r.E,rseed=bgSeed(r.id);
  const full=!MV.room||r===MV.room||Math.abs(r.E-MV.room.E)<10;
