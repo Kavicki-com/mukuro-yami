@@ -244,7 +244,7 @@ body.touch #prompt{bottom:calc(222px * var(--ps,1) + 16px)}
     </div></div>
     <div class="tlB">
       <div class="keys" id="keys">Teclado: A/D ou setas andam · W ou espaço pula · S ou ↓ agacha · ↓ + pulo desce da plataforma · J ataca · ↓ + J golpe de chefe · K esquiva · L Hotaru fantasma · U apara · O come onigiri · E usa · I inventário · Esc pausa</div>
-      <div class="note">Protótipo 2 · versão 18/12 · reforma do mapa · sonoplastia nova · intro nova</div>
+      <div class="note">Protótipo 2 · versão 18/12 · reforma do mapa · sonoplastia com samples · intro nova</div>
     </div>
   </div>
 </div>
@@ -339,7 +339,7 @@ body.touch #prompt{bottom:calc(222px * var(--ps,1) + 16px)}
       <button class="tb" data-p="gpt">Testar controle</button>
       <button class="tb" data-p="home">Voltar ao início</button>
     </div>
-    <div style="margin-top:10px;font:500 12px var(--goth);opacity:.65;text-align:center">versão 18/12 · reforma do mapa · sonoplastia nova · intro nova</div>
+    <div style="margin-top:10px;font:500 12px var(--goth);opacity:.65;text-align:center">versão 18/12 · reforma do mapa · sonoplastia com samples · intro nova</div>
     <div id="pctl" hidden style="margin-top:12px;font:500 14px/1.5 var(--goth);text-align:left;opacity:.9"></div>
   </div>
 </div>
@@ -624,7 +624,7 @@ function auInit(){if(AC){if(AC.resume)AC.resume();return;}
  AU.rev=c.createConvolver();AU.rev.buffer=ir;AU.revG=c.createGain();AU.revG.gain.value=.5;AU.rev.connect(AU.revG).connect(AU.master);
  const L2=c.sampleRate*1.8,ir2=c.createBuffer(2,L2,c.sampleRate);for(let ch=0;ch<2;ch++){const d=ir2.getChannelData(ch);let lp=0;for(let i=0;i<L2;i++){lp+=(Math.random()*2-1-lp)*.22;d[i]=lp*Math.pow(1-i/L2,2.6);}}
  AU.revMus=c.createConvolver();AU.revMus.buffer=ir2;AU.revMusG=c.createGain();AU.revMusG.gain.value=.22;/* reverb da musica acompanha a queda (era .55) */const revLp=c.createBiquadFilter();revLp.type='lowpass';revLp.frequency.value=2000;AU.revMus.connect(revLp).connect(AU.revMusG).connect(AU.master);
- AU.nb=nbuf(2);AU.cache={};ambStart();musStart();}
+ AU.nb=nbuf(2);AU.cache={};smpLoad();ambStart();musStart();}
 function nbuf(sec){const b=AC.createBuffer(1,AC.sampleRate*sec,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b;}
 function out(node,bus,rev){node.connect(bus||AU.sfx);if(rev)node.connect(bus===AU.mus&&AU.revMus?AU.revMus:AU.rev);}
 function env(g,t,a,peak,d,end){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(end||0.0001,t+a+d);}
@@ -732,6 +732,32 @@ function sSham(t,f,vol){/* UMA nota de shamisen (Jorge 18/12): mesma sintese da
  g.gain.exponentialRampToValueAtTime(.0001,t+.34);
  s.connect(lp).connect(g);sOut(g,0,false);s.start(t);s.stop(t+.4);
  sOsc(t,'sine',f*.5,f*.48,.3,vol*.55,.002);sNz(t,.04,'lowpass',900,260,.8,vol*.4,.001);}
+/* --- samples reais CC0 aprovados pelo Jorge 18/12 (moedas 1-4 da
+   comparativa, salto montagem 15, pouso montagem 16, impactos e clash):
+   um unico sprite mp3 de 52 KB em assets/sfx-samples.mp3, decodado uma
+   vez; se nao carregar (rede, arquivo ausente, navegador sem mp3),
+   sSmp devolve false e cada acao cai na sintese aprovada. Fontes CC0:
+   StarNinjas e rubberduck (OpenGameArt), Kenney RPG/Impact. Corte no
+   ar e saque seguem sintetizados: os candidatos de espada sao agudos
+   demais (87-95% da energia acima de 3 kHz, risco de tilintar) e o
+   Jorge aprovou a sintese do corte ouvindo a amostra. --- */
+const SMP={coin1:[0,.161],coin2:[.251,.339],coin3:[.679,.398],coin4:[1.167,.322],
+ jump:[1.579,.417],land:[2.087,.336],impMetal:[2.513,.18],impWood:[2.783,.208],
+ impSoft:[3.081,.379],clash1:[3.55,.548],clash6:[4.188,.341],clash10:[4.619,.474]};
+function smpLoad(){if(AU.smp!==undefined)return;AU.smp=null;
+ try{fetch('assets/sfx-samples.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();})
+  .then(b=>AC.decodeAudioData(b)).then(buf=>{AU.smp=buf;})
+  .catch(()=>{AU.smp=null;});}catch(e){AU.smp=null;}}
+function sSmp(name,vol,rate,pan,lp){const m=SMP[name];
+ if(!m||!AU.smp)return false;
+ const s=AC.createBufferSource();s.buffer=AU.smp;
+ s.playbackRate.value=rate||1;
+ const g=AC.createGain();g.gain.value=vol;let n=s;
+ if(lp){const f=AC.createBiquadFilter();f.type='lowpass';
+  f.frequency.value=lp;n.connect(f);n=f;}
+ n.connect(g);sOut(g,pan,false);
+ try{s.start(sNow(),m[0],m[1]+.05);}catch(e){return false;}
+ return true;}
 function sVoice(t,f0,f1,dur,vol,kind,pan){/* garganta: sopro + fundamental grave, curto */
  const o=AC.createOscillator();o.type=kind==='ghost'?'sine':'triangle';
  o.frequency.setValueAtTime(f0*sP(70),t);
@@ -789,13 +815,24 @@ const SFX={
   sNz(t,.34,'lowpass',760,380,.8,.04,.04);
   sTok(t+.32,.075,290);},
  parry:()=>{const t=sNow();/* parry = choque e deslizamento de laminas:
-   clang seco, raspao metalico descendente, corpo grave; zero whoosh */
+   clang seco, raspao metalico descendente, corpo grave; zero whoosh.
+   Camada de clash real CC0 por baixo, com passa-baixa pra nao tilintar */
+  sSmp('clash'+[1,6,10][AU.clI=((AU.clI||0)+1)%3],.2,sP(40),0,3000);
   sMetal(t,1320*sP(35),.2,.34);
   sNz(t,.045,'bandpass',3400,1300,1.2,.19,.001);
   sNz(t+.028,.19,'bandpass',3600,900,2.3,.14,.016);
   sThump(t,.13,118);sDuck(.2);},
  hit:(heavy,mat)=>{const t=sNow();/* acerto = impacto do material, sem
-   nenhuma camada de corte/swoosh por cima */
+   nenhuma camada de corte/swoosh por cima. Impacto real CC0 (Kenney,
+   grave, sem tilintar) com um toque de sintese por baixo; sem o
+   arquivo, cai na sintese inteira abaixo */
+  const smp=mat==='wood'?'impWood':(mat==='armor'||mat==='stone')?'impMetal':'impSoft';
+  if(sSmp(smp,(mat==='wood'?.7:mat==='armor'?.55:mat==='stone'?.5:.72)*(heavy?1.18:1),
+   sP(60)*(mat==='stone'?.82:1))){
+   if(mat==='armor')sThump(t,.14,112);
+   else if(mat==='stone'){sTok(t,.1,138);sThump(t,.08,92);}
+   else if(!mat)sCloth(t,.06,heavy?.05:.04);
+   if(heavy)sDuck(.25);return;}
   if(mat==='wood'){sTok(t,.22,180);sNz(t,.07,'bandpass',1700,620,1.7,.12,.001);
    sNz(t+.015,.05,'bandpass',900,420,2,.07,.001);}
   else if(mat==='stone'){sNz(t,.09,'bandpass',2100,620,1,.15,.001);
@@ -837,7 +874,9 @@ const SFX={
   else if(sf==='stone'){sNz(t,.045,'bandpass',1700,850,.9,.04,.001);sThump(t,.05,122);}
   else if(sf==='water')sSplash(t,.07,false);
   else{sNz(t,.06,'lowpass',500*p,180,.7,.065,.002);sThump(t,.04,92);}},
- jump:()=>{const t=sNow();sCloth(t,.14,.05);
+ jump:()=>{const t=sNow();/* salto real CC0 (montagem 15: pe + pano) */
+  if(sSmp('jump',.35,sP(50)))return;
+  sCloth(t,.14,.05);
   sNz(t,.05,'lowpass',460,220,.7,.06,.002);},
  djump:()=>{const t=sNow();/* empurrao de ar da Hotaru + pano, sem sininho (Jorge 18/12) */
   sWhoosh(t,.22,460,1150,.09,1);sCloth(t,.16,.045);},
@@ -845,6 +884,12 @@ const SFX={
   sWhoosh(t+.02,.18,420,1400,.08,1);},
  land:(hard)=>{const t=sNow(),sf=sSurf();
   if(sf==='water'){sSplash(t,hard?.24:.14,hard);return;}
+  /* pouso real CC0 (montagem 16: jumpland + pano); superficie entra
+     como camada discreta de sintese por baixo */
+  if(sSmp('land',hard?.58:.38,(hard?.92:1)*sP(40))){
+   if(sf==='wood')sTok(t,.07,140);
+   else if(sf==='stone')sThump(t,hard?.18:.1,100);
+   if(hard)sDuck(.15);return;}
   if(sf==='wood'){sTok(t,hard?.17:.09,140);
    sNz(t,.06,'bandpass',480,270,1.8,hard?.12:.06,.002);}
   else if(sf==='stone'){sThump(t,hard?.3:.16,100);
@@ -917,7 +962,13 @@ const SFX={
   else sTok(t,.02,320);},
  /* mundo e UI: objeto de verdade, sem fanfarra */
  mon:(gold)=>{const t=sNow(),pan=sR(-.25,.25);
-  if(gold){/* ouro: tok grave e quente, duas moedas, sem tilintar */
+  /* moedas reais CC0 aprovadas pelo Jorge (1-4 da comparativa, cruas):
+     prata varia entre as quatro, ouro fica com a de mais corpo
+     (coin2, a mais longa e menos aguda) um pouco mais grave */
+  if(gold){if(sSmp('coin2',.3,.92*sP(30),pan))return;}
+  else{AU.coinI=((AU.coinI==null?Math.floor(Math.random()*4):AU.coinI)+1)%4;
+   if(sSmp('coin'+(AU.coinI+1),.2,sP(50),pan))return;}
+  if(gold){/* fallback ouro: tok grave e quente, duas moedas */
    sTok(t,.055,470*sP(40),pan);sTok(t+.06,.032,470*sP(70),pan);
    sNz(t,.04,'bandpass',1250,750,1.4,.03,.001,pan);}
   else{/* prata: tok curto e seco, um so */
