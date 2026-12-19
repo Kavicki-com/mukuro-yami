@@ -565,7 +565,7 @@ const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 Object.assign(META,{"NDojo0":{"w":151,"h":360,"ax":69.5,"s":0.75,"dy":0,"src":"at_NDojo","sx":0,"sy":0},"NDojo1":{"w":151,"h":360,"ax":69.5,"s":0.75,"dy":0,"src":"at_NDojo","sx":153,"sy":0},"NDojo2":{"w":151,"h":360,"ax":69.5,"s":0.75,"dy":0,"src":"at_NDojo","sx":306,"sy":0},"NDojo3":{"w":160,"h":360,"ax":69.5,"s":0.75,"dy":0,"src":"at_NDojo","sx":459,"sy":0},"NDojo4":{"w":161,"h":360,"ax":68.5,"s":0.75,"dy":0,"src":"at_NDojo","sx":621,"sy":0},"NDojo5":{"w":154,"h":360,"ax":71.5,"s":0.75,"dy":0,"src":"at_NDojo","sx":784,"sy":0},"NCart0":{"w":137,"h":360,"ax":82.5,"s":0.75,"dy":0,"src":"at_NCart","sx":0,"sy":0},"NCart1":{"w":134,"h":360,"ax":81.5,"s":0.75,"dy":0,"src":"at_NCart","sx":139,"sy":0},"NCart2":{"w":138,"h":360,"ax":82.0,"s":0.75,"dy":0,"src":"at_NCart","sx":275,"sy":0},"NCart3":{"w":156,"h":360,"ax":84.0,"s":0.75,"dy":0,"src":"at_NCart","sx":415,"sy":0},"NCart4":{"w":159,"h":360,"ax":83.0,"s":0.75,"dy":0,"src":"at_NCart","sx":573,"sy":0},"NCart5":{"w":152,"h":360,"ax":82.5,"s":0.75,"dy":0,"src":"at_NCart","sx":734,"sy":0},"NFerr0":{"w":125,"h":360,"ax":71.5,"s":0.75,"dy":0,"src":"at_NFerr","sx":0,"sy":0},"NFerr1":{"w":124,"h":360,"ax":70.5,"s":0.75,"dy":0,"src":"at_NFerr","sx":127,"sy":0},"NFerr2":{"w":125,"h":360,"ax":71.5,"s":0.75,"dy":0,"src":"at_NFerr","sx":253,"sy":0},"NFerr3":{"w":150,"h":360,"ax":71.5,"s":0.75,"dy":0,"src":"at_NFerr","sx":380,"sy":0},"NFerr4":{"w":151,"h":360,"ax":72.5,"s":0.75,"dy":0,"src":"at_NFerr","sx":532,"sy":0},"NFerr5":{"w":146,"h":360,"ax":71.5,"s":0.75,"dy":0,"src":"at_NFerr","sx":685,"sy":0},"NMk0":{"w":198,"h":387,"ax":113.5,"s":0.75,"dy":0,"src":"at_NMk","sx":0,"sy":0},"NMk1":{"w":203,"h":387,"ax":109.5,"s":0.75,"dy":0,"src":"at_NMk","sx":200,"sy":0},"NMk2":{"w":199,"h":387,"ax":99.0,"s":0.75,"dy":0,"src":"at_NMk","sx":405,"sy":0},"NMk3":{"w":199,"h":387,"ax":99.0,"s":0.75,"dy":0,"src":"at_NMk","sx":606,"sy":0},"NMk4":{"w":198,"h":387,"ax":104.5,"s":0.75,"dy":0,"src":"at_NMk","sx":807,"sy":0},"NMk5":{"w":199,"h":387,"ax":114.5,"s":0.75,"dy":0,"src":"at_NMk","sx":1007,"sy":0},"NFish0":{"w":97,"h":200,"ax":48.5,"s":0.55,"dy":0,"src":"at_fish","sx":0,"sy":0},"NFish1":{"w":155,"h":200,"ax":77.5,"s":0.55,"dy":0,"src":"at_fish","sx":99,"sy":0},"NFish2":{"w":154,"h":200,"ax":77.0,"s":0.55,"dy":0,"src":"at_fish","sx":256,"sy":0},"NFish3":{"w":332,"h":200,"ax":166.0,"s":0.55,"dy":0,"src":"at_fish","sx":412,"sy":0}});
 const A={};
 function sliceAtlas(name,im){for(const k in META){const m=META[k];if(m.src!==name)continue;const c=document.createElement('canvas');c.width=m.w;c.height=m.h;c.getContext('2d').drawImage(im,m.sx||0,m.sy||0,m.w,m.h,0,0,m.w,m.h);c.complete=true;A[k]=c;}}
-{const names=[...new Set(Object.keys(META).map(k=>META[k].src||k)),...BGS,...NBG,'art_cover','art_end',...['head','hair','torso','armFU','armFL','panelF','panelB','footF','footB','sword','scarf'].map(k=>'r_'+k)];let n=0;const btn=$('#start');
+{const names=[...new Set(Object.keys(META).map(k=>META[k].src||k)),...BGS,...NBG,'art_cover','art_end','cena_kyoto','cena_bambuzal','cena_vila','cena_casacha','cena_ponte',...['head','hair','torso','armFU','armFL','panelF','panelB','footF','footB','sword','scarf'].map(k=>'r_'+k)];let n=0;const btn=$('#start');
  names.forEach(k=>{const im=new Image();im.onload=im.onerror=()=>{n++;btn.textContent=n<names.length?`Carregando ${Math.round(n/names.length*100)}%`:'Começar o prólogo';if(n===names.length){btn.disabled=false;{const q=new URLSearchParams(location.search).get('sala');if(q&&mvRoom(q.toUpperCase())){setTimeout(()=>startAtRoom(q.toUpperCase()),50);}}const sv=loadSave();if(sv){const cb=$('#contg');cb.hidden=false;cb.textContent='Continuar · '+(sv.pro?'A estrada (santuário)':(REG[Math.max(0,sv.region)]||REG[0]).name);}ready();folBuild();}};im.src='assets/'+k+'.webp';A[k]=im;if(k.startsWith('at_'))im.addEventListener('load',()=>sliceAtlas(k,im));});
  $('#title').style.backgroundImage="url(assets/art_cover.webp)";$('#end').style.backgroundImage="url(assets/art_end.webp)";
  $('#face').style.backgroundImage="url(assets/pm_neutral.webp)";$('#eqw').style.backgroundImage="url(assets/w_katana.webp)";}
@@ -4466,10 +4466,14 @@ function mvTower(r,p,top){if(mvTowerPiece(r,p,top))return true;const im=A.at_obj
    muro de pedra da mesma imagem. Sem plataformas soltas (ele decide depois).
    walk = linha onde o Mukuro pisa (fracao da altura); w = largura no mundo. */
 const MVSCENE={0:{img:'cena_kyoto',muro:'cena_kyoto_muro',walk:0.8600,w:1828},1:{img:'cena_bambuzal',muro:'cena_bambuzal_muro',walk:0.8200,w:1828},2:{img:'cena_vila',muro:'cena_vila_muro',walk:0.8800,w:1828},3:{img:'cena_casacha',muro:'cena_casacha_muro',walk:0.8600,w:1828},4:{img:'cena_ponte',muro:'cena_ponte_muro',walk:0.5050,w:3084},5:{img:'cena_osaka',muro:'cena_osaka_muro',walk:0.8796,w:1828},6:{img:'cena_himeji',muro:'cena_himeji_muro',walk:0.8700,w:1828},7:{img:'cena_onomichi',muro:'cena_onomichi_muro',walk:0.8800,w:1828},8:{img:'cena_iwakuni',muro:'cena_iwakuni_muro',walk:0.8700,w:1828},9:{img:'cena_miyajima',muro:'cena_miyajima_muro',walk:0.9300,w:3084,mw:.55},10:{img:'cena_fukuoka',muro:'cena_fukuoka_muro',walk:0.8800,w:1828}};
+/* comodos internos (casa de cha, armazem, castelos, templo, caverna): a pintura do
+   interior vira a cena da sala, chao da pintura = chao do jogo */
+function mvSceneOfRoom(r){const k=MVINT[r.id];if(!k)return mvSceneOf(r.reg);const S={img:k,muro:k,walk:772/864,w:1536};
+ const im=A[k];if(!im||!im.complete){if(!im)loadImgs([k],()=>{});return null;}return im.naturalWidth?S:null;}
 function mvSceneOf(reg){const S=MVSCENE[reg];if(!S)return null;
  const im=A[S.img];if(!im){loadImgs([S.img,S.muro],()=>{});return null;}
  return im.complete&&im.naturalWidth?S:null;}
-function mvDrawScene(r,x0,x1){const S=mvSceneOf(r.reg);if(!S)return false;
+function mvDrawScene(r,x0,x1){const S=mvSceneOfRoom(r);if(!S)return false;
  const im=A[S.img],iw=im.naturalWidth,ih=im.naturalHeight,k=S.w/iw,hh=ih*k,GYr=GY-r.E,top=GYr-S.walk*hh;
  if(MV.room&&r!==MV.room&&MV.room.reg===r.reg)return true; /* a cena da sala atual ja cobre a tela */
  const a=x0-60,b=x1+60;
@@ -4844,7 +4848,7 @@ function loop(now){requestAnimationFrame(loop);const rawMs=now-last;
  updFx(rdt*(G.hitstop>0?.15:1));render(rdt);
  for(const k in JP)delete JP[k];}
 requestAnimationFrame(loop);
-window.__G={endIntro,mvPortsOf,G,P,GY,mvObsFor,mvNpcAt,startAtRoom,mvVeilCut,EN:()=>EN,HO,ITEMS,DOOR,INX,DQ:()=>DQ,REG,hit:(e,d)=>hitEnemy(e,d,1),mk:makeEnemy,OBS,RX,STEP,enter:enterRegion,MV,MVROOMS,mvEnter,mvEnterPrologue,mvGivePower,mvAct,mvDoorPos,mvRoom,mvElevY,mvExitKind,mvExitLabel,MVREG,startAt,mvLayout,mvPlatsFor,mvPos,die,respawn,mvPassages,mvAudit,mvGeoAudit,mvRoomAt,mvWalls,mvPassBlocked,mvFloor,mvSetRoom,MVCW,MVCH,MVWX};
+window.__G={floorAt,PLATS,endIntro,mvPortsOf,G,P,GY,mvObsFor,mvNpcAt,startAtRoom,mvVeilCut,EN:()=>EN,HO,ITEMS,DOOR,INX,DQ:()=>DQ,REG,hit:(e,d)=>hitEnemy(e,d,1),mk:makeEnemy,OBS,RX,STEP,enter:enterRegion,MV,MVROOMS,mvEnter,mvEnterPrologue,mvGivePower,mvAct,mvDoorPos,mvRoom,mvElevY,mvExitKind,mvExitLabel,MVREG,startAt,mvLayout,mvPlatsFor,mvPos,die,respawn,mvPassages,mvAudit,mvGeoAudit,mvRoomAt,mvWalls,mvPassBlocked,mvFloor,mvSetRoom,MVCW,MVCH,MVWX};
 }
 </script>
 <style>
@@ -5477,6 +5481,7 @@ html.ui-noassets #hud .right .tb,html.ui-noassets .pb,html.ui-noassets #dpad{
  document.documentElement.classList.add('ui-noassets');};im.src='assets/'+k+'.webp';});})();
 </script>
 
+<div id="build" style="position:fixed;left:6px;bottom:4px;font:11px sans-serif;color:#fff;opacity:.35;pointer-events:none;z-index:99">versão 19/12 21h</div>
 </body>
 </html>
 
