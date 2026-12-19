@@ -3096,7 +3096,34 @@ function mvPassages(){if(MVPASS)return MVPASS;const seen={},out=[];
   const back=d.exits.some(q=>q[2]===r.id);
   out.push({a:r.id,b:dest,ra:r,rb:d,vert,x,elev,upper,lower,left,right,kind:null,
    one:(!back||one)?{from:r.id,to:dest}:null});}
- MVPASS=out;return out;}
+ MVPORTS=out.filter(p=>p.vert).map(mvPortalOf);
+ MVPASS=out.filter(p=>!p.vert);return MVPASS;}
+/* PORTAIS (19/12, regra do Jorge): saida de cima vira abertura na parede do
+   lado mais proximo, no andar de cima (y240); saida de baixo vira alcapao no
+   chao. MVPORTOVR troca o ponto por uma porta da cena (portao do castelo).
+   Coordenadas locais: x a partir da borda esquerda, y acima do chao. */
+let MVPORTS=[];
+const MVPORTOVR={'KO01>KO02':{x:90,y:240,k:'lado'},'KO02>KO01':{x:1555,y:0,k:'porta'},
+ 'KO03>KO05':{x:90,y:240,k:'lado'},'KO03>KO07':{x:2055,y:0,k:'porta'},
+ 'KO04>KO01':{x:1555,y:0,k:'porta'},'KO04>KO03':{x:-90,y:240,k:'lado'},
+ 'KO07>KO03':{x:90,y:240,k:'lado'},'KO07>KO06':{x:-90,y:240,k:'lado'}};
+function mvPortEnd(r,o,px){const o_=MVPORTOVR[r.id+'>'+o.id];
+ if(o_)return{x:r.ox+(o_.x<0?r.W+o_.x:o_.x),y:r.E+o_.y,k:o_.k};
+ const up=o.E>r.E; /* destino acima: abertura lateral no alto */
+ if(up){const lx=px-r.ox,left=lx<r.W/2;return{x:left?r.ox+90:r.ox+r.W-90,y:r.E+240,k:'lado'};}
+ return{x:px,y:r.E,k:'alcapao'};}
+function mvPortalOf(p){return{p,a:p.ra,b:p.rb,ea:mvPortEnd(p.ra,p.rb,p.x),eb:mvPortEnd(p.rb,p.ra,p.x)};}
+function mvPortsOf(r){mvPassages();const out=[];for(const q of MVPORTS){if(q.a===r)out.push({me:q.ea,to:q.b,te:q.eb,p:q.p,from:r});
+ else if(q.b===r)out.push({me:q.eb,to:q.a,te:q.ea,p:q.p,from:r});}return out;}
+function mvUsePort(o){const bl=mvPassBlocked(o.p,o.from.id,o.to.id);
+ if(bl&&bl.k!=='false'){tip(bl.msg);sfx('deny');return;}
+ sfx('door');mvEnter(o.to.id,o.from.id,{x:o.te.x,y:o.te.y,f:o.te.x<o.to.ox+o.to.W/2?1:-1});}
+function mvDrawPorts(r){for(const o of mvPortsOf(r)){const x=o.me.x,y=GY-o.me.y;
+  if(o.me.k==='alcapao'){ctx.save();ctx.fillStyle='#2a1a0e';ctx.fillRect(x-70,y-6,140,14);ctx.strokeStyle='#8a6a3a';ctx.lineWidth=3;ctx.strokeRect(x-70,y-6,140,14);
+   ctx.beginPath();for(let k=-50;k<=50;k+=25){ctx.moveTo(x+k,y-6);ctx.lineTo(x+k,y+8);}ctx.stroke();ctx.restore();glowAt(x,y-20,90,.25,'rgba(255,220,150,.8)');}
+  else{const g=ctx.createLinearGradient(0,y-260,0,y);g.addColorStop(0,'rgba(0,0,0,.0)');g.addColorStop(.3,'rgba(0,0,0,.75)');g.addColorStop(1,'rgba(0,0,0,.85)');
+   ctx.fillStyle=g;ctx.fillRect(x-60,y-240,120,240);glowAt(x,y-120,120,.22+Math.sin(T*2.4)*.05,'rgba(255,230,160,.8)');}}}
+
 let MVPASSCOL=null,MVWALLCOL=null;
 function mvColIndex(list){const cols=[];for(let c=0;c<48;c++)cols.push([]);
  for(const o of list){const c=Math.max(0,Math.min(47,Math.floor((o.x-MVWX)/MVCW)));cols[c].push(o);}
@@ -3820,6 +3847,8 @@ function mvRespawn(){const id=G.mvS.lantern||MV.room.id;MV.bossLock=false;G.aren
 function mvAct(){if(!MV.on||G.cut||P.dead)return null;const r=MV.room;
  const cand=[];const add=(x,y,tolX,tolY,act)=>{const dx=Math.abs(P.x-x),dy=Math.abs(P.y-y);
   if(dx<tolX&&dy<tolY)cand.push({d:dx+dy*.6,act});};
+ for(const o of mvPortsOf(r)){const lbl=o.me.k==='alcapao'?'Descer pelo alçapão':o.me.k==='porta'?'Atravessar o portão':o.to.E>r.E?'Subir':'Seguir';
+  add(o.me.x,o.me.y,110,90,[lbl,'E · '+lbl+' ('+o.to.name+')',()=>mvUsePort(o)]);}
  if(r.tipo==='descanso')add(mvPos(r,'lantern'),r.E,170,80,
   ['Descansar','E · Descansar na lanterna',()=>mvRest(r)]);
  if(r.id===MVTEA.room)add(mvTeaX(r),r.E,170,90,['Chá','E · Tomar chá com a dona da casa',()=>mvTea(r)]);
@@ -4287,6 +4316,8 @@ function mvDrawBlueprint(r){const L=r.ox,R=r.ox+r.W,F=GY-r.E,Tp=GY-r.top,z=1/Mat
   ctx.beginPath();ctx.moveTo(L,Y);ctx.lineTo(R,Y);ctx.stroke();
   ctx.fillStyle='#ffd65a';ctx.textAlign='left';ctx.fillText('y'+y,L+6*z,Y-4*z);}
  ctx.strokeStyle='#ff4d4d';ctx.lineWidth=4*z;ctx.strokeRect(L,Tp,r.W,F-Tp);
+ for(const o of mvPortsOf(r)){ctx.fillStyle='rgba(255,90,200,.95)';ctx.fillRect(o.me.x-50,GY-o.me.y-14*z,100,14*z);
+  ctx.textAlign='center';ctx.fillText((o.me.k==='alcapao'?'alçapão → ':o.me.k==='porta'?'portão → ':'abertura → ')+o.to.id,o.me.x,GY-o.me.y-24*z);}
  for(const pa of mvPassages()){if(pa.ra!==r&&pa.rb!==r)continue;const o=pa.ra===r?pa.rb:pa.ra,X=pa.x,Y=GY-pa.elev;
   ctx.fillStyle='rgba(0,200,255,.9)';
   if(pa.vert){const up=pa.lower===r;ctx.fillRect(X-90,(up?Tp:F)-6*z,180,12*z);ctx.textAlign='center';ctx.fillText((up?'↑ ':'↓ ')+o.id,X,(up?Tp+26*z:F+46*z));}
@@ -4304,6 +4335,7 @@ function mvDrawBg(x0,x1,vh){const r=MV.room;if(!r)return;
  for(const q of vis)mvDrawRoom(q,x0,x1);
  mvDrawWalls(x0,x1,vh);
  mvDrawPassages(x0,x1,vh);
+ mvDrawPorts(r);
  if(G.bp)mvDrawBlueprint(r);
  /* arena selada: selo roxo visivel nas duas bordas da sala do chefe */
  if(MV.bossLock&&MV.arenaR){const A_=MV.arenaR,cim=A.bar_maldicao,top=GY-A_.top-40,bot=GY-A_.E+20;
