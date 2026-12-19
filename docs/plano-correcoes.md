@@ -114,3 +114,20 @@ Regras para todas as folhas: **fundo magenta chapado (#FF00FF), visão lateral p
 ## Como testar
 - `python3 -m http.server` na raiz e abrir `/game/`.
 - `window.__G.mvEnter('ID')` leva a qualquer sala; a tela inicial tem o modo debug (regiões, chefes, qualquer sala).
+
+## 2ª rodada (19/12/2026, tarde) — branch `claude/regioes-e-artes`
+
+**Regiões mais longas:** a célula do mapa passou de 700 para 1050 px. As 121 salas e as 11 regiões ficaram 50% mais longas, com a mesma grade e as mesmas conexões. Teste: `tools/tests/salas_sweep.py` (121 salas sem erro) e `tools/tests/passagens.py` (420 entradas, todas na sala certa). Servidor: `python3 -m http.server 8765` na raiz.
+
+**Imagens geradas no Gemini (17 folhas, originais em `docs/gemini/`, prévia 1344×756 ou 1493×640):**
+| Folha | Uso no jogo |
+|---|---|
+| `npc_mestre_dojo`, `npc_cartografo`, `npc_ferreiro` | substituem `at_NDojo`, `at_NCart`, `at_NFerr`; quadros 0-2 parado, 3-5 falando quando o Mukuro chega perto |
+| `mk_ajoelhado` | novo `at_NMk`: descanso na lanterna e sentado em seiza (no lugar de NMpow0/NMcro) |
+| `icones_armas` | `w_yari`, `w_kusarigama`, `w_nodachi`, `w_naginata`, `w_tessen`, `w_kanabo`, `w_tanto`, `w_yumi`, `w_misterio` no inventário (antes desenhados em código) |
+| `espinhas_osaka` | novo `at_fish` (NFish0-2): obstáculo do cais de Osaka (antes desenhado em código) |
+| `pecas_<região>` (11) | recortadas em `game/assets/pecas/<região>_0..7.webp` (chão, pontas, plataforma, muro, escada, ponte, torre). **Ainda não usadas** no level design |
+
+Recorte: `tools/sprites/cut.py` (máscara magenta com despill), `strips.py` (folhas de quadros → atlas) e `pieces.py` (ícones, espinhas e peças).
+
+Pendências: usar as peças por região no cenário; as folhas de peças saíram parecidas entre si (pouca diferença de material entre regiões) e com brilho rosado nas lanternas.

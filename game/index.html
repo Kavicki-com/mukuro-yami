@@ -561,6 +561,8 @@ if(isTouch){document.body.classList.add('touch');$('#keys').textContent=innerHei
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---------- assets ---------- */
+/* artes do Gemini (19/12): NPCs com quadros falando (3-5), Mukuro ajoelhado em seiza (NMk), espinhas de peixe de Osaka */
+Object.assign(META,{"NDojo0":{"w":151,"h":360,"ax":69.5,"s":0.75,"dy":0,"src":"at_NDojo","sx":0,"sy":0},"NDojo1":{"w":151,"h":360,"ax":69.5,"s":0.75,"dy":0,"src":"at_NDojo","sx":153,"sy":0},"NDojo2":{"w":151,"h":360,"ax":69.5,"s":0.75,"dy":0,"src":"at_NDojo","sx":306,"sy":0},"NDojo3":{"w":160,"h":360,"ax":69.5,"s":0.75,"dy":0,"src":"at_NDojo","sx":459,"sy":0},"NDojo4":{"w":161,"h":360,"ax":68.5,"s":0.75,"dy":0,"src":"at_NDojo","sx":621,"sy":0},"NDojo5":{"w":154,"h":360,"ax":71.5,"s":0.75,"dy":0,"src":"at_NDojo","sx":784,"sy":0},"NCart0":{"w":137,"h":360,"ax":82.5,"s":0.75,"dy":0,"src":"at_NCart","sx":0,"sy":0},"NCart1":{"w":134,"h":360,"ax":81.5,"s":0.75,"dy":0,"src":"at_NCart","sx":139,"sy":0},"NCart2":{"w":138,"h":360,"ax":82.0,"s":0.75,"dy":0,"src":"at_NCart","sx":275,"sy":0},"NCart3":{"w":156,"h":360,"ax":84.0,"s":0.75,"dy":0,"src":"at_NCart","sx":415,"sy":0},"NCart4":{"w":159,"h":360,"ax":83.0,"s":0.75,"dy":0,"src":"at_NCart","sx":573,"sy":0},"NCart5":{"w":152,"h":360,"ax":82.5,"s":0.75,"dy":0,"src":"at_NCart","sx":734,"sy":0},"NFerr0":{"w":125,"h":360,"ax":71.5,"s":0.75,"dy":0,"src":"at_NFerr","sx":0,"sy":0},"NFerr1":{"w":124,"h":360,"ax":70.5,"s":0.75,"dy":0,"src":"at_NFerr","sx":127,"sy":0},"NFerr2":{"w":125,"h":360,"ax":71.5,"s":0.75,"dy":0,"src":"at_NFerr","sx":253,"sy":0},"NFerr3":{"w":150,"h":360,"ax":71.5,"s":0.75,"dy":0,"src":"at_NFerr","sx":380,"sy":0},"NFerr4":{"w":151,"h":360,"ax":72.5,"s":0.75,"dy":0,"src":"at_NFerr","sx":532,"sy":0},"NFerr5":{"w":146,"h":360,"ax":71.5,"s":0.75,"dy":0,"src":"at_NFerr","sx":685,"sy":0},"NMk0":{"w":198,"h":387,"ax":113.5,"s":0.75,"dy":0,"src":"at_NMk","sx":0,"sy":0},"NMk1":{"w":203,"h":387,"ax":109.5,"s":0.75,"dy":0,"src":"at_NMk","sx":200,"sy":0},"NMk2":{"w":199,"h":387,"ax":99.0,"s":0.75,"dy":0,"src":"at_NMk","sx":405,"sy":0},"NMk3":{"w":199,"h":387,"ax":99.0,"s":0.75,"dy":0,"src":"at_NMk","sx":606,"sy":0},"NMk4":{"w":198,"h":387,"ax":104.5,"s":0.75,"dy":0,"src":"at_NMk","sx":807,"sy":0},"NMk5":{"w":199,"h":387,"ax":114.5,"s":0.75,"dy":0,"src":"at_NMk","sx":1007,"sy":0},"NFish0":{"w":97,"h":200,"ax":48.5,"s":0.55,"dy":0,"src":"at_fish","sx":0,"sy":0},"NFish1":{"w":155,"h":200,"ax":77.5,"s":0.55,"dy":0,"src":"at_fish","sx":99,"sy":0},"NFish2":{"w":154,"h":200,"ax":77.0,"s":0.55,"dy":0,"src":"at_fish","sx":256,"sy":0},"NFish3":{"w":332,"h":200,"ax":166.0,"s":0.55,"dy":0,"src":"at_fish","sx":412,"sy":0}});
 const A={};
 function sliceAtlas(name,im){for(const k in META){const m=META[k];if(m.src!==name)continue;const c=document.createElement('canvas');c.width=m.w;c.height=m.h;c.getContext('2d').drawImage(im,m.sx||0,m.sy||0,m.w,m.h,0,0,m.w,m.h);c.complete=true;A[k]=c;}}
 {const names=[...new Set(Object.keys(META).map(k=>META[k].src||k)),...BGS,...NBG,'art_cover','art_end',...['head','hair','torso','armFU','armFL','panelF','panelB','footF','footB','sword','scarf'].map(k=>'r_'+k)];let n=0;const btn=$('#start');
@@ -2265,13 +2267,13 @@ let VIGC=null;function vigSpr(){if(VIGC)return VIGC;VIGC=document.createElement(
 
 function playerFrame(){
  if(P.dead){const t=T-(P.deadAt||T);return t<.15?'NMx0':t<.35?'NMx1':t<.6?'NMx2':t<.9?'NMx3':'NMx'+(4+Math.floor(T*5)%2);}
- if(P.sit)return'NMpow'+(Math.floor(T*1.2)%2?0:0);
+ if(P.sit)return META.NMk2?'NMk'+(2+Math.floor(T*1.2)%2):'NMpow0';
  if(P.riseT>0&&P.onG&&!P.atk&&Math.abs(P.vx)<40)return Math.floor((.5-P.riseT)/.25)<1?'NMcro4':'NMcro5';
  if(P.parP>0&&!P.atk)return P.parOk>0?(P.parP>.2?'NMp2':'NMp3'):(P.parP>.25?'NMp0':'NMp1');
  if(P.fin)return P.fin.t<.2?'Mt1':P.fin.t<.3?'Mt2':P.fin.t<.45?'Mt3':P.fin.t<.6?'Mt4':'Mt5';
  /* descanso: ajoelha ereto (seiza do NMpow0), sem os quadros curvados
     apoiados na espada que pareciam um velho (NMz1-4) */
- if(P.restT>0){const e=1.6-P.restT;return['NMz0','NMcro1','NMpow0','NMpow0','NMcro1','NMz5'][Math.min(5,Math.floor(e/1.6*6))];}
+ if(P.restT>0){const e=1.6-P.restT,i=Math.min(5,Math.floor(e/1.6*6));return META.NMk0?'NMk'+i:['NMz0','NMcro1','NMpow0','NMpow0','NMcro1','NMz5'][i];}
  if(P.powT>0)return'NMpow'+Math.min(5,Math.floor((1.4-P.powT)/1.4*6));
  if(P.veilAnim>0)return'NMa'+Math.min(5,Math.floor((.55-P.veilAnim)/.55*6));
  if(P.hurt>0)return P.hurt>.2?'NMh0':P.hurt>.12?'NMh1':'NMh2';
@@ -2881,7 +2883,8 @@ const WSTAT=[
  {d:1.2,r:1.2,v:1.1,f:1,e:'???'}];
 function WS(){const i=G.wsel||0;return(WEAP[i]&&WEAP[i][0])?WSTAT[i]:WSTAT[0];}
 const WICO={};
-function weapIcon(i){if(WICO[i])return WICO[i];const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d');
+const WFILE=['katana','yari','kusarigama','nodachi','naginata','tessen','kanabo','tanto','yumi','misterio'];
+function weapIcon(i){if(WICO[i])return WICO[i];if(WFILE[i])return(WICO[i]='assets/w_'+WFILE[i]+'.webp');const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d');
  x.translate(48,48);x.rotate(-Math.PI/4);x.lineCap='round';
  const gold='#e8c46a',dark='#2a1a10',st=(w,col)=>{x.lineWidth=w;x.strokeStyle=col;};
  const shaft=(a,b,w,col)=>{st(w,col);x.beginPath();x.moveTo(a,0);x.lineTo(b,0);x.stroke();};
@@ -3452,8 +3455,9 @@ function mvDrawObs(r,x0,x1){const GYr=GY-r.E;
  for(const o of mvObsFor(r)){if(o.k==='plank')continue;if(o.x1<x0-100||o.x0>x1+100)continue;const w=o.x1-o.x0;
   if(o.k==='spike'||o.k==='fish'){const key=r.reg===1?'NSpikeB':'NSpikeW';
    if(!A[key]&&META[key]&&A[META[key].src]&&A[META[key].src].complete)sliceAtlas(META[key].src,A[META[key].src]);
-   const n=Math.max(2,Math.round(w/(o.k==='fish'?55:85)));for(let i=0;i<n;i++){const x=o.x0+(i+.5)*w/n;
-    if(o.k==='fish'){drawFishBones(x,GYr+2,bgHash(o.x0+i)<.5?1:-1);continue;}
+   if(o.k==='fish'&&!A.NFish0&&A.at_fish&&A.at_fish.complete)sliceAtlas('at_fish',A.at_fish);
+   const n=o.k==='fish'?Math.max(1,Math.round(w/110)):Math.max(2,Math.round(w/85));for(let i=0;i<n;i++){const x=o.x0+(i+.5)*w/n;
+    if(o.k==='fish'){const fl=bgHash(o.x0+i)<.5?1:-1;if(!sprObj('NFish'+Math.floor(bgHash(o.x0*3+i)*3),x,GYr+4,fl,1))drawFishBones(x,GYr+2,fl);continue;}
     if(!sprObj(key,x,GYr+6,i%2?1:-1,1)){ctx.fillStyle='#3a2c1c';ctx.beginPath();ctx.moveTo(x-22,GYr);ctx.lineTo(x,GYr-60);ctx.lineTo(x+22,GYr);ctx.fill();}}}
   else if(o.k==='trap'){const ph=mvTrapPh(o),open=ph>=4,warn=ph>=3.2&&ph<4;
    if(open){const g=ctx.createLinearGradient(0,GYr-6,0,GYr+260);g.addColorStop(0,'#0a0605');g.addColorStop(1,'rgba(0,0,0,.95)');
@@ -4453,7 +4457,8 @@ function mvDrawRoom(r,x0,x1){const R=MVREG[r.reg],GYr=GY-r.E,rseed=bgSeed(r.id);
   const base=npc.k==='cart'?'NCart':npc.label==='Ferreiro'?'NFerr':npc.label==='Mestre'?'NSens':'NDojo';
   /* sensei so tem quadros 0-3 (os outros NPCs tem 0-5): ciclo curto
      pra ele, senao NSens4/NSens5 nao existem e o mestre pisca */
-  const seq=META[base+'5']?[0,1,2,3,4,5,4,3,2,1]:[0,1,2,3,2,1];
+  const near=Math.abs(P.x-nx)<260&&base!=='NSens';
+  const seq=!META[base+'5']?[0,1,2,3,2,1]:near?[3,4,5,4]:[0,1,2,1];
   const fr=base+seq[Math.floor(T*2.2+nx*.01)%seq.length];
   spr(fr,nx,GYr,P.x>=nx?1:-1,1);
   glowAt(nx,GYr-170,70,.22,'rgba(255,220,170,.8)');}
@@ -4670,7 +4675,7 @@ function loop(now){requestAnimationFrame(loop);const rawMs=now-last;
  updFx(rdt*(G.hitstop>0?.15:1));render(rdt);
  for(const k in JP)delete JP[k];}
 requestAnimationFrame(loop);
-window.__G={G,P,mvVeilCut,EN:()=>EN,HO,ITEMS,DOOR,INX,DQ:()=>DQ,REG,hit:(e,d)=>hitEnemy(e,d,1),mk:makeEnemy,OBS,RX,STEP,enter:enterRegion,MV,MVROOMS,mvEnter,mvEnterPrologue,mvGivePower,mvAct,mvDoorPos,mvRoom,mvElevY,mvExitKind,mvExitLabel,MVREG,startAt,mvLayout,mvPlatsFor,mvPos,die,respawn,mvPassages,mvAudit,mvGeoAudit,mvRoomAt,mvWalls,mvPassBlocked,mvFloor,mvSetRoom,MVCW,MVCH,MVWX};
+window.__G={G,P,mvObsFor,mvNpcAt,startAtRoom,mvVeilCut,EN:()=>EN,HO,ITEMS,DOOR,INX,DQ:()=>DQ,REG,hit:(e,d)=>hitEnemy(e,d,1),mk:makeEnemy,OBS,RX,STEP,enter:enterRegion,MV,MVROOMS,mvEnter,mvEnterPrologue,mvGivePower,mvAct,mvDoorPos,mvRoom,mvElevY,mvExitKind,mvExitLabel,MVREG,startAt,mvLayout,mvPlatsFor,mvPos,die,respawn,mvPassages,mvAudit,mvGeoAudit,mvRoomAt,mvWalls,mvPassBlocked,mvFloor,mvSetRoom,MVCW,MVCH,MVWX};
 }
 </script>
 <style>
