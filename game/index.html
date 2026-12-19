@@ -4792,7 +4792,8 @@ function mvSyncPowers(){G.pw=G.mvS.pw;if(G.dj)G.mvS.pw.dj=true;}
 function mvEnterPrologue(){G.mvS.mini.CH06=1;G.mvS.keys.chave_cha=1;G.mvS.open.gate_OS07=1;
  ['KY01','KY03','KY06','KY09','BB01','BB03','BB07','BB09','VI01','VI02','VI06','VI10',
   'CH01','CH03','CH04','CH06','CH07'].forEach(id=>G.mvS.visited[id]=1);
- if(!G.mvS.lantern)G.mvS.lantern='CH03';
+ /* morrer em Osaka antes de achar um santuario volta para o santuario de Osaka, nao para dentro da casa de cha */
+ G.mvS.lantern='OS09';
  mvSyncPowers();chapter(5,'Osaka','O mundo se abre: a estrada desce, andando, até Fukuoka.');
  mvEnter('OS07','CH04');}
 function mvRestore(d){if(d.mv){G.mvS=Object.assign(mvDefState(),d.mv);
@@ -4848,7 +4849,7 @@ function loop(now){requestAnimationFrame(loop);const rawMs=now-last;
  updFx(rdt*(G.hitstop>0?.15:1));render(rdt);
  for(const k in JP)delete JP[k];}
 requestAnimationFrame(loop);
-window.__G={floorAt,PLATS,endIntro,mvPortsOf,G,P,GY,mvObsFor,mvNpcAt,startAtRoom,mvVeilCut,EN:()=>EN,HO,ITEMS,DOOR,INX,DQ:()=>DQ,REG,hit:(e,d)=>hitEnemy(e,d,1),mk:makeEnemy,OBS,RX,STEP,enter:enterRegion,MV,MVROOMS,mvEnter,mvEnterPrologue,mvGivePower,mvAct,mvDoorPos,mvRoom,mvElevY,mvExitKind,mvExitLabel,MVREG,startAt,mvLayout,mvPlatsFor,mvPos,die,respawn,mvPassages,mvAudit,mvGeoAudit,mvRoomAt,mvWalls,mvPassBlocked,mvFloor,mvSetRoom,MVCW,MVCH,MVWX};
+window.__G={die,RESTS,INX,DOOR,zoneAt,floorAt,PLATS,endIntro,mvPortsOf,G,P,GY,mvObsFor,mvNpcAt,startAtRoom,mvVeilCut,EN:()=>EN,HO,ITEMS,DOOR,INX,DQ:()=>DQ,REG,hit:(e,d)=>hitEnemy(e,d,1),mk:makeEnemy,OBS,RX,STEP,enter:enterRegion,MV,MVROOMS,mvEnter,mvEnterPrologue,mvGivePower,mvAct,mvDoorPos,mvRoom,mvElevY,mvExitKind,mvExitLabel,MVREG,startAt,mvLayout,mvPlatsFor,mvPos,die,respawn,mvPassages,mvAudit,mvGeoAudit,mvRoomAt,mvWalls,mvPassBlocked,mvFloor,mvSetRoom,MVCW,MVCH,MVWX};
 }
 </script>
 <style>
@@ -5481,7 +5482,7 @@ html.ui-noassets #hud .right .tb,html.ui-noassets .pb,html.ui-noassets #dpad{
  document.documentElement.classList.add('ui-noassets');};im.src='assets/'+k+'.webp';});})();
 </script>
 
-<div id="build" style="position:fixed;left:6px;bottom:4px;font:11px sans-serif;color:#fff;opacity:.35;pointer-events:none;z-index:99">versão 19/12 21h</div>
+<div id="build" style="position:fixed;left:6px;bottom:4px;font:11px sans-serif;color:#fff;opacity:.35;pointer-events:none;z-index:99">versão 19/12 21h30</div>
 </body>
 </html>
 
