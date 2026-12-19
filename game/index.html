@@ -39,6 +39,8 @@ button:focus-visible,.cell:focus-visible{outline:3px solid #ffd36b;outline-offse
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
 <title>Mukuro Yami — prólogo v2</title>
 <meta name="claude:search" content="Protótipo jogável de um jogo de ação 2D de samurai no Japão do período Edo, estilo metroidvania soulslike, com cenários pintados à mão e personagens em sprite. O jogador controla um ronin amaldiçoado que protege uma menina yokai invisível numa estrada noturna com bambuzal, arrozal com vaga-lumes e casa de chá, luta contra capangas mascarados e samurais, e a menina yokai se transforma num fantasma gigante. Controles de toque e teclado.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -244,7 +246,7 @@ body.touch #prompt{bottom:calc(222px * var(--ps,1) + 16px)}
     </div></div>
     <div class="tlB">
       <div class="keys" id="keys">Teclado: A/D ou setas andam · W ou espaço pula · S ou ↓ agacha · ↓ + pulo desce da plataforma · J ataca · ↓ + J golpe de chefe · K esquiva · L Hotaru fantasma · U apara · O come onigiri · E usa · I inventário · Esc pausa</div>
-      <div class="note">Protótipo 2 · versão 18/12 · reforma do mapa · sonoplastia com samples · intro nova</div>
+      <div class="note">Protótipo 2 · versão 19/12 · rodada completa (cenário, combate, armas, obstáculos)</div>
     </div>
   </div>
 </div>
@@ -588,8 +590,13 @@ function seamMask(c){const x=c.getContext('2d');x.globalCompositeOperation='dest
 function ready(){const cs=BGS.map(k=>{const c=document.createElement('canvas');c.width=PW;c.height=PH;const x=c.getContext('2d',{willReadFrequently:true});if(A[k]&&A[k].naturalWidth)x.drawImage(A[k],0,0,PW,PH);else{x.fillStyle='#141a33';x.fillRect(0,0,PW,PH);}return c;});seamGrade(cs,BGS);cs.forEach((c,i)=>{if(i>0)seamMask(c);FEA[i]=c;});}
 const cv=$('#c'),ctx=cv.getContext('2d');let W=0,H=0,DPR=1;
 function resize(){/* TV fraca: teto de ~1,7 MP no canvas (4K/DPR2 virava 3840x2160 e travava) */
- DPR=Math.max(.5,Math.min(devicePixelRatio||1,1.5,Math.sqrt([1700000,1250000,950000,700000][(window.__perfLv||0)]/Math.max(1,innerWidth*innerHeight))));W=innerWidth;H=innerHeight;document.documentElement.style.setProperty('--ps',Math.max(.55,Math.min(1.12,H/450,W/380)).toFixed(3));cv.width=W*DPR|0;cv.height=H*DPR|0;}
+ DPR=Math.max(.5,Math.min(devicePixelRatio||1,1.5,Math.sqrt([1700000,1250000,950000,700000][(window.__perfLv||0)]/Math.max(1,innerWidth*innerHeight))));W=innerWidth;H=innerHeight;document.documentElement.style.setProperty('--ps',(W>H&&H<520?Math.max(.9,Math.min(1.25,H/340,W/700)):Math.max(.55,Math.min(1.12,H/450,W/380))).toFixed(3)); /* celular deitado: controles maiores (antes encolhiam para .87) */cv.width=W*DPR|0;cv.height=H*DPR|0;}
 addEventListener('resize',resize);resize();
+/* tela cheia: redimensiona ao entrar/sair (alguns Android nao disparam resize)
+   e ao girar; aberto pela Tela de Inicio (PWA) ja vem sem barra do navegador */
+['fullscreenchange','webkitfullscreenchange','orientationchange'].forEach(ev=>addEventListener(ev,()=>setTimeout(resize,120)));
+if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',()=>setTimeout(resize,120));
+const STANDALONE=matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches||navigator.standalone===true;
 
 /* ---------- state ---------- */
 const G={sp:0,duck:0,cut:false,kpX:INX+1420,kp:'kp_tray',state:'title',ch:0,paused:true,hitstop:0,shake:0,slow:1,cine:0,cineTarget:null,lastRest:0,talk2:false,ch4:false,ch4done:false,endT:0,dropped:null,tips:{},snd:true,flash:!RM,amu:[],eq:[],heal:3,healMax:3,kss:0,mapSeen:{},keys:{},mini:{},stGot:{},stUp:0,bm:[],bmSel:null,down:{}};
@@ -777,7 +784,7 @@ function sSplash(t,vol,big){sNz(t,big?.4:.18,'bandpass',big?560:860,big?230:400,
  for(let i=0;i<(big?4:2);i++)sOsc(t+sR(.03,.15),'sine',sR(300,520),sR(170,280),.06,vol*.07,.003);}
 function sSurf(){try{
   if(typeof MV!=='undefined'&&MV.on&&MV.room){const r=MV.room,ws=(typeof mvWaterSeg==='function')?mvWaterSeg(r):null;
-   if(ws&&P.x>ws[0]&&P.x<ws[1]&&P.y<30)return 'water';
+   if(ws&&P.x>ws[0]&&P.x<ws[1]&&Math.abs(P.y-(MV.room?MV.room.E:0))<30)return 'water';
    if(r.name&&(r.name.includes('Poço')||r.name.includes('caverna')||r.name.includes('Caverna')))return 'stone';
    return ['dirt','bamboo','dirt','wood','stone','wood','wood','stone','wood','stone','stone'][r.reg]||'dirt';}
   const z=zoneAt(P.x);return z===6?'wood':z===2?'bamboo':z===3?'dirt':z>=4?'stone':'dirt';
@@ -1451,6 +1458,7 @@ $('#dlg').addEventListener('pointerdown',e=>{e.preventDefault();if(DQ)nextLine()
 /* ---------- particles & slashes ---------- */
 const PT=[],SL=[],RINGS=[],AMB=[];
 function burst(x,y,n,col,spd,life,size,grav,add){if(PT.length>240)n=Math.min(n,8);else if(PT.length>150)n=Math.ceil(n/2);for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=spd*(.35+Math.random()*.65);PT.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-spd*.25,life,max:life,s:size*(.6+Math.random()*.6),g:grav==null?900:grav,c:col,add:add!==false});}}
+const VEIL=[];
 function slash(x,y,f,r,a0,a1,col,w,dur){SL.push({x,y,f,r,a0,a1,c:col||'#eef6ff',w:w||16,t:0,d:dur||.16});}
 function ring(x,col,y){RINGS.push({x,t:0,c:col,y:y||0});}
 function updFx(dt){for(let i=PT.length-1;i>=0;i--){const p=PT[i];p.life-=dt;if(p.life<=0){PT.splice(i,1);continue;}p.vy+=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;}
@@ -1461,10 +1469,11 @@ function updFx(dt){for(let i=PT.length-1;i>=0;i--){const p=PT[i];p.life-=dt;if(p
 const TYPES={
  capanga:{p:'ca',w:'NCw',a:'NCa',d:'NCd',hp:40,dmg:14,spd:240,wind:.5,reach:185,rec:.6,sees:true,light:true,mon:8,h:250,stride:34},
  lanceiro:{p:'la',w:'NLw',a:'NLa',d:'NLd',hp:52,dmg:16,spd:190,wind:.65,reach:285,rec:.75,sees:true,light:true,mon:12,h:255,stride:30},
- samurai:{p:'sa',w:'NSw',a:'NSa',d:'NSd',hp:75,dmg:18,spd:250,wind:.45,reach:205,rec:.6,sees:false,mon:20,h:255,stride:32},
- veterano:{p:'ve',w:'NVw',a:'NVa',d:'NVd',big:1,hp:150,dmg:24,spd:200,wind:.6,reach:235,rec:.8,sees:false,mon:60,combo:2,h:285,stride:30,gold:1},
+ samurai:{p:'sa',w:'NSw',a:'NSa',d:'NSd',jumper:1,sprint:2.4,hp:75,dmg:18,spd:250,wind:.45,reach:205,rec:.6,sees:false,mon:20,h:255,stride:32},
+ veterano:{p:'ve',w:'NVw',a:'NVa',d:'NVd',big:1,sprint:3.3,hp:150,dmg:24,spd:200,wind:.6,reach:235,rec:.8,sees:false,mon:60,combo:2,h:285,stride:30,gold:1},
+ lanceiroT:{p:'la',w:'NLw',a:'NLa',d:'NLd',hp:52,dmg:14,spd:0,wind:.8,reach:0,rec:.8,sees:false,light:true,mon:12,h:255,stride:30,archer:1,thrower:1},
  arqueiro:{p:'la',w:'NQw',a:'NQa',d:'NQd',hp:44,dmg:12,spd:0,wind:.7,reach:0,rec:.8,sees:false,light:true,mon:14,h:255,stride:30,archer:1},
- brutamontes:{p:'br',w:'NBw',a:'NBa',d:'NBd',i:'NBw',big:1,hp:150,dmg:26,spd:170,wind:.75,reach:250,rec:.85,sees:true,mon:60,combo:2,h:330,stride:44,gold:1,swing:1},
+ brutamontes:{p:'br',w:'NBw',a:'NBa',d:'NBd',i:'NBw',big:1,sprint:3.8,hp:150,dmg:26,spd:170,wind:.75,reach:250,rec:.85,sees:true,mon:60,combo:2,h:330,stride:44,gold:1,swing:1},
  fantasma:{p:'gh2',w:'NGw',a:'NGa',d:'NGd',i:'NGw',hp:90,dmg:22,spd:220,wind:.55,reach:240,rec:.7,sees:true,mon:30,h:300,stride:40,float:1,gold:1},
 };
 const PLATS=[{x0:1880,x1:2220,h:190},{x0:2560,x1:2860,h:300},{x0:3560,x1:3940,h:210},{x0:4240,x1:4500,h:330},{x0:4900,x1:5260,h:200},{x0:6180,x1:6560,h:240},{x0:6700,x1:6960,h:150},{x0:4560,x1:4720,h:500,tower:1},{x0:2930,x1:3050,h:440,tower:1}];
@@ -1504,32 +1513,42 @@ const CMB=[
  {p:'NMa',fr:[0,1,1,2,3,3,4,5],d:[.03,.05,.03,.035,.03,.03,.06,.09],act:[3,4,5],arc:[195,355,.38],dmg:20,lunge:170},
  {p:'NMb',fr:[0,1,2,3,4,4,5],d:[.03,.045,.035,.03,.03,.06,.09],act:[2,3,4],arc:[290,430,1],dmg:22,lunge:130},
  {p:'NMc',fr:[0,1,2,2,3,4,5,6,7],d:[.035,.05,.06,.04,.03,.03,.06,.07,.1],act:[3,4,5],arc:[235,440,1],dmg:32,lunge:330,heavy:1}];
+function weapShoot(){if(!WS().shoot)return;PROJ.push({k:'pwave',x:P.x+P.f*120,y:GY-P.y-150,vx:P.f*1400,t:0,dmg:28*(1+(G.wbonus||0)),hit:new Set(),arrowP:1});sfx('arrow');}
 function startAtk(){
- const st=EN.find(e=>e.state==='stagger'&&!e.dead&&(e.x-P.x)*P.f>-60&&(e.x-P.x)*P.f<320&&Math.abs(P.y)<200);
+ const st=EN.find(e=>e.state==='stagger'&&!e.dead&&!e.T.boss&&(e.x-P.x)*P.f>-60&&(e.x-P.x)*P.f<320&&Math.abs(P.y-(e.y||0))<200);
  if(st){startFinisher(st);return;}
  if(techStart())return;
- if(!useSt(12))return;{const mv=(K.r?1:0)-(K.l?1:0);if(mv)P.f=mv;}const n=P.cmbT>0?(P.cmbN+1)%3:0;if(n===0)P.chain=[false,false,false];P.cmbN=n;P.atk={c:CMB[n],n,i:0,t:0,hit:new Set(),tr:trailNew(n===2?'rgba(170,220,255,.55)':'rgba(210,235,255,.5)',n===2?7:5)};
+ if(!useSt(12))return;{const mv=(K.r?1:0)-(K.l?1:0);if(mv)P.f=mv;}const n=P.cmbT>0?(P.cmbN+1)%3:0;if(n===2)weapShoot();if(n===0)P.chain=[false,false,false];P.cmbN=n;P.atk={c:CMB[n],n,i:0,t:0,hit:new Set(),tr:trailNew(n===2?'rgba(170,220,255,.55)':'rgba(210,235,255,.5)',n===2?7:5)};
  if(P.onG)P.vx=P.f*CMB[n].lunge*(P.cmbN===2?1:.8);P.atk.sndT=CMB[n].d.slice(0,CMB[n].act[0]).reduce((x,y)=>x+y,0)+.03;P.atk.sndHeavy=n===2;P.atk.sndN=n;}
 function pivot(){return[P.x+P.f*14,GY-P.y-172];}
 function curFrame(){const a=P.atk;return a.c.p+a.c.fr[a.i];}
-function atkStep(dt){const a=P.atk;a.t+=dt;a.el=(a.el||0)+dt;while(a.atk!==false&&a.t>=a.c.d[a.i]){a.t-=a.c.d[a.i];a.i++;if(a.i>=a.c.fr.length){P.atk=null;P.cmbT=.32;if(P.atkQ){P.atkQ=false;startAtk();}return;}
+function atkStep(dt){const a=P.atk;a.t+=dt*WS().v;a.el=(a.el||0)+dt;while(a.atk!==false&&a.t>=a.c.d[a.i]){a.t-=a.c.d[a.i];a.i++;if(a.i>=a.c.fr.length){P.atk=null;P.cmbT=.32;if(P.atkQ){P.atkQ=false;startAtk();}return;}
   if(P.atkQ&&a.i>a.c.act[a.c.act.length-1]){P.atk=null;P.cmbT=.32;P.atkQ=false;startAtk();return;}}
  const[px,py]=pivot();const k0=a.c.p+a.c.fr[a.i],k1=a.i+1<a.c.fr.length?a.c.p+a.c.fr[a.i+1]:k0;
- let tip;if(a.c.arc){const ac=a.c.act;let tot=0,el=0;for(const j of ac){tot+=a.c.d[j];if(j<a.i)el+=a.c.d[j];}if(ac.includes(a.i))el+=Math.min(a.t,a.c.d[a.i]);else if(a.i>ac[ac.length-1])el=tot;const u=Math.min(1,el/tot),[a0,a1,ry]=a.c.arc,an=(a0+(a1-a0)*u)*Math.PI/180;tip=[px+P.f*250*Math.cos(an),py+250*ry*Math.sin(an)];}
+ let tip;if(a.c.arc){const ac=a.c.act;let tot=0,el=0;for(const j of ac){tot+=a.c.d[j];if(j<a.i)el+=a.c.d[j];}if(ac.includes(a.i))el+=Math.min(a.t,a.c.d[a.i]);else if(a.i>ac[ac.length-1])el=tot;const u=Math.min(1,el/tot),[a0,a1,ry]=a.c.arc,an=(a0+(a1-a0)*u)*Math.PI/180,RR=250*WS().r;tip=[px+P.f*RR*Math.cos(an),py+RR*ry*Math.sin(an)];}
  else{const A_=tipW(k0,P.x,GY-P.y,P.f),B_=tipW(k1,P.x,GY-P.y,P.f);if(!A_||!B_)return;tip=polar(px,py,A_,B_,Math.min(1,a.t/a.c.d[a.i]));}
  if(a.c.act.includes(a.i)){trailAdd(a.tr,px,py,tip);
   for(const e of EN){if(e.dead||e.hide||a.hit.has(e))continue;
    for(let q=.35;q<=1.001;q+=.13){const hx=px+(tip[0]-px)*q,hy=py+(tip[1]-py)*q;if(Math.abs(hx-e.x)<60&&hy>GY-(e.y||0)-e.T.h&&hy<GY-(e.y||0)+20){a.hit.add(e);
-     const dmg=a.c.dmg*P.sharp*(1+(G.wbonus||0));hitEnemy(e,dmg,P.f,hx,hy);P.sharp=Math.max(mvSharpMin(),P.sharp-.012*mvSharpMul());G.hitstop=a.c.heavy?.085:.05;G.shake=Math.max(G.shake,a.c.heavy?14:7);
+     const W_=WS(),dmg=a.c.dmg*W_.d*P.sharp*(1+(G.wbonus||0));hitEnemy(e,dmg,P.f,hx,hy);P.sharp=Math.max(mvSharpMin(),P.sharp-.012*mvSharpMul()*W_.f);
+     if(W_.pull&&!e.T.boss&&!e.dead)e.kb=-P.f*520;if(W_.kb&&!e.dead)e.kb*=W_.kb;if(W_.stun&&a.c.heavy&&!e.T.boss&&!e.dead&&e.state!=='stagger'){e.state='stagger';e.t=.8;}G.hitstop=a.c.heavy?.085:.05;G.shake=Math.max(G.shake,a.c.heavy?14:7);
      if(a.c.heavy)flashSeq(FLASH_HIT3);P.recoil=.08;if(P.chain){P.chain[a.n]=true;if(a.n===2&&P.chain[0]&&P.chain[1]){P.chain=null;spAdd();}}if(P.sharp<.9)tipOnce('sharp','A lâmina perde o fio a cada golpe. Descansar afia a espada.');break;}}}}
  /* errou: swoosh no meio do gesto; acertou: so impacto, sem corte */
  if(a.sndT!=null&&a.el>=a.sndT){if(!a.hit.size)sfx('swing',1,a.sndHeavy,a.sndN);a.sndT=null;}}
 function shadowUp(e){e.shadow=1;e.shT=0;e.dmgM=(e.dmgM||1)*1.25;e.spM=1.25;G.shake=28;G.hitstop=.15;sfx('telegraph');sfx('ghost');FX.seq=[{c:'#1a0626',a:.55,d:.5,fade:1}];FX.t=0;for(let i=0;i<60;i++)PT.push({x:e.x+(Math.random()-.5)*260,y:GY-Math.random()*420,vx:(Math.random()-.5)*160,vy:-60-Math.random()*160,life:1.4,max:1.4,s:26+Math.random()*26,g:-30,c:'rgba(30,8,44,.55)',add:false});float('As sombras de Yomikage!',e.x,GY-e.T.h-140,'#c79bff');}
+/* segunda fase do Yomikage: ele mesmo veste o poder das sombras — mais
+   rapido, mais dano, teleporta sempre e chama duas sombras (fantasmas) */
+function yomiPhase2(e){shadowUp(e);e.spM=1.6;e.ph2=1;float('Yomikage desperta as sombras!',e.x,GY-(e.y||0)-e.T.h-180,'#c79bff');
+ FX.seq=[{c:'#12021e',a:.75,d:.7,fade:1}];FX.t=0;
+ if(MV.on&&MV.arenaR){const A_=MV.arenaR;for(const sx of[A_.ox+220,A_.ox+A_.W-220]){const h=makeEnemy('fantasma',sx,'hench');
+  h.reg=A_.reg;h.y=A_.E;h.baseY=A_.E;h.mvRoomId=A_.id;h.state='chase';h.mvFarm=1;h.shadow=1;h.shT=0;
+  burst(sx,GY-A_.E-150,24,'#7a2cff',520,.6,6,0,false);}MV.henT=14;}}
 function hitEnemy(e,d,dir,hx,hy){d*=mvDmgMul(e);e.hp-=d;sfx('ehurt',e);e.kb=dir*420;e.fl=.1;burst(hx||e.x-dir*20,hy||GY-150,14,'#ffcf8a',620,.3,5,600);burst(hx||e.x,hy||GY-150,6,'#3a0d0a',300,.5,6,900,false);float(Math.round(d)+'',e.x,GY-e.T.h-30,'#fff');
- if(e.hp<=0&&!e.T.boss&&!e.stag&&G.kss>=6&&!P.fin&&!(P.ghost>0)&&!e.air){e.hp=1;e.stag=true;G.kss=0;e.state='stagger';e.t=1.9;e.kb=dir*200;float('Atordoado!',e.x,GY-(e.y||0)-e.T.h-70,'#ffd36b');tipOnce('fin','Inimigo atordoado: ataque de perto para finalizar.');return;}
+ if(e.hp<=0&&!e.T.boss&&!e.stag&&G.kss>=6&&!P.fin&&!(P.ghost>0)&&!e.air){e.hp=1;e.stag=true;G.kss=0;e.state='stagger';e.t=2.6;e.stagFin=1;e.kb=dir*200;float('Atordoado!',e.x,GY-(e.y||0)-e.T.h-70,'#ffd36b');tipOnce('fin','Inimigo atordoado: ataque de perto para finalizar.');return;}
  if(e.hp<=0){killEnemy(e);return;}
  if(e.T.boss&&((!e.stag&&e.hp<=e.max*.5)||(e.stag===1&&e.hp<=e.max*.2))){e.stag=(e.stag||0)+1;e.state='stagger';e.t=1.9;float('Atordoado!',e.x,GY-e.T.h-70,'#ffd36b');tipOnce('fin','Inimigo atordoado: ataque de perto para finalizar.');}
  if(e.T.boss&&!e.shadow&&e.T.p!=='bfe'&&e.hp<=e.max*.5&&e.hp>0)shadowUp(e);
+ else if(e.T.p==='bfe'&&!e.shadow&&e.hp<=e.max*.5&&e.hp>0)yomiPhase2(e);
  else if(e.state==='windup'&&e.T.light){e.state='recover';e.t=.4;}
  else if(e.state!=='windup'&&e.state!=='strike'&&!e.T.boss){e.state='hurt';e.t=.22;}}
 let COINS=[];
@@ -1545,12 +1564,17 @@ function killEnemy(e){if(e.dead)return;e.dead=true;e.state='dead';e.t=1.1;e.wy=0
  tipOnce('mon','Inimigo comum deixa prata — mais nas regiões avançadas. Só os mais difíceis deixam ouro: 1 de ouro para cada 100 de prata (1 ouro = 100 prata). Dinheiro é escasso: escolha bem o que comprar. Inimigo só volta depois de descansar no santuário — e aí deixa só metade da prata, sem ouro de novo. Se você morrer, suas moedas ficam onde você caiu.');
  if(e.group==='ch4'&&!EN.some(o=>o.group==='ch4'&&!o.dead)){G.ch4done=true;G.endT=1.6;}
  if(e.T.boss)bossDown(e);}
-function startFinisher(e){P.fin={e,t:0,done:false,tr:trailNew('rgba(255,120,90,.65)',10)};P.atk=null;e.state='held';G.cineTarget={x:(P.x+e.x)/2,y:GY-150,z:1.75};G.slow=.3;P.inv=2;sfx('guard');}
+function startFinisher(e){P.fin={e,t:0,done:false,tr:trailNew('rgba(255,120,90,.65)',10)};P.atk=null;e.state='held';G.cineTarget={x:(P.x+e.x)/2,y:GY-(P.y||0)-150,z:1.75};G.slow=.3;P.inv=2;sfx('guard');}
 function hurtPlayer(d,dir){if(P.healT>0){P.healT=0;float('Onigiri perdido',P.x,GY-P.y-360,'#ff9b7a');}spLose();P.chain=null;P.sit=false;if(mvHas('am_kame'))d=Math.round(d*.8);P.hp-=d;P.hurt=.3;P.vx=dir*520;P.vy=420;P.onG=false;P.inv=.7;P.atk=null;P.dash=0;G.shake=16;G.hitstop=.07;sfx('hurt');burst(P.x,GY-P.y-150,10,'#d2452b',460,.4,6,800);FX.seq=[{c:'#d2452b',a:.3,d:.3,fade:1}];FX.t=0;if(P.hp<=0)die('mukuro');}
 function hurtHotaru(){if(HO.inv>0||mvBell())return;if(P.ghost>0)HO.ghHurt=.45;HO.hp--;HO.inv=1.2;burst(HO.x,GY-HO.y-70,14,'#c9ff8a',300,.7,5,-80);float('Hotaru!',HO.x,GY-160,'#c9ff8a');sfx('hotaruHurt');hudK='';if(HO.hp<=0)die('hotaru');}
 function tryGhost(){if(G.sp<3){float('Barra especial: '+G.sp+'/3 combos',P.x,GY-300,'#b48cff');tipOnce('spneed','Para encher a barra especial: 3 combos completos (esquerda, direita, de cima) acertando, sem levar dano.');return;}G.sp=0;hudK='';P.ghost=GH_T;P.inv=GH_T+.2;P.atk=null;P.vx=0;G.cineTarget={x:(P.x+HO.x)/2+P.f*160,y:GY-P.y-260,z:.82};G.slammed=false;sfx('ghost');float('Hotaru!',HO.x,GY-HO.y-260,'#c9ff8a');burst(HO.x,GY-HO.y-60,30,'#c9ff8a',380,1,7,-300);}
 
 /* ---------- death / rest ---------- */
+/* mapa e um mundo continuo em coordenadas globais: a alma vale em qualquer
+   sala do mapa (antes so aparecia/coletava na mesma sala e sumia ao lado) */
+function soulSame(d){if(!d)return false;const cur=soulRoom();
+ if(!d.room)return true;if(d.room===cur)return true;
+ return d.room!=='prologo'&&cur!=='prologo';}
 function soulRoom(){return (typeof MV!=='undefined'&&MV.on&&MV.room)?MV.room.id:'prologo';}
 function dropSoul(){if(P.mon<=0)return;let x=P.x,y=Math.max(0,P.y);
  if(typeof MV!=='undefined'&&MV.on&&MV.room){const r=MV.room;
@@ -1566,7 +1590,7 @@ function dropSoul(){if(P.mon<=0)return;let x=P.x,y=Math.max(0,P.y);
  G.dropped={x,y,mon:P.mon,room:soulRoom()};P.mon=0;
  tip('Suas moedas ficaram onde você caiu. Volte lá e passe pela alma para recuperar.');}
 function updSoul(){const d=G.dropped;if(!d||P.dead)return;
- if(d.room&&d.room!==soulRoom())return;
+ if(!soulSame(d))return;
  if(Math.abs(P.x-d.x)<95&&Math.abs(P.y-(d.y||0))<170){
   P.mon+=d.mon;float(yen(d.mon)+' recuperados',P.x,GY-P.y-320,'#ffd36b');
   burst(d.x,GY-(d.y||0)-90,26,'#9fd0ff',340,.8,5,-120);sfx('mon');G.dropped=null;hudK='';saveGame();}}
@@ -1582,7 +1606,7 @@ function rest(i){const r=RESTS[i];G.lastRest=i;setTimeout(()=>{if(saveGame()){sf
 /* ---------- chapters ---------- */
 function resetTea(){EN=EN.filter(e=>e.group!=='ch4');G.ch4=false;G.d2=G.d3a=G.d3b=false;G.cutS=null;G.cutT=0;G.mdScared=false;G.samIn=false;G.samT=0;G.gStage=null;G.gT=0;G.seat=false;G.seatFr=null;G.shout=0;G.talk2=false;G.endT=0;RESTS[1].on=false;G.kp='kp_tray';G.kpX=INX+1420;G.ch=2;$('#chap').textContent='Capítulo 2 · A casa de chá';}
 function spawnCh4(){sfx('drawSword');EN=EN.filter(e=>e.group!=='ch4');[['samurai',INX+820],['samurai',INX+930],['veterano',INX+1050]].forEach(([t,x],i)=>{const e=makeEnemy(t,x,'ch4');e.payId='ch4'+i;e.state='chase';});}
-function triggers(dt){updCoins(dt);updPlanks(dt);updSoul();if(MV.on){regionUpdate(dt);return;} // gatilhos do prologo nao valem nas salas do mapa (x gigante)
+function triggers(dt){updCoins(dt);updPlanks(dt);updSoul();mvObsUpdate(dt);if(MV.on){regionUpdate(dt);return;} // gatilhos do prologo nao valem nas salas do mapa (x gigante)
  if(G.ch===1){if(P.x>650)tipOnce('atk',isTouch?'Atacar: botão da espada. Toque de novo durante o golpe para fazer combo. Cada golpe gasta estamina.':'Atacar: J. Toque de novo durante o golpe para fazer combo. Cada golpe gasta estamina.');
   if(P.x>1000)tipOnce('dodge',isTouch?'Esquivar: botão das setas duplas. Durante o rolamento o Mukuro fica invulnerável.':'Esquivar: K. Durante o rolamento o Mukuro fica invulnerável.');
   if(P.x>4980)chapter(2,'A casa de chá','Um lugar para descansar… para quem é visto.');}
@@ -1622,7 +1646,7 @@ function updPlayer(dt,rdt){
  if(P.buf>0&&P.coy>0&&!P.hurt&&P.dash<=0){if(P.atk){P.atk=null;P.atkQ=false;P.cmbT=.32;}P.healT=0;P.vy=JV;P.onG=false;P.coy=0;P.buf=0;P.jt=.07;sfx('jump');if(!P.inside)burst(P.x,GY-P.y,8,'#b9a58a',180,.4,4,300,false);}
  if(JP.dodge&&P.dash<=0&&P.dcd<=0&&!P.hurt&&(P.onG||(P.airDash&&G.pw&&G.pw.air))&&useSt(mvDodgeCost())){if(mv)P.f=mv;P.dash=mvDashT();P.dcd=P.dash+.16;P.inv=P.dash+.02;P.atk=null;P.atkQ=false;if(!P.onG)P.airDash=false;sfx('dash',!P.onG);}
  techUpd(dt);
- if(JP.parry&&!P.hurt&&P.dash<=0&&(P.pcd||0)<=0){P.parryT=.24;P.pcd=.6;P.parP=.34;P.atk=null;P.atkQ=false;sfx('guard');tipOnce('parry','Aparar (botão do escudo ou U): acerte o momento do golpe para atordoar o inimigo ou rebater magias.');}
+ if(JP.parry&&!P.hurt&&P.dash<=0&&(P.pcd||0)<=0){P.parryT=.24*(WS().parry||1);P.pcd=.6;P.parP=.34;P.atk=null;P.atkQ=false;sfx('guard');tipOnce('parry','Aparar (botão do escudo ou U): acerte o momento do golpe para atordoar o inimigo ou rebater magias.');}
  if(JP.atk&&K.down&&P.onG&&!P.atk&&!P.hurt&&P.dash<=0&&G.bmSel){tryBM();}
  else if(JP.atk&&!P.hurt&&P.dash<=0){if(P.atk)P.atkQ=true;else startAtk();}
  if(JP.ghost&&!P.atk&&P.dash<=0&&!P.hurt&&P.onG)tryGhost();
@@ -1709,15 +1733,15 @@ function updCut(dt){G.cutT+=dt;P.inv=1;
 
 /* ---------- enemies update ---------- */
 function archerAI(e,dt){e.fl=Math.max(0,e.fl-dt);const dx=P.x-e.x,dP=Math.abs(dx);e.f=Math.sign(dx)||e.f;e.cd=(e.cd==null?1+Math.random():e.cd)-dt;
- if(e.state==='aim'){e.t-=dt;if(e.t<=0){e.state='idle';e.cd=1.8+Math.random()*.8;const sx=e.x+e.f*60,sy=GY-(e.y||0)-e.T.h*.75,tx=P.x+P.vx*.25,ty=GY-P.y-140,sp=950,g=900,tf=Math.max(.25,Math.hypot(tx-sx,ty-sy)/sp);PROJ.push({k:'arrow',sp:1,g,x:sx,y:sy,vx:(tx-sx)/tf,vy:(ty-sy)/tf-.5*g*tf,t:0,dmg:Math.round(e.T.dmg*1.2*(e.dmgM||1))});sfx(e.tn==='arqueiro'?'arrow':'spear');}}
- else if(dP<1100&&!P.dead&&e.cd<=0){e.state='aim';e.t=e.T.wind;sfx('bowDraw');tipOnce('archer','Lanceiro no alto da torre arremessando lanças! Suba pelos degraus para pegá-lo, abaixe-se ou rebata com a espada.');}
+ if(e.state==='aim'){e.t-=dt;if(e.t<=0){e.state='idle';e.cd=1.8+Math.random()*.8;const sx=e.x+e.f*60,sy=GY-(e.y||0)-e.T.h*.75,bow=!e.T.thrower,tx=P.x+P.vx*(bow?.18:.25),ty=GY-P.y-140,sp=bow?1300:950,g=bow?520:900,tf=Math.max(.2,Math.hypot(tx-sx,ty-sy)/sp);PROJ.push({k:'arrow',sp:bow?0:1,g,x:sx,y:sy,vx:(tx-sx)/tf,vy:(ty-sy)/tf-.5*g*tf,t:0,dmg:Math.round(e.T.dmg*1.2*(e.dmgM||1))});sfx(e.tn==='arqueiro'?'arrow':'spear');}}
+ else if(dP<1100&&!P.dead&&e.cd<=0){e.state='aim';e.t=e.T.wind;sfx('bowDraw');if(e.T.thrower)tipOnce('archer','Lanceiro no alto da torre arremessando lanças! Suba para pegá-lo, abaixe-se ou rebata com a espada (aparar também funciona).');else tipOnce('bow','Arqueiro com arco: a flecha vem reta e rápida. Abaixe-se, apare (U/Q) ou rebata com a espada.');}
  e.x+=e.kb*dt;e.kb*=Math.pow(.02,dt);if(e.px0!==undefined)e.x=Math.max(e.px0,Math.min(e.px1,e.x));}
 function enemyAir(e,dt){e.vy-=3400*dt;const py=e.y;e.y+=e.vy*dt;e.x+=e.vx*dt;e.fl=Math.max(0,e.fl-dt);
  if(e.vy<=0){const fl=floorAt(e.x,py);if(e.y<=fl){e.y=fl;e.air=false;e.vy=0;e.vx=0;const p=fl?PLATS.find(q=>!(q.gone>0)&&q.h===fl&&e.x>q.x0-18&&e.x<q.x1+18):null;if(p){e.px0=p.x0+30;e.px1=p.x1-30;}else{e.px0=undefined;e.px1=undefined;if(inHole(e.x)){const o=inHole(e.x);e.x=e.x-o.x0<o.x1-e.x?o.x0:o.x1;}}
   burst(e.x,GY-e.y,6,'#b9a58a',200,.3,4,300,false);
   if(e.dropAtk&&Math.abs(P.x-e.x)<130&&Math.abs(P.y-e.y)<90&&!P.dead){if(!tryParry(e)){if(P.inv>0){if(P.dash>0)float('Esquiva',P.x,GY-300,'#9fd3cf');}else hurtPlayer(Math.round(e.T.dmg*(e.dmgM||1)),Math.sign(P.x-e.x)||1);}}
   e.dropAtk=false;if(!e.dead){e.state='recover';e.t=.4;}}}}
-function enemyJump(e,dt){if(!e.T.light||e.T.archer||e.T.boss||e.air||e.group==='ch4')return false;e.jcd=(e.jcd==null?1:e.jcd)-dt;if(e.jcd>0||P.dead)return false;
+function enemyJump(e,dt){if(!(e.T.light||e.T.jumper)||e.T.archer||e.T.boss||e.air||e.group==='ch4')return false;e.jcd=(e.jcd==null?1:e.jcd)-dt;if(e.jcd>0||P.dead)return false;
  const ey=e.y||0,dy=P.y-ey,dx=P.x-e.x;
  if(dy>110&&P.onG&&Math.abs(dx)<560){const pk=Math.min(560,dy+90),vy=Math.sqrt(2*3400*pk),tf=vy/3400+Math.sqrt(2*Math.max(1,pk-dy)/3400);e.vy=vy;e.vx=Math.max(-720,Math.min(720,dx/tf));e.air=true;e.px0=undefined;e.px1=undefined;e.jcd=2.4+Math.random();e.f=Math.sign(dx)||e.f;sfx('jump');return true;}
  if(dy<-110&&ey>0&&Math.abs(dx)<760){const sd=Math.sign(dx)||e.f;const edge=sd>0?(e.px1!==undefined?e.px1+30:e.x):(e.px0!==undefined?e.px0-30:e.x);const dist=Math.abs(edge-e.x)+90;e.vy=520;e.vx=sd*Math.min(950,dist/.3);e.air=true;e.dropAtk=true;e.px0=undefined;e.px1=undefined;e.jcd=2.4+Math.random();e.f=sd;sfx('jump');tipOnce('drop','Inimigo pulando em cima de você: olhe a sombra no chão e saia de baixo.');return true;}
@@ -1754,37 +1778,50 @@ function updEnemy(e,dt){
  if(e.state==='chase'&&!P.dead&&enemyJump(e,dt))return;
  if(e.state==='chase'&&!P.dead&&e.T.big&&(e.y||0)<=(e.baseY||0)+2&&e.group!=='ch4'){e.ccd=(e.ccd==null?1.5+Math.random()*2:e.ccd)-dt;e.scd=(e.scd||0)-dt;const sh=Math.abs(P.y-(e.y||0))<60;
   if(e.ccd<=0&&sh&&dP>360&&dP<1000){e.f=Math.sign(P.x-e.x)||e.f;e.state='windup';e.mvo=MOVES.charge;e.wt=.8;e.t=.8;e.ccd=4+Math.random()*2;sfx('telegraph');G.shake=Math.max(G.shake,6);burst(e.x,GY,10,'#b9a58a',260,.4,5,300,false);tipOnce('charge','Brilho vermelho no grandalhão: ele vai disparar numa investida. Pule ou role para o lado.');return;}
-  if(e.scd<=0&&P.y>100&&P.onG&&dP<300){e.state='windup';e.mvo=MOVES.stomp;e.wt=.7;e.t=.7;e.scd=4.5;sfx('telegraph');return;}}
- if(e.state==='chase'){if(P.dead)e.state='idle';else{e.f=Math.sign(dx)||e.f;const sameH=Math.abs(P.y-(e.y||0))<120;if(Math.abs(dx)>e.T.reach*(e.mvo?e.mvo.r:1)*.82||!sameH){const mvx=e.f*e.T.spd*(e.spM||1)*dt;e.x+=mvx;if((e.y||0)<=(e.baseY||0)+2&&((!e.fast&&inHole(e.x+e.f*40))||(!onSpike(e.x-mvx)&&onSpike(e.x+e.f*40))))e.x-=mvx;e.dist+=Math.abs(mvx);if(e.px0!==undefined){const cl=Math.max(e.px0,Math.min(e.px1,e.x));if(cl!==e.x)e.dist-=Math.abs(mvx);e.x=cl;}}else{e.state='windup';e.mvo=pickMove(e);e.wt=e.T.wind*e.mvo.w*(e.shadow?.8:1);e.t=e.wt;sfx('telegraph');}if(dP>1300)e.state='idle';}}
+  if(e.scd<=0&&(P.y-(e.y||0))>100&&P.onG&&dP<300){e.state='windup';e.mvo=MOVES.stomp;e.wt=.7;e.t=.7;e.scd=4.5;sfx('telegraph');return;}}
+ if(e.state==='chase'){if(P.dead)e.state='idle';else{e.f=Math.sign(dx)||e.f;const sameH=Math.abs(P.y-(e.y||0))<120;if(Math.abs(dx)>e.T.reach*(e.mvo?e.mvo.r:1)*.82||!sameH){const spr_=(e.T.sprint&&Math.abs(dx)>420&&sameH&&!e.T.boss)?e.T.sprint:1;if(spr_>1&&!e.sprFx){e.sprFx=1;burst(e.x,GY-(e.y||0),8,'#b9a58a',260,.35,4,200,false);}else if(spr_===1)e.sprFx=0;
+const mvx=e.f*e.T.spd*(e.spM||1)*spr_*dt;e.x+=mvx;if((e.y||0)<=(e.baseY||0)+2&&((!e.fast&&inHole(e.x+e.f*40))||(!onSpike(e.x-mvx)&&onSpike(e.x+e.f*40))))e.x-=mvx;e.dist+=Math.abs(mvx);if(e.px0!==undefined){const cl=Math.max(e.px0,Math.min(e.px1,e.x));if(cl!==e.x)e.dist-=Math.abs(mvx);e.x=cl;}}else{e.state='windup';e.mvo=pickMove(e);e.wt=e.T.wind*e.mvo.w*(e.shadow?.8:1);e.t=e.wt;sfx('telegraph');}if(dP>1300)e.state='idle';}}
  else if(e.state==='windup'){e.t-=dt;if(e.mvo&&e.mvo.lg&&e.t>.12)e.x-=e.f*110*dt;if(e.t<=0&&e.mvo&&e.mvo.ch){e.state='charge';e.t=.85;e.hits=false;sfx('dash');}else if(e.t<=0){e.state='strike';e.t=.18;e.tr=trailNew(e.mvo&&e.mvo.hv?'rgba(255,40,20,.6)':'rgba(255,110,80,.45)',e.mvo&&e.mvo.hv?7:4);if(e.mvo&&e.mvo.lg)e.kb=e.f*1100;if(e.mvo&&e.mvo.hv){G.shake=Math.max(G.shake,10);}strike(e);}}
  else if(e.state==='strike'){e.t-=dt;const k0=e.t>.09?e.T.a+'2':e.T.a+'3',k1=e.t>.09?e.T.a+'3':e.T.a+'4';const EG=GY-(e.y||0);const A_=tipW(k0,e.x,EG,e.f),B_=tipW(k1,e.x,EG,e.f);
   if(A_&&B_&&e.tr)trailAdd(e.tr,e.x+e.f*14,EG-e.T.h*.62,polar(e.x+e.f*14,EG-e.T.h*.62,A_,B_,1-((e.t%.09)/.09)));
   if(e.t<=0){if(e.T.combo&&e.cmb<e.T.combo-1){e.cmb++;e.state='windup';e.mvo=pickMove(e);e.wt=Math.max(.32,e.T.wind*e.mvo.w*.6);e.t=e.wt;}else{e.cmb=0;e.state='recover';e.t=e.T.rec;}}}
  else if(e.state==='recover'||e.state==='hurt'){e.t-=dt;if(e.t<=0){e.state='chase';pick(e);if(e.T.boss)bossAfterRecover(e);}}
- else if(e.state==='stagger'){e.t-=dt;if(e.t<=0){e.state='recover';e.t=.3;}}
+ else if(e.state==='stagger'){e.t-=dt;if(e.t<=0){e.state='recover';e.t=.3;if(e.stagFin){e.stagFin=0;G.kss=6;}}}
  for(const q of RESTS){if(q.x>=INX&&q.reg==null)continue;if(Math.abs((e.y||0)-(q.y||0))>300)continue;const d=e.x-q.x;if(Math.abs(d)<620){e.x=q.x+(d>=0?620:-620);e.kb=0;if(e.state==='chase'&&Math.abs(P.x-q.x)<620){e.state='idle';}}}
  e.x+=e.kb*dt;e.kb*=Math.pow(.02,dt);if(e.px0!==undefined)e.x=Math.max(e.px0,Math.min(e.px1,e.x));
  if(!MV.on&&!e.y&&!e.air){const o=inHole(e.x);if(o){if(e.T.boss)e.x=e.x-o.x0<o.x1-e.x?o.x0+10:o.x1-10;else{e.pit=1;e.pv=0;e.x=Math.max(o.x0+30,Math.min(o.x1-30,e.x));sfx('hit');float('Caiu!',e.x,GY-260,'#e9dfc8');killEnemy(e);e.t=1.4;return;}}}
  e.spT=Math.max(0,(e.spT||0)-dt);if(!MV.on&&!e.y&&!e.air&&!e.T.boss&&e.spT<=0&&onSpike(e.x)){e.spT=.8;const d=Math.max(18,Math.round(e.max*.22));hitEnemy(e,d,e.f>0?-1:1,e.x,GY-120);float('Espinhos!',e.x,GY-300,'#ff9b7a');if(e.dead)return;e.kb=(e.f>0?-1:1)*520;}
- if(e.T.boss&&e.reg!=null){const[lo,hi]=arenaBounds(e);e.x=Math.max(lo,Math.min(hi,e.x));}}
-const MOVES={charge:{w:1.0,r:1,d:1.3,c:'rgba(255,60,30,.95)',ch:1,hv:1,n:'investida'},stomp:{w:1.1,r:1,d:.6,c:'rgba(255,60,30,.95)',st:1,hv:1,n:'pisão'},quick:{w:.6,r:1,d:.8,c:'rgba(255,220,60,.95)',n:'rápido'},lunge:{w:1.1,r:1.7,d:1.1,c:'rgba(90,170,255,.95)',lg:1,n:'estocada'},heavy:{w:1.55,r:1.15,d:1.7,c:'rgba(255,40,20,.95)',hv:1,n:'pesado'}};
-const MOVESET={capanga:['quick','quick','lunge'],lanceiro:['lunge','lunge','quick'],samurai:['quick','heavy','lunge'],veterano:['heavy','lunge','quick'],brutamontes:['heavy','quick','heavy'],arqueiro:['quick']};
-function pickMove(e){if(e.T.boss)return MOVES.quick;const L=(MOVESET[e.tn]||['quick']).filter(k=>MOVES[k]&&!MOVES[k].ch&&!MOVES[k].st);let k=L[Math.floor(Math.random()*L.length)];if(k===e.lmk&&e.lmk2===k)k=L.find(x=>x!==k)||k;e.lmk2=e.lmk;e.lmk=k;if(k==='heavy')tipOnce('heavy','Brilho vermelho: golpe pesado. Esquive ou apare no tempo certo.');if(k==='lunge')tipOnce('lunge','Brilho azul: o inimigo recua e avança com uma estocada longa.');return MOVES[k];}
+ if(e.T.boss&&e.reg!=null){const[lo,hi]=arenaBounds(e);e.x=Math.max(lo,Math.min(hi,e.x));
+  /* anti-canto: encostado na borda por mais de 1 s fora de golpe especial,
+     o chefe cruza a arena (salto/avanco) e cai do outro lado do Mukuro */
+  const nearEdge=e.x<lo+200||e.x>hi-200;
+  if(nearEdge&&e.state!=='sp'&&e.state!=='wait'&&e.state!=='dead'&&!P.dead){e.cornT=(e.cornT||0)+dt;
+   if(e.cornT>1){e.cornT=0;const mid=(lo+hi)/2,dest=Math.max(lo+260,Math.min(hi-260,P.x+(e.x<mid?1:-1)*360));
+    burst(e.x,GY-(e.y||0)-150,20,e.T.p==='bfe'?'#b78cff':'#d8c8a8',480,.45,6,0);
+    e.x=dest;e.f=Math.sign(P.x-e.x)||-e.f;e.state='recover';e.t=.25;e.kb=0;sfx('dash');G.shake=Math.max(G.shake,8);
+    burst(e.x,GY-(e.y||0)-150,20,e.T.p==='bfe'?'#b78cff':'#d8c8a8',480,.45,6,0);}}
+  else e.cornT=0;}}
+const MOVES={charge:{w:1.0,r:1,d:1.3,c:'rgba(255,60,30,.95)',ch:1,hv:1,n:'investida'},stomp:{w:1.1,r:1,d:.6,c:'rgba(255,60,30,.95)',st:1,hv:1,n:'pisão'},quick:{w:.6,r:1,d:.8,c:'rgba(255,220,60,.95)',n:'rápido'},lunge:{w:1.1,r:1.7,d:1.1,c:'rgba(90,170,255,.95)',lg:1,n:'estocada'},
+ high:{w:.85,r:1.1,d:1,c:'rgba(205,130,255,.95)',hi:1,n:'golpe alto'},sweep:{w:.95,r:1.25,d:1,c:'rgba(120,255,150,.95)',sw:1,n:'rasteira'},heavy:{w:1.55,r:1.15,d:1.7,c:'rgba(255,40,20,.95)',hv:1,n:'pesado'}};
+/* cada tipo com repertorio proprio (lilas = golpe alto: agache; verde = rasteira: pule) */
+const MOVESET={capanga:['quick','quick','lunge','high'],lanceiro:['lunge','lunge','sweep'],samurai:['quick','heavy','lunge','high'],veterano:['heavy','lunge','sweep','high'],brutamontes:['heavy','quick','heavy','sweep'],fantasma:['lunge','high','heavy'],arqueiro:['quick']};
+function pickMove(e){if(e.T.boss)return MOVES.quick;const L=(MOVESET[e.tn]||['quick']).filter(k=>MOVES[k]&&!MOVES[k].ch&&!MOVES[k].st);let k=L[Math.floor(Math.random()*L.length)];if(k===e.lmk&&e.lmk2===k)k=L.find(x=>x!==k)||k;e.lmk2=e.lmk;e.lmk=k;if(k==='high')tipOnce('high','Brilho lilás: golpe alto. Agache (baixo) para passar por baixo.');if(k==='sweep')tipOnce('sweep','Brilho verde: rasteira. Pule por cima — agachar não adianta.');if(k==='heavy')tipOnce('heavy','Brilho vermelho: golpe pesado. Esquive ou apare no tempo certo.');if(k==='lunge')tipOnce('lunge','Brilho azul: o inimigo recua e avança com uma estocada longa.');return MOVES[k];}
 function pick(e){e.target=(e.T.sees&&(e.y||0)<=(e.baseY||0)+2&&Math.random()<.4&&HO.hp>0)?'h':'p';if(e.target==='h')tipOnce('seeh','Os mascarados conseguem ver a Hotaru. Fique entre eles e ela.');}
 function strike(e){if(e.T.boss&&bossStrike(e))return;const mo=e.mvo||MOVES.quick;
  if(mo.st){G.shake=22;burst(e.x,GY-(e.y||0),26,'#b9a58a',520,.6,6,400,false);sfx('stomp');const pl=PLATS.find(p=>!(p.gone>0)&&P.y>(e.y||0)&&Math.abs(P.y-p.h)<4&&P.x>p.x0-18&&P.x<p.x1+18);if(pl&&pl.plank)pl.cr=.01;if(P.onG&&P.y>(e.y||0)+10&&Math.abs(P.x-e.x)<380&&P.inv<=0){hurtPlayer(Math.round(10*(e.dmgM||1)),Math.sign(P.x-e.x)||1);float('Pisão!',P.x,GY-P.y-330,'#ff9b7a');}return;}
- if(P.crouch&&!mo.hv&&!e.T.boss){const ex=(P.x-e.x)*e.f;if(ex>-40&&ex<e.T.reach*mo.r+40){sfx('eswing',e);float('Abaixou!',P.x,GY-P.y-250,'#9fd3cf');return;}}const r=e.T.reach*mo.r+40;const dx=(P.x-e.x)*e.f;
+ if(mo.sw&&!P.onG&&(P.y-(e.y||0))>40){const ex=(P.x-e.x)*e.f;if(ex>-40&&ex<e.T.reach*mo.r+40){sfx('eswing',e);float('Pulou!',P.x,GY-P.y-250,'#9fd3cf');return;}}
+ if(P.crouch&&!mo.hv&&!mo.sw&&!mo.lg&&!e.T.boss){const ex=(P.x-e.x)*e.f;if(ex>-40&&ex<e.T.reach*mo.r+40){sfx('eswing',e);float('Abaixou!',P.x,GY-P.y-250,'#9fd3cf');return;}}const r=e.T.reach*mo.r+40;const dx=(P.x-e.x)*e.f;
  const ey=e.y||0;if(dx>-40&&dx<r&&P.y<ey+230&&P.y>ey-70){if(tryParry(e))return;if(P.inv>0){sfx('eswing',e);if(P.dash>0)float('Esquiva',P.x,GY-300,'#9fd3cf');}else hurtPlayer(Math.round(e.T.dmg*(e.dmgM||1)*mo.d),e.f);return;}
  if(e.target==='h'){const hx=(HO.x-e.x)*e.f;if(hx>-40&&hx<r){hurtHotaru();return;}}sfx('eswing',e);}
 function separate(){for(let i=0;i<EN.length;i++)for(let j=i+1;j<EN.length;j++){const a=EN[i],b=EN[j];if(a.dead||b.dead||(a.y||0)!==(b.y||0))continue;const d=b.x-a.x;if(Math.abs(d)<90){const p=(90-Math.abs(d))*.5*(d>=0?1:-1);a.x-=p;b.x+=p;}}}
 
 /* ---------- regiões (capítulos 5+) ---------- */
 const RBASE=30000,RSTEP=24000;
-TYPES.sumo={p:'bsu',w:'NOw',a:'NOa',d:'NOd',hp:520,dmg:30,spd:150,wind:.8,reach:250,rec:.95,mon:200,h:360,stride:46,boss:1,shock:1,name:'Ōiwa, o Monte Amaldiçoado'};
-TYPES.ninja={p:'bni',w:'NNw',a:'NNa',d:'NNd',i:'NNw',hp:460,dmg:20,spd:400,wind:.38,reach:230,rec:.5,combo:3,mon:220,h:290,stride:52,boss:1,dash:1,name:'Kagerō, a Sombra de Himeji'};
-TYPES.assassino={p:'bas',w:'NAw',a:'NAa',d:'NAd',i:'NAw',hp:560,dmg:24,spd:320,wind:.42,reach:210,rec:.55,combo:3,mon:260,h:290,stride:40,boss:1,dash:1,name:'Mukade, o Assassino dos Becos'};
-TYPES.rival={p:'bri',w:'NRw',a:'NRa',d:'NRd',i:'NRw',hp:700,dmg:32,spd:240,wind:.55,reach:340,rec:.7,combo:2,mon:300,h:310,stride:40,boss:1,name:'Ryūga, o Samurai Rival'};
-TYPES.feiticeiro={p:'bfe',w:'NYw',a:'NYa',d:'NYd',i:'NYw',hp:1000,dmg:24,spd:130,wind:.85,reach:950,rec:1,mon:0,h:330,stride:60,boss:1,ranged:1,blink:1,name:'Yomikage, o Feiticeiro'};
+TYPES.sumo={p:'bsu',w:'NOw',a:'NOa',d:'NOd',hp:520,dmg:30,spd:230,wind:.7,reach:250,rec:.95,mon:200,h:360,stride:46,boss:1,shock:1,name:'Ōiwa, o Monte Amaldiçoado'};
+TYPES.ninja={p:'bni',w:'NNw',a:'NNa',d:'NNd',i:'NNw',hp:460,dmg:20,spd:480,wind:.34,reach:230,rec:.5,combo:3,mon:220,h:290,stride:52,boss:1,dash:1,name:'Kagerō, a Sombra de Himeji'};
+TYPES.assassino={p:'bas',w:'NAw',a:'NAa',d:'NAd',i:'NAw',hp:560,dmg:24,spd:420,wind:.38,reach:210,rec:.55,combo:3,mon:260,h:290,stride:40,boss:1,dash:1,name:'Mukade, o Assassino dos Becos'};
+TYPES.rival={p:'bri',w:'NRw',a:'NRa',d:'NRd',i:'NRw',hp:700,dmg:32,spd:330,wind:.48,reach:340,rec:.6,combo:2,mon:300,h:310,stride:40,boss:1,name:'Ryūga, o Samurai Rival'};
+TYPES.feiticeiro={p:'bfe',w:'NYw',a:'NYa',d:'NYd',i:'NYw',hp:1000,dmg:24,spd:340,wind:.55,reach:950,rec:.55,mon:0,h:330,stride:60,boss:1,ranged:1,blink:1,name:'Yomikage, o Feiticeiro'};
 ['sumo','ninja','assassino','rival','feiticeiro'].forEach(k=>{const t=TYPES[k];t.spd*=k==='feiticeiro'?1.6:1.25;t.wind*=k==='feiticeiro'?.7:.82;t.rec*=.75;});
 const REG=[
  {name:'Os arrozais até Osaka',ch:5,sub:'A névoa se abriu. O oeste espera.',plates:['bg_rice','rg_osaka','rg_castle','rg_sumo'],pool:['capanga','capanga','lanceiro','samurai'],boss:'sumo',bch:6,btitle:'O sumô de Osaka',bsub:'Uma montanha de carne e maldição.',weap:6,ground:'#2a1d14',
@@ -1862,10 +1899,10 @@ function showMap(r,cb){const ov=$('#mapov'),c=$('#mapc'),x=c.getContext('2d'),im
 function regionRespawn(){PROJ=[];BOLTS=[];P.grab=null;if(G.region>=0)spawnRegion(G.region);}
 function updProj(dt){for(const p of PROJ){if(p.k==='pwave'){p.x+=p.vx*dt;p.t+=dt;for(const e of EN){if(e.dead||e.hide||p.hit.has(e))continue;if(Math.abs(e.x-p.x)<90&&Math.abs((GY-(e.y||0)-90)-p.y)<160){p.hit.add(e);hitEnemy(e,p.dmg,Math.sign(p.vx),p.x,p.y-40);}}if(Math.random()<.8)PT.push({x:p.x,y:GY-Math.random()*20,vx:-p.vx*.2,vy:-80,life:.4,max:.4,s:8,g:0,c:'rgba(150,210,255,.6)',add:true});if(p.t>1.3)p.dead=true;continue;}
   if(p.k==='wave'){if(p.t<0){p.t+=dt;continue;}p.x+=p.vx*dt;p.t+=dt;
-   if(!p.dead&&!p.mine&&Math.abs(p.x-P.x)<70&&P.y<150&&!P.grab){p.dead=true;if(!tryParry(null))hitP(p.dmg,Math.sign(p.vx),true,'np');}
+   if(!p.dead&&!p.mine&&Math.abs(p.x-P.x)<70&&Math.abs((GY-P.y-90)-p.y)<160&&!P.grab){p.dead=true;if(!tryParry(null))hitP(p.dmg,Math.sign(p.vx),true,'np');}
    if(p.t>3)p.dead=true;continue;}
   if(p.k!=='arrow')continue;if(p.t<0){p.t+=dt;continue;}if(p.g)p.vy+=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.t+=dt;
-  if(p.y>GY-4){p.dead=true;burst(p.x,GY,6,'#b9a58a',200,.3,3,300,false);continue;}
+  {const gy=MV.on?GY-mvFloor(p.x,GY-p.y+6):GY;if(p.y>gy-4&&(!MV.on||gy<GY+9000)){p.dead=true;burst(p.x,gy,6,'#b9a58a',200,.3,3,300,false);continue;}}
   if(!p.dead&&P.atk&&P.atk.c.act.includes(P.atk.i)&&Math.abs(p.x-(P.x+P.f*140))<130&&Math.abs(p.y-(GY-P.y-170))<150){p.dead=true;burst(p.x,p.y,14,'#e9d0ff',420,.4,4,0);if(P.atk)P.atk.sndT=null;sfx('parry');float('Rebatida!',p.x,p.y-40,'#e9d0ff');continue;}
   if(!p.dead&&Math.abs(p.x-P.x)<50&&(P.crouch?(p.y>GY-P.y-105&&p.y<GY-P.y+10):Math.abs((GY-P.y-150)-p.y)<120)&&!P.grab){p.dead=true;if(tryParry(null)){float('Rebatida!',p.x,p.y-40,'#9fd3cf');}else if(P.inv>0){if(P.dash>0)float('Esquiva',P.x,GY-300,'#9fd3cf');}else hurtPlayer(p.dmg,Math.sign(p.vx));}
   if(p.t>3)p.dead=true;}
@@ -1962,7 +1999,7 @@ function bossStrike(e){const T_=e.T;
  if(T_.shock){oiwaQuake(e);if(P.y<(e.y||0)+40&&Math.abs(P.x-e.x)<380&&P.inv<=0&&!tryParry(e))hurtPlayer(Math.round(T_.dmg*.6),Math.sign(P.x-e.x)||1);}
  if(T_.dash){e.kb=e.f*1100;}
  return false;}
-function bossAfterRecover(e){if(e.T.blink&&Math.random()<.5){if(e.mvBoss&&MV.room){const r=MV.room;burst(e.x,GY-(e.y||0)-160,24,'#b78cff',500,.5,6,0);e.x=P.x<r.ox+r.W/2?r.ox+r.W-300:r.ox+300;e.f=Math.sign(P.x-e.x)||-1;burst(e.x,GY-(e.y||0)-160,24,'#b78cff',500,.5,6,0);sfx('dash');return;}const r=e.reg,ax=REG[r].arena;burst(e.x,GY-160,24,'#b78cff',500,.5,6,0);e.x=P.x<ax+PW/2?ax+PW-260:ax+260;e.f=Math.sign(P.x-e.x)||-1;burst(e.x,GY-160,24,'#b78cff',500,.5,6,0);sfx('dash');}}
+function bossAfterRecover(e){if(e.T.blink&&Math.random()<(e.ph2?.9:.5)){if(e.mvBoss&&MV.room){const r=MV.room;burst(e.x,GY-(e.y||0)-160,24,'#b78cff',500,.5,6,0);e.x=P.x<r.ox+r.W/2?r.ox+r.W-300:r.ox+300;e.f=Math.sign(P.x-e.x)||-1;burst(e.x,GY-(e.y||0)-160,24,'#b78cff',500,.5,6,0);sfx('dash');return;}const r=e.reg,ax=REG[r].arena;burst(e.x,GY-160,24,'#b78cff',500,.5,6,0);e.x=P.x<ax+PW/2?ax+PW-260:ax+260;e.f=Math.sign(P.x-e.x)||-1;burst(e.x,GY-160,24,'#b78cff',500,.5,6,0);sfx('dash');}}
 function bossDown(e){if(e.mvBoss){mvBossDown(e);return;}const r=e.reg,R=REG[r];G.bossDone[r]=true;for(const h of EN)if(h.group==='hench'&&!h.dead){h.dead=true;h.state='dead';h.t=1.1;}const bk_=BM_FROM[e.T.p];let learn=null;if(bk_&&!G.bm.includes(bk_)){G.bm.push(bk_);G.bmSel=bk_;learn=bk_;}G.arenaLock=false;$('#boss').hidden=true;G.bonusHp+=20;applyAmu();P.hp=P.hpMax;P.mpMax+=15;
  const w=WEAP[R.weap];if(w&&!w[0]){w[0]='w_katana';w[2]=`Tirada de ${e.T.name}. Cada arma conquistada fortalece a lâmina amaldiçoada (+12% de dano).`;}G.wbonus+=.12;
  G.slow=.25;setTimeout(()=>{G.slow=1;dialogue(R.bend,()=>{float('Nova arma: '+(w?w[1]:''),P.x,GY-360,'#ffd36b');tip(`${w?w[1]:'Arma'} conquistada · vida máxima +20 · a barra de magia cresceu`);if(learn)setTimeout(()=>{float('Golpe aprendido!',P.x,GY-P.y-380,'#d8b4ff');tip(`Golpe aprendido: ${BM[learn].n}. ${BM[learn].how}`);},5400);if(R.final)setTimeout(startEnding,800);});},900);}
@@ -2055,7 +2092,7 @@ let BOLTS=[];
 function arenaBounds(e){if(e.mvBoss&&MV.room)return[MV.room.ox+90,MV.room.ox+MV.room.W-90];const r=e.reg,x0=REG[r].arena;return [x0+140,RX(r)+REGW(r)-120];}
 function hitP(d,dir,big,src){if(P.dead||P.grab)return false;if(src!=='np'&&tryParry(src))return false;if(P.inv>0){if(P.dash>0)float('Esquiva',P.x,GY-300,'#9fd3cf');return false;}hurtPlayer(Math.round(d),dir);if(big){G.shake=26;G.hitstop=.12;}return true;}
 function spStart(e,mv){e.state='sp';e.mv=mv;e.mt=0;e.ms=0;e.kb=0;e.f=Math.sign(P.x-e.x)||e.f;e.hits=false;sfx('telegraph');}
-function spEnd(e,rec){e.state='recover';e.t=rec;e.mv=null;e.hide=false;e.wy=0;e.wx=0;e.rot=0;e.alpha=1;e.cd=(e.hp<e.max*.5?1.1:1.8)+Math.random()*.9;}
+function spEnd(e,rec){e.state='recover';e.t=rec;e.mv=null;e.hide=false;e.wy=0;e.wx=0;e.rot=0;e.alpha=1;e.cd=((e.hp<e.max*.5?.8:1.3)+Math.random()*.7)*(e.T.p==='bfe'?.7:1);}
 function bossAI(e,dt){const T_=e.T;
  if(e.state!=='sp'){if(e.state!=='wait'){e.wy=0;e.wx=0;e.rot=0;e.hide=false;if(e.alpha<1&&e.state!=='dead')e.alpha=1;}
   if(e.grabbing&&e.state!=='sp'){e.grabbing=false;P.grab=null;}
@@ -2175,7 +2212,11 @@ function openDojo(r){if(DQ)return;sfx('uiOpen');G.paused=true;const ov=$('#dojop
 
 /* ---------- hotaru ---------- */
 function updHotaru(dt){HO.inv=Math.max(0,HO.inv-dt);HO.dist=(HO.dist||0)+Math.abs(HO.v||0)*dt;const tx=G.seat?INX+352:P.x-P.f*120;const k=1-Math.exp(-dt*3.5);const ox=HO.x;HO.x+=(tx-HO.x)*k;HO.v=(HO.x-ox)/Math.max(dt,1e-4);
- HO.y+=((G.seat?168:P.y*.6+22)+Math.sin(T*2.4)*10-HO.y)*k;if(G.seat){HO.f=1;return;}if(Math.abs(HO.v)>20)HO.f=HO.v>0?1:-1;else HO.f=P.x>HO.x?1:-1;}
+ /* no mapa P.y e a elevacao absoluta do mundo: o 0,6 do prologo jogava a
+    Hotaru varios andares abaixo. Fora do prologo ela acompanha no nivel dele */
+ if(MV.on){const ty=P.y+(P.onG?18:40);const ky=1-Math.exp(-dt*6);HO.y+=(ty+Math.sin(T*2.4)*8-HO.y)*ky;
+  if(Math.abs(HO.x-P.x)>1100||Math.abs(HO.y-P.y)>700){HO.x=P.x-P.f*120;HO.y=P.y+18;}}
+ else HO.y+=((G.seat?168:P.y*.6+22)+Math.sin(T*2.4)*10-HO.y)*k;if(G.seat){HO.f=1;return;}if(Math.abs(HO.v)>20)HO.f=HO.v>0?1:-1;else HO.f=P.x>HO.x?1:-1;}
 
 /* ---------- ambient weather ---------- */
 function zoneAt(x){if(x>=RBASE-2000)return 7;if(x>=INX-300)return 6;return Math.max(0,Math.min(5,Math.floor((x+OV/2)/STEP)));}
@@ -2224,13 +2265,15 @@ let VIGC=null;function vigSpr(){if(VIGC)return VIGC;VIGC=document.createElement(
 
 function playerFrame(){
  if(P.dead){const t=T-(P.deadAt||T);return t<.15?'NMx0':t<.35?'NMx1':t<.6?'NMx2':t<.9?'NMx3':'NMx'+(4+Math.floor(T*5)%2);}
- if(P.sit)return'Mz'+(2+Math.floor(T*1.2)%2);
- if(P.riseT>0&&P.onG&&!P.atk&&Math.abs(P.vx)<40)return'Mz'+(4+Math.min(1,Math.floor((.5-P.riseT)/.25)));
+ if(P.sit)return'NMpow'+(Math.floor(T*1.2)%2?0:0);
+ if(P.riseT>0&&P.onG&&!P.atk&&Math.abs(P.vx)<40)return Math.floor((.5-P.riseT)/.25)<1?'NMcro4':'NMcro5';
  if(P.parP>0&&!P.atk)return P.parOk>0?(P.parP>.2?'NMp2':'NMp3'):(P.parP>.25?'NMp0':'NMp1');
  if(P.fin)return P.fin.t<.2?'Mt1':P.fin.t<.3?'Mt2':P.fin.t<.45?'Mt3':P.fin.t<.6?'Mt4':'Mt5';
- if(P.restT>0){const e=1.6-P.restT;return 'NMz'+Math.min(5,Math.floor(e/1.6*6));}
+ /* descanso: ajoelha ereto (seiza do NMpow0), sem os quadros curvados
+    apoiados na espada que pareciam um velho (NMz1-4) */
+ if(P.restT>0){const e=1.6-P.restT;return['NMz0','NMcro1','NMpow0','NMpow0','NMcro1','NMz5'][Math.min(5,Math.floor(e/1.6*6))];}
  if(P.powT>0)return'NMpow'+Math.min(5,Math.floor((1.4-P.powT)/1.4*6));
- if(P.veilAnim>0)return'NMveu'+Math.min(5,Math.floor((.55-P.veilAnim)/.55*6));
+ if(P.veilAnim>0)return'NMa'+Math.min(5,Math.floor((.55-P.veilAnim)/.55*6));
  if(P.hurt>0)return P.hurt>.2?'NMh0':P.hurt>.12?'NMh1':'NMh2';
  if(P.bmd>0)return'Mt3';
  if(P.crouch)return(P.crouchT||0)<.14?'NMcro1':'NMcro'+(2+Math.floor(T*2)%2);
@@ -2242,7 +2285,7 @@ function playerFrame(){
  if(!P.onG){if(P.jt>0)return'NMj1';return P.vy>700?'NMj1':P.vy>250?'NMj2':P.vy>-150?'NMj3':'NMj4';}
  if(P.land>0)return'NMj5';
  const sp=Math.abs(P.vx);
- if(MV.on&&P.onG&&P.y<30){const ws=mvWaterSeg(MV.room);
+ if(MV.on&&P.onG&&MV.room&&Math.abs(P.y-MV.room.E)<30){const ws=mvWaterSeg(MV.room);
   if(ws&&P.x>ws[0]&&P.x<ws[1])return sp>40?'NMwat'+(Math.floor(P.dist/44)%6):'NMwat1';}
  if(sp>40){if(calmZone())return'NMw'+(Math.floor(P.dist/38)%8);return'NMr'+(Math.floor(P.dist/52)%8);}
  return 'NMid'+[0,1,2,3,4,5,4,3,2,1][Math.floor(T*2.2)%10];}
@@ -2314,9 +2357,13 @@ let WOODT=null;function woodTex(){if(WOODT)return WOODT;const mk=(w,h,vert)=>{co
    Plataforma/andaime/bambu usam o material da regiao; fora do mapa
    (prologo) ou sem asset carregado, cai na madeira generica. */
 const TEXC={};
-function regTexPat(band,regO){if(typeof MV==='undefined'||!MV.on||!MV.room)return null;
- const reg=regO==null?MV.room.reg:regO,k=reg+'_'+band;if(TEXC[k])return TEXC[k];
- const im=A['tex_reg'+reg];if(!im||!im.naturalWidth)return null;
+/* prologo tambem usa a textura pintada da regiao (antes caia no desenho
+   em codigo laranja, que destoava da arte): estrada/cemiterio → Kyoto,
+   bambuzal → Bambuzal, vila/arrozais → Vila, casa de cha → Casa de cha */
+const PRO_TEX=[0,1,2,2,2,3,3,3];
+function regTexPat(band,regO){const mvOn=typeof MV!=='undefined'&&MV.on&&MV.room;
+ const reg=regO!=null?regO:mvOn?MV.room.reg:PRO_TEX[Math.max(0,Math.min(7,zoneAt(cam.x)))],k=reg+'_'+band;if(TEXC[k])return TEXC[k];
+ const im=A['tex_reg'+reg];if(!im||!im.naturalWidth){if(!mvOn&&!A['tex_reg'+reg])loadImgs(['tex_reg'+reg],()=>{});return null;}
  const c=document.createElement('canvas');
  /* regressao 18/12: poste era recorte 64x128 esticado pra 512 de altura
     (4x) e viga espremia a faixa inteira de 128px — textura estranha.
@@ -2492,7 +2539,8 @@ function render(rdt){if(G.state==='intro'){drawIntro(rdt);return;}
  // camera
  let tx,ty,tz;const vw0=W/base;
  if(G.cineTarget){tx=G.cineTarget.x;ty=G.cineTarget.y;tz=G.cineTarget.z;}
- else{tx=P.x+P.f*140;ty=(typeof MV!=='undefined'&&MV.on)?GY-(P.y||0)-150:PH/2-Math.max(0,(P.y||0)-220)*.85;tz=1;if(G.state!=='play'){tx=900;}else if(G.arenaLock&&G.region>=0){const b=EN.find(e=>e.group==='boss'&&!e.dead);if(b){const dx=Math.abs(b.x-P.x);tx=(P.x+b.x)/2;tz=Math.max(.74,Math.min(1,vw0/(dx+900)));}}}
+ else{tx=P.x+P.f*140;ty=(typeof MV!=='undefined'&&MV.on)?GY-(P.y||0)-150:PH/2-Math.max(0,(P.y||0)-220)*.85;tz=1;if(G.state!=='play'){tx=900;}else if(G.arenaLock){const b=EN.find(e=>e.group==='boss'&&!e.dead);if(b){const dx=Math.abs(b.x-P.x),dy=Math.abs((b.y||0)-(P.y||0));tx=(P.x+b.x)/2;tz=Math.max(.68,Math.min(1,vw0/(dx+900)));
+  if(MV.on){ty=GY-((P.y||0)+(b.y||0))/2-170;if(dy>300)tz=Math.min(tz,.74);}}}}
  const vwz=vw0/tz;const vh0=H/(base*tz);if(vh0<PH&&G.state==='play')ty=Math.max(ty,GY-(P.y||0)+70-vh0/2);const ins=zoneAt(P.x)===6&&G.state==='play';if(ins){tx=vwz>=PW?INX+PW/2:Math.max(INX+vwz/2,Math.min(INX+PW-vwz/2,tx));if(Math.abs(cam.x-tx)>2000)cam.x=tx;}else{const rc=MV.on?mvCam(tx,vwz):regionCam(tx,vwz);tx=rc!==null?rc:Math.max(vwz/2,Math.min(WEND-vwz/2,tx));if(Math.abs(cam.x-tx)>2000)cam.x=tx;}
  const k=1-Math.exp(-rdt*(G.cineTarget?7:5));cam.x+=(tx-cam.x)*k;cam.y+=(ty-cam.y)*k;cam.z+=(tz-cam.z)*(1-Math.exp(-rdt*6));
  cam.rot+=((G.cineTarget?(P.f*.025):0)-cam.rot)*k;cam.bars+=((G.cineTarget?1:0)-cam.bars)*(1-Math.exp(-rdt*8));
@@ -2518,7 +2566,11 @@ function render(rdt){if(G.state==='intro'){drawIntro(rdt);return;}
  if(x1>6900){glowAt(7350,GY-200,520,.25+Math.sin(T*1.7)*.08,'rgba(170,90,255,.8)');}
  // items
  for(const it of ITEMS){if(it.got)continue;const y=GY-it.y-40+Math.sin(T*3)*8;glowAt(it.x,y,90,.7,'rgba(255,211,107,.8)');const im=A[it.k];if(im&&im.naturalWidth){ctx.save();ctx.beginPath();ctx.arc(it.x,y,34,0,7);ctx.clip();ctx.drawImage(im,it.x-34,y-34,68,68);ctx.restore();}}
- if(G.dropped&&(!G.dropped.room||G.dropped.room===soulRoom())){drawSoul(G.dropped.x,GY-(G.dropped.y||0));
+ if(G.dropped&&soulSame(G.dropped)){drawSoul(G.dropped.x,GY-(G.dropped.y||0));
+  /* fora da tela: foguinho azul na borda apontando o caminho */
+  {const dx=G.dropped.x-cam.x,hw=(x1-x0)/2-120;if(Math.abs(dx)>hw){const ex=cam.x+Math.sign(dx)*hw,ey=cam.y-40+Math.max(-200,Math.min(200,(GY-(G.dropped.y||0))-cam.y))*.5;
+   glowAt(ex,ey,90,.6+Math.sin(T*5)*.15,'rgba(80,150,255,.95)');ctx.save();ctx.fillStyle='#bfe0ff';ctx.font='800 44px serif';ctx.textAlign='center';
+   ctx.fillText(dx>0?'›':'‹',ex+Math.sign(dx)*34,ey+14);ctx.restore();}}
   ctx.save();ctx.font='700 30px sans-serif';ctx.textAlign='center';
   ctx.fillStyle='rgba(10,16,36,.72)';const _sw=ctx.measureText('Alma perdida').width+36;
   ctx.beginPath();if(ctx.roundRect)ctx.roundRect(G.dropped.x-_sw/2,GY-(G.dropped.y||0)-252,_sw,44,10);else ctx.rect(G.dropped.x-_sw/2,GY-(G.dropped.y||0)-252,_sw,44);ctx.fill();
@@ -2526,10 +2578,13 @@ function render(rdt){if(G.state==='intro'){drawIntro(rdt);return;}
  // rest points: visible beacon (lantern, light pillar and sign)
  RESTS.forEach((r,i)=>{if(!r.on)return;if(r.x<x0-300||r.x>x1+300)return;if(typeof MV!=='undefined'&&MV.on&&Math.abs((r.y||0)-P.y)>1100)return;const near=Math.abs(P.x-r.x)<150&&Math.abs(P.y-(r.y||0))<200,lx=r.x,RY=GY-(r.y||0);
   ctx.save();ctx.globalCompositeOperation='lighter';
-  ctx.fillStyle=gradC('pillar'+(near?1:0),()=>{const pg=ctx.createLinearGradient(0,RY-760,0,GY);
-   pg.addColorStop(0,'rgba(255,211,107,0)');
-   pg.addColorStop(1,'rgba(255,211,107,'+(near?.32:.18)+')');return pg;});
-  ctx.fillRect(lx-46,RY-760,92,760);ctx.restore();
+  /* pilar de luz relativo a altura do santuario (o gradiente em cache
+     usava o GY do primeiro: no mapa o pilar sumia nos outros niveis) */
+  ctx.translate(lx,RY-900);ctx.fillStyle=gradC('pillarR'+(near?1:0),()=>{const pg=ctx.createLinearGradient(0,0,0,900);
+   pg.addColorStop(0,'rgba(255,211,107,0)');pg.addColorStop(.6,'rgba(255,211,107,'+(near?.18:.12)+')');
+   pg.addColorStop(1,'rgba(255,211,107,'+(near?.4:.28)+')');return pg;});
+  ctx.fillRect(-60,0,120,900);ctx.restore();
+  if(MV.on){const RYm=RY;glowAt(lx,RYm-40,260,.35+Math.sin(T*2)*.08,'rgba(255,190,100,.9)');}
   if(r.x>=INX&&r.reg==null)spr('NLant'+(1+Math.floor(T*8)%5),lx,RY,1,1);
   else if(r.reg==null&&!sprObj('NToro',lx,RY,1,1)){ctx.fillStyle='#3b3a36';ctx.fillRect(lx-14,RY-110,28,110);ctx.fillRect(lx-34,RY-130,68,22);ctx.fillRect(lx-26,RY-176,52,46);ctx.beginPath();ctx.moveTo(lx-42,RY-176);ctx.lineTo(lx,RY-206);ctx.lineTo(lx+42,RY-176);ctx.fill();ctx.fillStyle='#ffcf7a';ctx.fillRect(lx-12,RY-166,24,26);}
   glowAt(lx,RY-153,near?200:150,.75+Math.sin(T*4)*.12,'rgba(255,200,110,.95)');
@@ -2590,7 +2645,7 @@ function render(rdt){if(G.state==='intro'){drawIntro(rdt);return;}
  // trails (afterimages)
  for(let i=P.trail.length-1;i>=0;i--){const tr=P.trail[i];tr.a-=rdt*2.4;if(tr.a<=0){P.trail.splice(i,1);continue;}spr(tr.k,tr.x,GY-tr.y,tr.f,1,{a:tr.a*.6,add:true});}
  // hotaru
- if(P.ghost<=0){const mvng=Math.abs(HO.v)>40;const scared=EN.some(e=>!e.dead&&e.target==='h'&&Math.abs(e.x-HO.x)<420);const fr=G.seat?'NHs'+[0,1,2,3,2,1][Math.floor(T*1.5)%6]:HO.inv>0?'NHhit'+Math.min(3,Math.floor((1.2-HO.inv)*5)):Math.abs(HO.x-P.x)>760?'NHvan'+[0,1,2,3,4,5][Math.floor(T*4)%6]:scared?'NHscr'+[0,1,2,3,2,1][Math.floor(T*3)%6]:(G.hoWaveAt!=null&&T-G.hoWaveAt<2.2&&!mvng)?'NHhap'+[0,1,2,3,4,5,4,3][Math.floor((T-G.hoWaveAt)*5)%8]:mvng?'NHr'+(Math.floor(HO.dist/46)%6):'NHi'+[0,0,1,2,0,3,4,5,0][Math.floor(T*1.3)%9];
+ if(P.ghost<=0){const mvng=Math.abs(HO.v)>40;const scared=EN.some(e=>!e.dead&&e.target==='h'&&Math.abs(e.x-HO.x)<420);const fr=G.seat?'NHs'+[0,1,2,3,2,1][Math.floor(T*1.5)%6]:HO.inv>0?'NHhit'+Math.min(3,Math.floor((1.2-HO.inv)*5)):Math.abs(HO.x-P.x)>760?'NHvan'+[0,1,2,3,4,5][Math.floor(T*4)%6]:scared?'NHscr'+[0,1,2,3,2,1][Math.floor(T*3)%6]:(G.hoWaveAt!=null&&T-G.hoWaveAt<2.2&&!mvng)?'NHhap'+[0,1,2,3,4,5,4,3][Math.floor((T-G.hoWaveAt)*5)%8]:mvng?(MV.on?'NHf'+(Math.floor(HO.dist/60)%6):'NHr'+(Math.floor(HO.dist/46)%6)):'NHi'+[0,0,1,2,0,3,4,5,0][Math.floor(T*1.3)%9];
   const a=HO.inv>0&&Math.floor(T*16)%2?.35:.92;const hy=G.seat?GY:GY-HO.y-(mvng?6+Math.abs(Math.sin(T*6))*10:0);
   glowAt(HO.x,hy-70,120,.55+Math.sin(T*3)*.12);shadow(HO.x,34,.2);spr(fr,HO.x,hy,HO.f,G.seat?.9:1,{a,sy:mvng?1:1+Math.sin(T*2.4)*.015});
   ctx.save();ctx.globalCompositeOperation='lighter';for(let i=0;i<14;i++){const g=i*2.4+T*(.6+(i%3)*.25),r=50+(i%5)*16;const fx=HO.x+Math.cos(g)*r,fy=hy-70+Math.sin(g*1.3)*r*.6;ctx.globalAlpha=.5+.5*Math.sin(T*5+i);ctx.fillStyle='#d8ff90';ctx.beginPath();ctx.arc(fx,fy,3.2,0,7);ctx.fill();}ctx.restore();}
@@ -2607,6 +2662,13 @@ function render(rdt){if(G.state==='intro'){drawIntro(rdt);return;}
  drawTrails();
  folDraw(x0,x1,false);folDraw(x0,x1,true);lvDraw();
  // slashes
+ /* rasgo do Corte do veu: linha vertical que abre e fecha */
+ for(let i=VEIL.length-1;i>=0;i--){const v=VEIL[i];v.t+=rdt;const p=v.t/v.d;if(p>=1){VEIL.splice(i,1);continue;}
+  const op=Math.sin(Math.min(1,p*1.4)*Math.PI),h=460*Math.min(1,p*5),w=8+op*46;
+  ctx.save();ctx.globalCompositeOperation='lighter';
+  const g=ctx.createLinearGradient(v.x-w,0,v.x+w,0);g.addColorStop(0,'rgba(160,110,255,0)');g.addColorStop(.35,'rgba(200,160,255,'+(.6*(1-p))+')');g.addColorStop(.5,'rgba(255,255,255,'+(1-p*.8)+')');g.addColorStop(.65,'rgba(200,160,255,'+(.6*(1-p))+')');g.addColorStop(1,'rgba(160,110,255,0)');
+  ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(v.x,v.y-40-h/2,w,Math.max(1,h/2),0,0,7);ctx.fill();
+  glowAt(v.x,v.y-40-h/2,140+op*60,.45*(1-p),'rgba(190,150,255,.9)');ctx.restore();}
  ctx.save();ctx.globalCompositeOperation='lighter';for(const s of SL){const p=s.t/s.d;ctx.save();ctx.translate(s.x,s.y);ctx.scale(s.f,1);ctx.globalAlpha=Math.max(0,1-p)*.95;
   const a0=s.a0,a1=s.a0+(s.a1-s.a0)*Math.min(1,p*2.2),ccw=s.a1<s.a0;ctx.lineCap='round';
   for(let j=0;j<3;j++){ctx.strokeStyle=j?s.c:'rgba(255,255,255,.9)';ctx.lineWidth=s.w*(1-j*.35)*(1-p*.5);ctx.globalAlpha=Math.max(0,1-p)*(j?.4:.9);ctx.beginPath();ctx.arc(-s.r*.45,0,s.r*(1+j*.06),a0,a1,ccw);ctx.stroke();}
@@ -2802,6 +2864,39 @@ function updHud(){$('#hud').classList.toggle('lowhp',P.hp>0&&P.hp/P.hpMax<=.3);$
  hud.hot.textContent='●'.repeat(Math.max(0,HO.hp))+'○'.repeat(Math.max(0,HO.max-HO.hp));hud.gb.classList.toggle('off',G.sp<3);$('#healn').textContent=G.heal;$('#healh').innerHTML='<i class=oni></i> '+G.heal;$('[data-a=heal]').classList.toggle('off',G.heal<=0);}
 
 /* ---------- inventory ---------- */
+/* ARMAS (rodada 19/12): atributos de verdade por arma — dano, alcance,
+   velocidade, desgaste do fio e efeito — aplicados no golpe. A escolha fica
+   no save (troca de sala/regiao salva). Icone desenhado em canvas ate a
+   arte (prompt no plano). */
+const WSTAT=[
+ {d:1,r:1,v:1,f:1,e:'Equilibrada. Perde o fio a cada golpe; descansar ou o chá afia.'},
+ {d:.9,r:1.45,v:.92,f:.9,e:'Estocada longa: alcança arqueiros e lanceiros de longe.'},
+ {d:.8,r:1.6,v:1.08,f:.8,e:'Corrente: o golpe puxa o inimigo para perto.',pull:1},
+ {d:1.45,r:1.25,v:.74,f:1.25,e:'Lâmina enorme: golpe pesado, empurra longe.',kb:1.8},
+ {d:1.15,r:1.35,v:.85,f:1,e:'Arco amplo: pega dois inimigos de uma vez.'},
+ {d:.7,r:.85,v:1.35,f:.6,e:'Leque de ferro: aparar fica mais fácil (janela maior).',parry:1.6},
+ {d:1.7,r:1,v:.64,f:.5,e:'Clava de ferro: quase não perde o fio e atordoa.',stun:1},
+ {d:.6,r:.7,v:1.6,f:.5,e:'Duas lâminas curtas: muito rápidas, gastam pouco fio.'},
+ {d:.75,r:1,v:1,f:.7,e:'Arco: o terceiro golpe do combo dispara uma flecha.',shoot:1},
+ {d:1.2,r:1.2,v:1.1,f:1,e:'???'}];
+function WS(){const i=G.wsel||0;return(WEAP[i]&&WEAP[i][0])?WSTAT[i]:WSTAT[0];}
+const WICO={};
+function weapIcon(i){if(WICO[i])return WICO[i];const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d');
+ x.translate(48,48);x.rotate(-Math.PI/4);x.lineCap='round';
+ const gold='#e8c46a',dark='#2a1a10',st=(w,col)=>{x.lineWidth=w;x.strokeStyle=col;};
+ const shaft=(a,b,w,col)=>{st(w,col);x.beginPath();x.moveTo(a,0);x.lineTo(b,0);x.stroke();};
+ const blade=(a,b,w,curve)=>{x.fillStyle='#e9eef5';x.beginPath();x.moveTo(a,-w/2);x.quadraticCurveTo((a+b)/2,-w/2-curve,b,0);x.lineTo(a,w/2);x.fill();};
+ if(i===0){shaft(-40,-14,7,dark);shaft(-16,-12,10,gold);blade(-12,42,7,6);}
+ else if(i===1){shaft(-44,22,5,'#7a5230');x.fillStyle='#e9eef5';x.beginPath();x.moveTo(22,-6);x.lineTo(44,0);x.lineTo(22,6);x.fill();}
+ else if(i===2){shaft(-40,-6,6,'#7a5230');st(3,gold);x.beginPath();for(let k=0;k<6;k++)x.arc(-10+k*7,14+Math.sin(k)*4,3,0,7);x.stroke();x.fillStyle='#e9eef5';x.beginPath();x.moveTo(-8,-2);x.quadraticCurveTo(10,-26,26,-12);x.quadraticCurveTo(8,-12,-8,4);x.fill();}
+ else if(i===3){shaft(-44,-20,7,dark);shaft(-22,-18,11,gold);blade(-18,46,8,8);}
+ else if(i===4){shaft(-44,18,5,'#7a5230');x.fillStyle='#e9eef5';x.beginPath();x.moveTo(16,-4);x.quadraticCurveTo(34,-18,46,-10);x.quadraticCurveTo(34,0,16,5);x.fill();}
+ else if(i===5){x.rotate(Math.PI/4);x.fillStyle=gold;x.beginPath();x.moveTo(0,30);x.arc(0,30,52,-Math.PI*.78,-Math.PI*.22);x.closePath();x.fill();st(2,dark);for(let k=0;k<7;k++){const a=-Math.PI*.78+k*Math.PI*.56/6;x.beginPath();x.moveTo(0,30);x.lineTo(Math.cos(a)*52,30+Math.sin(a)*52);x.stroke();}}
+ else if(i===6){shaft(-40,-6,7,'#5a3a20');x.fillStyle='#3a3a40';x.beginPath();x.moveTo(-8,-9);x.lineTo(44,-12);x.lineTo(44,12);x.lineTo(-8,9);x.fill();x.fillStyle=gold;for(let k=0;k<5;k++)for(const sy of[-1,1]){x.beginPath();x.arc(2+k*9,sy*7,2.5,0,7);x.fill();}}
+ else if(i===7){for(const dy of[-12,12]){x.save();x.translate(0,dy);shaft(-30,-14,6,dark);blade(-12,22,6,3);x.restore();}}
+ else if(i===8){x.rotate(Math.PI/4);st(4,'#7a5230');x.beginPath();x.arc(-30,0,46,-1.1,1.1);x.stroke();st(1.5,'#ddd');x.beginPath();x.moveTo(-30+46*Math.cos(-1.1),46*Math.sin(-1.1));x.lineTo(-30+46*Math.cos(1.1),46*Math.sin(1.1));x.stroke();shaft(-20,30,2.5,'#c8b088');}
+ else{x.rotate(Math.PI/4);x.fillStyle=gold;x.font='700 54px serif';x.textAlign='center';x.fillText('?',0,18);}
+ WICO[i]=c.toDataURL();return WICO[i];}
 const WEAP=[['w_katana','Katana amaldiçoada','A espada do Mukuro. Perde o fio a cada golpe; descansar afia de novo.'],['','Yari'],['','Kusarigama'],['','Nodachi'],['','Naginata'],['','Leque de ferro'],['','Kanabō'],['','Tantō duplas'],['','Yumi'],['','???']];
 let invTab='items',collDetails={};
 function collRegion(roomId){const r=typeof MVBY!=='undefined'&&MVBY[roomId];return r?MVREG[r.reg].n:'Estrada de Kyoto';}
@@ -2844,9 +2939,14 @@ function openInv(tab){if(G.state!=='play'||P.dead||DQ)return;if(typeof tab==='st
 function closeInv(){sfx('uiClose');$('#invp').hidden=true;if(!DQ&&$('#end').hidden)G.paused=false;}
 function drawInv(){document.querySelectorAll('[data-invtab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.invtab===invTab?'true':'false'));
  $('#invitems').hidden=invTab!=='items';$('#invcoll').hidden=invTab!=='coll';if(invTab==='coll')drawColl();
- const wg=$('#wg');wg.innerHTML=WEAP.map((w,i)=>`<button class="cell${w[0]?' sel':' lock'}" data-w="${i}" ${w[0]?`style="background-image:url(assets/${w[0]}.webp)"`:''}>${w[0]?'':'?'}</button>`).join('');
+ {const h4=$('#wg').previousElementSibling;if(h4&&h4.tagName==='H4')h4.textContent='Armas ('+WEAP.filter(w=>w[0]).length+' de '+WEAP.length+')';}
+ const wg=$('#wg');wg.innerHTML=WEAP.map((w,i)=>`<button class="cell${w[0]?'':' lock'}${w[0]&&(G.wsel||0)===i?' sel on':''}" data-w="${i}" title="${w[1]}" style="background-image:url(${i===0?'assets/w_katana.webp':weapIcon(i)});${w[0]?'':'filter:grayscale(1) brightness(.55);opacity:.55'}"></button>`).join('');
  const ag=$('#ag');ag.innerHTML=Object.keys(AMU).map(k=>{const own=G.amu.includes(k);return `<button class="cell am${own?'':' lock'}${G.eq.includes(k)?' on':''}" data-a2="${k}" ${own?`style="background-image:url(assets/${k}.webp)"`:''}>${own?'':'?'}</button>`;}).join('');
- wg.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{sfx('uiMove');const i_=+b.dataset.w,w=WEAP[i_];$('#idesc').textContent=w[0]?`${w[1]} — ${w[2]} ${i_?'Bônus: +12% de dano na lâmina.':'Dano base 20 por corte.'} Fio atual: ${Math.round(P.sharp*100)}%.`:`${w[1]} — arma ainda não encontrada. Cada região da rota guarda uma.`;});
+ const pct=v=>Math.round(v*100)+'%';
+ wg.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const i_=+b.dataset.w,w=WEAP[i_],S_=WSTAT[i_];
+  if(!w[0]){sfx('uiMove');$('#idesc').textContent=`${w[1]} — ainda não encontrada. Chefes e guardiões guardam as armas da rota.`;return;}
+  sfx('uiEquip');G.wsel=i_;saveGame();drawInv();
+  $('#idesc').textContent=`${w[1]} (equipada) — Dano ${pct(S_.d)} · Alcance ${pct(S_.r)} · Velocidade ${pct(S_.v)} · Desgaste do fio ${pct(S_.f)}. Efeito: ${S_.e}${i_?' '+(w[2]||''):''}`;});
  ag.querySelectorAll('[data-a2]').forEach(b=>b.onclick=()=>{sfx('uiEquip');const k=b.dataset.a2;if(!G.amu.includes(k)){$('#idesc').textContent='Amuleto ainda não encontrado.';return;}
   if(G.eq.includes(k))G.eq=G.eq.filter(x=>x!==k);else{if(!mvTryEquip(k)){/* sem entalhe */} }applyAmu();try{localStorage.setItem('mukuroYami.eq',JSON.stringify(G.eq));}catch(_){}$('#idesc').textContent=`${AMU[k].n} — ${AMU[k].d} ${G.eq.includes(k)?'(equipado)':'(guardado)'}`;drawInv();});
  invStats();}
@@ -2865,7 +2965,7 @@ document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>
  else if(k==='fs'){$('#fsb').click();}
  else if(k==='gpt'){openGPT();}
  else if(k==='ctl'){const c=$('#pctl');c.hidden=!c.hidden;c.innerHTML=isTouch?'<b>Celular</b><br>Direcional: anda · baixo agacha · baixo + pular desce da plataforma<br>Espada: ataca · baixo + espada: golpe de chefe<br>Setas duplas: esquiva · Escudo: apara · Onigiri: cura<br>Hotaru: ela se transforma no fantasma gigante':'<b>Teclado</b><br>'+$('#keys').textContent.replace('Teclado: ','').split(' · ').join('<br>');}
- else if(k==='home'){location.reload();}}));
+ else if(k==='home'){if(G.started&&!P.dead)saveGame();location.reload();}}));
 document.querySelectorAll('[data-invtab]').forEach(b=>b.addEventListener('click',()=>{invTab=b.dataset.invtab;sfx('uiMove');drawInv();}));
 addEventListener('keydown',e=>{if($('#invp').hidden)return;
  const items=[...$('#invp').querySelectorAll('button')].filter(el=>el.getClientRects().length&&!el.disabled);if(!items.length)return;
@@ -2892,14 +2992,32 @@ $('#again').addEventListener('click',()=>location.reload());
  const isFS=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
  const lab=()=>{const t=isFS()?'Sair da tela cheia':'Tela cheia';$('#fst').textContent=t;};
  const ios=()=>tip('No iPhone, a tela cheia vem de outro jeito: toque em Compartilhar e depois em “Adicionar à Tela de Início”. Abrindo por lá, o jogo fica sem a barra do navegador.');
- const tog=()=>{if(isFS()){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return;}if(!canFS()){ios();if($('#title').hidden===false)$('.note').textContent='No iPhone: Compartilhar → Adicionar à Tela de Início, para jogar sem a barra do navegador.';return;}goFull();setTimeout(()=>{if(!isFS()){tip('O navegador não deixou entrar em tela cheia aqui. No celular, use “Adicionar à Tela de Início”.');}},700);};
+ const tog=()=>{if(STANDALONE&&!isFS()){tip('O jogo já está em tela cheia (aberto pela Tela de Início).');return;}if(isFS()){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return;}if(!canFS()){ios();if($('#title').hidden===false)$('.note').textContent='No iPhone: Compartilhar → Adicionar à Tela de Início, para jogar sem a barra do navegador.';return;}goFull();setTimeout(()=>{if(!isFS()){tip('O navegador não deixou entrar em tela cheia aqui. No celular, use “Adicionar à Tela de Início”.');}},700);};
  $('#fsb').addEventListener('click',tog);$('#fst').addEventListener('click',tog);addEventListener('fullscreenchange',lab);addEventListener('webkitfullscreenchange',lab);}
 /* ---------- save point: salva ao descansar e ao entrar numa região nova (depois do prólogo) ---------- */
 const SAVE_K='mukuroYami.save.v1';
 function loadSave(){try{const d=JSON.parse(localStorage.getItem(SAVE_K)||'null');return d&&d.v===1?d:null;}catch(_){return null;}}
 function saveGame(){if(!G.ch4done){try{localStorage.setItem(SAVE_K,JSON.stringify({v:1,pro:1,t:Date.now(),region:-1,amu:G.amu,eq:G.eq,items:ITEMS.map(i=>i.got),mon:P.mon,dropped:G.dropped,heal:G.heal,oni:ONI.map(o=>!!o.got),tips:G.tips,ch:G.ch,visitN,talkN,stUp:G.stUp,bm:G.bm,bmSel:G.bmSel,kss:G.kss,down:G.down||{},paid:(G.mvS&&G.mvS.paid)||{}}));return true;}catch(_){return false;}}
- try{localStorage.setItem(SAVE_K,JSON.stringify({v:1,t:Date.now(),heal:G.heal,oni:ONI.map(o=>!!o.got),mapSeen:G.mapSeen,dj:G.dj,seen:G.seen,chests:CHESTS.map(c=>!!c.open),region:G.region,bossDone:G.bossDone,bonusHp:G.bonusHp||0,wbonus:G.wbonus||0,mpMax:P.mpMax,amu:G.amu,eq:G.eq,weap:WEAP.map(w=>[w[0],w[2]||'']),items:ITEMS.map(i=>i.got),mon:P.mon,dropped:G.dropped,tech:G.tech||{},visitN,talkN,keys:G.keys,mini:G.mini,stGot:G.stGot,stUp:G.stUp,bm:G.bm,bmSel:G.bmSel,kss:G.kss,mv:G.mvS,healMax:G.healMax,down:G.down||{}}));return true;}catch(_){return false;}}
-$('#chsb').addEventListener('click',()=>{const c=$('#chs');if(!c.hidden){c.hidden=true;return;}c.innerHTML='';MVREG.forEach((R,r)=>{const b=document.createElement('button');b.className='opt';b.textContent=(r+1)+'. '+R.n;b.onclick=()=>startAt(r);c.appendChild(b);});c.hidden=false;});
+ try{localStorage.setItem(SAVE_K,JSON.stringify({v:1,t:Date.now(),heal:G.heal,oni:ONI.map(o=>!!o.got),mapSeen:G.mapSeen,dj:G.dj,seen:G.seen,chests:CHESTS.map(c=>!!c.open),region:G.region,bossDone:G.bossDone,bonusHp:G.bonusHp||0,wbonus:G.wbonus||0,mpMax:P.mpMax,amu:G.amu,eq:G.eq,weap:WEAP.map(w=>[w[0],w[2]||'']),wsel:G.wsel||0,items:ITEMS.map(i=>i.got),mon:P.mon,dropped:G.dropped,tech:G.tech||{},visitN,talkN,keys:G.keys,mini:G.mini,stGot:G.stGot,stUp:G.stUp,bm:G.bm,bmSel:G.bmSel,kss:G.kss,mv:G.mvS,healMax:G.healMax,down:G.down||{}}));return true;}catch(_){return false;}}
+/* MODO DEBUG / selecao de fases: regiao inteira, chefes e qualquer sala
+   do mapa. Sem invencibilidade: vida e dano normais (so os poderes e chaves
+   que a regiao ja exigiria sao liberados, para nao travar). */
+function startAtRoom(id){const r=mvRoom(id);if(!r)return;startAt(r.reg);
+ setTimeout(()=>{if(!MV.on)return;const pre=['OS10','KO10','ON07','IW07','FU10'];
+  pre.forEach(b=>{if(MVROOMS.find(q=>q.id===b).reg<r.reg)G.mvS.bosses[b]=1;});
+  Object.keys(MVKEYGATE).forEach(k=>{const q=mvRoom(k);if(q&&q.reg<=r.reg)G.mvS.keys[MVKEYGATE[k]]=1;});
+  mvEnter(id,null,{x:r.ox+230,y:r.E,f:1});tip('Debug: '+id+' · '+r.name+' — sem invencibilidade.');},700);}
+$('#chsb').addEventListener('click',()=>{const c=$('#chs');if(!c.hidden){c.hidden=true;return;}c.innerHTML='';
+ const h=t=>{const d=document.createElement('div');d.textContent=t;d.style.cssText='font:700 13px var(--goth);color:#d9b25a;margin:8px 0 2px;text-align:center';c.appendChild(d);};
+ h('Modo debug · regiões (sem invencibilidade)');
+ MVREG.forEach((R,r)=>{const b=document.createElement('button');b.className='opt';b.textContent=(r+1)+'. '+R.n;b.onclick=()=>startAt(r);c.appendChild(b);});
+ h('Chefes');
+ [['OS10','Ōiwa'],['KO10','Kagerō'],['ON07','Mukade'],['IW07','Ryūga'],['FU10','Yomikage']].forEach(([id,n])=>{const b=document.createElement('button');b.className='opt';b.textContent=n+' ('+id+')';b.onclick=()=>startAtRoom(id);c.appendChild(b);});
+ h('Qualquer sala');
+ const sel=document.createElement('select');sel.className='opt';sel.style.cssText='width:100%;min-height:40px';
+ sel.innerHTML='<option value="">Escolha a sala…</option>'+MVROOMS.map(q=>`<option value="${q.id}">${q.id} · ${MVREG[q.reg].n} · ${q.name}</option>`).join('');
+ sel.onchange=()=>{if(sel.value)startAtRoom(sel.value);};c.appendChild(sel);
+ c.hidden=false;});
 function savedEq(def){try{const v=JSON.parse(localStorage.getItem('mukuroYami.eq')||'null');if(Array.isArray(v)&&v.length)return v.slice(0,3);}catch(_){}return def;}
 function startAt(r){if($('#start').disabled)return;
  const d={mvRegion:r,region:Math.max(0,r-5),bossDone:REG.map((_,i)=>i<r-5),
@@ -2913,12 +3031,12 @@ function startPro(d){G.started=1;loadExtra(d);if(G.wantFull)goFull();try{auInit(
  $('#title').hidden=true;$('#hud').hidden=false;G.state='play';G.paused=false;G.lastRest=0;P.x=RESTS[0].x+60;P.f=1;HO.x=P.x-110;cam.x=P.x+300;respawnRoad();chapter(1,'A estrada','O santuário guardou o seu caminho.');}
 function startFrom(d){if(d.pro){startPro(d);return;}G.started=1;loadExtra(d);if(G.wantFull)goFull();try{auInit();}catch(e){console.error(e);}
  G.ch4=true;G.ch4done=true;G.talk2=true;G.d2=true;RESTS[1].on=true;G.bossDone=d.bossDone||[];G.bonusHp=d.bonusHp;G.wbonus=d.wbonus;P.mpMax=d.mpMax||P.mpMax;G.amu=d.amu||[];G.eq=d.eq||[];
- (d.weap||[]).forEach((w,i)=>{if(WEAP[i]&&w[0]){WEAP[i][0]=w[0];if(w[1])WEAP[i][2]=w[1];}});(d.items||[]).forEach((g,i)=>{if(ITEMS[i])ITEMS[i].got=g;});P.mon=d.mon||0;G.dropped=d.dropped||null;G.tech=d.tech||{};visitN=d.visitN||0;talkN=d.talkN||0;G.heal=d.heal==null?3:d.heal;G.mapSeen=d.mapSeen||{};G.dj=!!d.dj;G.seen=d.seen||{};(d.chests||[]).forEach((o,i)=>{if(CHESTS[i]&&o){CHESTS[i].open=true;CHESTS[i].t=9;}});(d.oni||[]).forEach((g,i)=>{if(ONI[i])ONI[i].got=g;});applyAmu();P.hp=P.hpMax;P.st=P.stMax;P.sharp=1;HO.hp=HO.max;
+ (d.weap||[]).forEach((w,i)=>{if(WEAP[i]&&w[0]){WEAP[i][0]=w[0];if(w[1])WEAP[i][2]=w[1];}});(d.items||[]).forEach((g,i)=>{if(ITEMS[i])ITEMS[i].got=g;});P.mon=d.mon||0;G.dropped=d.dropped||null;G.tech=d.tech||{};G.wsel=d.wsel||0;visitN=d.visitN||0;talkN=d.talkN||0;G.heal=d.heal==null?3:d.heal;G.mapSeen=d.mapSeen||{};G.dj=!!d.dj;G.seen=d.seen||{};(d.chests||[]).forEach((o,i)=>{if(CHESTS[i]&&o){CHESTS[i].open=true;CHESTS[i].t=9;}});(d.oni||[]).forEach((g,i)=>{if(ONI[i])ONI[i].got=g;});applyAmu();P.hp=P.hpMax;P.st=P.stMax;P.sharp=1;HO.hp=HO.max;
  EN=EN.filter(e=>e.group!=='road');$('#title').hidden=true;$('#hud').hidden=false;G.state='play';G.paused=false;G.healMax=d.healMax||3;if(d.mv)mvRestore(d);else mvStartLegacy(d);}
 $('#contg').addEventListener('click',()=>{const d=loadSave();if(!d)return;startFrom(d);});
 $('#contg').addEventListener('click_old',()=>{const d=loadSave();if(!d)return;G.started=1;if(G.wantFull)goFull();try{auInit();}catch(e){console.error(e);}
  G.ch4=true;G.ch4done=true;G.talk2=true;G.d2=true;RESTS[1].on=true;G.bossDone=d.bossDone||[];G.bonusHp=d.bonusHp;G.wbonus=d.wbonus;P.mpMax=d.mpMax||P.mpMax;G.amu=d.amu||[];G.eq=d.eq||[];
- (d.weap||[]).forEach((w,i)=>{if(WEAP[i]&&w[0]){WEAP[i][0]=w[0];if(w[1])WEAP[i][2]=w[1];}});(d.items||[]).forEach((g,i)=>{if(ITEMS[i])ITEMS[i].got=g;});P.mon=d.mon||0;G.dropped=d.dropped||null;G.tech=d.tech||{};visitN=d.visitN||0;talkN=d.talkN||0;G.heal=d.heal==null?3:d.heal;G.mapSeen=d.mapSeen||{};G.dj=!!d.dj;G.seen=d.seen||{};(d.chests||[]).forEach((o,i)=>{if(CHESTS[i]&&o){CHESTS[i].open=true;CHESTS[i].t=9;}});(d.oni||[]).forEach((g,i)=>{if(ONI[i])ONI[i].got=g;});applyAmu();P.hp=P.hpMax;P.st=P.stMax;P.sharp=1;HO.hp=HO.max;
+ (d.weap||[]).forEach((w,i)=>{if(WEAP[i]&&w[0]){WEAP[i][0]=w[0];if(w[1])WEAP[i][2]=w[1];}});(d.items||[]).forEach((g,i)=>{if(ITEMS[i])ITEMS[i].got=g;});P.mon=d.mon||0;G.dropped=d.dropped||null;G.tech=d.tech||{};G.wsel=d.wsel||0;visitN=d.visitN||0;talkN=d.talkN||0;G.heal=d.heal==null?3:d.heal;G.mapSeen=d.mapSeen||{};G.dj=!!d.dj;G.seen=d.seen||{};(d.chests||[]).forEach((o,i)=>{if(CHESTS[i]&&o){CHESTS[i].open=true;CHESTS[i].t=9;}});(d.oni||[]).forEach((g,i)=>{if(ONI[i])ONI[i].got=g;});applyAmu();P.hp=P.hpMax;P.st=P.stMax;P.sharp=1;HO.hp=HO.max;
  EN=EN.filter(e=>e.group!=='road');$('#title').hidden=true;$('#hud').hidden=false;G.state='play';G.paused=false;enterRegion(Math.max(0,d.region),true);});
 
 
@@ -2935,7 +3053,7 @@ const MVREG=[
  {n:'Iwakuni',bg:'rg_iwakuni',tint:'rgba(30,50,80,.22)',ground:'#121c2a'},
  {n:'Miyajima',bg:'rg_torii',tint:'rgba(20,60,70,.20)',ground:'#0f2422'},
  {n:'Fukuoka',bg:'rg_sorc',tint:'rgba(70,20,110,.30)',ground:'#160f1c'}];
-const MVROOMS=[{"id":"KY01","reg":0,"name":"Torii da estrada","x":0,"y":2,"w":2,"h":3,"tipo":"vertical","exits":[["N",2,"KY02",0],["L",2,"KY03",0],["S",2,"KY04",0]],"req":"","conteudo":"início do jogo; Hotaru apresenta a estrada; poço vertical com plataformas; inimigos: capangas e fantasma ronin; cenário novo: cemitério/santuário (#35/#38) na sala do cemitério","foes":["fantasma","capanga"]},{"id":"KY02","reg":0,"name":"Estrada de pinheiros","x":0,"y":0,"w":3,"h":2,"tipo":"corredor","exits":[["S",2,"KY01",0],["S",3,"KY03",0],["L",2,"KY05",0]],"req":"pulo duplo (Pulo do vaga-lume)","conteudo":"baú com moedas de ouro; inimigos: capangas e fantasma ronin","foes":["fantasma","capanga"]},{"id":"KY03","reg":0,"name":"Clareira dos vaga-lumes","x":2,"y":2,"w":4,"h":3,"tipo":"corredor","exits":[["O",2,"KY01",0],["N",1,"KY02",0],["S",2,"KY04",0],["N",3,"KY05",0],["L",2,"KY06",0],["S",4,"KY07",0]],"req":"","conteudo":"inimigos: capangas e fantasma ronin","foes":["fantasma","capanga"]},{"id":"KY04","reg":0,"name":"Lápides tortas","x":0,"y":5,"w":4,"h":3,"tipo":"corredor","exits":[["N",2,"KY01",0],["N",4,"KY03",0],["L",2,"KY07",0]],"req":"","conteudo":"inimigos: capangas e fantasma ronin","foes":["fantasma","capanga"]},{"id":"KY05","reg":0,"name":"Marco de pedra","x":3,"y":0,"w":3,"h":2,"tipo":"corredor","exits":[["O",2,"KY02",0],["S",2,"KY03",0],["L",2,"KY08",0]],"req":"","conteudo":"inimigos: capangas e fantasma ronin","foes":["fantasma","capanga"]},{"id":"KY06","reg":0,"name":"Cemitério de raízes","x":6,"y":2,"w":3,"h":3,"tipo":"descanso","exits":[["O",2,"KY03",0],["S",2,"KY07",0],["N",2,"KY08",0],["L",2,"KY09",0],["S",3,"KY10",0]],"req":"","conteudo":"lanterna de pedra (descanso/save); cenário novo: cemitério/santuário (#35/#38) na sala do cemitério","foes":[]},{"id":"KY07","reg":0,"name":"Margem do riacho","x":4,"y":5,"w":4,"h":3,"tipo":"corredor","exits":[["N",2,"KY03",0],["O",2,"KY04",0],["N",4,"KY06",0],["L",2,"KY10",0]],"req":"","conteudo":"inimigos: capangas e fantasma ronin","foes":["fantasma","capanga"]},{"id":"KY08","reg":0,"name":"Poço das lanternas","x":6,"y":0,"w":3,"h":2,"tipo":"corredor","exits":[["O",2,"KY05",0],["S",2,"KY06",0],["L",2,"KY11",0]],"req":"","conteudo":"inimigos: capangas e fantasma ronin","foes":["fantasma","capanga"]},{"id":"KY09","reg":0,"name":"Portão de Kyoto","x":9,"y":2,"w":3,"h":3,"tipo":"salao","exits":[["O",2,"KY06",0],["S",2,"KY10",0],["L",2,"BB01",0]],"req":"","conteudo":"inimigos: capangas e fantasma ronin","foes":["fantasma","capanga"]},{"id":"KY10","reg":0,"name":"Ponte de madeira","x":8,"y":5,"w":4,"h":3,"tipo":"corredor","exits":[["N",1,"KY06",0],["O",2,"KY07",0],["N",3,"KY09",0]],"req":"","conteudo":"inimigos: capangas e fantasma ronin","foes":["fantasma","capanga"]},{"id":"KY11","reg":0,"name":"Santuário esquecido","x":9,"y":0,"w":3,"h":2,"tipo":"secreta","exits":[["O",2,"KY08",0]],"req":"pulo duplo (Pulo do vaga-lume)","conteudo":"baú com amuleto am_magatama (efeito na Parte 3); atalho de mão única vindo da região seguinte (só abre pelo outro lado)","foes":[]},{"id":"BB01","reg":1,"name":"Entrada do bambuzal","x":12,"y":3,"w":3,"h":2,"tipo":"corredor","exits":[["O",1,"KY09",0],["N",2,"BB02",0],["L",2,"BB03",0],["S",2,"BB04",0],["S",3,"BB05",0]],"req":"","conteudo":"inimigos: capangas e lanceiro","foes":["capanga","lanceiro"]},{"id":"BB02","reg":1,"name":"Trilha estreita","x":12,"y":0,"w":4,"h":3,"tipo":"corredor","exits":[["O",2,"KY11",1],["S",2,"BB01",0],["S",4,"BB03",0],["L",2,"BB06",0]],"req":"","conteudo":"inimigos: capangas e lanceiro","foes":["capanga","lanceiro"]},{"id":"BB03","reg":1,"name":"Poço de bambu","x":15,"y":3,"w":3,"h":2,"tipo":"descanso","exits":[["O",2,"BB01",0],["N",1,"BB02",0],["S",2,"BB05",0],["N",3,"BB06",0],["L",2,"BB07",0]],"req":"","conteudo":"lanterna de pedra (descanso/save)","foes":[]},{"id":"BB04","reg":1,"name":"Bambuzal denso","x":12,"y":5,"w":2,"h":3,"tipo":"vertical","exits":[["N",2,"BB01",0],["L",2,"BB05",0]],"req":"","conteudo":"poço vertical com plataformas; inimigos: capangas e lanceiro","foes":["capanga","lanceiro"]},{"id":"BB05","reg":1,"name":"Pedras com musgo","x":14,"y":5,"w":4,"h":3,"tipo":"corredor","exits":[["N",1,"BB01",0],["N",3,"BB03",0],["O",2,"BB04",0],["L",2,"BB08",0]],"req":"","conteudo":"inimigos: capangas e lanceiro","foes":["capanga","lanceiro"]},{"id":"BB06","reg":1,"name":"Bambu cortado","x":16,"y":0,"w":4,"h":3,"tipo":"corredor","exits":[["O",2,"BB02",0],["S",2,"BB03",0],["S",4,"BB07",0]],"req":"","conteudo":"inimigos: capangas e lanceiro","foes":["capanga","lanceiro"]},{"id":"BB07","reg":1,"name":"Clareira da raposa","x":18,"y":3,"w":3,"h":2,"tipo":"corredor","exits":[["O",2,"BB03",0],["N",2,"BB06",0],["S",2,"BB08",0],["L",2,"BB09",0],["N",3,"BB11",0]],"req":"","conteudo":"inimigos: capangas e lanceiro","foes":["capanga","lanceiro"]},{"id":"BB08","reg":1,"name":"Riacho escondido","x":18,"y":5,"w":3,"h":3,"tipo":"salao","exits":[["O",2,"BB05",0],["N",2,"BB07",0],["L",2,"BB10",0]],"req":"","conteudo":"inimigos: capangas e lanceiro","foes":["capanga","lanceiro"]},{"id":"BB09","reg":1,"name":"Saída do bambuzal","x":21,"y":3,"w":3,"h":2,"tipo":"corredor","exits":[["O",2,"BB07",0],["S",2,"BB10",0],["L",1,"VI01",0]],"req":"","conteudo":"inimigos: capangas e lanceiro","foes":["capanga","lanceiro"]},{"id":"BB10","reg":1,"name":"Cabana do lenhador","x":21,"y":5,"w":3,"h":3,"tipo":"salao","exits":[["O",2,"BB08",0],["N",2,"BB09",0]],"req":"pulo duplo (Pulo do vaga-lume)","conteudo":"baú com moedas de ouro; inimigos: capangas e lanceiro","foes":["capanga","lanceiro"]},{"id":"BB11","reg":1,"name":"Santuário da raposa","x":20,"y":0,"w":4,"h":3,"tipo":"secreta","exits":[["S",1,"BB07",0]],"req":"pulo duplo (Pulo do vaga-lume)","conteudo":"baú com amuleto am_wave (efeito na Parte 3)","foes":[]},{"id":"VI01","reg":2,"name":"Estrada da vila","x":24,"y":2,"w":2,"h":4,"tipo":"vertical","exits":[["O",2,"BB09",0],["N",2,"VI02",0],["L",3,"VI03",0],["S",2,"VI04",0]],"req":"","conteudo":"poço vertical com plataformas; inimigos: capangas e samurai; cenário novo: vila dos arrozais (#22/#29)","foes":["capanga","samurai"]},{"id":"VI02","reg":2,"name":"Praça dos aldeões","x":24,"y":0,"w":6,"h":2,"tipo":"loja","exits":[["S",2,"VI01",0],["S",4,"VI03",0],["L",2,"VI05",0],["S",6,"VI06",0]],"req":"","conteudo":"dojo (técnicas) e cartógrafo da região","foes":[]},{"id":"VI03","reg":2,"name":"Poço da vila","x":26,"y":2,"w":3,"h":4,"tipo":"vertical","exits":[["O",3,"VI01",0],["N",2,"VI02",0],["S",2,"VI04",0],["L",2,"VI06",0],["L",4,"VI07",0],["S",3,"VI08",0]],"req":"","conteudo":"poço vertical com plataformas; inimigos: capangas e samurai","foes":["capanga","samurai"]},{"id":"VI04","reg":2,"name":"Margem dos arrozais","x":24,"y":6,"w":4,"h":2,"tipo":"corredor","exits":[["N",2,"VI01",0],["N",4,"VI03",0],["L",2,"VI08",0]],"req":"","conteudo":"inimigos: capangas e samurai","foes":["capanga","samurai"]},{"id":"VI05","reg":2,"name":"Arrozal alagado","x":30,"y":0,"w":3,"h":2,"tipo":"corredor","exits":[["O",2,"VI02",0],["S",2,"VI06",0],["L",2,"VI09",0]],"req":"","conteudo":"inimigos: capangas e samurai","foes":["capanga","samurai"]},{"id":"VI06","reg":2,"name":"Roda d'água","x":29,"y":2,"w":4,"h":2,"tipo":"descanso","exits":[["N",1,"VI02",0],["O",2,"VI03",0],["N",3,"VI05",0],["S",3,"VI07",0],["L",2,"VI10",0]],"req":"","conteudo":"lanterna de pedra (descanso/save); cenário novo: vila dos arrozais (#22/#29)","foes":[]},{"id":"VI07","reg":2,"name":"Celeiro","x":29,"y":4,"w":4,"h":2,"tipo":"corredor","exits":[["O",2,"VI03",0],["N",3,"VI06",0],["S",2,"VI08",0],["L",2,"VI10",0],["S",4,"VI11",0]],"req":"","conteudo":"inimigos: capangas e samurai","foes":["capanga","samurai"]},{"id":"VI08","reg":2,"name":"Casas dos aldeões","x":28,"y":6,"w":4,"h":2,"tipo":"corredor","exits":[["N",1,"VI03",0],["O",2,"VI04",0],["N",3,"VI07",0]],"req":"","conteudo":"inimigos: capangas e samurai","foes":["capanga","samurai"]},{"id":"VI09","reg":2,"name":"Espantalhos","x":33,"y":0,"w":3,"h":2,"tipo":"corredor","exits":[["O",2,"VI05",0],["S",2,"VI10",0]],"req":"pulo duplo (Pulo do vaga-lume)","conteudo":"baú com moedas de ouro; inimigos: capangas e samurai","foes":["capanga","samurai"]},{"id":"VI10","reg":2,"name":"Saída para a casa de chá","x":33,"y":2,"w":3,"h":4,"tipo":"vertical","exits":[["O",2,"VI06",0],["O",4,"VI07",0],["N",2,"VI09",0],["L",2,"CH01",0]],"req":"","conteudo":"poço vertical com plataformas; inimigos: capangas e samurai","foes":["capanga","samurai"]},{"id":"VI11","reg":2,"name":"Casa de fazenda","x":32,"y":6,"w":4,"h":2,"tipo":"secreta","exits":[["N",1,"VI07",0]],"req":"pulo duplo (Pulo do vaga-lume)","conteudo":"baú com amuleto am_kitsune (efeito na Parte 3)","foes":[]},{"id":"CH01","reg":3,"name":"Jardim da casa de chá","x":36,"y":2,"w":2,"h":3,"tipo":"vertical","exits":[["O",2,"VI10",0],["N",2,"CH02",0],["L",2,"CH03",0],["S",2,"CH04",0]],"req":"","conteudo":"poço vertical com plataformas; inimigos: samurai e samurai veterano; cenário novo: casa de chá exterior/interior (#13/#19/#24/#28)","foes":["veterano","samurai"]},{"id":"CH02","reg":3,"name":"Varanda","x":36,"y":0,"w":3,"h":2,"tipo":"corredor","exits":[["S",2,"CH01",0],["S",3,"CH03",0],["L",2,"CH05",0]],"req":"pulo duplo (Pulo do vaga-lume)","conteudo":"baú com moedas de ouro; inimigos: samurai e samurai veterano","foes":["veterano","samurai"]},{"id":"CH03","reg":3,"name":"Cozinha","x":38,"y":2,"w":4,"h":3,"tipo":"descanso","exits":[["O",2,"CH01",0],["N",1,"CH02",0],["S",2,"CH04",0],["N",3,"CH05",0],["L",2,"CH06",0],["S",4,"CH07",0]],"req":"","conteudo":"lanterna de pedra (descanso/save); cenário novo: casa de chá exterior/interior (#13/#19/#24/#28)","foes":[]},{"id":"CH04","reg":3,"name":"Pátio de pedra","x":36,"y":5,"w":4,"h":3,"tipo":"corredor","exits":[["N",2,"CH01",0],["N",4,"CH03",0],["L",2,"CH07",0]],"req":"","conteudo":"inimigos: samurai e samurai veterano","foes":["veterano","samurai"]},{"id":"CH05","reg":3,"name":"Telhado de palha","x":39,"y":0,"w":3,"h":2,"tipo":"corredor","exits":[["O",2,"CH02",0],["S",2,"CH03",0],["L",2,"CH08",0]],"req":"","conteudo":"inimigos: samurai e samurai veterano","foes":["veterano","samurai"]},{"id":"CH06","reg":3,"name":"Salão de chá","x":42,"y":2,"w":3,"h":3,"tipo":"arena","exits":[["O",2,"CH03",0],["S",2,"CH07",0],["N",2,"CH08",0],["L",2,"CH09",0],["S",3,"CH10",0]],"req":"","conteudo":"mini-chefe: guardas do feiticeiro; recompensa: pulo duplo (Pulo do vaga-lume) (Hotaru ensina após a luta); chave do portão; cenário novo: casa de chá exterior/interior (#13/#19/#24/#28)","foes":[]},{"id":"CH07","reg":3,"name":"Descida para a ponte","x":40,"y":5,"w":4,"h":3,"tipo":"corredor","exits":[["N",2,"CH03",0],["O",2,"CH04",0],["N",4,"CH06",0],["L",2,"CH10",0],["S",2,"PO01",0]],"req":"","conteudo":"inimigos: samurai e samurai veterano","foes":["veterano","samurai"]},{"id":"CH08","reg":3,"name":"Escada de serviço","x":42,"y":0,"w":3,"h":2,"tipo":"corredor","exits":[["O",2,"CH05",0],["S",2,"CH06",0],["L",2,"CH11",0]],"req":"","conteudo":"inimigos: samurai e samurai veterano","foes":["veterano","samurai"]},{"id":"CH09","reg":3,"name":"Quarto dos guardas","x":45,"y":2,"w":3,"h":3,"tipo":"salao","exits":[["O",2,"CH06",0],["S",2,"CH10",0]],"req":"","conteudo":"inimigos: samurai e samurai veterano","foes":["veterano","samurai"]},{"id":"CH10","reg":3,"name":"Depósito de chá","x":44,"y":5,"w":4,"h":3,"tipo":"corredor","exits":[["N",1,"CH06",0],["O",2,"CH07",0],["N",3,"CH09",0]],"req":"","conteudo":"inimigos: samurai e samurai veterano","foes":["veterano","samurai"]},{"id":"CH11","reg":3,"name":"Fundos da casa","x":45,"y":0,"w":3,"h":2,"tipo":"secreta","exits":[["O",2,"CH08",0]],"req":"pulo duplo (Pulo do vaga-lume)","conteudo":"baú com amuleto am_bell (efeito na Parte 3)","foes":[]},{"id":"PO01","reg":4,"name":"Cabeceira da ponte","x":40,"y":8,"w":4,"h":3,"tipo":"corredor","exits":[["N",2,"CH07",0],["O",2,"PO02",0],["L",2,"PO03",0],["S",2,"PO04",0],["S",4,"PO05",0]],"req":"","conteudo":"inimigos: fantasma ronin e lanceiro","foes":["fantasma","lanceiro"]},{"id":"PO02","reg":4,"name":"Névoa roxa","x":36,"y":8,"w":4,"h":3,"tipo":"corredor","exits":[["L",2,"PO01",0],["S",4,"PO04",0],["S",2,"PO06",0]],"req":"","conteudo":"inimigos: fantasma ronin e lanceiro","foes":["fantasma","lanceiro"]},{"id":"PO03","reg":4,"name":"Píer quebrado","x":44,"y":8,"w":4,"h":3,"tipo":"corredor","exits":[["O",2,"PO01",0],["S",1,"PO05",0],["S",3,"PO07",0]],"req":"","conteudo":"inimigos: fantasma ronin e lanceiro","foes":["fantasma","lanceiro"]},{"id":"PO04","reg":4,"name":"Poço do rio","x":39,"y":11,"w":3,"h":2,"tipo":"descanso","exits":[["N",3,"PO01",0],["N",1,"PO02",0],["L",2,"PO05",0],["O",2,"PO06",0],["S",2,"PO08",0]],"req":"","conteudo":"lanterna de pedra (descanso/save)","foes":[]},{"id":"PO05","reg":4,"name":"Tabuleiro da ponte","x":42,"y":11,"w":3,"h":2,"tipo":"corredor","exits":[["N",2,"PO01",0],["N",3,"PO03",0],["O",2,"PO04",0],["L",2,"PO07",0],["S",2,"PO09",0]],"req":"","conteudo":"inimigos: fantasma ronin e lanceiro","foes":["fantasma","lanceiro"]},{"id":"PO06","reg":4,"name":"Estrada para Osaka","x":36,"y":11,"w":3,"h":2,"tipo":"corredor","exits":[["N",2,"PO02",0],["L",2,"PO04",0],["S",3,"PO08",0],["S",2,"PO11",0],["O",1,"OS01",0]],"req":"","conteudo":"inimigos: fantasma ronin e lanceiro","foes":["fantasma","lanceiro"]},{"id":"PO07","reg":4,"name":"Barcos encalhados","x":45,"y":11,"w":3,"h":2,"tipo":"corredor","exits":[["N",2,"PO03",0],["O",2,"PO05",0],["S",2,"PO10",0]],"req":"","conteudo":"inimigos: fantasma ronin e lanceiro","foes":["fantasma","lanceiro"]},{"id":"PO08","reg":4,"name":"Margem de pedras","x":38,"y":13,"w":4,"h":3,"tipo":"corredor","exits":[["N",3,"PO04",0],["N",1,"PO06",0],["L",2,"PO09",0]],"req":"","conteudo":"inimigos: fantasma ronin e lanceiro","foes":["fantasma","lanceiro"]},{"id":"PO09","reg":4,"name":"Píer dos pescadores","x":42,"y":13,"w":3,"h":3,"tipo":"vertical","exits":[["N",2,"PO05",0],["O",2,"PO08",0],["L",2,"PO10",0]],"req":"","conteudo":"poço vertical com plataformas; inimigos: fantasma ronin e lanceiro","foes":["fantasma","lanceiro"]},{"id":"PO10","reg":4,"name":"Névoa densa","x":45,"y":13,"w":3,"h":3,"tipo":"salao","exits":[["N",2,"PO07",0],["O",2,"PO09",0]],"req":"esquiva aérea","conteudo":"baú com moedas de ouro; inimigos: fantasma ronin e lanceiro","foes":["fantasma","lanceiro"]},{"id":"PO11","reg":4,"name":"Torre de vigia","x":36,"y":13,"w":2,"h":3,"tipo":"secreta","exits":[["N",2,"PO06",0]],"req":"garra do corvo (pular de parede)","conteudo":"baú com amuleto am_ema (efeito na Parte 3); atalho de mão única vindo da região seguinte (só abre pelo outro lado)","foes":[]},{"id":"OS01","reg":5,"name":"Portão do porto","x":33,"y":10,"w":3,"h":4,"tipo":"vertical","exits":[["L",2,"PO06",0],["L",4,"PO11",1],["N",2,"OS02",0],["O",2,"OS03",0],["O",4,"OS04",0],["S",2,"OS05",0]],"req":"","conteudo":"poço vertical com plataformas; inimigos: brutamontes e capangas","foes":["brutamontes","capanga"]},{"id":"OS02","reg":5,"name":"Dojo de Osaka","x":33,"y":8,"w":3,"h":2,"tipo":"loja","exits":[["S",2,"OS01",0],["O",2,"OS06",0]],"req":"","conteudo":"dojo (técnicas) e cartógrafo da região","foes":[]},{"id":"OS03","reg":5,"name":"Mercado do porto","x":29,"y":10,"w":4,"h":2,"tipo":"descanso","exits":[["L",2,"OS01",0],["S",3,"OS04",0],["N",3,"OS06",0],["N",1,"OS07",0],["O",2,"OS08",0]],"req":"","conteudo":"lanterna de pedra (descanso/save)","foes":[]},{"id":"OS04","reg":5,"name":"Beco dos barris","x":29,"y":12,"w":4,"h":2,"tipo":"corredor","exits":[["L",2,"OS01",0],["N",3,"OS03",0],["S",4,"OS05",0],["O",2,"OS08",0],["S",2,"OS09",0]],"req":"","conteudo":"inimigos: brutamontes e capangas","foes":["brutamontes","capanga"]},{"id":"OS05","reg":5,"name":"Armazém de arroz","x":32,"y":14,"w":4,"h":2,"tipo":"corredor","exits":[["N",3,"OS01",0],["N",1,"OS04",0],["O",2,"OS09",0]],"req":"esquiva aérea","conteudo":"baú com moedas de ouro; inimigos: brutamontes e capangas","foes":["brutamontes","capanga"]},{"id":"OS06","reg":5,"name":"Docas","x":30,"y":8,"w":3,"h":2,"tipo":"corredor","exits":[["L",2,"OS02",0],["S",2,"OS03",0],["O",2,"OS07",0]],"req":"","conteudo":"inimigos: brutamontes e capangas","foes":["brutamontes","capanga"]},{"id":"OS07","reg":5,"name":"Armazéns","x":24,"y":8,"w":6,"h":2,"tipo":"corredor","exits":[["S",6,"OS03",0],["L",2,"OS06",0],["S",4,"OS08",0],["S",2,"OS10",0]],"req":"","conteudo":"inimigos: brutamontes e capangas","foes":["brutamontes","capanga"]},{"id":"OS08","reg":5,"name":"Poço do cais","x":26,"y":10,"w":3,"h":4,"tipo":"vertical","exits":[["L",2,"OS03",0],["L",4,"OS04",0],["N",2,"OS07",0],["S",3,"OS09",0],["O",3,"OS10",0],["S",2,"OS11",0]],"req":"","conteudo":"poço vertical com plataformas; inimigos: brutamontes e capangas","foes":["brutamontes","capanga"]},{"id":"OS09","reg":5,"name":"Margem do canal","x":28,"y":14,"w":4,"h":2,"tipo":"corredor","exits":[["N",3,"OS04",0],["L",2,"OS05",0],["N",1,"OS08",0]],"req":"","conteudo":"inimigos: brutamontes e capangas","foes":["brutamontes","capanga"]},{"id":"OS10","reg":5,"name":"Arena do porto","x":24,"y":10,"w":2,"h":4,"tipo":"chefe","exits":[["N",2,"OS07",0],["L",3,"OS08",0],["O",2,"KO01",0]],"req":"","conteudo":"chefe Ōiwa (sumô); recompensa: esquiva aérea; 5 ouros","foes":[]},{"id":"OS11","reg":5,"name":"Barco de carga","x":24,"y":14,"w":4,"h":2,"tipo":"secreta","exits":[["N",4,"OS08",0]],"req":"garra do corvo (pular de parede)","conteudo":"baú com amuleto am_beads (efeito na Parte 3)","foes":[]},{"id":"KO01","reg":6,"name":"Colina de bambu","x":21,"y":10,"w":3,"h":3,"tipo":"salao","exits":[["L",2,"OS10",0],["N",2,"KO02",0],["O",2,"KO03",0],["S",2,"KO04",0]],"req":"","conteudo":"inimigos: samurai e lanceiro","foes":["lanceiro","samurai"]},{"id":"KO02","reg":6,"name":"Dojo de Himeji","x":21,"y":8,"w":3,"h":2,"tipo":"loja","exits":[["S",2,"KO01",0],["O",2,"KO05",0]],"req":"","conteudo":"dojo (técnicas) e cartógrafo da região","foes":[]},{"id":"KO03","reg":6,"name":"Telhados","x":18,"y":10,"w":3,"h":3,"tipo":"descanso","exits":[["L",2,"KO01",0],["S",3,"KO04",0],["N",2,"KO05",0],["O",2,"KO06",0],["S",2,"KO07",0]],"req":"","conteudo":"lanterna de pedra (descanso/save)","foes":[]},{"id":"KO04","reg":6,"name":"Fosso seco","x":20,"y":13,"w":4,"h":3,"tipo":"corredor","exits":[["N",3,"KO01",0],["N",1,"KO03",0],["O",2,"KO07",0]],"req":"garra do corvo (pular de parede)","conteudo":"baú com moedas de ouro; inimigos: samurai e lanceiro","foes":["lanceiro","samurai"]},{"id":"KO05","reg":6,"name":"Poço da colina","x":18,"y":8,"w":3,"h":2,"tipo":"corredor","exits":[["L",2,"KO02",0],["S",2,"KO03",0],["O",2,"KO08",0]],"req":"","conteudo":"inimigos: samurai e lanceiro","foes":["lanceiro","samurai"]},{"id":"KO06","reg":6,"name":"Pátio do castelo branco","x":14,"y":10,"w":4,"h":3,"tipo":"corredor","exits":[["L",2,"KO03",0],["S",4,"KO07",0],["N",3,"KO08",0],["N",1,"KO09",0],["O",2,"KO10",0],["S",2,"KO11",0]],"req":"","conteudo":"inimigos: samurai e lanceiro","foes":["lanceiro","samurai"]},{"id":"KO07","reg":6,"name":"Escadaria de pedra","x":16,"y":13,"w":4,"h":3,"tipo":"corredor","exits":[["N",4,"KO03",0],["L",2,"KO04",0],["N",2,"KO06",0]],"req":"","conteudo":"inimigos: samurai e lanceiro","foes":["lanceiro","samurai"]},{"id":"KO08","reg":6,"name":"Torre do castelo","x":15,"y":8,"w":3,"h":2,"tipo":"corredor","exits":[["L",2,"KO05",0],["S",2,"KO06",0],["O",2,"KO09",0]],"req":"","conteudo":"inimigos: samurai e lanceiro","foes":["lanceiro","samurai"]},{"id":"KO09","reg":6,"name":"Muralha externa","x":12,"y":8,"w":3,"h":2,"tipo":"vertical","exits":[["S",3,"KO06",0],["L",2,"KO08",0],["S",2,"KO10",0]],"req":"","conteudo":"poço vertical com plataformas; inimigos: samurai e lanceiro","foes":["lanceiro","samurai"]},{"id":"KO10","reg":6,"name":"Terraço do castelo","x":12,"y":10,"w":2,"h":3,"tipo":"chefe","exits":[["L",2,"KO06",0],["N",2,"KO09",0],["O",2,"ON01",0]],"req":"","conteudo":"chefe Kagerō (ninja); recompensa: garra do corvo (pular de parede); 5 ouros","foes":[]},{"id":"KO11","reg":6,"name":"Jardim de pedras","x":12,"y":13,"w":4,"h":3,"tipo":"secreta","exits":[["N",4,"KO06",0]],"req":"corte do véu (romper maldição roxa)","conteudo":"baú com amuleto am_gourd (efeito na Parte 3)","foes":[]},{"id":"ON01","reg":7,"name":"Ladeira dos templos","x":9,"y":11,"w":3,"h":2,"tipo":"corredor","exits":[["L",1,"KO10",0],["N",2,"ON02",0],["O",2,"ON03",0],["S",2,"ON04",0]],"req":"","conteudo":"inimigos: samurai veterano e fantasma ronin","foes":["veterano","fantasma"]},{"id":"ON02","reg":7,"name":"Templo da encosta","x":8,"y":8,"w":4,"h":3,"tipo":"corredor","exits":[["S",3,"ON01",0],["S",1,"ON03",0],["O",2,"ON05",0]],"req":"","conteudo":"inimigos: samurai veterano e fantasma ronin","foes":["veterano","fantasma"]},{"id":"ON03","reg":7,"name":"Dojo de Onomichi","x":6,"y":11,"w":3,"h":2,"tipo":"corredor","exits":[["L",2,"ON01",0],["N",3,"ON02",0],["N",2,"ON05",0],["O",2,"ON06",0],["S",2,"ON07",0]],"req":"","conteudo":"inimigos: samurai veterano e fantasma ronin","foes":["veterano","fantasma"]},{"id":"ON04","reg":7,"name":"Mercado da ladeira","x":9,"y":13,"w":3,"h":3,"tipo":"salao","exits":[["N",2,"ON01",0],["O",2,"ON07",0]],"req":"corte do véu (romper maldição roxa)","conteudo":"baú com moedas de ouro; inimigos: samurai veterano e fantasma ronin","foes":["veterano","fantasma"]},{"id":"ON05","reg":7,"name":"Beco estreito","x":4,"y":8,"w":4,"h":3,"tipo":"corredor","exits":[["L",2,"ON02",0],["S",4,"ON03",0],["S",2,"ON06",0]],"req":"","conteudo":"inimigos: samurai veterano e fantasma ronin","foes":["veterano","fantasma"]},{"id":"ON06","reg":7,"name":"Praça do templo","x":3,"y":11,"w":3,"h":2,"tipo":"descanso","exits":[["L",2,"ON03",0],["N",3,"ON05",0],["O",2,"ON08",0],["S",2,"ON09",0],["N",1,"ON11",0]],"req":"","conteudo":"lanterna de pedra (descanso/save)","foes":[]},{"id":"ON07","reg":7,"name":"Telhado do templo","x":6,"y":13,"w":3,"h":3,"tipo":"chefe","exits":[["N",2,"ON03",0],["L",2,"ON04",0],["O",2,"ON09",0],["S",2,"IW01",0]],"req":"","conteudo":"chefe Mukade (assassino); recompensa: corte do véu (romper maldição roxa); 5 ouros","foes":[]},{"id":"ON08","reg":7,"name":"Poço da ladeira","x":0,"y":11,"w":3,"h":2,"tipo":"corredor","exits":[["L",2,"ON06",0],["S",3,"ON09",0],["S",2,"ON10",0]],"req":"","conteudo":"inimigos: samurai veterano e fantasma ronin","foes":["veterano","fantasma"]},{"id":"ON09","reg":7,"name":"Escadaria dos gatos","x":2,"y":13,"w":4,"h":3,"tipo":"corredor","exits":[["N",3,"ON06",0],["L",2,"ON07",0],["N",1,"ON08",0],["O",2,"ON10",0]],"req":"","conteudo":"inimigos: samurai veterano e fantasma ronin","foes":["veterano","fantasma"]},{"id":"ON10","reg":7,"name":"Beco sem saída","x":0,"y":13,"w":2,"h":3,"tipo":"vertical","exits":[["N",2,"ON08",0],["L",2,"ON09",0]],"req":"","conteudo":"poço vertical com plataformas; inimigos: samurai veterano e fantasma ronin","foes":["veterano","fantasma"]},{"id":"ON11","reg":7,"name":"Casas geminadas","x":0,"y":8,"w":4,"h":3,"tipo":"secreta","exits":[["S",4,"ON06",0]],"req":"passo da garça (andar sobre a água)","conteudo":"baú com amuleto am_koi (efeito na Parte 3)","foes":[]},{"id":"IW01","reg":8,"name":"Margem do rio Nishiki","x":6,"y":16,"w":3,"h":2,"tipo":"corredor","exits":[["N",2,"ON07",0],["O",2,"IW02",0],["L",2,"IW03",0],["S",2,"IW04",0]],"req":"","conteudo":"inimigos: samurai e samurai veterano","foes":["veterano","samurai"]},{"id":"IW02","reg":8,"name":"Pontes Kintai","x":0,"y":16,"w":6,"h":2,"tipo":"corredor","exits":[["L",2,"IW01",0],["S",6,"IW04",0],["S",2,"IW05",0],["S",4,"IW06",0]],"req":"","conteudo":"inimigos: samurai e samurai veterano","foes":["veterano","samurai"]},{"id":"IW03","reg":8,"name":"Dojo de Iwakuni","x":9,"y":16,"w":3,"h":2,"tipo":"loja","exits":[["O",2,"IW01",0],["S",2,"IW07",0]],"req":"","conteudo":"dojo (técnicas) e cartógrafo da região","foes":[]},{"id":"IW04","reg":8,"name":"Tabuleiro das pontes","x":5,"y":18,"w":4,"h":2,"tipo":"descanso","exits":[["N",3,"IW01",0],["N",1,"IW02",0],["O",2,"IW06",0],["L",2,"IW07",0],["S",3,"IW08",0]],"req":"","conteudo":"lanterna de pedra (descanso/save)","foes":[]},{"id":"IW05","reg":8,"name":"Chuva sobre o rio","x":0,"y":18,"w":2,"h":4,"tipo":"vertical","exits":[["N",2,"IW02",0],["L",3,"IW06",0],["S",2,"IW09",0]],"req":"","conteudo":"poço vertical com plataformas; inimigos: samurai e samurai veterano","foes":["veterano","samurai"]},{"id":"IW06","reg":8,"name":"Poço da chuva","x":2,"y":18,"w":3,"h":4,"tipo":"vertical","exits":[["N",2,"IW02",0],["L",2,"IW04",0],["O",3,"IW05",0],["L",4,"IW08",0],["S",2,"IW09",0],["S",3,"IW10",0]],"req":"","conteudo":"poço vertical com plataformas; inimigos: samurai e samurai veterano","foes":["veterano","samurai"]},{"id":"IW07","reg":8,"name":"Duelo sobre a ponte","x":9,"y":18,"w":3,"h":4,"tipo":"chefe","exits":[["N",2,"IW03",0],["O",2,"IW04",0],["O",4,"IW08",0],["L",2,"MI01",0]],"req":"","conteudo":"chefe Ryūga (rival); recompensa: passo da garça (andar sobre a água); 5 ouros","foes":[]},{"id":"IW08","reg":8,"name":"Pedras do rio","x":5,"y":20,"w":4,"h":2,"tipo":"corredor","exits":[["N",3,"IW04",0],["O",2,"IW06",0],["L",2,"IW07",0],["S",2,"IW10",0],["S",4,"IW11",0]],"req":"","conteudo":"inimigos: samurai e samurai veterano","foes":["veterano","samurai"]},{"id":"IW09","reg":8,"name":"Píer de Iwakuni","x":0,"y":22,"w":4,"h":2,"tipo":"corredor","exits":[["N",2,"IW05",0],["N",4,"IW06",0],["L",2,"IW10",0]],"req":"passo da garça (andar sobre a água)","conteudo":"baú com moedas de ouro; inimigos: samurai e samurai veterano","foes":["veterano","samurai"]},{"id":"IW10","reg":8,"name":"Bambuzal da margem","x":4,"y":22,"w":4,"h":2,"tipo":"corredor","exits":[["N",1,"IW06",0],["N",3,"IW08",0],["O",2,"IW09",0]],"req":"","conteudo":"inimigos: samurai e samurai veterano","foes":["veterano","samurai"]},{"id":"IW11","reg":8,"name":"Torre da margem","x":8,"y":22,"w":4,"h":2,"tipo":"secreta","exits":[["N",1,"IW08",0]],"req":"passo da garça (andar sobre a água)","conteudo":"baú com amuleto am_comb (efeito na Parte 3); atalho de mão única vindo da região seguinte (só abre pelo outro lado)","foes":[]},{"id":"MI01","reg":9,"name":"Praia de Miyajima","x":12,"y":18,"w":2,"h":3,"tipo":"vertical","exits":[["O",2,"IW07",0],["N",2,"MI02",0],["L",2,"MI03",0],["S",2,"MI04",0]],"req":"","conteudo":"poço vertical com plataformas; inimigos: fantasma ronin e lanceiro","foes":["fantasma","lanceiro"]},{"id":"MI02","reg":9,"name":"Dojo da ilha","x":12,"y":16,"w":3,"h":2,"tipo":"loja","exits":[["S",2,"MI01",0],["S",3,"MI03",0],["L",2,"MI05",0]],"req":"","conteudo":"dojo (técnicas) e cartógrafo da região","foes":[]},{"id":"MI03","reg":9,"name":"Poço da maré","x":14,"y":18,"w":4,"h":3,"tipo":"corredor","exits":[["O",2,"MI01",0],["N",1,"MI02",0],["S",2,"MI04",0],["N",3,"MI05",0],["L",2,"MI06",0],["S",4,"MI07",0]],"req":"","conteudo":"inimigos: fantasma ronin e lanceiro","foes":["fantasma","lanceiro"]},{"id":"MI04","reg":9,"name":"Rochas da maré baixa","x":12,"y":21,"w":4,"h":3,"tipo":"corredor","exits":[["O",3,"IW11",1],["N",2,"MI01",0],["N",4,"MI03",0],["L",2,"MI07",0]],"req":"passo da garça (andar sobre a água)","conteudo":"baú com moedas de ouro; inimigos: fantasma ronin e lanceiro","foes":["fantasma","lanceiro"]},{"id":"MI05","reg":9,"name":"Torii no mar","x":15,"y":16,"w":3,"h":2,"tipo":"corredor","exits":[["O",2,"MI02",0],["S",2,"MI03",0],["L",2,"MI08",0]],"req":"","conteudo":"inimigos: fantasma ronin e lanceiro","foes":["fantasma","lanceiro"]},{"id":"MI06","reg":9,"name":"Pátio do santuário","x":18,"y":18,"w":3,"h":3,"tipo":"descanso","exits":[["O",2,"MI03",0],["S",2,"MI07",0],["N",2,"MI08",0],["L",2,"MI09",0],["S",3,"MI10",0]],"req":"","conteudo":"lanterna de pedra (descanso/save)","foes":[]},{"id":"MI07","reg":9,"name":"Margem das ostras","x":16,"y":21,"w":4,"h":3,"tipo":"corredor","exits":[["N",2,"MI03",0],["O",2,"MI04",0],["N",4,"MI06",0],["L",2,"MI10",0]],"req":"","conteudo":"inimigos: fantasma ronin e lanceiro","foes":["fantasma","lanceiro"]},{"id":"MI08","reg":9,"name":"Santuário sobre palafitas","x":18,"y":16,"w":3,"h":2,"tipo":"corredor","exits":[["O",2,"MI05",0],["S",2,"MI06",0],["L",2,"MI11",0]],"req":"","conteudo":"inimigos: fantasma ronin e lanceiro","foes":["fantasma","lanceiro"]},{"id":"MI09","reg":9,"name":"Barco para Fukuoka","x":21,"y":18,"w":3,"h":3,"tipo":"salao","exits":[["O",2,"MI06",0],["S",2,"MI10",0],["L",2,"FU01",0]],"req":"","conteudo":"inimigos: fantasma ronin e lanceiro","foes":["fantasma","lanceiro"]},{"id":"MI10","reg":9,"name":"Bosque sagrado","x":20,"y":21,"w":4,"h":3,"tipo":"corredor","exits":[["N",1,"MI06",0],["O",2,"MI07",0],["N",3,"MI09",0]],"req":"","conteudo":"inimigos: fantasma ronin e lanceiro","foes":["fantasma","lanceiro"]},{"id":"MI11","reg":9,"name":"Passarela de madeira","x":21,"y":16,"w":3,"h":2,"tipo":"secreta","exits":[["O",2,"MI08",0]],"req":"passo da garça (andar sobre a água) + corte do véu (romper maldição roxa)","conteudo":"baú com fragmento de vida","foes":[]},{"id":"FU01","reg":10,"name":"Portão amaldiçoado","x":24,"y":19,"w":3,"h":2,"tipo":"corredor","exits":[["O",1,"MI09",0],["N",2,"FU02",0],["L",2,"FU03",0],["S",2,"FU04",0],["S",3,"FU05",0]],"req":"","conteudo":"inimigos: brutamontes, samurai veterano e fantasma ronin","foes":["veterano","fantasma","brutamontes"]},{"id":"FU02","reg":10,"name":"Muralha roxa","x":24,"y":16,"w":4,"h":3,"tipo":"corredor","exits":[["S",2,"FU01",0],["S",4,"FU03",0],["L",2,"FU06",0]],"req":"passo da garça (andar sobre a água)","conteudo":"baú com moedas de ouro; inimigos: brutamontes, samurai veterano e fantasma ronin","foes":["veterano","fantasma","brutamontes"]},{"id":"FU03","reg":10,"name":"Poço da maldição","x":27,"y":19,"w":3,"h":2,"tipo":"descanso","exits":[["O",2,"FU01",0],["N",1,"FU02",0],["S",2,"FU05",0],["N",3,"FU06",0],["L",2,"FU07",0]],"req":"","conteudo":"lanterna de pedra (descanso/save)","foes":[]},{"id":"FU04","reg":10,"name":"Celas","x":24,"y":21,"w":2,"h":3,"tipo":"vertical","exits":[["N",2,"FU01",0],["L",2,"FU05",0]],"req":"","conteudo":"poço vertical com plataformas; inimigos: brutamontes, samurai veterano e fantasma ronin","foes":["veterano","fantasma","brutamontes"]},{"id":"FU05","reg":10,"name":"Fosso de névoa","x":26,"y":21,"w":4,"h":3,"tipo":"corredor","exits":[["N",1,"FU01",0],["N",3,"FU03",0],["O",2,"FU04",0],["L",2,"FU08",0]],"req":"","conteudo":"inimigos: brutamontes, samurai veterano e fantasma ronin","foes":["veterano","fantasma","brutamontes"]},{"id":"FU06","reg":10,"name":"Torre do castelo","x":28,"y":16,"w":4,"h":3,"tipo":"corredor","exits":[["O",2,"FU02",0],["S",2,"FU03",0],["S",4,"FU07",0]],"req":"","conteudo":"inimigos: brutamontes, samurai veterano e fantasma ronin","foes":["veterano","fantasma","brutamontes"]},{"id":"FU07","reg":10,"name":"Salão dos orbes","x":30,"y":19,"w":3,"h":2,"tipo":"corredor","exits":[["O",2,"FU03",0],["N",2,"FU06",0],["S",2,"FU08",0],["L",2,"FU09",0],["N",3,"FU11",0]],"req":"","conteudo":"inimigos: brutamontes, samurai veterano e fantasma ronin","foes":["veterano","fantasma","brutamontes"]},{"id":"FU08","reg":10,"name":"Escadaria final","x":30,"y":21,"w":3,"h":3,"tipo":"salao","exits":[["O",2,"FU05",0],["N",2,"FU07",0],["L",2,"FU10",0]],"req":"","conteudo":"inimigos: brutamontes, samurai veterano e fantasma ronin","foes":["veterano","fantasma","brutamontes"]},{"id":"FU09","reg":10,"name":"Ferreiro prisioneiro","x":33,"y":19,"w":3,"h":2,"tipo":"corredor","exits":[["O",2,"FU07",0],["S",2,"FU10",0]],"req":"","conteudo":"inimigos: brutamontes, samurai veterano e fantasma ronin","foes":["veterano","fantasma","brutamontes"]},{"id":"FU10","reg":10,"name":"Trono do feiticeiro","x":33,"y":21,"w":3,"h":3,"tipo":"chefe","exits":[["O",2,"FU08",0],["N",2,"FU09",0]],"req":"","conteudo":"chefe Yomikage (feiticeiro); recompensa: libertação de Hotaru (fim do jogo); 5 ouros","foes":[]},{"id":"FU11","reg":10,"name":"Jardim morto","x":32,"y":16,"w":4,"h":3,"tipo":"secreta","exits":[["S",1,"FU07",0]],"req":"passo da garça (andar sobre a água) + corte do véu (romper maldição roxa)","conteudo":"baú com fragmento de vida","foes":[]}];
+const MVROOMS=[{"id":"KY01","reg":0,"name":"Torii da estrada","x":0,"y":2,"w":2,"h":3,"tipo":"vertical","exits":[["N",2,"KY02",0],["L",2,"KY03",0],["S",2,"KY04",0]],"req":"","conteudo":"início do jogo; Hotaru apresenta a estrada; poço vertical com plataformas; inimigos: capangas e fantasma ronin; cenário novo: cemitério/santuário (#35/#38) na sala do cemitério","foes":["fantasma","capanga"]},{"id":"KY02","reg":0,"name":"Estrada de pinheiros","x":0,"y":0,"w":3,"h":2,"tipo":"corredor","exits":[["S",2,"KY01",0],["S",3,"KY03",0],["L",2,"KY05",0]],"req":"pulo duplo (Pulo do vaga-lume)","conteudo":"baú com moedas de ouro; inimigos: capangas e fantasma ronin","foes":["fantasma","capanga"]},{"id":"KY03","reg":0,"name":"Clareira dos vaga-lumes","x":2,"y":2,"w":4,"h":3,"tipo":"corredor","exits":[["O",2,"KY01",0],["N",1,"KY02",0],["S",2,"KY04",0],["N",3,"KY05",0],["L",2,"KY06",0],["S",4,"KY07",0]],"req":"","conteudo":"inimigos: capangas e fantasma ronin","foes":["fantasma","capanga"]},{"id":"KY04","reg":0,"name":"Lápides tortas","x":0,"y":5,"w":4,"h":3,"tipo":"corredor","exits":[["N",2,"KY01",0],["N",4,"KY03",0],["L",2,"KY07",0]],"req":"","conteudo":"inimigos: capangas e fantasma ronin","foes":["fantasma","capanga"]},{"id":"KY05","reg":0,"name":"Marco de pedra","x":3,"y":0,"w":3,"h":2,"tipo":"corredor","exits":[["O",2,"KY02",0],["S",2,"KY03",0],["L",2,"KY08",0]],"req":"","conteudo":"inimigos: capangas e fantasma ronin","foes":["fantasma","capanga"]},{"id":"KY06","reg":0,"name":"Cemitério de raízes","x":6,"y":2,"w":3,"h":3,"tipo":"descanso","exits":[["O",2,"KY03",0],["S",2,"KY07",0],["N",2,"KY08",0],["L",2,"KY09",0],["S",3,"KY10",0]],"req":"","conteudo":"lanterna de pedra (descanso/save); cenário novo: cemitério/santuário (#35/#38) na sala do cemitério","foes":[]},{"id":"KY07","reg":0,"name":"Margem do riacho","x":4,"y":5,"w":4,"h":3,"tipo":"corredor","exits":[["N",2,"KY03",0],["O",2,"KY04",0],["N",4,"KY06",0],["L",2,"KY10",0]],"req":"","conteudo":"inimigos: capangas e fantasma ronin","foes":["fantasma","capanga"]},{"id":"KY08","reg":0,"name":"Poço das lanternas","x":6,"y":0,"w":3,"h":2,"tipo":"corredor","exits":[["O",2,"KY05",0],["S",2,"KY06",0],["L",2,"KY11",0]],"req":"","conteudo":"inimigos: capangas e fantasma ronin","foes":["fantasma","capanga"]},{"id":"KY09","reg":0,"name":"Portão de Kyoto","x":9,"y":2,"w":3,"h":3,"tipo":"salao","exits":[["O",2,"KY06",0],["S",2,"KY10",0],["L",2,"BB01",0]],"req":"","conteudo":"inimigos: capangas e fantasma ronin","foes":["fantasma","capanga"]},{"id":"KY10","reg":0,"name":"Ponte de madeira","x":8,"y":5,"w":4,"h":3,"tipo":"corredor","exits":[["N",1,"KY06",0],["O",2,"KY07",0],["N",3,"KY09",0]],"req":"","conteudo":"inimigos: capangas e fantasma ronin","foes":["fantasma","capanga"]},{"id":"KY11","reg":0,"name":"Santuário esquecido","x":9,"y":0,"w":3,"h":2,"tipo":"secreta","exits":[["O",2,"KY08",0]],"req":"pulo duplo (Pulo do vaga-lume)","conteudo":"baú com amuleto am_magatama (efeito na Parte 3); atalho de mão única vindo da região seguinte (só abre pelo outro lado)","foes":[]},{"id":"BB01","reg":1,"name":"Entrada do bambuzal","x":12,"y":3,"w":3,"h":2,"tipo":"corredor","exits":[["O",1,"KY09",0],["N",2,"BB02",0],["L",2,"BB03",0],["S",2,"BB04",0],["S",3,"BB05",0]],"req":"","conteudo":"inimigos: capangas e lanceiro","foes":["capanga","lanceiro"]},{"id":"BB02","reg":1,"name":"Trilha estreita","x":12,"y":0,"w":4,"h":3,"tipo":"corredor","exits":[["O",2,"KY11",1],["S",2,"BB01",0],["S",4,"BB03",0],["L",2,"BB06",0]],"req":"","conteudo":"inimigos: capangas e lanceiro","foes":["capanga","lanceiro"]},{"id":"BB03","reg":1,"name":"Poço de bambu","x":15,"y":3,"w":3,"h":2,"tipo":"descanso","exits":[["O",2,"BB01",0],["N",1,"BB02",0],["S",2,"BB05",0],["N",3,"BB06",0],["L",2,"BB07",0]],"req":"","conteudo":"lanterna de pedra (descanso/save)","foes":[]},{"id":"BB04","reg":1,"name":"Bambuzal denso","x":12,"y":5,"w":2,"h":3,"tipo":"vertical","exits":[["N",2,"BB01",0],["L",2,"BB05",0]],"req":"","conteudo":"poço vertical com plataformas; inimigos: capangas e lanceiro","foes":["capanga","lanceiro"]},{"id":"BB05","reg":1,"name":"Pedras com musgo","x":14,"y":5,"w":4,"h":3,"tipo":"corredor","exits":[["N",1,"BB01",0],["N",3,"BB03",0],["O",2,"BB04",0],["L",2,"BB08",0]],"req":"","conteudo":"inimigos: capangas e lanceiro","foes":["capanga","lanceiro"]},{"id":"BB06","reg":1,"name":"Bambu cortado","x":16,"y":0,"w":4,"h":3,"tipo":"corredor","exits":[["O",2,"BB02",0],["S",2,"BB03",0],["S",4,"BB07",0]],"req":"","conteudo":"inimigos: capangas e lanceiro","foes":["capanga","lanceiro"]},{"id":"BB07","reg":1,"name":"Clareira da raposa","x":18,"y":3,"w":3,"h":2,"tipo":"corredor","exits":[["O",2,"BB03",0],["N",2,"BB06",0],["S",2,"BB08",0],["L",2,"BB09",0],["N",3,"BB11",0]],"req":"","conteudo":"inimigos: capangas e lanceiro","foes":["capanga","lanceiro"]},{"id":"BB08","reg":1,"name":"Riacho escondido","x":18,"y":5,"w":3,"h":3,"tipo":"salao","exits":[["O",2,"BB05",0],["N",2,"BB07",0],["L",2,"BB10",0]],"req":"","conteudo":"inimigos: capangas e lanceiro","foes":["capanga","lanceiro"]},{"id":"BB09","reg":1,"name":"Saída do bambuzal","x":21,"y":3,"w":3,"h":2,"tipo":"corredor","exits":[["O",2,"BB07",0],["S",2,"BB10",0],["L",1,"VI01",0]],"req":"","conteudo":"inimigos: capangas e lanceiro","foes":["capanga","lanceiro"]},{"id":"BB10","reg":1,"name":"Cabana do lenhador","x":21,"y":5,"w":3,"h":3,"tipo":"salao","exits":[["O",2,"BB08",0],["N",2,"BB09",0]],"req":"pulo duplo (Pulo do vaga-lume)","conteudo":"baú com moedas de ouro; inimigos: capangas e lanceiro","foes":["capanga","lanceiro"]},{"id":"BB11","reg":1,"name":"Santuário da raposa","x":20,"y":0,"w":4,"h":3,"tipo":"secreta","exits":[["S",1,"BB07",0]],"req":"pulo duplo (Pulo do vaga-lume)","conteudo":"baú com amuleto am_wave (efeito na Parte 3)","foes":[]},{"id":"VI01","reg":2,"name":"Estrada da vila","x":24,"y":2,"w":2,"h":4,"tipo":"vertical","exits":[["O",2,"BB09",0],["N",2,"VI02",0],["L",3,"VI03",0],["S",2,"VI04",0]],"req":"","conteudo":"poço vertical com plataformas; inimigos: capangas e samurai; cenário novo: vila dos arrozais (#22/#29)","foes":["capanga","samurai"]},{"id":"VI02","reg":2,"name":"Praça dos aldeões","x":24,"y":0,"w":6,"h":2,"tipo":"loja","exits":[["S",2,"VI01",0],["S",4,"VI03",0],["L",2,"VI05",0],["S",6,"VI06",0]],"req":"","conteudo":"dojo (técnicas) e cartógrafo da região","foes":[]},{"id":"VI03","reg":2,"name":"Poço da vila","x":26,"y":2,"w":3,"h":4,"tipo":"vertical","exits":[["O",3,"VI01",0],["N",2,"VI02",0],["S",2,"VI04",0],["L",2,"VI06",0],["L",4,"VI07",0],["S",3,"VI08",0]],"req":"","conteudo":"poço vertical com plataformas; inimigos: capangas e samurai","foes":["capanga","samurai"]},{"id":"VI04","reg":2,"name":"Margem dos arrozais","x":24,"y":6,"w":4,"h":2,"tipo":"corredor","exits":[["N",2,"VI01",0],["N",4,"VI03",0],["L",2,"VI08",0]],"req":"","conteudo":"inimigos: capangas e samurai","foes":["capanga","samurai"]},{"id":"VI05","reg":2,"name":"Arrozal alagado","x":30,"y":0,"w":3,"h":2,"tipo":"corredor","exits":[["O",2,"VI02",0],["S",2,"VI06",0],["L",2,"VI09",0]],"req":"","conteudo":"inimigos: capangas e samurai","foes":["capanga","samurai"]},{"id":"VI06","reg":2,"name":"Roda d'água","x":29,"y":2,"w":4,"h":2,"tipo":"descanso","exits":[["N",1,"VI02",0],["O",2,"VI03",0],["N",3,"VI05",0],["S",3,"VI07",0],["L",2,"VI10",0]],"req":"","conteudo":"lanterna de pedra (descanso/save); cenário novo: vila dos arrozais (#22/#29)","foes":[]},{"id":"VI07","reg":2,"name":"Celeiro","x":29,"y":4,"w":4,"h":2,"tipo":"corredor","exits":[["O",2,"VI03",0],["N",3,"VI06",0],["S",2,"VI08",0],["L",2,"VI10",0],["S",4,"VI11",0]],"req":"","conteudo":"inimigos: capangas e samurai","foes":["capanga","samurai"]},{"id":"VI08","reg":2,"name":"Casas dos aldeões","x":28,"y":6,"w":4,"h":2,"tipo":"corredor","exits":[["N",1,"VI03",0],["O",2,"VI04",0],["N",3,"VI07",0]],"req":"","conteudo":"inimigos: capangas e samurai","foes":["capanga","samurai"]},{"id":"VI09","reg":2,"name":"Espantalhos","x":33,"y":0,"w":3,"h":2,"tipo":"corredor","exits":[["O",2,"VI05",0],["S",2,"VI10",0]],"req":"pulo duplo (Pulo do vaga-lume)","conteudo":"baú com moedas de ouro; inimigos: capangas e samurai","foes":["capanga","samurai"]},{"id":"VI10","reg":2,"name":"Saída para a casa de chá","x":33,"y":2,"w":3,"h":4,"tipo":"vertical","exits":[["O",2,"VI06",0],["O",4,"VI07",0],["N",2,"VI09",0],["L",2,"CH01",0]],"req":"","conteudo":"poço vertical com plataformas; inimigos: capangas e samurai","foes":["capanga","samurai"]},{"id":"VI11","reg":2,"name":"Casa de fazenda","x":32,"y":6,"w":4,"h":2,"tipo":"secreta","exits":[["N",1,"VI07",0]],"req":"pulo duplo (Pulo do vaga-lume)","conteudo":"baú com amuleto am_kitsune (efeito na Parte 3)","foes":[]},{"id":"CH01","reg":3,"name":"Jardim da casa de chá","x":36,"y":2,"w":2,"h":3,"tipo":"vertical","exits":[["O",2,"VI10",0],["N",2,"CH02",0],["L",2,"CH03",0],["S",2,"CH04",0]],"req":"","conteudo":"poço vertical com plataformas; inimigos: samurai e samurai veterano; cenário novo: casa de chá exterior/interior (#13/#19/#24/#28)","foes":["veterano","samurai"]},{"id":"CH02","reg":3,"name":"Varanda","x":36,"y":0,"w":3,"h":2,"tipo":"corredor","exits":[["S",2,"CH01",0],["S",3,"CH03",0],["L",2,"CH05",0]],"req":"pulo duplo (Pulo do vaga-lume)","conteudo":"baú com moedas de ouro; inimigos: samurai e samurai veterano","foes":["veterano","samurai"]},{"id":"CH03","reg":3,"name":"Cozinha","x":38,"y":2,"w":4,"h":3,"tipo":"descanso","exits":[["O",2,"CH01",0],["N",1,"CH02",0],["S",2,"CH04",0],["N",3,"CH05",0],["L",2,"CH06",0],["S",4,"CH07",0]],"req":"","conteudo":"lanterna de pedra (descanso/save); cenário novo: casa de chá exterior/interior (#13/#19/#24/#28)","foes":[]},{"id":"CH04","reg":3,"name":"Pátio de pedra","x":36,"y":5,"w":4,"h":3,"tipo":"corredor","exits":[["N",2,"CH01",0],["N",4,"CH03",0],["L",2,"CH07",0]],"req":"","conteudo":"inimigos: samurai e samurai veterano","foes":["veterano","samurai"]},{"id":"CH05","reg":3,"name":"Telhado de palha","x":39,"y":0,"w":3,"h":2,"tipo":"corredor","exits":[["O",2,"CH02",0],["S",2,"CH03",0],["L",2,"CH08",0]],"req":"","conteudo":"inimigos: samurai e samurai veterano","foes":["veterano","samurai"]},{"id":"CH06","reg":3,"name":"Salão de chá","x":42,"y":2,"w":3,"h":3,"tipo":"arena","exits":[["O",2,"CH03",0],["S",2,"CH07",0],["N",2,"CH08",0],["L",2,"CH09",0],["S",3,"CH10",0]],"req":"","conteudo":"mini-chefe: guardas do feiticeiro; recompensa: pulo duplo (Pulo do vaga-lume) (Hotaru ensina após a luta); chave do portão; cenário novo: casa de chá exterior/interior (#13/#19/#24/#28)","foes":[]},{"id":"CH07","reg":3,"name":"Descida para a ponte","x":40,"y":5,"w":4,"h":3,"tipo":"corredor","exits":[["N",2,"CH03",0],["O",2,"CH04",0],["N",4,"CH06",0],["L",2,"CH10",0],["S",2,"PO01",0]],"req":"","conteudo":"inimigos: samurai e samurai veterano","foes":["veterano","samurai"]},{"id":"CH08","reg":3,"name":"Escada de serviço","x":42,"y":0,"w":3,"h":2,"tipo":"corredor","exits":[["O",2,"CH05",0],["S",2,"CH06",0],["L",2,"CH11",0]],"req":"","conteudo":"inimigos: samurai e samurai veterano","foes":["veterano","samurai"]},{"id":"CH09","reg":3,"name":"Quarto dos guardas","x":45,"y":2,"w":3,"h":3,"tipo":"salao","exits":[["O",2,"CH06",0],["S",2,"CH10",0]],"req":"","conteudo":"inimigos: samurai e samurai veterano","foes":["veterano","samurai"]},{"id":"CH10","reg":3,"name":"Depósito de chá","x":44,"y":5,"w":4,"h":3,"tipo":"corredor","exits":[["N",1,"CH06",0],["O",2,"CH07",0],["N",3,"CH09",0]],"req":"","conteudo":"inimigos: samurai e samurai veterano","foes":["veterano","samurai"]},{"id":"CH11","reg":3,"name":"Fundos da casa","x":45,"y":0,"w":3,"h":2,"tipo":"secreta","exits":[["O",2,"CH08",0]],"req":"pulo duplo (Pulo do vaga-lume)","conteudo":"baú com amuleto am_bell (efeito na Parte 3)","foes":[]},{"id":"PO01","reg":4,"name":"Cabeceira da ponte","x":40,"y":8,"w":4,"h":3,"tipo":"corredor","exits":[["N",2,"CH07",0],["O",2,"PO02",0],["L",2,"PO03",0],["S",2,"PO04",0],["S",4,"PO05",0]],"req":"","conteudo":"inimigos: fantasma ronin e lanceiro","foes":["fantasma","lanceiro"]},{"id":"PO02","reg":4,"name":"Névoa roxa","x":36,"y":8,"w":4,"h":3,"tipo":"corredor","exits":[["L",2,"PO01",0],["S",4,"PO04",0],["S",2,"PO06",0]],"req":"","conteudo":"inimigos: fantasma ronin e lanceiro","foes":["fantasma","lanceiro"]},{"id":"PO03","reg":4,"name":"Píer quebrado","x":44,"y":8,"w":4,"h":3,"tipo":"corredor","exits":[["O",2,"PO01",0],["S",1,"PO05",0],["S",3,"PO07",0]],"req":"","conteudo":"inimigos: fantasma ronin e lanceiro","foes":["fantasma","lanceiro"]},{"id":"PO04","reg":4,"name":"Poço do rio","x":39,"y":11,"w":3,"h":2,"tipo":"descanso","exits":[["N",3,"PO01",0],["N",1,"PO02",0],["L",2,"PO05",0],["O",2,"PO06",0],["S",2,"PO08",0]],"req":"","conteudo":"lanterna de pedra (descanso/save)","foes":[]},{"id":"PO05","reg":4,"name":"Tabuleiro da ponte","x":42,"y":11,"w":3,"h":2,"tipo":"corredor","exits":[["N",2,"PO01",0],["N",3,"PO03",0],["O",2,"PO04",0],["L",2,"PO07",0],["S",2,"PO09",0]],"req":"","conteudo":"inimigos: fantasma ronin e lanceiro","foes":["fantasma","lanceiro"]},{"id":"PO06","reg":4,"name":"Estrada para Osaka","x":36,"y":11,"w":3,"h":2,"tipo":"corredor","exits":[["N",2,"PO02",0],["L",2,"PO04",0],["S",3,"PO08",0],["S",2,"PO11",0],["O",1,"OS01",0]],"req":"","conteudo":"inimigos: fantasma ronin e lanceiro","foes":["fantasma","lanceiro"]},{"id":"PO07","reg":4,"name":"Barcos encalhados","x":45,"y":11,"w":3,"h":2,"tipo":"corredor","exits":[["N",2,"PO03",0],["O",2,"PO05",0],["S",2,"PO10",0]],"req":"","conteudo":"inimigos: fantasma ronin e lanceiro","foes":["fantasma","lanceiro"]},{"id":"PO08","reg":4,"name":"Margem de pedras","x":38,"y":13,"w":4,"h":3,"tipo":"corredor","exits":[["N",3,"PO04",0],["N",1,"PO06",0],["L",2,"PO09",0]],"req":"","conteudo":"inimigos: fantasma ronin e lanceiro","foes":["fantasma","lanceiro"]},{"id":"PO09","reg":4,"name":"Píer dos pescadores","x":42,"y":13,"w":3,"h":3,"tipo":"vertical","exits":[["N",2,"PO05",0],["O",2,"PO08",0],["L",2,"PO10",0]],"req":"","conteudo":"poço vertical com plataformas; inimigos: fantasma ronin e lanceiro","foes":["fantasma","lanceiro"]},{"id":"PO10","reg":4,"name":"Névoa densa","x":45,"y":13,"w":3,"h":3,"tipo":"salao","exits":[["N",2,"PO07",0],["O",2,"PO09",0]],"req":"esquiva aérea","conteudo":"baú com moedas de ouro; inimigos: fantasma ronin e lanceiro","foes":["fantasma","lanceiro"]},{"id":"PO11","reg":4,"name":"Torre de vigia","x":36,"y":13,"w":2,"h":3,"tipo":"secreta","exits":[["N",2,"PO06",0]],"req":"garra do corvo (pular de parede)","conteudo":"baú com amuleto am_ema (efeito na Parte 3); atalho de mão única vindo da região seguinte (só abre pelo outro lado)","foes":[]},{"id":"OS01","reg":5,"name":"Portão do porto","x":33,"y":10,"w":3,"h":4,"tipo":"vertical","exits":[["L",2,"PO06",0],["L",4,"PO11",1],["N",2,"OS02",0],["O",2,"OS03",0],["O",4,"OS04",0],["S",2,"OS05",0]],"req":"","conteudo":"poço vertical com plataformas; inimigos: brutamontes e capangas","foes":["brutamontes","capanga"]},{"id":"OS02","reg":5,"name":"Dojo de Osaka","x":33,"y":8,"w":3,"h":2,"tipo":"loja","exits":[["S",2,"OS01",0],["O",2,"OS06",0]],"req":"","conteudo":"dojo (técnicas) e cartógrafo da região","foes":[]},{"id":"OS03","reg":5,"name":"Mercado do porto","x":29,"y":10,"w":4,"h":2,"tipo":"corredor","exits":[["L",2,"OS01",0],["S",3,"OS04",0],["N",3,"OS06",0],["N",1,"OS07",0],["O",2,"OS08",0]],"req":"","conteudo":"inimigos: capangas e lanceiro (o descanso de Osaka foi para a Margem do canal, longe do dojo)","foes":["capanga","lanceiro"]},{"id":"OS04","reg":5,"name":"Beco dos barris","x":29,"y":12,"w":4,"h":2,"tipo":"corredor","exits":[["L",2,"OS01",0],["N",3,"OS03",0],["S",4,"OS05",0],["O",2,"OS08",0],["S",2,"OS09",0]],"req":"","conteudo":"inimigos: brutamontes e capangas","foes":["brutamontes","capanga"]},{"id":"OS05","reg":5,"name":"Armazém de arroz","x":32,"y":14,"w":4,"h":2,"tipo":"corredor","exits":[["N",3,"OS01",0],["N",1,"OS04",0],["O",2,"OS09",0]],"req":"esquiva aérea","conteudo":"baú com moedas de ouro; inimigos: brutamontes e capangas","foes":["brutamontes","capanga"]},{"id":"OS06","reg":5,"name":"Docas","x":30,"y":8,"w":3,"h":2,"tipo":"corredor","exits":[["L",2,"OS02",0],["S",2,"OS03",0],["O",2,"OS07",0]],"req":"","conteudo":"inimigos: brutamontes e capangas","foes":["brutamontes","capanga"]},{"id":"OS07","reg":5,"name":"Armazéns","x":24,"y":8,"w":6,"h":2,"tipo":"corredor","exits":[["S",6,"OS03",0],["L",2,"OS06",0],["S",4,"OS08",0],["S",2,"OS10",0]],"req":"","conteudo":"inimigos: brutamontes e capangas","foes":["brutamontes","capanga"]},{"id":"OS08","reg":5,"name":"Poço do cais","x":26,"y":10,"w":3,"h":4,"tipo":"vertical","exits":[["L",2,"OS03",0],["L",4,"OS04",0],["N",2,"OS07",0],["S",3,"OS09",0],["O",3,"OS10",0],["S",2,"OS11",0]],"req":"","conteudo":"poço vertical com plataformas; inimigos: brutamontes e capangas","foes":["brutamontes","capanga"]},{"id":"OS09","reg":5,"name":"Margem do canal","x":28,"y":14,"w":4,"h":2,"tipo":"descanso","exits":[["N",3,"OS04",0],["L",2,"OS05",0],["N",1,"OS08",0]],"req":"","conteudo":"lanterna de pedra (descanso/save), longe do dojo","foes":[]},{"id":"OS10","reg":5,"name":"Arena do porto","x":24,"y":10,"w":2,"h":4,"tipo":"chefe","exits":[["N",2,"OS07",0],["L",3,"OS08",0],["O",2,"KO01",0]],"req":"","conteudo":"chefe Ōiwa (sumô); recompensa: esquiva aérea; 5 ouros","foes":[]},{"id":"OS11","reg":5,"name":"Barco de carga","x":24,"y":14,"w":4,"h":2,"tipo":"secreta","exits":[["N",4,"OS08",0]],"req":"garra do corvo (pular de parede)","conteudo":"baú com amuleto am_beads (efeito na Parte 3)","foes":[]},{"id":"KO01","reg":6,"name":"Colina de bambu","x":21,"y":10,"w":3,"h":3,"tipo":"salao","exits":[["L",2,"OS10",0],["N",2,"KO02",0],["O",2,"KO03",0],["S",2,"KO04",0]],"req":"","conteudo":"inimigos: samurai e lanceiro","foes":["lanceiro","samurai"]},{"id":"KO02","reg":6,"name":"Dojo de Himeji","x":21,"y":8,"w":3,"h":2,"tipo":"loja","exits":[["S",2,"KO01",0],["O",2,"KO05",0]],"req":"","conteudo":"dojo (técnicas) e cartógrafo da região","foes":[]},{"id":"KO03","reg":6,"name":"Telhados","x":18,"y":10,"w":3,"h":3,"tipo":"descanso","exits":[["L",2,"KO01",0],["S",3,"KO04",0],["N",2,"KO05",0],["O",2,"KO06",0],["S",2,"KO07",0]],"req":"","conteudo":"lanterna de pedra (descanso/save)","foes":[]},{"id":"KO04","reg":6,"name":"Fosso seco","x":20,"y":13,"w":4,"h":3,"tipo":"corredor","exits":[["N",3,"KO01",0],["N",1,"KO03",0],["O",2,"KO07",0]],"req":"garra do corvo (pular de parede)","conteudo":"baú com moedas de ouro; inimigos: samurai e lanceiro","foes":["lanceiro","samurai"]},{"id":"KO05","reg":6,"name":"Poço da colina","x":18,"y":8,"w":3,"h":2,"tipo":"corredor","exits":[["L",2,"KO02",0],["S",2,"KO03",0],["O",2,"KO08",0]],"req":"","conteudo":"inimigos: samurai e lanceiro","foes":["lanceiro","samurai"]},{"id":"KO06","reg":6,"name":"Pátio do castelo branco","x":14,"y":10,"w":4,"h":3,"tipo":"corredor","exits":[["L",2,"KO03",0],["S",4,"KO07",0],["N",3,"KO08",0],["N",1,"KO09",0],["O",2,"KO10",0],["S",2,"KO11",0]],"req":"","conteudo":"inimigos: samurai e lanceiro","foes":["lanceiro","samurai"]},{"id":"KO07","reg":6,"name":"Escadaria de pedra","x":16,"y":13,"w":4,"h":3,"tipo":"corredor","exits":[["N",4,"KO03",0],["L",2,"KO04",0],["N",2,"KO06",0]],"req":"","conteudo":"inimigos: samurai e lanceiro","foes":["lanceiro","samurai"]},{"id":"KO08","reg":6,"name":"Torre do castelo","x":15,"y":8,"w":3,"h":2,"tipo":"corredor","exits":[["L",2,"KO05",0],["S",2,"KO06",0],["O",2,"KO09",0]],"req":"","conteudo":"inimigos: samurai e lanceiro","foes":["lanceiro","samurai"]},{"id":"KO09","reg":6,"name":"Muralha externa","x":12,"y":8,"w":3,"h":2,"tipo":"vertical","exits":[["S",3,"KO06",0],["L",2,"KO08",0],["S",2,"KO10",0]],"req":"","conteudo":"poço vertical com plataformas; inimigos: samurai e lanceiro","foes":["lanceiro","samurai"]},{"id":"KO10","reg":6,"name":"Terraço do castelo","x":12,"y":10,"w":2,"h":3,"tipo":"chefe","exits":[["L",2,"KO06",0],["N",2,"KO09",0],["O",2,"ON01",0]],"req":"","conteudo":"chefe Kagerō (ninja); recompensa: garra do corvo (pular de parede); 5 ouros","foes":[]},{"id":"KO11","reg":6,"name":"Jardim de pedras","x":12,"y":13,"w":4,"h":3,"tipo":"secreta","exits":[["N",4,"KO06",0]],"req":"corte do véu (romper maldição roxa)","conteudo":"baú com amuleto am_gourd (efeito na Parte 3)","foes":[]},{"id":"ON01","reg":7,"name":"Ladeira dos templos","x":9,"y":11,"w":3,"h":2,"tipo":"corredor","exits":[["L",1,"KO10",0],["N",2,"ON02",0],["O",2,"ON03",0],["S",2,"ON04",0]],"req":"","conteudo":"inimigos: samurai veterano e fantasma ronin","foes":["veterano","fantasma"]},{"id":"ON02","reg":7,"name":"Templo da encosta","x":8,"y":8,"w":4,"h":3,"tipo":"corredor","exits":[["S",3,"ON01",0],["S",1,"ON03",0],["O",2,"ON05",0]],"req":"","conteudo":"inimigos: samurai veterano e fantasma ronin","foes":["veterano","fantasma"]},{"id":"ON03","reg":7,"name":"Dojo de Onomichi","x":6,"y":11,"w":3,"h":2,"tipo":"corredor","exits":[["L",2,"ON01",0],["N",3,"ON02",0],["N",2,"ON05",0],["O",2,"ON06",0],["S",2,"ON07",0]],"req":"","conteudo":"inimigos: samurai veterano e fantasma ronin","foes":["veterano","fantasma"]},{"id":"ON04","reg":7,"name":"Mercado da ladeira","x":9,"y":13,"w":3,"h":3,"tipo":"salao","exits":[["N",2,"ON01",0],["O",2,"ON07",0]],"req":"corte do véu (romper maldição roxa)","conteudo":"baú com moedas de ouro; inimigos: samurai veterano e fantasma ronin","foes":["veterano","fantasma"]},{"id":"ON05","reg":7,"name":"Beco estreito","x":4,"y":8,"w":4,"h":3,"tipo":"corredor","exits":[["L",2,"ON02",0],["S",4,"ON03",0],["S",2,"ON06",0]],"req":"","conteudo":"inimigos: samurai veterano e fantasma ronin","foes":["veterano","fantasma"]},{"id":"ON06","reg":7,"name":"Praça do templo","x":3,"y":11,"w":3,"h":2,"tipo":"descanso","exits":[["L",2,"ON03",0],["N",3,"ON05",0],["O",2,"ON08",0],["S",2,"ON09",0],["N",1,"ON11",0]],"req":"","conteudo":"lanterna de pedra (descanso/save)","foes":[]},{"id":"ON07","reg":7,"name":"Telhado do templo","x":6,"y":13,"w":3,"h":3,"tipo":"chefe","exits":[["N",2,"ON03",0],["L",2,"ON04",0],["O",2,"ON09",0],["S",2,"IW01",0]],"req":"","conteudo":"chefe Mukade (assassino); recompensa: corte do véu (romper maldição roxa); 5 ouros","foes":[]},{"id":"ON08","reg":7,"name":"Poço da ladeira","x":0,"y":11,"w":3,"h":2,"tipo":"corredor","exits":[["L",2,"ON06",0],["S",3,"ON09",0],["S",2,"ON10",0]],"req":"","conteudo":"inimigos: samurai veterano e fantasma ronin","foes":["veterano","fantasma"]},{"id":"ON09","reg":7,"name":"Escadaria dos gatos","x":2,"y":13,"w":4,"h":3,"tipo":"corredor","exits":[["N",3,"ON06",0],["L",2,"ON07",0],["N",1,"ON08",0],["O",2,"ON10",0]],"req":"","conteudo":"inimigos: samurai veterano e fantasma ronin","foes":["veterano","fantasma"]},{"id":"ON10","reg":7,"name":"Beco sem saída","x":0,"y":13,"w":2,"h":3,"tipo":"vertical","exits":[["N",2,"ON08",0],["L",2,"ON09",0]],"req":"","conteudo":"poço vertical com plataformas; inimigos: samurai veterano e fantasma ronin","foes":["veterano","fantasma"]},{"id":"ON11","reg":7,"name":"Casas geminadas","x":0,"y":8,"w":4,"h":3,"tipo":"secreta","exits":[["S",4,"ON06",0]],"req":"passo da garça (andar sobre a água)","conteudo":"baú com amuleto am_koi (efeito na Parte 3)","foes":[]},{"id":"IW01","reg":8,"name":"Margem do rio Nishiki","x":6,"y":16,"w":3,"h":2,"tipo":"corredor","exits":[["N",2,"ON07",0],["O",2,"IW02",0],["L",2,"IW03",0],["S",2,"IW04",0]],"req":"","conteudo":"inimigos: samurai e samurai veterano","foes":["veterano","samurai"]},{"id":"IW02","reg":8,"name":"Pontes Kintai","x":0,"y":16,"w":6,"h":2,"tipo":"corredor","exits":[["L",2,"IW01",0],["S",6,"IW04",0],["S",2,"IW05",0],["S",4,"IW06",0]],"req":"","conteudo":"inimigos: samurai e samurai veterano","foes":["veterano","samurai"]},{"id":"IW03","reg":8,"name":"Dojo de Iwakuni","x":9,"y":16,"w":3,"h":2,"tipo":"loja","exits":[["O",2,"IW01",0],["S",2,"IW07",0]],"req":"","conteudo":"dojo (técnicas) e cartógrafo da região","foes":[]},{"id":"IW04","reg":8,"name":"Tabuleiro das pontes","x":5,"y":18,"w":4,"h":2,"tipo":"descanso","exits":[["N",3,"IW01",0],["N",1,"IW02",0],["O",2,"IW06",0],["L",2,"IW07",0],["S",3,"IW08",0]],"req":"","conteudo":"lanterna de pedra (descanso/save)","foes":[]},{"id":"IW05","reg":8,"name":"Chuva sobre o rio","x":0,"y":18,"w":2,"h":4,"tipo":"vertical","exits":[["N",2,"IW02",0],["L",3,"IW06",0],["S",2,"IW09",0]],"req":"","conteudo":"poço vertical com plataformas; inimigos: samurai e samurai veterano","foes":["veterano","samurai"]},{"id":"IW06","reg":8,"name":"Poço da chuva","x":2,"y":18,"w":3,"h":4,"tipo":"vertical","exits":[["N",2,"IW02",0],["L",2,"IW04",0],["O",3,"IW05",0],["L",4,"IW08",0],["S",2,"IW09",0],["S",3,"IW10",0]],"req":"","conteudo":"poço vertical com plataformas; inimigos: samurai e samurai veterano","foes":["veterano","samurai"]},{"id":"IW07","reg":8,"name":"Duelo sobre a ponte","x":9,"y":18,"w":3,"h":4,"tipo":"chefe","exits":[["N",2,"IW03",0],["O",2,"IW04",0],["O",4,"IW08",0],["L",2,"MI01",0]],"req":"","conteudo":"chefe Ryūga (rival); recompensa: passo da garça (andar sobre a água); 5 ouros","foes":[]},{"id":"IW08","reg":8,"name":"Pedras do rio","x":5,"y":20,"w":4,"h":2,"tipo":"corredor","exits":[["N",3,"IW04",0],["O",2,"IW06",0],["L",2,"IW07",0],["S",2,"IW10",0],["S",4,"IW11",0]],"req":"","conteudo":"inimigos: samurai e samurai veterano","foes":["veterano","samurai"]},{"id":"IW09","reg":8,"name":"Píer de Iwakuni","x":0,"y":22,"w":4,"h":2,"tipo":"corredor","exits":[["N",2,"IW05",0],["N",4,"IW06",0],["L",2,"IW10",0]],"req":"passo da garça (andar sobre a água)","conteudo":"baú com moedas de ouro; inimigos: samurai e samurai veterano","foes":["veterano","samurai"]},{"id":"IW10","reg":8,"name":"Bambuzal da margem","x":4,"y":22,"w":4,"h":2,"tipo":"corredor","exits":[["N",1,"IW06",0],["N",3,"IW08",0],["O",2,"IW09",0]],"req":"","conteudo":"inimigos: samurai e samurai veterano","foes":["veterano","samurai"]},{"id":"IW11","reg":8,"name":"Torre da margem","x":8,"y":22,"w":4,"h":2,"tipo":"secreta","exits":[["N",1,"IW08",0]],"req":"passo da garça (andar sobre a água)","conteudo":"baú com amuleto am_comb (efeito na Parte 3); atalho de mão única vindo da região seguinte (só abre pelo outro lado)","foes":[]},{"id":"MI01","reg":9,"name":"Praia de Miyajima","x":12,"y":18,"w":2,"h":3,"tipo":"vertical","exits":[["O",2,"IW07",0],["N",2,"MI02",0],["L",2,"MI03",0],["S",2,"MI04",0]],"req":"","conteudo":"poço vertical com plataformas; inimigos: fantasma ronin e lanceiro","foes":["fantasma","lanceiro"]},{"id":"MI02","reg":9,"name":"Dojo da ilha","x":12,"y":16,"w":3,"h":2,"tipo":"loja","exits":[["S",2,"MI01",0],["S",3,"MI03",0],["L",2,"MI05",0]],"req":"","conteudo":"dojo (técnicas) e cartógrafo da região","foes":[]},{"id":"MI03","reg":9,"name":"Poço da maré","x":14,"y":18,"w":4,"h":3,"tipo":"corredor","exits":[["O",2,"MI01",0],["N",1,"MI02",0],["S",2,"MI04",0],["N",3,"MI05",0],["L",2,"MI06",0],["S",4,"MI07",0]],"req":"","conteudo":"inimigos: fantasma ronin e lanceiro","foes":["fantasma","lanceiro"]},{"id":"MI04","reg":9,"name":"Rochas da maré baixa","x":12,"y":21,"w":4,"h":3,"tipo":"corredor","exits":[["O",3,"IW11",1],["N",2,"MI01",0],["N",4,"MI03",0],["L",2,"MI07",0]],"req":"passo da garça (andar sobre a água)","conteudo":"baú com moedas de ouro; inimigos: fantasma ronin e lanceiro","foes":["fantasma","lanceiro"]},{"id":"MI05","reg":9,"name":"Torii no mar","x":15,"y":16,"w":3,"h":2,"tipo":"corredor","exits":[["O",2,"MI02",0],["S",2,"MI03",0],["L",2,"MI08",0]],"req":"","conteudo":"inimigos: fantasma ronin e lanceiro","foes":["fantasma","lanceiro"]},{"id":"MI06","reg":9,"name":"Pátio do santuário","x":18,"y":18,"w":3,"h":3,"tipo":"descanso","exits":[["O",2,"MI03",0],["S",2,"MI07",0],["N",2,"MI08",0],["L",2,"MI09",0],["S",3,"MI10",0]],"req":"","conteudo":"lanterna de pedra (descanso/save)","foes":[]},{"id":"MI07","reg":9,"name":"Margem das ostras","x":16,"y":21,"w":4,"h":3,"tipo":"corredor","exits":[["N",2,"MI03",0],["O",2,"MI04",0],["N",4,"MI06",0],["L",2,"MI10",0]],"req":"","conteudo":"inimigos: fantasma ronin e lanceiro","foes":["fantasma","lanceiro"]},{"id":"MI08","reg":9,"name":"Santuário sobre palafitas","x":18,"y":16,"w":3,"h":2,"tipo":"corredor","exits":[["O",2,"MI05",0],["S",2,"MI06",0],["L",2,"MI11",0]],"req":"","conteudo":"inimigos: fantasma ronin e lanceiro","foes":["fantasma","lanceiro"]},{"id":"MI09","reg":9,"name":"Barco para Fukuoka","x":21,"y":18,"w":3,"h":3,"tipo":"salao","exits":[["O",2,"MI06",0],["S",2,"MI10",0],["L",2,"FU01",0]],"req":"","conteudo":"inimigos: fantasma ronin e lanceiro","foes":["fantasma","lanceiro"]},{"id":"MI10","reg":9,"name":"Bosque sagrado","x":20,"y":21,"w":4,"h":3,"tipo":"corredor","exits":[["N",1,"MI06",0],["O",2,"MI07",0],["N",3,"MI09",0]],"req":"","conteudo":"inimigos: fantasma ronin e lanceiro","foes":["fantasma","lanceiro"]},{"id":"MI11","reg":9,"name":"Passarela de madeira","x":21,"y":16,"w":3,"h":2,"tipo":"secreta","exits":[["O",2,"MI08",0]],"req":"passo da garça (andar sobre a água) + corte do véu (romper maldição roxa)","conteudo":"baú com fragmento de vida","foes":[]},{"id":"FU01","reg":10,"name":"Portão amaldiçoado","x":24,"y":19,"w":3,"h":2,"tipo":"corredor","exits":[["O",1,"MI09",0],["N",2,"FU02",0],["L",2,"FU03",0],["S",2,"FU04",0],["S",3,"FU05",0]],"req":"","conteudo":"inimigos: brutamontes, samurai veterano e fantasma ronin","foes":["veterano","fantasma","brutamontes"]},{"id":"FU02","reg":10,"name":"Muralha roxa","x":24,"y":16,"w":4,"h":3,"tipo":"corredor","exits":[["S",2,"FU01",0],["S",4,"FU03",0],["L",2,"FU06",0]],"req":"passo da garça (andar sobre a água)","conteudo":"baú com moedas de ouro; inimigos: brutamontes, samurai veterano e fantasma ronin","foes":["veterano","fantasma","brutamontes"]},{"id":"FU03","reg":10,"name":"Poço da maldição","x":27,"y":19,"w":3,"h":2,"tipo":"descanso","exits":[["O",2,"FU01",0],["N",1,"FU02",0],["S",2,"FU05",0],["N",3,"FU06",0],["L",2,"FU07",0]],"req":"","conteudo":"lanterna de pedra (descanso/save)","foes":[]},{"id":"FU04","reg":10,"name":"Celas","x":24,"y":21,"w":2,"h":3,"tipo":"vertical","exits":[["N",2,"FU01",0],["L",2,"FU05",0]],"req":"","conteudo":"poço vertical com plataformas; inimigos: brutamontes, samurai veterano e fantasma ronin","foes":["veterano","fantasma","brutamontes"]},{"id":"FU05","reg":10,"name":"Fosso de névoa","x":26,"y":21,"w":4,"h":3,"tipo":"corredor","exits":[["N",1,"FU01",0],["N",3,"FU03",0],["O",2,"FU04",0],["L",2,"FU08",0]],"req":"","conteudo":"inimigos: brutamontes, samurai veterano e fantasma ronin","foes":["veterano","fantasma","brutamontes"]},{"id":"FU06","reg":10,"name":"Torre do castelo","x":28,"y":16,"w":4,"h":3,"tipo":"corredor","exits":[["O",2,"FU02",0],["S",2,"FU03",0],["S",4,"FU07",0]],"req":"","conteudo":"inimigos: brutamontes, samurai veterano e fantasma ronin","foes":["veterano","fantasma","brutamontes"]},{"id":"FU07","reg":10,"name":"Salão dos orbes","x":30,"y":19,"w":3,"h":2,"tipo":"corredor","exits":[["O",2,"FU03",0],["N",2,"FU06",0],["S",2,"FU08",0],["L",2,"FU09",0],["N",3,"FU11",0]],"req":"","conteudo":"inimigos: brutamontes, samurai veterano e fantasma ronin","foes":["veterano","fantasma","brutamontes"]},{"id":"FU08","reg":10,"name":"Escadaria final","x":30,"y":21,"w":3,"h":3,"tipo":"salao","exits":[["O",2,"FU05",0],["N",2,"FU07",0],["L",2,"FU10",0]],"req":"","conteudo":"inimigos: brutamontes, samurai veterano e fantasma ronin","foes":["veterano","fantasma","brutamontes"]},{"id":"FU09","reg":10,"name":"Ferreiro prisioneiro","x":33,"y":19,"w":3,"h":2,"tipo":"corredor","exits":[["O",2,"FU07",0],["S",2,"FU10",0]],"req":"","conteudo":"inimigos: brutamontes, samurai veterano e fantasma ronin","foes":["veterano","fantasma","brutamontes"]},{"id":"FU10","reg":10,"name":"Trono do feiticeiro","x":33,"y":21,"w":3,"h":3,"tipo":"chefe","exits":[["O",2,"FU08",0],["N",2,"FU09",0]],"req":"","conteudo":"chefe Yomikage (feiticeiro); recompensa: libertação de Hotaru (fim do jogo); 5 ouros","foes":[]},{"id":"FU11","reg":10,"name":"Jardim morto","x":32,"y":16,"w":4,"h":3,"tipo":"secreta","exits":[["S",1,"FU07",0]],"req":"passo da garça (andar sobre a água) + corte do véu (romper maldição roxa)","conteudo":"baú com fragmento de vida","foes":[]}];
 const MVBY={};
 /* MUNDO CONTINUO (18/12, aprovado pelo Jorge): as 121 salas viram segmentos
    de um mundo unico nas coordenadas reais da grade 48x24 (serpente de 11
@@ -3283,8 +3401,8 @@ function mvWallObs(r){const out=[],lay=mvLayout(r),top=lay.heights[Math.min(2,r.
 function mvElevY(r){return r.E+((Math.sin(T*.55)+1)/2)*mvLayout(r).heights[r.h-1];}
 function mvFloor(x,prevY){let f=-9999;
  for(const r of mvRoomsNearX(x)){
-  for(const g of mvGroundSegs(r))if(x>g.x0-18&&x<g.x1+18&&prevY>=g.elev-2&&g.elev>f)f=g.elev;
-  for(const p of mvPlatsFor(r))if(x>p.x0-18&&x<p.x1+18&&prevY>=p.h-2&&p.h>f&&!(P.dropT>0&&p.h>=(P.dropH||0)-5))f=p.h;
+  for(const g of mvGroundSegs(r))if(x>g.x0-18&&x<g.x1+18&&prevY>=g.elev-2&&g.elev>f&&!mvTrapAt(x,g.elev))f=g.elev;
+  for(const p of mvPlatsFor(r))if(x>p.x0-18&&x<p.x1+18&&prevY>=p.h-2&&p.h>f&&!(p.gone>0)&&!(P.dropT>0&&p.h>=(P.dropH||0)-5))f=p.h;
   if(MVELEV.includes(r.id)){const ex=mvPos(r,'elev'),ey=mvElevY(r);
    if(Math.abs(x-ex)<170&&prevY>=ey-110&&ey>f)f=ey;}
   const ws=mvWaterSeg(r);
@@ -3294,7 +3412,68 @@ function mvFloor(x,prevY){let f=-9999;
   for(const dy of[80,160]){const h=p.elev-dy;
    if(x>p.x-175&&x<p.x+175&&prevY>=h-2&&h>f&&!(P.dropT>0&&h>=(P.dropH||0)-5))f=h;}}
  return f;}
+/* OBSTACULOS DO MAPA (rodada 19/12): espinhos (estacas; espinhas de peixe
+   no porto de Osaka), alcapao que abre e fecha (buraco que aparece) e
+   plataforma de madeira que quebra ao pisar e volta depois. Gerados por
+   sala de forma deterministica, longe de portas, santuarios e entradas. */
+const MVOBS_KIND=[['spike'],['spike'],['trap'],['spike'],['plank'],['fish','fish'],['trap'],['spike'],['plank','spike'],['plank'],['trap','spike']];
+function mvObsFor(r){if(r._obs)return r._obs;const out=[];r._obs=out;
+ if(['descanso','loja','secreta','chefe'].includes(r.tipo)||MVSHOP[r.id]||MVCART[r.id]||r.id==='KY01')return out;
+ const seed=bgSeed(r.id+'obs'),h=bgHash(seed);if(h>.62)return out; /* ~60% das salas tem obstaculo */
+ const lay=mvLayout(r),bad=lay.ents.filter(e=>e.y<200).map(e=>r.ox+e.x);
+ for(const p of mvPassages())if(p.ra===r||p.rb===r)bad.push(p.x);
+ const kinds=MVOBS_KIND[r.reg]||['spike'];let i=0;
+ for(const k of kinds){if(k==='plank'){ /* plataformas medias viram tabuas que quebram */
+   const cand=mvPlatsFor(r).filter(p=>p.kind!=='degrau'&&!p.tower&&p.x1-p.x0<=700&&p.h-r.E>=160&&p.h-r.E<=520);
+   if(cand.length){const p=cand[Math.floor(bgHash(seed+3)*cand.length)];p.brk=1;out.push({k:'plank',p});}continue;}
+  const w=k==='trap'?230:k==='fish'?200:180;
+  let placed=false;for(const g of mvGroundSegs(r)){if(placed)break;if(g.x1-g.x0<w+500)continue;
+   for(let t=0;t<14;t++){const x0=g.x0+260+bgHash(seed+t*7+i*31)*(g.x1-g.x0-520-w);
+    if(bad.some(b=>b>x0-260&&b<x0+w+260))continue;if(out.some(o=>o.x0!=null&&Math.abs(o.x0-x0)<w+320))continue;
+    out.push({k,x0,x1:x0+w,elev:r.E,off:bgHash(seed+i)*5});i++;placed=true;break;}}}
+ return out;}
+function mvObsNear(x){const res=[];for(const r of mvRoomsNearX(x))for(const o of mvObsFor(r))res.push(o);return res;}
+/* alcapao: fechado 3,2 s, tremendo 0,8 s, aberto 1,6 s */
+function mvTrapPh(o){return(T+o.off)%5.6;}
+function mvTrapOpen(o){return mvTrapPh(o)>=4;}
+function mvTrapAt(x,elev){for(const o of mvObsNear(x))if(o.k==='trap'&&Math.abs(o.elev-elev)<4&&x>o.x0+10&&x<o.x1-10&&mvTrapOpen(o))return o;return null;}
+function mvPlankGone(p){return p.gone>0;}
+function mvObsUpdate(dt){if(!MV.on||P.dead)return;
+ for(const o of mvObsNear(P.x)){
+  if(o.k==='plank'){const p=o.p;if(p.gone>0){p.gone-=dt;if(p.gone<=0){p.gone=0;p.cr=0;}continue;}
+   if(p.cr>0){p.cr-=dt;if(p.cr<=0){p.gone=3.5;sfx('woodBreak');burst((p.x0+p.x1)/2,GY-p.h,18,'#8a6440',380,.6,6,600,false);}}
+   else if(P.onG&&Math.abs(P.y-p.h)<4&&P.x>p.x0-18&&P.x<p.x1+18){p.cr=.6;sfx('lever');tipOnce('plankM','Tábua podre: ela quebra logo depois que você pisa. Não pare em cima.');}
+   continue;}
+  if((o.k==='spike'||o.k==='fish')&&P.onG&&Math.abs(P.y-o.elev)<6&&P.x>o.x0+14&&P.x<o.x1-14&&P.inv<=0){
+   hurtPlayer(Math.round(P.hpMax*.12),P.x<(o.x0+o.x1)/2?-1:1);P.vy=760;
+   float(o.k==='fish'?'Espinhas!':'Espinhos!',P.x,GY-P.y-300,'#ff9b7a');
+   tipOnce('spikeM',o.k==='fish'?'Espinhas de peixe no cais: pule por cima.':'Estacas no chão: pule por cima.');}}}
+function mvDrawObs(r,x0,x1){const GYr=GY-r.E;
+ for(const o of mvObsFor(r)){if(o.k==='plank')continue;if(o.x1<x0-100||o.x0>x1+100)continue;const w=o.x1-o.x0;
+  if(o.k==='spike'||o.k==='fish'){const key=r.reg===1?'NSpikeB':'NSpikeW';
+   if(!A[key]&&META[key]&&A[META[key].src]&&A[META[key].src].complete)sliceAtlas(META[key].src,A[META[key].src]);
+   const n=Math.max(2,Math.round(w/(o.k==='fish'?55:85)));for(let i=0;i<n;i++){const x=o.x0+(i+.5)*w/n;
+    if(o.k==='fish'){drawFishBones(x,GYr+2,bgHash(o.x0+i)<.5?1:-1);continue;}
+    if(!sprObj(key,x,GYr+6,i%2?1:-1,1)){ctx.fillStyle='#3a2c1c';ctx.beginPath();ctx.moveTo(x-22,GYr);ctx.lineTo(x,GYr-60);ctx.lineTo(x+22,GYr);ctx.fill();}}}
+  else if(o.k==='trap'){const ph=mvTrapPh(o),open=ph>=4,warn=ph>=3.2&&ph<4;
+   if(open){const g=ctx.createLinearGradient(0,GYr-6,0,GYr+260);g.addColorStop(0,'#0a0605');g.addColorStop(1,'rgba(0,0,0,.95)');
+    ctx.fillStyle=g;ctx.fillRect(o.x0,GYr-6,w,MVCH);
+    /* tampas abertas penduradas */
+    ctx.save();ctx.fillStyle='rgba(30,20,12,.95)';ctx.fillRect(o.x0-4,GYr,14,120);ctx.fillRect(o.x1-10,GYr,14,120);ctx.restore();}
+   else{const sh=warn?Math.sin(T*60)*2.5:0;ctx.save();ctx.translate(0,sh);
+    mvCapTop(r.reg,o.x0,GYr-6,w,42);ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(o.x0+w/2-2,GYr-6,4,42);
+    ctx.fillRect(o.x0,GYr-6,3,42);ctx.fillRect(o.x1-3,GYr-6,3,42);ctx.restore();
+    if(warn&&Math.random()<.4)burst(o.x0+Math.random()*w,GYr,2,'#b9a58a',120,.3,3,200,false);}}}}
+/* espinhas de peixe (porto de Osaka): esqueleto de peixe espetado no chao.
+   Placeholder em codigo enquanto a arte nao vem (prompt no plano). */
+function drawFishBones(x,gy,f){ctx.save();ctx.translate(x,gy);ctx.scale(f,1);ctx.rotate(-.5);
+ ctx.strokeStyle='rgba(222,214,196,.95)';ctx.lineCap='round';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-70);ctx.stroke();
+ ctx.lineWidth=2.5;for(let i=0;i<5;i++){const y=-14-i*11;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(-16+i,y-9);ctx.moveTo(0,y);ctx.lineTo(16-i,y-9);ctx.stroke();}
+ ctx.fillStyle='rgba(222,214,196,.95)';ctx.beginPath();ctx.moveTo(0,-70);ctx.lineTo(-9,-88);ctx.lineTo(0,-96);ctx.lineTo(9,-88);ctx.fill();
+ ctx.fillStyle='rgba(60,40,30,.85)';ctx.beginPath();ctx.arc(-3,-86,2.2,0,7);ctx.fill();
+ ctx.restore();}
 function mvHole(x,y){y=y==null?P.y:y;
+ {const tr=mvTrapAt(x,MV.room?MV.room.E:y);if(tr&&Math.abs(y-tr.elev)<170)return{k:'pit',x0:tr.x0,x1:tr.x1};}
  for(const r of mvRoomsNearX(x)){const ws=mvWaterSeg(r);
   if(ws&&x>ws[0]+22&&x<ws[1]-22&&Math.abs(y-r.E)<170&&!(G.pw.water&&P.st>0))
    return{k:'water',x0:ws[0],x1:ws[1]};}
@@ -3331,9 +3510,11 @@ function mvClampX(){if(!MV.on)return false;const r=MV.room;
    if(P.x>g.x0+16&&P.x<g.x1-16&&prevY+252<=g.elev+6&&P.y+252>g.elev){
     P.y=g.elev-252;P.vy=Math.min(P.vy,0);}}}
  P.x=Math.max(MVWX+56,Math.min(MVWX+MVWW-56,P.x));return true;}
-function mvCam(tx,vwz){const lo=MVWX,hi=MVWX+MVWW;
+function mvCam(tx,vwz){let lo=MVWX,hi=MVWX+MVWW;
+ /* arena selada: a camera fica dentro da sala do chefe (sem vazio preto) */
+ if(MV.bossLock&&MV.room){lo=MV.room.ox;hi=MV.room.ox+MV.room.W;}
  if(hi-lo<vwz)return(lo+hi)/2;return Math.max(lo+vwz/2,Math.min(hi-vwz/2,tx));}
-function mvSpawnEnemies(r){EN=EN.filter(e=>e.group!=='mv'&&e.group!=='boss'&&e.group!=='mini');
+function mvSpawnEnemies(r){EN=EN.filter(e=>e.group!=='mv'&&e.group!=='boss'&&e.group!=='mini'&&e.group!=='hench');MV.henT=null;
  $('#boss').hidden=true;MV.bossLock=false;
  const sc=1+.12*r.reg,dm=1+.06*r.reg;
  let spawnN=0;const add=(t,x,group,tag)=>{const pid='mv:'+r.id+':'+(spawnN++);if(group==='mv'&&G.down&&G.down[pid])return null;const e=makeEnemy(t,x,group);e.reg=r.reg;e.payId=pid;e.y=r.E;e.baseY=r.E;e.mvRoomId=r.id;if(group==='mv'&&G.mvS.cleared&&G.mvS.cleared[r.id])e.mvFarm=1;e.hp=e.max=Math.round(e.T.hp*sc*(tag==='mini'?2.2:1));
@@ -3347,30 +3528,39 @@ function mvSpawnEnemies(r){EN=EN.filter(e=>e.group!=='mv'&&e.group!=='boss'&&e.g
     (prata), sem aumentar o ouro dos grandes. Morto so volta apos descansar
      no santuario; farm paga metade da prata e nenhum ouro de novo. */
  const pool=r.foes.length?r.foes:['samurai'];
- let n=r.tipo==='salao'?5:r.tipo==='arena'?4:r.tipo==='vertical'?(r.reg>=6?4:3):(r.reg>=4?4:3);
+ /* menos inimigos (pedido do Jorge): obstaculos ocupam parte do lugar e o
+    ritmo varia — algumas salas so com 1 inimigo, para respirar */
+ let n=r.tipo==='salao'?4:r.tipo==='arena'?3:r.tipo==='vertical'?(r.reg>=6?3:2):(r.reg>=4?3:2);
+ if(r.reg===8)n--; /* Iwakuni estava lotado */
+ if(mvObsFor(r).length)n--;
+ if(bgHash(bgSeed(r.id+'calm'))<.22)n=1;
+ n=Math.max(1,n);
  if(r.id==='KY01')n=2; /* sala inicial */
  if(MVMINI[r.id]&&!G.mvS.mini[r.id])n=Math.max(2,n-1); /* mini-chefe conta no total */
- if(MVSHOP[r.id]||MVCART[r.id]||MVAMB[r.id])n=Math.min(n,2); /* loja/NPC: calma de proposito */
+ if(MVSHOP[r.id]||MVCART[r.id])return; /* dojo/cartografo: sem inimigos (pedido do Jorge) */
+ if(MVAMB[r.id])n=Math.min(n,2); /* NPC: calma de proposito */
  const light=pool.filter(t=>t!=='veterano'&&t!=='brutamontes');
  const types=[];for(let i=0;i<n;i++)types.push(i<2?pool[i%pool.length]:(light.length?light[(i-2)%light.length]:'capanga'));
  const lay=mvLayout(r),ws=mvWaterSeg(r),walls=mvWallObs(r);
  const avoid=lay.ents.filter(e=>e.y<340).map(e=>r.ox+e.x);
  if(P.x>r.ox&&P.x<r.ox+r.W)avoid.push(P.x);
+ for(const p of mvPassages()){const o=p.ra===r?p.rb:p.rb===r?p.ra:null;
+  if(o&&(o.tipo==='descanso'||o.tipo==='loja'||MVSHOP[o.id]||MVCART[o.id]))avoid.push(p.x,p.x,p.x);}
  const placed=[],slots={2:[.42,.68],3:[.30,.55,.80],4:[.24,.45,.66,.86],5:[.20,.38,.56,.74,.89]}[n]||[.3,.55,.8];
  const bad=x=>{let s=0;
   if(x<r.ox+240)s+=r.ox+240-x;if(x>r.ox+r.W-240)s+=x-(r.ox+r.W-240);
-  for(const a of avoid)s+=Math.max(0,250-Math.abs(x-a));
+  for(const a of avoid)s+=Math.max(0,520-Math.abs(x-a));
   for(const o of walls)s+=Math.max(0,210-Math.abs(x-o.x));
   for(const q of placed)s+=Math.max(0,290-Math.abs(x-q));
   if(ws&&x>ws[0]-70&&x<ws[1]+70)s+=400;return s;};
  /* um mob em plataforma nas verticais/saloes (e corredores avancados) */
  let plat=null;
- if(n>=3&&(r.tipo==='vertical'||r.tipo==='salao'||r.reg>=4)){
-  const cands=mvPlatsFor(r).filter(p=>p.x1-p.x0>=360&&p.h>=170&&p.h<=720&&
-   !lay.ents.some(e=>e.k==='door'&&Math.abs(e.y-p.h)<200&&Math.abs(r.ox+e.x-(p.x0+p.x1)/2)<300));
+ if(n>=2&&r.id!=='KY01'&&bgHash(bgSeed(r.id+'tower'))<.5&&(r.tipo==='vertical'||r.tipo==='salao'||r.reg>=2)){
+  const cands=mvPlatsFor(r).filter(p=>p.x1-p.x0>=360&&p.h-r.E>=170&&p.h-r.E<=720&&!p.brk&&
+   !lay.ents.some(e=>e.k==='door'&&Math.abs(e.y-(p.h-r.E))<200&&Math.abs(r.ox+e.x-(p.x0+p.x1)/2)<300));
   if(cands.length)plat=cands[[...r.id].reduce((a,c)=>a+c.charCodeAt(0),0)%cands.length];}
  for(let i=0;i<n;i++){
-  if(plat&&i===n-1){const e=add(r.reg>=2?'arqueiro':'lanceiro',(plat.x0+plat.x1)/2,'mv');
+  if(plat&&i===n-1){plat.tower=1;const thr=r.reg<2||bgHash(bgSeed(r.id+'tw'))<.5;plat.thrower=thr;const e=add(thr?'lanceiroT':'arqueiro',(plat.x0+plat.x1)/2,'mv');
    if(e){e.y=plat.h;e.px0=plat.x0+40;e.px1=plat.x1-40;e.hx=e.x;}placed.push((plat.x0+plat.x1)/2);continue;}
   let bx=r.ox+r.W*slots[i],bs=1e18;
   for(let d=0;d<=600;d+=30)for(const sgn of(d?[1,-1]:[1])){
@@ -3411,7 +3601,13 @@ function mvTransition(e){const from=MV.room?MV.room.id:null;if(!from)return fals
 function mvGivePower(p,name){if(p==='dj'){G.dj=true;}else G.pw[p]=true;P.powT=1.4;G.hoWaveAt=T;
  sfx('power');burst(P.x,GY-P.y-200,36,'#c9ff8a',380,1,5,-120);
  float('Novo poder!',P.x,GY-P.y-380,'#c9ff8a');tip('Novo poder: '+name+'.');saveGame();}
-function mvBossDown(e){const id=e.mvBoss,B=MVBOSS[id];G.mvS.bosses[id]=1;MV.bossLock=false;
+function mvGiveWeap(i,from){const w=WEAP[i];if(!w||w[0])return;w[0]='w_'+i;w[2]=from;G.wbonus=(G.wbonus||0)+.05;
+ setTimeout(()=>{float('Nova arma: '+w[1],P.x,GY-P.y-400,'#ffd36b');tip('Arma nova: '+w[1]+'. Abra a bolsa (I) para equipar e ver os atributos.');},2600);}
+function mvBossDown(e){const id=e.mvBoss,B=MVBOSS[id];{const lg=[0,1,3,4,5][['OS10','KO10','ON07','IW07','FU10'].indexOf(id)];const R0=REG[lg];if(R0&&R0.weap!=null)mvGiveWeap(R0.weap,'Tirada de '+e.T.name+'.');}G.mvS.bosses[id]=1;MV.bossLock=false;MV.henT=null;
+ {const bk_=BM_FROM[e.T.p];if(bk_&&!(G.bm||[]).includes(bk_)){G.bm=G.bm||[];G.bm.push(bk_);G.bmSel=bk_;
+  setTimeout(()=>{float('Golpe aprendido!',P.x,GY-P.y-380,'#d8b4ff');
+   tip('Golpe aprendido: '+BM[bk_].n+' — de outro guardião, gravado na lâmina. '+BM[bk_].how);},4200);}}
+ for(const h of EN)if(h.group==='hench'&&!h.dead){h.dead=true;h.state='dead';h.t=1.1;}
  $('#boss').hidden=true;G.arenaLock=false;
  const legacy=[0,1,3,4,5][['OS10','KO10','ON07','IW07','FU10'].indexOf(id)];
  if(legacy!=null)G.bossDone[legacy]=true;
@@ -3420,7 +3616,7 @@ function mvBossDown(e){const id=e.mvBoss,B=MVBOSS[id];G.mvS.bosses[id]=1;MV.boss
  const done=()=>{if(B.pw)mvGivePower(B.pw,B.pwn);
   if(id==='FU10'&&!G.ending)startEnding();saveGame();};
  if(R&&R.bend)dialogue(R.bend,done);else done();}
-function mvMiniDown(e){const id=e.mvMini,M=MVMINI[id];G.mvS.mini[id]=1;G.mvS.keys[M.key]=1;
+function mvMiniDown(e){const id=e.mvMini,M=MVMINI[id];if(id==='ON02')mvGiveWeap(1,'Deixada no templo por um viajante amaldiçoado; o guardião a protegia.');G.mvS.mini[id]=1;G.mvS.keys[M.key]=1;
  sfx('item','key');float('Chave obtida!',e.x,GY-(e.y||0)-e.T.h-160,'#ffd36b');
  tip(M.n+' derrotado. Você pegou a chave do portão seguinte.');saveGame();}
 function mvUpdate(dt){if(!MV.on)return;MV.cd=Math.max(0,MV.cd-dt);
@@ -3436,9 +3632,22 @@ function mvUpdate(dt){if(!MV.on)return;MV.cd=Math.max(0,MV.cd-dt);
   $('#bossb').style.width=Math.max(0,b.hp/b.max*100)+'%';
   if(!MV.bossLock&&Math.abs(P.x-b.x)<Math.min(950,r.W*.44)&&Math.abs(P.y-r.E)<300){
    MV.bossLock=true;G.arenaLock=true;G.shake=10;sfx('telegraph');
-   const R=REG[b.reg];chapter(r.reg+1,b.T.name,'');
+   MV.arenaR=r;const R=REG[b.reg];chapter(r.reg+1,b.T.name,'');
    if(R&&R.bintro)dialogue(R.bintro,()=>{b.state='chase';$('#boss').hidden=false;});
    else{b.state='chase';$('#boss').hidden=false;}}}
+ if(MV.bossLock&&b&&b.state!=='wait'&&!DQ){MV.henT=(MV.henT==null?8:MV.henT)-dt;
+  const al=EN.filter(e=>e.group==='hench'&&!e.dead).length;
+  if(MV.henT<=0&&al<2){MV.henT=12+Math.random()*5;const A_=MV.arenaR||r;
+   const pool=(b.T.p==='bfe'?['fantasma','samurai']:['capanga','lanceiro','samurai']);
+   const side=P.x<A_.ox+A_.W/2?1:-1,hx=side>0?A_.ox+A_.W-150:A_.ox+150;
+   const h=makeEnemy(pool[Math.floor(Math.random()*pool.length)],hx,'hench');
+   h.reg=r.reg;h.y=A_.E;h.baseY=A_.E;h.mvRoomId=A_.id;h.state='chase';h.f=-side;h.mvFarm=1;
+   h.hp=h.max=Math.round(h.max*(1+.1*r.reg));
+   burst(hx,GY-A_.E-120,18,'#6a3a9a',380,.5,6,0,false);sfx('alert',h);
+   tipOnce('hench','Capangas vieram ajudar o chefe. Cuidado com os dois lados.');}}
+ if(MV.bossLock&&MV.arenaR){const A_=MV.arenaR;
+  if(P.x<A_.ox+80){P.x=A_.ox+80;P.vx=Math.max(0,P.vx);}
+  if(P.x>A_.ox+A_.W-80){P.x=A_.ox+A_.W-80;P.vx=Math.min(0,P.vx);}}
  for(const e of EN){if(e.group==='mv'||e.group==='mini'||e.group==='boss'){
   const q=e.mvRoomId?mvRoom(e.mvRoomId):r;
   if(q)e.x=Math.max(q.ox+70,Math.min(q.ox+q.W-70,e.x));}}
@@ -3459,8 +3668,13 @@ function mvUpdate(dt){if(!MV.on)return;MV.cd=Math.max(0,MV.cd-dt);
   if(MVKEYGATE[toId]&&G.mvS.keys[MVKEYGATE[toId]]&&!G.mvS.open['gate_'+toId])
    mvPassCrossed(p,fromId,toId);}}
 function mvVeilCut(){if(MV.veilCd>0)return;MV.veilCd=2;P.veilAnim=.55;useSt(20);sfx('veil');G.shake=8;
- slash(P.x+P.f*120,GY-P.y-190,P.f,320,-60,240,'rgba(190,120,255,.95)',18,.22);
- burst(P.x+P.f*180,GY-P.y-190,26,'#c88cff',520,.6,5,0);
+ /* efeito em codigo no estilo dos flashes: clarão curto, rasgo vertical
+    de luz no veu e tiras de papel ofuda voando (no lugar da mancha roxa) */
+ flashSeq([{c:'#ffffff',a:.45,d:.05,fade:1},{c:'#c9a8ff',a:.22,d:.2,fade:1}]);
+ VEIL.push({x:P.x+P.f*190,y:GY-P.y,f:P.f,t:0,d:.6});
+ slash(P.x+P.f*120,GY-P.y-190,P.f,260,-.9,.9,'rgba(230,215,255,.95)',10,.16);
+ for(let i=0;i<14;i++)PT.push({x:P.x+P.f*190+(Math.random()-.5)*40,y:GY-P.y-60-Math.random()*320,vx:P.f*(120+Math.random()*260),vy:-40-Math.random()*120,life:.9,max:.9,s:7+Math.random()*5,g:160,c:'rgba(245,235,215,.95)',add:false});
+ burst(P.x+P.f*180,GY-P.y-190,10,'#d9c2ff',420,.45,4,0);
  const r=MV.room;
  if(r&&r.id==='FU02'&&!G.mvS.open.curse_FU02&&Math.abs(P.x-mvPos(r,'curse'))<340){
   G.mvS.open.curse_FU02=1;sfx('curseBreak');float('Maldição rompida!',P.x,GY-P.y-360,'#d9b2ff');saveGame();}
@@ -3570,7 +3784,24 @@ function mvCollect(r,id){G.mvS.coll[id]=1;sfx('item');
   if(ema>=8&&!G.mvS.emaDone){G.mvS.emaDone=1;MVREG.forEach((_,i)=>G.mvS.maps[i]=1);
    P.mon+=200;tip('8 ema completas: mapa de todas as regiões revelado e 2 ouros.');}}
  saveGame();}
-function mvRest(r){G.mvS.lantern=r.id;MV.koiUsed=false;
+/* CHA NA CASA DE CHA: a dona serve chá na cozinha — recupera a vida e
+   afia a espada (fio 100%), sem trazer os inimigos de volta. Uma xícara por
+   descanso (renova ao descansar em qualquer lanterna). */
+const MVTEA={room:'CH03'};
+function mvTeaX(r){const lx=mvPos(r,'lantern');return lx+(lx<r.ox+r.W/2?360:-360);}
+function mvTea(r){if(G.mvS.teaUsed){dialogue([['Dona do chá','A chaleira esfriou, meu filho. Descanse na lanterna e eu passo outra.']],()=>{});return;}
+ G.mvS.teaUsed=1;P.sit=true;P.vx=0;
+ const L=TALKS[talkN++%TALKS.length];
+ dialogue([['Dona do chá','Senta, senta. Chá quente afia até lâmina cega.'],...L.slice(0,2)],()=>{
+  P.hp=P.hpMax;P.st=P.stMax;P.sharp=1;HO.hp=HO.max;P.sit=false;P.riseT=.5;hudK='';
+  FX.seq=[{c:'#c9ff8a',a:.22,d:.5,fade:1}];FX.t=0;sfx('rest');
+  float('Chá: vida restaurada e espada afiada',P.x,GY-P.y-360,'#c9ff8a');saveGame();});}
+function mvDrawTea(r){if(r.id!==MVTEA.room)return;const x=mvTeaX(r),gy=GY-r.E;
+ shadow(x,44,.3,gy);const k=G.mvS.teaUsed?'kp_tray':'kp_bow';
+ if(!sprObj(k,x,gy,P.x>=x?1:-1,1)){ctx.fillStyle='#4a3a2a';ctx.fillRect(x-20,gy-160,40,160);}
+ glowAt(x+60,gy-60,60,.35+Math.sin(T*3)*.08,'rgba(255,200,120,.8)');
+ if(!sprObj('NTea',x+70,gy-2,1,.7)){}}
+function mvRest(r){G.mvS.lantern=r.id;MV.koiUsed=false;G.mvS.teaUsed=0;
  const idx=RESTS.findIndex(q=>q.mvRoom===r.id);if(idx>=0)G.lastRest=idx;
  P.hp=P.hpMax;P.st=P.stMax;P.sharp=1;HO.hp=HO.max;P.restT=1.6;G.down={};
  FX.seq=[{c:'#ffd36b',a:.3,d:.6,fade:1}];FX.t=0;sfx('lantern');sfx('rest');
@@ -3584,6 +3815,7 @@ function mvAct(){if(!MV.on||G.cut||P.dead)return null;const r=MV.room;
   if(dx<tolX&&dy<tolY)cand.push({d:dx+dy*.6,act});};
  if(r.tipo==='descanso')add(mvPos(r,'lantern'),r.E,170,80,
   ['Descansar','E · Descansar na lanterna',()=>mvRest(r)]);
+ if(r.id===MVTEA.room)add(mvTeaX(r),r.E,170,90,['Chá','E · Tomar chá com a dona da casa',()=>mvTea(r)]);
  if((MVCHEST[r.id]!==undefined||r.conteudo.includes('baú'))&&!G.mvS.chests[r.id])
   add(mvPos(r,'chest'),r.E,150,300,['Abrir o baú','E · Abrir o baú',()=>mvOpenChest(r)]);
  for(const id of (MVCOLL[r.id]||[]))if(!G.mvS.coll[id])
@@ -3647,11 +3879,48 @@ function mvBgKey(r){if(MVINT[r.id])return MVINT[r.id];
  /* iwakuni: o "meio" veio como plate opaco (sem magenta) — alterna os dois plates */
  if(ar==='iwakuni-ponte')return bgHash(bgSeed(r.id))<.5?'dbg_iwakuni-ponte':'dmid_iwakuni-ponte';
  return'dbg_'+ar;}
-function mvRoomAssets(r){const out=[MVTILE[r.reg],'tex_reg'+r.reg,
- 'bar_maldicao','bar_agua','bar_parede_escalar','cena_reg'+r.reg,'at_terreno','at_estruturas','at_reforma'];
+function mvRoomAssets(r){const ar=mvArea(r),out=['tex_reg'+r.reg,
+ 'bar_maldicao','bar_agua','bar_parede_escalar','dbg_'+ar,'dmid_'+ar,'at_obj3'];
+ if(MVINT[r.id])out.push(MVINT[r.id]);
+ if(r.id==='CH03')out.push('kp_bow','kp_tray');
  for(const p of mvPassages()){const o=p.ra===r?p.rb:p.rb===r?p.ra:null;
-  if(o&&o.reg!==r.reg)out.push('cena_reg'+o.reg);}
+  if(o){const a2=mvArea(o);out.push('dbg_'+a2,'dmid_'+a2,'tex_reg'+o.reg);}}
  return[...new Set(out)];}
+/* CENARIO COERENTE (rodada 19/12): fundo pintado da area em camadas
+   (ceu/fundo + camada do meio), em espaco de tela com parallax, trocando
+   com fade quando muda de sala. Nada de pecas com perspectiva vista de
+   cima (at_terreno/at_estruturas/tiles_*) nem cenas com plataformas
+   pintadas (cena_reg/world_reg). */
+const SCN={key:null,prev:null,a:1,mid:null,pmid:null};
+function mvSceneKeys(r){const bk=MVINT[r.id]||mvBgKey(r);
+ const ar=mvArea(r);const mid=MVINT[r.id]?null:(ar==='iwakuni-ponte'?null:'dmid_'+ar);
+ return[bk,mid];}
+function mvCover(im,x0,y0,vw,vh,par,alpha,anchorBottom){if(!im||!im.naturalWidth)return;
+ const iw=im.naturalWidth,ih=im.naturalHeight,sc=Math.max(vw*1.25/iw,vh*1.04/ih),w=iw*sc,h=ih*sc;
+ const r=MV.room,prog=r?Math.max(0,Math.min(1,(cam.x-r.ox)/Math.max(1,r.W))):.5;
+ const x=x0+(vw-w)/2+(.5-prog)*(w-vw)*par;
+ const y=anchorBottom!=null?anchorBottom-h:y0+(vh-h)/2;
+ ctx.save();ctx.globalAlpha=alpha;ctx.drawImage(im,x,y,w,h);ctx.restore();}
+function mvScenery(r,x0,x1,vh){const [bk,mk]=mvSceneKeys(r);
+ if(SCN.key!==bk){SCN.prev=SCN.key;SCN.pmid=SCN.mid;SCN.key=bk;SCN.mid=mk;SCN.a=SCN.prev?0:1;}
+ SCN.a=Math.min(1,SCN.a+.04);
+ const vw=x1-x0-100,X0=x0+50,Y0=cam.y-vh/2;
+ const lay=(k,mk2,al)=>{const im=A[k];
+  ctx.save();ctx.filter='brightness(.8) saturate(.85)';mvCover(im,X0,Y0,vw,vh,.35,al);ctx.restore();
+  /* camada do meio: mais perto, parallax maior, pe na altura do chao da sala */
+  const mi=mk2&&A[mk2];if(mi&&mi.naturalWidth){
+   const iw=mi.naturalWidth,ih=mi.naturalHeight,sc=Math.max(vw*1.1/iw,.55*vh/ih),w=iw*sc,h=ih*sc;
+   const prog=Math.max(0,Math.min(1,(cam.x-r.ox)/Math.max(1,r.W)));
+   const x=X0+(vw-w)/2+(.5-prog)*Math.max(0,w-vw)*.8;
+   const by=Math.min(Y0+vh+40,GY-r.E+110);
+   ctx.save();ctx.globalAlpha=al*.9;ctx.filter='brightness(.62) saturate(.8)';
+   ctx.drawImage(mi,x,by-h,w,h);ctx.restore();}};
+ if(SCN.prev&&SCN.a<1)lay(SCN.prev,SCN.pmid,1-SCN.a);
+ lay(bk,mk,SCN.a);
+ /* nevoa de profundidade: separa fundo pintado da geometria jogavel */
+ const g=ctx.createLinearGradient(0,Y0,0,Y0+vh);
+ g.addColorStop(0,'rgba(8,10,22,.10)');g.addColorStop(.6,'rgba(8,10,22,.18)');g.addColorStop(1,'rgba(6,6,12,.42)');
+ ctx.fillStyle=g;ctx.fillRect(X0-60,Y0-20,vw+120,vh+40);}
 /* (mvDrawMid removido: camada do meio agora e world_mid<reg> em mvStrip) */
 /* portas contextuais (pedido do Jorge): porta de predio so onde ha predio;
    fora disso a saida e torii, arco de bambu, trilha, escada, passarela etc.
@@ -3968,23 +4237,12 @@ function mvDrawPassages(x0,x1,vh){const eTop=GY-(cam.y-vh/2),eBot=GY-(cam.y+vh/2
   const reg=(p.left||p.upper||p.ra).reg;
   if(p.vert){ /* escada encostada na parede do vao, pe no nivel de baixo
      e topo no nivel de cima — nunca escada solta sobre telhado */
-   const esc=MVARCH[reg].degrau,flip=Math.floor(p.x/700)%2<1;
-   if(A.at_reforma&&A.at_reforma.naturalWidth){
-    if(esc==='andaime')mvRef('andaime',p.x-190,gy-104,380,MVCH+104,flip);
-    else if(esc==='rampaTerra')mvRef('rampaTerra',p.x-230,gy-20,460,MVCH+20,flip);
-    else mvRef(esc,p.x-200,gy-16,400,MVCH+16,flip);}
-   else for(const dy of[80,160]){const sy=gy+dy;
-    if(!mvTerrenoBar(reg,p.x-175,sy-24,350,72,'degrau'))mvStruct(reg,p.x-175,sy-4,350,34,0);}
+   /* degraus reais da colisao (elev-80/-160), com o mesmo acabamento */
+   for(const dy of[160,80]){const sy=gy+dy;mvPlatSlab(reg,p.x-175,p.x+175,sy,sy+Math.min(dy,90),'degrau');}
    glowAt(p.x,gy-60,120,.2+Math.sin(T*2.4)*.05,'rgba(255,230,160,.8)');}else{ /* abertura lateral: vao na estrutura, moldura da geometria */
    glowAt(p.x,gy-150,140,.24+Math.sin(T*2.4)*.05,'rgba(255,230,160,.8)');
-   ctx.save();
-   if(A.at_reforma&&A.at_reforma.naturalWidth){
-    mvRef('pilar',p.x-118,gy-308,62,308);
-    mvRef('pilar',p.x+56,gy-308,62,308,true);
-    mvRefTile('telhado',p.x-138,gy-352,276,84);}
-   else{for(const px of[p.x-86,p.x+58])mvStruct(reg,px,gy-310,28,310,1);
-    mvStruct(reg,p.x-112,gy-344,224,36,0);}
-   ctx.restore();}
+   /* sem moldura solta: a passagem se le pela luz e pela porta contextual */
+   }
   if(gate){ /* barreira fisica na abertura: chave/poder/atalho/arena */
    const gy2=p.vert?gy+40:gy;
    if(gate.k==='key'){
@@ -4010,11 +4268,55 @@ function mvDrawBg(x0,x1,vh){const r=MV.room;if(!r)return;
  const vis=MVROOMS.filter(q=>q.reg===r.reg&&q.ox+q.W>x0-200&&q.ox<x1+200&&q.top>eBot-320&&q.E<eTop+320);
  const regs=[...new Set(vis.map(q=>q.reg))].sort((a,b)=>
   Math.abs(a-r.reg)-Math.abs(b-r.reg));
- for(const reg of regs)mvStrip(reg,x0,x1,false);
+ mvScenery(r,x0,x1,vh);
  vis.sort((a,b)=>Math.abs(b.E-r.E)-Math.abs(a.E-r.E));
  for(const q of vis)mvDrawRoom(q,x0,x1);
  mvDrawWalls(x0,x1,vh);
- mvDrawPassages(x0,x1,vh);}
+ mvDrawPassages(x0,x1,vh);
+ /* arena selada: selo roxo visivel nas duas bordas da sala do chefe */
+ if(MV.bossLock&&MV.arenaR){const A_=MV.arenaR,cim=A.bar_maldicao,top=GY-A_.top-40,bot=GY-A_.E+20;
+  for(const ex of[A_.ox+40,A_.ox+A_.W-40]){if(ex<x0-200||ex>x1+200)continue;
+   glowAt(ex,(top+bot)/2,260,.35+Math.sin(T*3)*.08,'rgba(170,80,255,.85)');
+   if(cim&&cim.naturalWidth)for(let y=bot;y>top;y-=325)ctx.drawImage(cim,ex-70,y-325,140,325);
+   else{ctx.fillStyle='rgba(140,70,230,.35)';ctx.fillRect(ex-50,top,100,bot-top);}}}}
+/* acabamento unico de toda a geometria: tampo do material da regiao
+   (faixa de piso do tex_reg, recortada da propria arte pintada), borda
+   com luz em cima e sombra embaixo, apoio visivel ate o nivel de baixo */
+function mvCapTop(reg,x,y,w,th){mvStruct(reg,x,y,w,th,0);
+ ctx.fillStyle='rgba(255,236,200,.22)';ctx.fillRect(x,y,w,2);
+ ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(x,y+th-4,w,4);
+ ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(x,y,3,th);ctx.fillRect(x+w-3,y,3,th);}
+function mvGroundSlab(reg,x,GYr,w){
+ mvStruct(reg,x,GYr+34,w,MVCH-34,2);
+ const g=gradC('mvgs'+reg,()=>{const gg=ctx.createLinearGradient(0,0,0,MVCH);
+  gg.addColorStop(0,'rgba(4,4,8,.25)');gg.addColorStop(.35,'rgba(4,4,8,.6)');gg.addColorStop(1,'rgba(3,3,6,.92)');return gg;});
+ ctx.save();ctx.translate(0,GYr+34);ctx.fillStyle=g;ctx.fillRect(x,0,w,MVCH-34);ctx.restore();
+ mvCapTop(reg,x-2,GYr-6,w+4,42);}
+function mvPlatSlab(reg,x0,x1,top,botY,kind){const pw=x1-x0;
+ const postH=botY-top;
+ if(postH>60){const n=pw>760?3:2,pxs=[];
+  for(let i=0;i<n;i++)pxs.push(x0+30+(pw-60)*(n===1?.5:i/(n-1)));
+  for(const x of pxs){woodPost(x-11,top+26,22,postH-26,reg);
+   ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(x+7,top+26,4,postH-26);}
+  /* travessa sob o tampo */
+  mvStruct(reg,x0+18,top+30,pw-36,14,1);ctx.fillStyle='rgba(0,0,0,.4)';ctx.fillRect(x0+18,top+30,pw-36,14);}
+ const th=(kind==='passarela'||kind==='ponte')?26:34;
+ mvCapTop(reg,x0-6,top-4,pw+12,th);}
+/* torre de vigia do arqueiro/lanceiro: alta, do chao da sala ate o deck
+   (onde o inimigo pisa), com a guarita e a bandeira acima */
+function mvTower(r,p,top){const im=A.at_obj3;if(!im||!im.naturalWidth)return false;
+ const cx=(p.x0+p.x1)/2,SW=273,SH=420,DECK=268,dw=340,k=dw/SW;
+ const gy=GY-r.E,upY=top-DECK*k;
+ mvPlatSlab(r.reg,p.x0,p.x1,top,top+10,'passarela');
+ ctx.save();ctx.filter='saturate(.85) brightness(.9)';ctx.drawImage(im,422,0,SW,DECK+24,cx-dw/2,upY,dw,(DECK+24)*k);
+ const legTop=upY+(DECK+24)*k;
+ if(gy>legTop)ctx.drawImage(im,422,DECK+24,SW,SH-DECK-24,cx-dw/2,legTop,dw,gy-legTop);ctx.restore();
+ ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(cx-dw*.45,gy-4,dw*.9,8);
+ if(p.thrower){ /* suporte de lancas no deck: o lanceiro tira dali o que arremessa */
+  if(!A.NSpear&&META.NSpear&&A[META.NSpear.src]&&A[META.NSpear.src].complete)sliceAtlas(META.NSpear.src,A[META.NSpear.src]);
+  const rx=cx+dw*.3;ctx.fillStyle='#3a2616';ctx.fillRect(rx-34,top-70,68,8);ctx.fillRect(rx-30,top-70,6,70);ctx.fillRect(rx+24,top-70,6,70);
+  for(let i=0;i<3;i++)sprObj('NSpear',rx-18+i*18,top-8,1,.8,{rot:-Math.PI/2+.12*(i-1)});}
+ return true;}
 function mvDrawRoom(r,x0,x1){const R=MVREG[r.reg],GYr=GY-r.E,rseed=bgSeed(r.id);
  const full=!MV.room||r===MV.room||Math.abs(r.E-MV.room.E)<10;
  const interior=!!MVINT[r.id]||r.name.includes('Poço');
@@ -4023,11 +4325,7 @@ function mvDrawRoom(r,x0,x1){const R=MVREG[r.reg],GYr=GY-r.E,rseed=bgSeed(r.id);
   gg.addColorStop(0,'rgba(0,0,0,0)');gg.addColorStop(.12,R.ground+'88');
   gg.addColorStop(1,'rgba(5,4,3,.88)');return gg;});
  for(const seg of mvGroundSegs(r)){if(seg.x1<x0-60||seg.x0>x1+60)continue;
-  if(!mvVesteChao(r,seg,GYr)){
-   mvStruct(r.reg,seg.x0,GYr+96,seg.x1-seg.x0,MVCH-96,2);
-   if(!mvTerrenoBar(r.reg,seg.x0,GYr-24,seg.x1-seg.x0,132,'chao'))
-    mvStruct(r.reg,seg.x0,GYr,seg.x1-seg.x0,46,2);
-   ctx.fillStyle='rgba(255,230,190,.16)';ctx.fillRect(seg.x0,GYr-2,seg.x1-seg.x0,3);}}
+  mvGroundSlab(r.reg,seg.x0,GYr,seg.x1-seg.x0);}
  // detalhe do chao: pedras/tufos esparsos e irregulares (sem cadencia)
  for(let gx=Math.floor(Math.max(r.ox,x0)/173)*173;gx<Math.min(r.ox+r.W,x1);gx+=173){
   const hh=bgHash(gx*.173+rseed);if(hh<.42)continue;const px=gx+hh*120;
@@ -4039,7 +4337,6 @@ function mvDrawRoom(r,x0,x1){const R=MVREG[r.reg],GYr=GY-r.E,rseed=bgSeed(r.id);
    for(let b=0;b<4;b++){const bx2=px+(b-1.5)*7;
     ctx.moveTo(bx2,GYr+4);ctx.quadraticCurveTo(bx2+(hh-.5)*16,GYr-14-hh*16,bx2+(hh-.5)*30,GYr-24-hh*22);}
    ctx.stroke();}}
- if(full)mvEstruturas(r,x0,x1);
  // plataformas apoiadas no desenho: laje de pedra/telhado/passarela da
  // regiao com pilares ate o chao/apoio abaixo — nada flutuando generico
  {const merged=[];for(const p of[...mvPlatsFor(r)].sort((a,b)=>b.h-a.h||a.x0-b.x0)){
@@ -4050,14 +4347,14 @@ function mvDrawRoom(r,x0,x1){const R=MVREG[r.reg],GYr=GY-r.E,rseed=bgSeed(r.id);
    const pw=p.x1-p.x0,top=GY-p.h;
    const sup=mvFloor((p.x0+p.x1)/2,p.h-60),supElev=Math.max(r.E-240,sup>-900?sup:r.E);
    const botY=GY-supElev;
-   if(mvVestePlat(r,p,top,botY))continue;
-   /* fallback sem atlas: barra de terreno com pilares */
-   const postH=Math.min(780,p.h-supElev);
-   if(postH>70){const pxs=pw>760?[p.x0+26,(p.x0+p.x1)/2,p.x1-26]:[p.x0+26,p.x1-26];
-    for(const x of pxs)woodPost(x-9,top+16,18,postH-16,r.reg);}
-   if(!mvTerrenoBar(r.reg,p.x0-6,top-24,pw+12,84,p.kind))
-    mvStruct(r.reg,p.x0-6,top-2,pw+12,34,2);}}
- mvChaoTopo(r,GYr);
+   if(p.tower&&mvTower(r,p,top))continue;
+   if(p.brk){const orig=mvPlatsFor(r).find(q=>q.brk&&Math.abs(q.h-p.h)<26&&q.x0>=p.x0-30&&q.x1<=p.x1+30);
+    if(orig&&orig.gone>0)continue;if(orig&&orig.cr>0){ctx.save();ctx.translate(Math.sin(T*70)*3,0);mvPlatSlab(r.reg,p.x0,p.x1,top,botY,'passarela');ctx.restore();continue;}
+    mvPlatSlab(r.reg,p.x0,p.x1,top,botY,'passarela');ctx.fillStyle='rgba(0,0,0,.55)';
+    for(let cx=p.x0+40;cx<p.x1-30;cx+=90){ctx.fillRect(cx,top-4,3,26);}continue;}
+   mvPlatSlab(r.reg,p.x0,p.x1,top,botY,p.kind);}}
+ mvDrawObs(r,x0,x1);
+ if(full)mvDrawTea(r);
  // elevador
  if(MVELEV.includes(r.id)){const ex=mvPos(r,'elev'),ey=mvElevY(r);
   ctx.strokeStyle='rgba(220,200,160,.7)';ctx.lineWidth=3;
@@ -4324,8 +4621,11 @@ function mvEnterPrologue(){G.mvS.mini.CH06=1;G.mvS.keys.chave_cha=1;G.mvS.open.g
 function mvRestore(d){if(d.mv){G.mvS=Object.assign(mvDefState(),d.mv);
   G.mvS.pw=Object.assign(mvDefState().pw,d.mv.pw||{});}
  mvSyncPowers();applyAmu();P.hp=P.hpMax;P.st=P.stMax;
- const id=G.mvS.room||'PO01';MV.regShown=-1;
- mvEnter(id,null,{x:mvRoom(id).ox+230,y:mvRoom(id).E,f:1});}
+ /* Continuar retoma do ULTIMO DESCANSO (lanterna), nao da sala em que parou */
+ const lid=G.mvS.lantern&&mvRoom(G.mvS.lantern)?G.mvS.lantern:null;
+ const id=lid||G.mvS.room||'PO01';MV.regShown=-1;const rr=mvRoom(id);
+ const sx=lid?mvPos(rr,'lantern')+80:rr.ox+230;
+ mvEnter(id,null,{x:sx,y:rr.E,f:1});G.mvS.room=id;}
 function mvStartLegacy(d){
  const legacy=d.mvRegion==null;
  const reg=legacy?[2,6,7,8,9,10][Math.min(5,Math.max(0,d.region||0))]:Math.min(10,Math.max(0,d.mvRegion));
@@ -4370,7 +4670,7 @@ function loop(now){requestAnimationFrame(loop);const rawMs=now-last;
  updFx(rdt*(G.hitstop>0?.15:1));render(rdt);
  for(const k in JP)delete JP[k];}
 requestAnimationFrame(loop);
-window.__G={G,P,EN:()=>EN,HO,ITEMS,DOOR,INX,DQ:()=>DQ,REG,hit:(e,d)=>hitEnemy(e,d,1),mk:makeEnemy,OBS,RX,STEP,enter:enterRegion,MV,MVROOMS,mvEnter,mvEnterPrologue,mvGivePower,mvAct,mvDoorPos,mvRoom,mvElevY,mvExitKind,mvExitLabel,MVREG,startAt,mvLayout,mvPlatsFor,mvPos,die,respawn,mvPassages,mvAudit,mvGeoAudit,mvRoomAt,mvWalls,mvPassBlocked,mvFloor,mvSetRoom,MVCW,MVCH,MVWX};
+window.__G={G,P,mvVeilCut,EN:()=>EN,HO,ITEMS,DOOR,INX,DQ:()=>DQ,REG,hit:(e,d)=>hitEnemy(e,d,1),mk:makeEnemy,OBS,RX,STEP,enter:enterRegion,MV,MVROOMS,mvEnter,mvEnterPrologue,mvGivePower,mvAct,mvDoorPos,mvRoom,mvElevY,mvExitKind,mvExitLabel,MVREG,startAt,mvLayout,mvPlatsFor,mvPos,die,respawn,mvPassages,mvAudit,mvGeoAudit,mvRoomAt,mvWalls,mvPassBlocked,mvFloor,mvSetRoom,MVCW,MVCH,MVWX};
 }
 </script>
 <style>
@@ -4986,6 +5286,14 @@ html.ui-noassets #hud .right .tb,html.ui-noassets .pb,html.ui-noassets #dpad{
  #hud .right .tb::before{width:21px;height:21px}
  #por{width:64px!important;height:82px!important}
  #say{font-size:14.5px!important}
+}
+/* celular pequeno deitado (iPhone SE e afins): botoes do topo menores e sem
+   legenda, para nao encavalar nas barras de vida */
+@media (max-height:420px) and (max-width:720px){
+ #hud .right .tb{width:34px!important;height:34px!important;font-size:0!important}
+ #hud .right .tb::before{width:20px!important;height:20px!important}
+ #hud .right .tb span,#hud .right .tb small{display:none!important}
+ #hud #whp{width:150px!important}#hud #wst{width:124px!important}
 }
 </style>
 <script>
