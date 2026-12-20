@@ -3123,15 +3123,20 @@ function mvPassages(){if(MVPASS)return MVPASS;const seen={},out=[];
   if(vert){upper=dir==='S'?r:d;lower=dir==='S'?d:r;
    x=MVWX+(r.x+off-1+.5)*MVCW;elev=upper.E;}
   else{left=dir==='L'?r:d;right=dir==='L'?d:r;
-   x=left.ox+left.W;elev=(24-(r.y+off-1)-1)*MVCH;}
+   /* mapa so com o chao da pintura: a passagem lateral fica no nivel do chao
+      (antes usava a linha da saida e 24 linhas, e ficava parede no chao) */
+   x=left.ox+left.W;elev=Math.max(left.E,right.E);}
   const back=d.exits.some(q=>q[2]===r.id);
-  out.push({a:r.id,b:dest,ra:r,rb:d,vert,x,elev,upper,lower,left,right,kind:null,
+  const lat=!vert&&left.E!==right.E; /* chaos em alturas diferentes: passa pela borda */
+  out.push({a:r.id,b:dest,ra:r,rb:d,vert:vert||lat,lat,x,elev,upper,lower,left,right,kind:null,
    one:(!back||one)?{from:r.id,to:dest}:null});}
  MVPORTS=out.filter(p=>p.vert).map(mvPortalOf);
  /* nada de duas entradas juntas: borda que cai no mesmo lado de uma saida lateral
     (ou de outra borda) vira passagem no chao, mais para dentro da sala */
- {const used={};const side=(r,sd)=>r.exits.some(e=>(sd<0&&e[0]==='O')||(sd>0&&e[0]==='L'));
-  for(const q of MVPORTS)for(const [r,k] of [[q.a,'ea'],[q.b,'eb']]){const e=q[k];if(e.k!=='borda')continue;
+ {const used={};const latX=(r,sd)=>r.exits.some(e=>((sd<0&&e[0]==='O')||(sd>0&&e[0]==='L'))&&r.E===mvRoom(e[2]).E);
+  const side=latX;
+  for(const q of [...MVPORTS].sort((x,y)=>(y.p.lat?1:0)-(x.p.lat?1:0)))for(const [r,k] of [[q.a,'ea'],[q.b,'eb']]){const e=q[k];if(e.k!=='borda')continue;
+   if(q.p.lat){const key=r.id+(e.side<0?'<':'>');used[key]=(used[key]||0)+1;continue;}
    const key=r.id+(e.side<0?'<':'>');const n=used[key]||0;used[key]=n+1;
    if(n>0||side(r,e.side)){const x=e.side<0?r.ox+600+500*n:r.ox+r.W-600-500*n;q[k]={x,y:r.E,k:'porta',side:e.side};}}}
  MVPASS=out.filter(p=>!p.vert);return MVPASS;}
@@ -3155,7 +3160,10 @@ function mvPortEnd(r,o,px){const o_=MVPORTOVR[r.id+'>'+o.id];
  const up=o.E>r.E; /* destino acima: abertura lateral no alto */
  if(up){const lx=px-r.ox,left=lx<r.W/2;return{x:left?r.ox+40:r.ox+r.W-40,y:r.E,k:'borda',side:left?-1:1};}
  return{x:px,y:r.E,k:'alcapao'};}
-function mvPortalOf(p){return{p,a:p.ra,b:p.rb,ea:mvPortEnd(p.ra,p.rb,p.x),eb:mvPortEnd(p.rb,p.ra,p.x)};}
+function mvPortalOf(p){if(p.lat){const sd=r=>r===p.left?1:-1;
+  const e=r=>({x:sd(r)>0?r.ox+r.W-40:r.ox+40,y:r.E,k:'borda',side:sd(r)});return{p,a:p.ra,b:p.rb,ea:e(p.ra),eb:e(p.rb)};}
+ return{p,a:p.ra,b:p.rb,ea:mvPortEnd(p.ra,p.rb,p.x),eb:mvPortEnd(p.rb,p.ra,p.x)};}
+function mvPortalOf_old(p){return{p,a:p.ra,b:p.rb,ea:mvPortEnd(p.ra,p.rb,p.x),eb:mvPortEnd(p.rb,p.ra,p.x)};}
 function mvPortsOf(r){mvPassages();const out=[];for(const q of MVPORTS){if(q.a===r)out.push({me:q.ea,to:q.b,te:q.eb,p:q.p,from:r});
  else if(q.b===r)out.push({me:q.eb,to:q.a,te:q.ea,p:q.p,from:r});}return out;}
 function mvUsePort(o){const bl=mvPassBlocked(o.p,o.from.id,o.to.id);
@@ -3983,7 +3991,12 @@ function mvCover(im,x0,y0,vw,vh,par,alpha,anchorBottom){if(!im||!im.naturalWidth
  const x=x0+(vw-w)/2+(.5-prog)*(w-vw)*par;
  const y=anchorBottom!=null?anchorBottom-h:y0+(vh-h)/2;
  ctx.save();ctx.globalAlpha=alpha;ctx.drawImage(im,x,y,w,h);ctx.restore();}
-function mvScenery(r,x0,x1,vh){const [bk,mk]=mvSceneKeys(r);
+function mvScenery(r,x0,x1,vh){
+ /* sala com cena pintada: nada dos fundos antigos; acima da pintura vai o
+    ceu da propria pintura esticado, sem buraco */
+ {const S=mvSceneOfRoom(r);if(S){const im=A[S.img],iw=im.naturalWidth,ih=im.naturalHeight,hh=ih*S.w/iw,top=GY-r.E-S.walk*hh,Y0=cam.y-vh/2-20;
+   if(top>Y0)ctx.drawImage(im,0,0,iw,4,x0-60,Y0,x1-x0+120,top-Y0+4);return;}}
+ const [bk,mk]=mvSceneKeys(r);
  if(SCN.key!==bk){SCN.prev=SCN.key;SCN.pmid=SCN.mid;SCN.key=bk;SCN.mid=mk;SCN.a=SCN.prev?0:1;}
  SCN.a=Math.min(1,SCN.a+.04);
  const vw=x1-x0-100,X0=x0+50,Y0=cam.y-vh/2;
@@ -4304,7 +4317,7 @@ function mvDrawWalls(x0,x1,vh){const eTop=GY-(cam.y-vh/2),eBot=GY-(cam.y+vh/2);
   ctx.fillStyle='rgba(255,230,190,.13)';ctx.fillRect(seg.x-19,top,38,4);
   ctx.fillStyle='rgba(0,0,0,.4)';ctx.fillRect(seg.x-19,top+MVCH-6,38,6);
   ctx.restore();}}
-function mvDrawPassages(x0,x1,vh){const eTop=GY-(cam.y-vh/2),eBot=GY-(cam.y+vh/2);
+function mvDrawPassages(x0,x1,vh){if(MV.room&&mvSceneOfRoom(MV.room))return; /* cena pintada: passagem e o proprio cenario */const eTop=GY-(cam.y-vh/2),eBot=GY-(cam.y+vh/2);
  for(const p of mvPassNear((x0+x1)/2,Math.ceil((x1-x0)/2/MVCW)+1)){
   if(p.x<x0-560||p.x>x1+560||p.elev<eBot-420||p.elev>eTop+420)continue;
   const gy=GY-p.elev;
@@ -5482,7 +5495,7 @@ html.ui-noassets #hud .right .tb,html.ui-noassets .pb,html.ui-noassets #dpad{
  document.documentElement.classList.add('ui-noassets');};im.src='assets/'+k+'.webp';});})();
 </script>
 
-<div id="build" style="position:fixed;left:6px;bottom:4px;font:11px sans-serif;color:#fff;opacity:.35;pointer-events:none;z-index:99">versão 19/12 21h30</div>
+<div id="build" style="position:fixed;left:6px;bottom:4px;font:11px sans-serif;color:#fff;opacity:.35;pointer-events:none;z-index:99">versão 19/12 21h45</div>
 </body>
 </html>
 
