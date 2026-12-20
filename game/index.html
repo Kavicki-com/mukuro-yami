@@ -873,8 +873,7 @@ const SFX={
   if(['samurai','veterano','ronin','rival','ninja','assassino','lanceiro','capanga','sumo'].includes(e.tn)&&e.tn!=='sumo')SFX.clash(pan);
   if(k==='ghost')sVoice(t,sR(640,760),sR(340,430),.3,.045,'ghost',pan);
   else if(k==='big')sVoice(t,sR(98,118),sR(64,80),.24,.1,'big',pan);
-  else if(k==='armor')sVoice(t,sR(138,165),sR(96,118),.16,.06,'human',pan);
-  else sVoice(t,sR(165,205),sR(112,140),.14,.055,'human',pan);},
+  /* gemido sintetizado dos humanos soava de brinquedo: sai, fica o impacto e o metal */},
  edie:(e)=>{const t=sNow(),k=sKind(e),pan=sPanOf(e),boss=e&&e.T&&e.T.boss;
   if(k==='ghost'){sVoice(t,700,170,.8,.07,'ghost',pan);
    sNz(t,.65,'bandpass',1500,380,2,.07,.08,pan,true);}
@@ -889,7 +888,7 @@ const SFX={
   else if(k==='big')sVoice(t,88,116,.24,.09,'big',pan);
   else sVoice(t,sR(205,245),sR(285,330),.14,.05,'human',pan);},
  hurt:()=>{const t=sNow();sSmp('impMed',.7,sP(50)*.85);sNz(t,.1,'lowpass',680,200,.7,.26,.001);
-  sThump(t,.26,108);sVoice(t,178,112,.18,.07,'human');sCloth(t,.12,.05);sDuck(.22);},
+  sThump(t,.26,108);sCloth(t,.12,.05);sDuck(.22);},
  /* movimento: pano, pe e ar, tudo discreto */
  foot:(arg)=>{const t=sNow(),sf=arg===true?'wood':(typeof arg==='string'?arg:sSurf()),p=sP(100);
   if(sf==='wood'){sTok(t,.045,175*p);sNz(t,.04,'bandpass',560*p,360,2,.04,.001);}
@@ -1060,7 +1059,13 @@ function sfx(k,a,b){if(!AC||!G.snd||!SFX[k])return;
  if(!imp&&AU.sfxQ.length>22)return;
  if(!imp&&AU.sfxLast&&AU.sfxLast[k]&&now-AU.sfxLast[k]<.045)return;
  (AU.sfxLast=AU.sfxLast||{})[k]=now;AU.sfxQ.push(now+.35);
+ /* ganho por som: o choque de lamina, o acerto e o aparar ficavam baixos
+    perto do pisao do sumo (medido gravando cada som do jogo) */
+ const gk=SFXGAIN[k];if(gk&&gk!==1){const real=AU.sfx,g=AC.createGain();g.gain.value=gk;g.connect(real);AU.sfx=g;
+  try{SFX[k](a,b);}catch(e){}AU.sfx=real;setTimeout(()=>{try{g.disconnect();}catch(e){}},4000);return;}
  try{SFX[k](a,b);}catch(e){}}
+const SFXGAIN={ehurt:1.9,parry:2.6,hit:1.9,hurt:1.7,arrowHit:2.2,arrowLand:1.6,clash:1.5,guard:3,dash:2.4,drawSword:2.8,
+ telegraph:3,jump:1.4,eswing:1.3,swing:1.2,stomp:.75,slam:.75};
 /* --- ambience: camadas por região (vento, chuva, água, mar, grilos, sino) --- */
 function ambLoop(type,f,q,vol){const s=AC.createBufferSource();s.buffer=AU.nb;s.loop=true;const fl=AC.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const g=AC.createGain();g.gain.value=0;s.connect(fl).connect(g).connect(AU.amb);s.start();return{g,fl,vol};}
 function ambStart(){AU.wind=ambLoop('lowpass',380,.6,.18);AU.rain=ambLoop('lowpass',1500,.3,.22);
@@ -4921,7 +4926,23 @@ function loop(now){requestAnimationFrame(loop);const rawMs=now-last;
  updFx(rdt*(G.hitstop>0?.15:1));render(rdt);
  for(const k in JP)delete JP[k];}
 requestAnimationFrame(loop);
-window.__G={au:()=>({rms:(AU&&AU.smp)?Object.fromEntries(Object.entries(SMP).map(([k,[o,d]])=>{const c=AU.smp.getChannelData(0),a=Math.floor(o*AU.smp.sampleRate),b=Math.floor((o+d)*AU.smp.sampleRate);let q=0;for(let i=a;i<b;i++)q+=c[i]*c[i];return[k,+Math.sqrt(q/Math.max(1,b-a)).toFixed(3)]})):null,ac:AC&&AC.state,snd:G.snd,smp:!!(AU&&AU.smp),n:Object.keys(SFX).length,keys:Object.keys(SFX).join(","),mg:AU.master&&AU.master.gain.value,sg:AU.sfx&&AU.sfx.gain.value}),sfx:(k)=>sfx(k),sfxRaw:(k,a)=>SFX[k](a),die,RESTS,INX,DOOR,zoneAt,floorAt,PLATS,endIntro,mvPortsOf,G,P,GY,mvObsFor,mvNpcAt,startAtRoom,mvVeilCut,EN:()=>EN,HO,ITEMS,DOOR,INX,DQ:()=>DQ,REG,hit:(e,d)=>hitEnemy(e,d,1),mk:makeEnemy,OBS,RX,STEP,enter:enterRegion,MV,MVROOMS,mvEnter,mvEnterPrologue,mvGivePower,mvAct,mvDoorPos,mvRoom,mvElevY,mvExitKind,mvExitLabel,MVREG,startAt,mvLayout,mvPlatsFor,mvPos,die,respawn,mvPassages,mvAudit,mvGeoAudit,mvRoomAt,mvWalls,mvPassBlocked,mvFloor,mvSetRoom,MVCW,MVCH,MVWX};
+/* teste: grava um efeito do jogo num arquivo (renderizacao offline do mesmo codigo de som) */
+async function __renderSfx(list,dur){const oldAC=AC,oldAU=Object.assign({},AU),oldCtor=window.AudioContext;const out={};
+ for(const [k,arg] of list){const off=new OfflineAudioContext(1,Math.round(44100*(dur||1.6)),44100);
+  window.AudioContext=function(){return off;};AC=null;const smp=oldAU.smp;
+  for(const q in AU)if(q!=='smp')delete AU[q];AU.smp=smp;
+  try{auInit();}catch(e){}
+  try{AU.mus.gain.value=0;AU.amb.gain.value=0;}catch(e){}
+  try{AU.sfxQ=[];AU.sfxLast={};G.snd=true;sfx(k,arg);}catch(e){out[k]='erro '+e;continue;}
+  const buf=await off.startRendering(),d=buf.getChannelData(0);
+  const b=new ArrayBuffer(44+d.length*2),v=new DataView(b),W=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i));};
+  W(0,'RIFF');v.setUint32(4,36+d.length*2,true);W(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,44100,true);v.setUint32(28,88200,true);v.setUint16(32,2,true);v.setUint16(34,16,true);W(36,'data');v.setUint32(40,d.length*2,true);
+  for(let i=0;i<d.length;i++)v.setInt16(44+i*2,Math.max(-1,Math.min(1,d[i]))*32767,true);
+  let bin='';const u=new Uint8Array(b);for(let i=0;i<u.length;i+=8192)bin+=String.fromCharCode.apply(null,u.subarray(i,i+8192));
+  out[k+(arg&&arg.tn?'_'+arg.tn:'')]=btoa(bin);}
+ window.AudioContext=oldCtor;AC=oldAC;for(const q in AU)delete AU[q];Object.assign(AU,oldAU);return out;}
+window.__G={renderSfx:__renderSfx,au:()=>({rms:(AU&&AU.smp)?Object.fromEntries(Object.entries(SMP).map(([k,[o,d]])=>{const c=AU.smp.getChannelData(0),a=Math.floor(o*AU.smp.sampleRate),b=Math.floor((o+d)*AU.smp.sampleRate);let q=0;for(let i=a;i<b;i++)q+=c[i]*c[i];return[k,+Math.sqrt(q/Math.max(1,b-a)).toFixed(3)]})):null,ac:AC&&AC.state,snd:G.snd,smp:!!(AU&&AU.smp),n:Object.keys(SFX).length,keys:Object.keys(SFX).join(","),mg:AU.master&&AU.master.gain.value,sg:AU.sfx&&AU.sfx.gain.value}),sfx:(k)=>sfx(k),sfxRaw:(k,a)=>SFX[k](a),die,RESTS,INX,DOOR,zoneAt,floorAt,PLATS,endIntro,mvPortsOf,G,P,GY,mvObsFor,mvNpcAt,startAtRoom,mvVeilCut,EN:()=>EN,HO,ITEMS,DOOR,INX,DQ:()=>DQ,REG,hit:(e,d)=>hitEnemy(e,d,1),mk:makeEnemy,OBS,RX,STEP,enter:enterRegion,MV,MVROOMS,mvEnter,mvEnterPrologue,mvGivePower,mvAct,mvDoorPos,mvRoom,mvElevY,mvExitKind,mvExitLabel,MVREG,startAt,mvLayout,mvPlatsFor,mvPos,die,respawn,mvPassages,mvAudit,mvGeoAudit,mvRoomAt,mvWalls,mvPassBlocked,mvFloor,mvSetRoom,MVCW,MVCH,MVWX};
 }
 </script>
 <style>
@@ -5554,7 +5575,7 @@ html.ui-noassets #hud .right .tb,html.ui-noassets .pb,html.ui-noassets #dpad{
  document.documentElement.classList.add('ui-noassets');};im.src='assets/'+k+'.webp';});})();
 </script>
 
-<div id="build" style="position:fixed;left:6px;bottom:4px;font:11px sans-serif;color:#fff;opacity:.35;pointer-events:none;z-index:99">versão 19/12 23h59</div>
+<div id="build" style="position:fixed;left:6px;bottom:4px;font:11px sans-serif;color:#fff;opacity:.35;pointer-events:none;z-index:99">versão 20/12 0h10</div>
 </body>
 </html>
 
