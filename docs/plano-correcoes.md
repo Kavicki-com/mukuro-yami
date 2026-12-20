@@ -153,3 +153,23 @@ As 8 armas além da katana também usam a animação da katana.
 
 Começo comum de todos os prompts:
 > Folha de sprites para jogo 2D de visão lateral, fundo magenta chapado #FF00FF, 6 quadros em linha, mesmo personagem de corpo inteiro virado para a direita, sem sombra no chão, sem texto, estilo anime sombrio pintado à mão, Japão Edo. Personagem: samurai jovem de cabelo branco comprido, chapéu de palha cônico, cachecol verde-azulado, quimono azul escuro, hakama cinza-escuro, katana. Movimento:
+
+## Rodada de 19–20/12 (noite) — resumo
+
+Feito e publicado no GitHub Pages (https://kavicki-com.github.io/mukuro-yami/game/):
+- Cenário: uma cena pintada por região, chão da pintura = chão do jogo, sem plataformas soltas; interiores com a própria pintura; céu sem buraco; fundos antigos desligados; cenas pré-carregadas (sem piscar).
+- Prólogo nas mesmas regras (cenas por trecho, baús e inimigos no chão); médium entra depois do chá; dona do chá revela que via a Hotaru.
+- Mapa refeito no estilo Metroid: corredores, poços com elevador único (sobe/desce, para nos andares) e salões; regiões encaixadas em zigue-zague; 121 salas alcançáveis.
+- Cartógrafos, lojas e NPCs um por sala; mini-chefes fora dos poços.
+- Ponte: anda na ponte de baixo, repete só o miolo da pintura.
+- Interface: dicas longas em partes; botão de ação no rodapé no celular.
+- Som: Kenney RPG Audio + Impact Sounds + SFX Kit (CC0); lâminas, cortes, sumô, flechas, passos por chão e de corrida, gongo no colecionável, moedas; música mais baixa; áudio religa no celular.
+- Economia: ouro só de mini-chefe/chefe, grandes dão triplo de prata, curva por região, preços ajustados; ao morrer os inimigos voltam e pagam de novo, alma perdida se morrer de novo.
+
+Pendente:
+- Plataformas e degraus nos salões de 2 andares e marcações por sala no mapa novo (plantas a refazer).
+- Sprites dos golpes que reaproveitam quadros (lista e prompts acima) e animações das 8 armas.
+- Portão trancado visível nas passagens com chave.
+- Mapa do jogo desenhar as salas como o mapa estilo Metroid.
+- Lore nova nos diálogos (maldição do Yomikage no Mukuro, motivo de cada chefe).
+- Sons gravados de arco e lança; teste da cena da casa de chá do começo ao fim e teste no celular.
