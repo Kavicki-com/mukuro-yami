@@ -131,3 +131,25 @@ Regras para todas as folhas: **fundo magenta chapado (#FF00FF), visão lateral p
 Recorte: `tools/sprites/cut.py` (máscara magenta com despill), `strips.py` (folhas de quadros → atlas) e `pieces.py` (ícones, espinhas e peças).
 
 Pendências: usar as peças por região no cenário; as folhas de peças saíram parecidas entre si (pouca diferença de material entre regiões) e com brilho rosado nas lanternas.
+
+## Golpes que ainda usam quadros emprestados (20/12)
+
+Hoje o Mukuro tem quadros próprios só para os 3 cortes do combo (NMa, NMb, NMc), o golpe final (Mt), aparar, esquiva e dano. Os golpes abaixo reaproveitam esses quadros:
+
+| Golpe | Hoje usa | Falta |
+|---|---|---|
+| Tsubame-gaeshi (4º corte, sobe) | combo 2 (NMb) | corte de baixo para cima |
+| Senkō (corte na esquiva) | golpe final (Mt) | investida-relâmpago atravessando |
+| Kabuto-wari (ataque no ar, alto) | combo 3 (NMc) | queda com a lâmina para baixo |
+| Kaeshi-waza (depois de aparar) | combo 3 (NMc) | contra-ataque saindo da guarda |
+| Kaiten-giri (segurar e soltar) | combo 1 duas vezes | giro de 360° |
+| Corte-sombra de Kagerō | 1 quadro parado (Mt3) | avanço em sombra |
+| Contra-golpe de Mukade | quadros de aparar | postura de espera e revide |
+| Onda de Ryūga | nenhum quadro próprio | corte no chão que solta a onda |
+| Racha-terra de Ōiwa | nenhum quadro próprio | pisão/golpe no chão |
+| Corte no ar comum | combo no chão | corte saltando |
+
+As 8 armas além da katana também usam a animação da katana.
+
+Começo comum de todos os prompts:
+> Folha de sprites para jogo 2D de visão lateral, fundo magenta chapado #FF00FF, 6 quadros em linha, mesmo personagem de corpo inteiro virado para a direita, sem sombra no chão, sem texto, estilo anime sombrio pintado à mão, Japão Edo. Personagem: samurai jovem de cabelo branco comprido, chapéu de palha cônico, cachecol verde-azulado, quimono azul escuro, hakama cinza-escuro, katana. Movimento:
