@@ -190,7 +190,7 @@ body.dlg #pad,body.dlg #prompt{display:none!important}body.touch.dlg{--dlgb:16px
 .pb[data-a=atk] svg{width:58%;height:58%}
 .pb small{margin-top:0}
 .pb{align-content:center;justify-items:center;grid-auto-flow:row;gap:1px}
-body.touch #prompt{bottom:calc(222px * var(--ps,1) + 16px)}
+body.touch #prompt{bottom:14px}
 </style>
 <div id="pad">
   <div id="padL"><div id="dpad" role="group" aria-label="Direcional"><i class="u"></i><i class="d"></i><i class="l"></i><i class="r"></i><b></b></div></div>
@@ -1396,7 +1396,14 @@ addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault();},{pas
 
 /* ---------- ui helpers ---------- */
 let tipT=null;
-function tip(t){const el=$('#tip');el.textContent=t;el.classList.add('on');clearTimeout(tipT);tipT=setTimeout(()=>el.classList.remove('on'),5200);}
+/* dica longa vira varias curtas, uma depois da outra (pedido do Jorge) */
+let TIPQ=[];
+function tipSplit(t){const fr=String(t).match(/[^.!?…]+[.!?…]+[)"”]?\s*|[^.!?…]+$/g)||[t];const out=[];let cur='';
+ for(const f of fr){const x=f.trim();if(!x)continue;if(cur&&(cur+' '+x).length>110){out.push(cur);cur=x;}else cur=cur?cur+' '+x:x;}
+ if(cur)out.push(cur);return out;}
+function tipShow(){const el=$('#tip');const t=TIPQ.shift();if(t==null){el.classList.remove('on');return;}
+ el.textContent=t;el.classList.add('on');clearTimeout(tipT);tipT=setTimeout(tipShow,Math.max(2600,Math.min(5200,1400+t.length*45)));}
+function tip(t){TIPQ=tipSplit(t);clearTimeout(tipT);tipShow();}
 function tipOnce(k,t){if(G.tips[k])return;G.tips[k]=1;tip(t);}
 let cardT=null;const KANJI=['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六'];
 function chapter(n,title,sub){G.ch=n;const c=$('#card');c.innerHTML=`<b>第${KANJI[n]}章</b><h2>${title}</h2><p>${sub}</p>`;c.classList.add('on');clearTimeout(cardT);cardT=setTimeout(()=>c.classList.remove('on'),3400);$('#chap').textContent=`Capítulo ${n} · ${title}`;}
@@ -5314,12 +5321,12 @@ body #hud .right .tb::before{content:''!important;display:block!important;positi
  font:700 19px var(--mincho)!important;padding:12px 34px 12px 24px!important}
 #prompt::before{content:'';width:30px;height:30px;flex:none;
  background:url(assets/ui_ic_usar.webp) center/contain no-repeat}
-#tip{border:0 solid transparent!important;border-width:0 18px!important;
- border-image:url(assets/ui_button.webp) 0 92 fill/0 18px stretch!important;
+#tip{border:0 solid transparent!important;border-width:10px 18px!important;
+ border-image:url(assets/ui_button.webp) 30 92 30 92 fill/10px 18px stretch!important;
  background:transparent!important;border-radius:0!important;box-shadow:none!important;
  -webkit-mask:none!important;mask:none!important;clip-path:none!important;
  color:var(--ui-cream)!important;font:600 15.5px var(--mincho)!important;
- padding:11px 38px!important}
+ padding:6px 38px!important;line-height:1.35}
 #tip::before{content:none!important;display:none!important}
 #card b{color:#e8613f!important;letter-spacing:.35em}
 #card h2{color:#fff6df;text-shadow:0 4px 22px #000,0 0 42px rgba(0,0,0,.85)}
@@ -5467,7 +5474,7 @@ html.ui-noassets #hud .right .tb,html.ui-noassets .pb,html.ui-noassets #dpad{
  #chap{font-size:12px!important;padding:3px 24px 3px 18px!important}
  #prompt{font-size:15px!important;padding:9px 24px 9px 18px!important}
  #prompt::before{width:24px;height:24px}
- #tip{font-size:13px!important;padding:8px 28px!important;top:66px}
+ #tip{font-size:13px!important;padding:4px 28px!important;top:66px}
  #boss{font-size:14px!important;bottom:10px}
  #boss .bb{height:30px!important;border-width:0 18px 0 38px!important;
   border-image:url(assets/ui_bar.webp) 0 88 0 184 fill/0 18px 0 38px stretch!important}
@@ -5528,7 +5535,7 @@ html.ui-noassets #hud .right .tb,html.ui-noassets .pb,html.ui-noassets #dpad{
  document.documentElement.classList.add('ui-noassets');};im.src='assets/'+k+'.webp';});})();
 </script>
 
-<div id="build" style="position:fixed;left:6px;bottom:4px;font:11px sans-serif;color:#fff;opacity:.35;pointer-events:none;z-index:99">versão 19/12 23h20</div>
+<div id="build" style="position:fixed;left:6px;bottom:4px;font:11px sans-serif;color:#fff;opacity:.35;pointer-events:none;z-index:99">versão 19/12 23h30</div>
 </body>
 </html>
 
