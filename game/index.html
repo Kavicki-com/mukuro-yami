@@ -627,7 +627,7 @@ const SC=[0,1,5,7,8];// miyako-bushi intervals from D
 function nf(d,o){const n=SC[((d%5)+5)%5]+12*(Math.floor(d/5)+(o||0));return 146.83*Math.pow(2,n/12);}// D3 base
 function auInit(){if(AC){if(AC.resume)AC.resume();return;}
  AC=new (window.AudioContext||window.webkitAudioContext)();const c=AC;
- AU.master=c.createGain();AU.master.gain.value=.9;const comp=c.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;AU.master.connect(comp).connect(c.destination);
+ AU.master=c.createGain();AU.master.gain.value=.9;const comp=c.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;const lim=c.createDynamicsCompressor();lim.threshold.value=-3;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=.001;lim.release.value=.09;AU.master.connect(comp).connect(lim).connect(c.destination);
  AU.mus=c.createGain();AU.mus.gain.value=MUS_VOL;AU.mus.connect(AU.master);AU.sfx=c.createGain();AU.sfx.gain.value=1.05;AU.sfx.connect(AU.master);AU.amb=c.createGain();AU.amb.gain.value=.7;AU.amb.connect(AU.master);
  // reverb
  const L=c.sampleRate*1.4,ir=c.createBuffer(2,L,c.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/L,3.2);}
@@ -755,11 +755,11 @@ const SMP={coin1:[0,.161],coin2:[.251,.339],coin3:[.679,.398],coin4:[1.167,.322]
  jump:[1.579,.417],land:[2.087,.336],impMetal:[2.513,.18],impWood:[2.783,.208],
  impSoft:[3.081,.379],clash1:[3.55,.548],clash6:[4.188,.341],clash10:[4.619,.474],
  /* armas (CC0, SFX Kit da Wyzowl via @fastmotion/sfx): espada, flecha, lanca, batida do sumo */
- swHard:[5.333,0.175],swMed:[5.657,0.2],swSoft:[6.008,0.223],zipIn:[6.381,0.284],zipMed:[6.814,0.349],impHeavy:[7.313,0.3],impDeep:[7.763,0.7],impLight:[8.613,0.087],impMed:[8.849,0.162],drumBig:[9.161,1.1],slamBig:[10.411,1.2],metalBig:[11.761,0.9],woodTouch:[12.811,0.128],swipeFast:[13.089,0.199],
+ swHard:[5.333,0.175],swMed:[5.657,0.201],swSoft:[6.008,0.223],zipIn:[6.381,0.284],zipMed:[6.814,0.349],impHeavy:[7.313,0.3],impDeep:[7.763,0.7],impLight:[8.613,0.087],impMed:[8.849,0.162],drumBig:[9.161,1.1],slamBig:[10.411,1.2],metalBig:[11.761,0.9],woodTouch:[12.811,0.128],swipeFast:[13.089,0.199],
  /* Kenney RPG Audio (CC0), enviados pelo Jorge */
- kBeltH:[13.437,0.477],kStep8:[14.064,0.256],kCloth3:[14.469,0.477],kPot:[15.096,0.938],kCoins:[16.184,0.338],kDraw:[16.672,0.477],kClick:[17.299,0.446],kStep2:[17.894,0.242],kStep0:[18.287,0.249],kPlace3:[18.685,0.261],kFlip:[19.097,0.43],kCreak:[19.677,0.338],kPlace1:[20.165,0.277],kLatch:[20.592,0.261],kStep5:[21.004,0.276],kStep6:[21.429,0.242],kBelt:[21.821,0.753],kCloth1:[22.725,0.661],kDoor:[23.536,0.714],kSlice:[24.4,0.6],
+ kBeltH:[13.437,0.477],kStep8:[14.064,0.256],kCloth3:[14.47,0.477],kPot:[15.096,0.938],kCoins:[16.184,0.338],kDraw:[16.672,0.477],kClick:[17.299,0.446],kStep2:[17.895,0.242],kStep0:[18.287,0.249],kPlace3:[18.686,0.261],kFlip:[19.097,0.43],kCreak:[19.677,0.338],kPlace1:[20.166,0.277],kLatch:[20.592,0.261],kStep5:[21.004,0.276],kStep6:[21.429,0.242],kBelt:[21.822,0.753],kCloth1:[22.725,0.661],kDoor:[23.536,0.714],kSlice:[24.4,0.6],
  /* Kenney Impact Sounds + RPG Audio (CC0), pacotes enviados pelo Jorge */
- iPunch0:[25.12,0.649],iPunch1:[25.889,0.536],iPunch2:[26.545,0.457],iPunch3:[27.123,0.474],iPunch4:[27.717,0.536],iSoftH0:[28.373,0.527],iSoftH1:[29.02,0.569],iSoftH2:[29.709,0.569],iSoftM0:[30.398,0.115],iSoftM1:[30.633,0.18],iSoftM2:[30.934,0.132],iMetM0:[31.186,0.269],iMetM1:[31.575,0.141],iMetM2:[31.835,0.116],iMetM3:[32.072,0.251],iMetM4:[32.443,0.107],iMetH0:[32.669,0.165],iMetH1:[32.954,0.356],iMetH2:[33.43,0.114],iPlate0:[33.665,0.609],iPlate1:[34.394,0.616],iPlate2:[35.13,0.515],iWoodM0:[35.765,0.33],iWoodM1:[36.215,0.33],iWoodM2:[36.665,0.33],iWoodH0:[37.115,0.31],iWoodH1:[37.545,0.31],iGenL0:[37.975,0.161],iGenL1:[38.256,0.115],iGenL2:[38.491,0.161],fWood0:[38.772,0.271],fWood1:[39.163,0.249],fWood2:[39.532,0.248],fWood3:[39.9,0.249],fWood4:[40.269,0.245],fGrass0:[40.634,0.775],fGrass1:[41.529,0.671],fGrass2:[42.319,0.69],fGrass3:[43.129,0.666],fGrass4:[43.915,0.587],fStone0:[44.623,0.103],fStone1:[44.846,0.105],fStone2:[45.07,0.11],fStone3:[45.3,0.108],fStone4:[45.528,0.111],iBell0:[45.759,1.2],iBell1:[47.079,1.2],kSlice2:[48.399,0.569],kChop:[49.088,0.24],kDraw1:[49.448,0.4],kDraw2:[49.968,0.446]};
+ iPunch0:[25.149,0.649],iPunch1:[25.948,0.536],iPunch2:[26.634,0.457],iPunch3:[27.242,0.474],iPunch4:[27.866,0.536],iSoftH0:[28.552,0.527],iSoftH1:[29.229,0.569],iSoftH2:[29.948,0.569],iSoftM0:[30.667,0.115],iSoftM1:[30.932,0.18],iSoftM2:[31.263,0.132],iMetM0:[31.545,0.269],iMetM1:[31.964,0.141],iMetM2:[32.255,0.116],iMetM3:[32.521,0.251],iMetM4:[32.922,0.107],iMetH0:[33.178,0.165],iMetH1:[33.493,0.356],iMetH2:[33.999,0.114],iPlate0:[34.264,0.609],iPlate1:[35.023,0.616],iPlate2:[35.789,0.515],iWoodM0:[36.455,0.33],iWoodM1:[36.934,0.33],iWoodM2:[37.414,0.33],iWoodH0:[37.894,0.31],iWoodH1:[38.354,0.31],iGenL0:[38.814,0.161],iGenL1:[39.125,0.115],iGenL2:[39.39,0.161],fWood0:[39.701,0.271],fWood1:[40.122,0.249],fWood2:[40.521,0.248],fWood3:[40.92,0.249],fWood4:[41.318,0.245],fGrass0:[41.713,0.775],fGrass1:[42.638,0.671],fGrass2:[43.459,0.69],fGrass3:[44.298,0.666],fGrass4:[45.114,0.587],fStone0:[45.852,0.103],fStone1:[46.105,0.105],fStone2:[46.36,0.11],fStone3:[46.619,0.108],fStone4:[46.877,0.111],iBell0:[47.138,1.2],iBell1:[48.488,1.2],kSlice2:[49.838,0.569],kChop:[50.557,0.24],kDraw1:[50.948,0.4],kDraw2:[51.497,0.446]};
 function smpLoad(){if(AU.smp!==undefined)return;AU.smp=null;
  try{fetch('assets/sfx-samples.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();})
   .then(b=>AC.decodeAudioData(b)).then(buf=>{AU.smp=buf;})
@@ -812,7 +812,7 @@ const SFX={
  swing:(v=1,heavy,combo)=>{const t=sNow(),n=combo==null?(heavy?2:0):combo;
   /* espada do Mukuro: corte de ar gravado + fio metalico sintetizado por cima */
   const rec=sSmp(['swMed','swHard','swHard'][n],(heavy?.85:.7)*v,sP(50)*(heavy?.88:1));
-  sBlade(t,[.2,.23,.32][n],(heavy?.52:.44)*v*(rec?.45:1),null,heavy||n===2);
+  if(!rec)sBlade(t,[.2,.23,.32][n],(heavy?.52:.44)*v,null,heavy||n===2);
   sCloth(t,.12,.025*v);},
  guard:()=>{if(sSmp('kLatch',.55,sP(40)*.9)){sSmp('kCloth3',.3,1.1);return;}const t=sNow();/* levantar a guarda: pano e tok baixo, SEM corte */
   sCloth(t,.13,.04);sTok(t+.035,.035,300);},
@@ -822,10 +822,10 @@ const SFX={
    sTok(t+.13,.03,300,pan);}
   else if(e&&(e.tn==='sumo'||(e.T&&e.T.p==='su'))){/* sumo: batida de mao aberta, pesada */
    if(!sVar('iPunch',5,.95,sP(40)*.9,pan))sSmp('impHeavy',.9,sP(40)*.9,pan);sSmp('swSoft',.35,.6,pan);sThump(t,.2,70);}
-  else if(k==='big'){if(!sSmp('swMed',.6,sP(40)*.72,pan))sBlade(t,.3,.17,pan,true);else sBlade(t,.3,.07,pan,true);}
+  else if(k==='big'){if(!sSmp('swMed',.6,sP(40)*.72,pan))sBlade(t,.3,.17,pan,true);}
   else if(k==='ghost'){sNz(t,.34,'bandpass',700,1500,2.2,.055,.14,pan,true);
    sVoice(t,sR(560,660),sR(380,450),.3,.02,'ghost',pan);}
-  else{const r=sSmp('swMed',.5,sP(60)*1.05,pan);sBlade(t,.16,r?.05:.11,pan);}},
+  else{if(!sSmp('swMed',.5,sP(60)*1.05,pan))sBlade(t,.16,.11,pan);}},
  shing:()=>{const t=sNow();/* contra-golpe garantido: sem swoosh, o impacto
    vem do hitEnemy logo em seguida */
   sCloth(t,.1,.035);sTok(t+.02,.03,280);},
@@ -882,8 +882,7 @@ const SFX={
   if(k!=='ghost')sSmp(Math.random()<.5?'kSlice':'kSlice2',.5,sP(70)*1.15,pan);
   if(k==='big')sVar('iSoftH',3,.7,sP(40),pan);else if(k==='armor')sVar('iPlate',3,.55,sP(40),pan);
   SFX.hit(e.T&&(e.T.big||e.T.boss),k==='armor'?'armor':null);
-  if(['samurai','veterano','ronin','rival','ninja','assassino','lanceiro','capanga','sumo'].includes(e.tn)&&e.tn!=='sumo')SFX.clash(pan);
-  if(k==='ghost')sVoice(t,sR(640,760),sR(340,430),.3,.045,'ghost',pan);
+    if(k==='ghost')sVoice(t,sR(640,760),sR(340,430),.3,.045,'ghost',pan);
   else if(k==='big')sVoice(t,sR(98,118),sR(64,80),.24,.1,'big',pan);
   /* gemido sintetizado dos humanos soava de brinquedo: sai, fica o impacto e o metal */},
  edie:(e)=>{const t=sNow(),k=sKind(e),pan=sPanOf(e),boss=e&&e.T&&e.T.boss;
@@ -1079,7 +1078,7 @@ function sfx(k,a,b){if(!AC||!G.snd||!SFX[k])return;
  const gk=SFXGAIN[k];if(gk&&gk!==1){const real=AU.sfx,g=AC.createGain();g.gain.value=gk;g.connect(real);AU.sfx=g;
   try{SFX[k](a,b);}catch(e){}AU.sfx=real;setTimeout(()=>{try{g.disconnect();}catch(e){}},4000);return;}
  try{SFX[k](a,b);}catch(e){}}
-const SFXGAIN={mon:1.8,gong:1.3,ehurt:1.9,parry:1.4,hit:1.9,hurt:1.7,arrowHit:2.2,arrowLand:1.6,clash:2.2,guard:1.3,dash:1.0,drawSword:.9,foot:2.2,uiOpen:1.4,
+const SFXGAIN={mon:1.8,gong:1.3,ehurt:1.15,parry:1.2,hit:1.15,hurt:1.45,arrowHit:1.5,arrowLand:1.3,clash:1.5,guard:1.2,dash:1.0,drawSword:.9,foot:2.2,uiOpen:1.4,
  telegraph:3,jump:1.4,eswing:1.3,swing:1.2,stomp:.75,slam:.75};
 /* --- ambience: camadas por região (vento, chuva, água, mar, grilos, sino) --- */
 function ambLoop(type,f,q,vol){const s=AC.createBufferSource();s.buffer=AU.nb;s.loop=true;const fl=AC.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const g=AC.createGain();g.gain.value=0;s.connect(fl).connect(g).connect(AU.amb);s.start();return{g,fl,vol};}
@@ -4946,6 +4945,19 @@ function loop(now){requestAnimationFrame(loop);const rawMs=now-last;
  for(const k in JP)delete JP[k];}
 requestAnimationFrame(loop);
 /* teste: grava um efeito do jogo num arquivo (renderizacao offline do mesmo codigo de som) */
+async function __renderScene(ev,dur){const oldCtor=window.AudioContext;const off=new OfflineAudioContext(1,Math.round(44100*dur),44100);
+ const smp=AU.smp;window.AudioContext=function(){return off;};AC=null;for(const q in AU)if(q!=='smp')delete AU[q];AU.smp=smp;
+ try{auInit();}catch(e){} try{AU.mus.gain.value=0;AU.amb.gain.value=0;}catch(e){}
+ G.snd=true;const tn={};const en=k=>{if(!tn[k]){const e=makeEnemy(k,P.x+150,'tst');e.hp=999;EN=EN.filter(x=>x!==e);tn[k]=e;}return tn[k];};
+ for(const [t,k,a] of ev){const args=(a||[]).map(x=>typeof x==='string'&&x[0]==='@'?en(x.slice(1)):x);
+  off.suspend(t).then(()=>{AU.sfxQ=[];AU.sfxLast={};try{sfx(k,...args);}catch(err){console.log('ERR',k,err)}off.resume();});}
+ const buf=await off.startRendering(),d=buf.getChannelData(0);let clip=0,pk=0;
+ const b=new ArrayBuffer(44+d.length*2),v=new DataView(b),W=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i));};
+ W(0,'RIFF');v.setUint32(4,36+d.length*2,true);W(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+ v.setUint32(24,44100,true);v.setUint32(28,88200,true);v.setUint16(32,2,true);v.setUint16(34,16,true);W(36,'data');v.setUint32(40,d.length*2,true);
+ for(let i=0;i<d.length;i++){const x=Math.abs(d[i]);if(x>pk)pk=x;if(x>=.999)clip++;v.setInt16(44+i*2,Math.max(-1,Math.min(1,d[i]))*32767,true);}
+ let bin='';const u=new Uint8Array(b);for(let i=0;i<u.length;i+=8192)bin+=String.fromCharCode.apply(null,u.subarray(i,i+8192));
+ window.AudioContext=oldCtor;return [btoa(bin),clip,pk];}
 async function __renderSfx(list,dur){const oldAC=AC,oldAU=Object.assign({},AU),oldCtor=window.AudioContext;const out={};
  for(const [k,arg] of list){const off=new OfflineAudioContext(1,Math.round(44100*(dur||1.6)),44100);
   window.AudioContext=function(){return off;};AC=null;const smp=oldAU.smp;
@@ -4961,7 +4973,7 @@ async function __renderSfx(list,dur){const oldAC=AC,oldAU=Object.assign({},AU),o
   let bin='';const u=new Uint8Array(b);for(let i=0;i<u.length;i+=8192)bin+=String.fromCharCode.apply(null,u.subarray(i,i+8192));
   out[k+(arg&&arg.tn?'_'+arg.tn:'')]=btoa(bin);}
  window.AudioContext=oldCtor;AC=oldAC;for(const q in AU)delete AU[q];Object.assign(AU,oldAU);return out;}
-window.__G={renderSfx:__renderSfx,au:()=>({rms:(AU&&AU.smp)?Object.fromEntries(Object.entries(SMP).map(([k,[o,d]])=>{const c=AU.smp.getChannelData(0),a=Math.floor(o*AU.smp.sampleRate),b=Math.floor((o+d)*AU.smp.sampleRate);let q=0;for(let i=a;i<b;i++)q+=c[i]*c[i];return[k,+Math.sqrt(q/Math.max(1,b-a)).toFixed(3)]})):null,ac:AC&&AC.state,snd:G.snd,smp:!!(AU&&AU.smp),n:Object.keys(SFX).length,keys:Object.keys(SFX).join(","),mg:AU.master&&AU.master.gain.value,sg:AU.sfx&&AU.sfx.gain.value}),sfx:(k)=>sfx(k),sfxRaw:(k,a)=>SFX[k](a),die,RESTS,INX,DOOR,zoneAt,floorAt,PLATS,endIntro,mvPortsOf,G,P,GY,mvObsFor,mvNpcAt,startAtRoom,mvVeilCut,EN:()=>EN,HO,ITEMS,DOOR,INX,DQ:()=>DQ,REG,hit:(e,d)=>hitEnemy(e,d,1),mk:makeEnemy,OBS,RX,STEP,enter:enterRegion,MV,MVROOMS,mvEnter,mvEnterPrologue,mvGivePower,mvAct,mvDoorPos,mvRoom,mvElevY,mvExitKind,mvExitLabel,MVREG,startAt,mvLayout,mvPlatsFor,mvPos,die,respawn,mvPassages,mvAudit,mvGeoAudit,mvRoomAt,mvWalls,mvPassBlocked,mvFloor,mvSetRoom,MVCW,MVCH,MVWX};
+window.__G={renderScene:__renderScene,renderSfx:__renderSfx,au:()=>({rms:(AU&&AU.smp)?Object.fromEntries(Object.entries(SMP).map(([k,[o,d]])=>{const c=AU.smp.getChannelData(0),a=Math.floor(o*AU.smp.sampleRate),b=Math.floor((o+d)*AU.smp.sampleRate);let q=0;for(let i=a;i<b;i++)q+=c[i]*c[i];return[k,+Math.sqrt(q/Math.max(1,b-a)).toFixed(3)]})):null,ac:AC&&AC.state,snd:G.snd,smp:!!(AU&&AU.smp),n:Object.keys(SFX).length,keys:Object.keys(SFX).join(","),mg:AU.master&&AU.master.gain.value,sg:AU.sfx&&AU.sfx.gain.value}),sfx:(k)=>sfx(k),sfxRaw:(k,a)=>SFX[k](a),die,RESTS,INX,DOOR,zoneAt,floorAt,PLATS,endIntro,mvPortsOf,G,P,GY,mvObsFor,mvNpcAt,startAtRoom,mvVeilCut,EN:()=>EN,HO,ITEMS,DOOR,INX,DQ:()=>DQ,REG,hit:(e,d)=>hitEnemy(e,d,1),mk:makeEnemy,OBS,RX,STEP,enter:enterRegion,MV,MVROOMS,mvEnter,mvEnterPrologue,mvGivePower,mvAct,mvDoorPos,mvRoom,mvElevY,mvExitKind,mvExitLabel,MVREG,startAt,mvLayout,mvPlatsFor,mvPos,die,respawn,mvPassages,mvAudit,mvGeoAudit,mvRoomAt,mvWalls,mvPassBlocked,mvFloor,mvSetRoom,MVCW,MVCH,MVWX};
 }
 </script>
 <style>
@@ -5594,7 +5606,7 @@ html.ui-noassets #hud .right .tb,html.ui-noassets .pb,html.ui-noassets #dpad{
  document.documentElement.classList.add('ui-noassets');};im.src='assets/'+k+'.webp';});})();
 </script>
 
-<div id="build" style="position:fixed;left:6px;bottom:4px;font:11px sans-serif;color:#fff;opacity:.35;pointer-events:none;z-index:99">versão 20/12 12h30</div>
+<div id="build" style="position:fixed;left:6px;bottom:4px;font:11px sans-serif;color:#fff;opacity:.35;pointer-events:none;z-index:99">versão 20/12 14h</div>
 </body>
 </html>
 
