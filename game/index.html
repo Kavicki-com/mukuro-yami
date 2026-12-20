@@ -3164,7 +3164,7 @@ function mvPortalOf_old(p){return{p,a:p.ra,b:p.rb,ea:mvPortEnd(p.ra,p.rb,p.x),eb
 function mvPortsOf(r){mvPassages();const out=[];for(const q of MVPORTS){if(q.a===r)out.push({me:q.ea,to:q.b,te:q.eb,p:q.p,from:r});
  else if(q.b===r)out.push({me:q.eb,to:q.a,te:q.ea,p:q.p,from:r});}return out;}
 function mvUsePort(o){const bl=mvPassBlocked(o.p,o.from.id,o.to.id);
- if(bl&&bl.k!=='false'){tip(bl.msg);sfx('deny');return;}
+ if(bl&&bl.k!=='false'){tip(bl.msg);sfx('deny');MV.cd=Math.max(MV.cd,.8);return;}
  MV.elvLv=o.te.k==='elev'?{id:o.to.id,E:o.from.E}:null;sfx('door');const tx=o.te.k==='borda'?o.te.x-o.te.side*160:o.te.x;MV.cd=Math.max(MV.cd,.7);
  mvEnter(o.to.id,o.from.id,{x:tx,y:o.te.y,f:o.te.k==='borda'?-o.te.side:(o.te.x<o.to.ox+o.to.W/2?1:-1)});}
 
@@ -3353,7 +3353,7 @@ function mvLayoutTry(r,wmul,orderSeed){
   ents.push({k,label,x:W*frac,pref:W*frac,y:0,fixed:false,lo,hi:W-lo});};
  if(r.tipo==='descanso')add('lantern','lanterna',.5);
  if(MVCHEST[r.id]!==undefined||r.conteudo.includes('baú'))add('chest','bau',.72);
- if(MVCOLL[r.id])add('coll','colecionavel',.3);
+ if(MVCOLL[r.id])add('coll','colecionavel',r.w===1?.18:.3,r.w===1?120:undefined);
  if(r.tipo==='loja')add('dojo','dojo',.42);
  if(MVCART[r.id])add('cart','cartografo',r.tipo==='loja'?.62:.58);
  if(MVSHOP[r.id]&&r.tipo!=='loja')add('shop','loja',.5);
@@ -3520,7 +3520,7 @@ function mvFloor(x,prevY){let f=-9999;
    sala de forma deterministica, longe de portas, santuarios e entradas. */
 const MVOBS_KIND=[['spike'],['spike'],['trap'],['spike'],['plank'],['fish','fish'],['trap'],['spike'],['plank','spike'],['plank'],['trap','spike']];
 function mvObsFor(r){if(r._obs)return r._obs;const out=[];r._obs=out;
- if(['descanso','loja','secreta','chefe'].includes(r.tipo)||MVSHOP[r.id]||MVCART[r.id]||r.id==='KY01')return out;
+ if(['descanso','loja','secreta','chefe'].includes(r.tipo)||MVSHOP[r.id]||MVCART[r.id]||r.id==='KY01'||(r.w===1&&r.h>=2))return out; /* poco do elevador: sem obstaculo */
  const seed=bgSeed(r.id+'obs'),h=bgHash(seed);if(h>.62)return out; /* ~60% das salas tem obstaculo */
  const lay=mvLayout(r),bad=lay.ents.filter(e=>e.y<200).map(e=>r.ox+e.x);
  for(const p of mvPassages())if(p.ra===r||p.rb===r)bad.push(p.x);
@@ -3640,7 +3640,7 @@ function mvSpawnEnemies(r){EN=EN.filter(e=>e.group!=='mv'&&e.group!=='boss'&&e.g
  n=Math.max(1,n);
  if(r.id==='KY01')n=2; /* sala inicial */
  if(MVMINI[r.id]&&!G.mvS.mini[r.id])n=Math.max(2,n-1); /* mini-chefe conta no total */
- if(MVSHOP[r.id]||MVCART[r.id])return; /* dojo/cartografo: sem inimigos (pedido do Jorge) */
+ if(MVSHOP[r.id]||MVCART[r.id]||(r.w===1&&r.h>=2&&!MVBOSS[r.id]&&!MVMINI[r.id]))return; /* poco do elevador: sem inimigos */ /* dojo/cartografo: sem inimigos (pedido do Jorge) */
  if(MVAMB[r.id])n=Math.min(n,2); /* NPC: calma de proposito */
  const light=pool.filter(t=>t!=='veterano'&&t!=='brutamontes');
  const types=[];for(let i=0;i<n;i++)types.push(i<2?pool[i%pool.length]:(light.length?light[(i-2)%light.length]:'capanga'));
@@ -3730,12 +3730,12 @@ function mvUpdate(dt){if(!MV.on)return;MV.cd=Math.max(0,MV.cd-dt);
  if(!G.cut&&!P.dead){const nr=mvRoomAt(P.x,P.y+10);
   if(nr&&MV.room&&nr!==MV.room)mvSetRoom(nr,true);}
  const r=MV.room;if(!r)return;
- {const ev=!G.cut&&!P.dead&&MV.cd<=0&&mvElevOpts(r);
-  if(ev&&ev.up!=null&&ev.dn!=null&&JP.down&&Math.abs(P.x-ev.x)<150){mvElevGo(r,ev.dn);return;}
+ {const ev=!G.cut&&!P.dead&&mvElevOpts(r),ok=MV.cd<=0;
+  if(ok&&ev&&ev.up!=null&&ev.dn!=null&&JP.down&&Math.abs(P.x-ev.x)<150){mvElevGo(r,ev.dn);return;}
   /* no andar do elevador: andar para o lado sai pela saida desse andar */
   if(ev&&ev.cur!==r.E){const os=ev.at(ev.cur);
    for(const sd of[-1,1]){const edge=sd<0?r.ox:r.ox+r.W;if(sd*(P.x-edge)<=-220||!(sd<0?K.l:K.r))continue;
-    const o=os.find(q=>ev.sideOf(q)===sd);if(o){mvUsePort(o);return;}
+    const o=os.find(q=>ev.sideOf(q)===sd);if(o){P.x=edge-sd*220;P.vx=0;if(ok)mvUsePort(o);return;}
     P.x=edge-sd*220;P.vx=0;tipOnce('elvlado'+r.id+ev.cur,'Desse lado não tem saída neste andar.');}}}
  /* passagem pela borda: andar ate o fim da sala leva a sala de cima/baixo, sem porta */
  if(!G.cut&&!P.dead&&MV.cd<=0&&P.onG)for(const o of mvPortsOf(r)){if(o.me.k!=='borda')continue;
@@ -5528,7 +5528,7 @@ html.ui-noassets #hud .right .tb,html.ui-noassets .pb,html.ui-noassets #dpad{
  document.documentElement.classList.add('ui-noassets');};im.src='assets/'+k+'.webp';});})();
 </script>
 
-<div id="build" style="position:fixed;left:6px;bottom:4px;font:11px sans-serif;color:#fff;opacity:.35;pointer-events:none;z-index:99">versão 19/12 23h</div>
+<div id="build" style="position:fixed;left:6px;bottom:4px;font:11px sans-serif;color:#fff;opacity:.35;pointer-events:none;z-index:99">versão 19/12 23h20</div>
 </body>
 </html>
 
