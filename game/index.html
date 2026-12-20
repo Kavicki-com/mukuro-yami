@@ -754,7 +754,9 @@ const SMP={coin1:[0,.161],coin2:[.251,.339],coin3:[.679,.398],coin4:[1.167,.322]
  jump:[1.579,.417],land:[2.087,.336],impMetal:[2.513,.18],impWood:[2.783,.208],
  impSoft:[3.081,.379],clash1:[3.55,.548],clash6:[4.188,.341],clash10:[4.619,.474],
  /* armas (CC0, SFX Kit da Wyzowl via @fastmotion/sfx): espada, flecha, lanca, batida do sumo */
- swHard:[5.333,0.175],swMed:[5.657,0.2],swSoft:[6.008,0.223],zipIn:[6.381,0.284],zipMed:[6.814,0.349],impHeavy:[7.313,0.3],impDeep:[7.763,0.7],impLight:[8.613,0.087],impMed:[8.849,0.162],drumBig:[9.161,1.1],slamBig:[10.411,1.2],metalBig:[11.761,0.9],woodTouch:[12.811,0.128],swipeFast:[13.089,0.199]};
+ swHard:[5.333,0.175],swMed:[5.657,0.2],swSoft:[6.008,0.223],zipIn:[6.381,0.284],zipMed:[6.814,0.349],impHeavy:[7.313,0.3],impDeep:[7.763,0.7],impLight:[8.613,0.087],impMed:[8.849,0.162],drumBig:[9.161,1.1],slamBig:[10.411,1.2],metalBig:[11.761,0.9],woodTouch:[12.811,0.128],swipeFast:[13.089,0.199],
+ /* Kenney RPG Audio (CC0), enviados pelo Jorge */
+ kBeltH:[13.437,0.477],kStep8:[14.064,0.256],kCloth3:[14.469,0.477],kPot:[15.096,0.938],kCoins:[16.184,0.338],kDraw:[16.672,0.477],kClick:[17.299,0.446],kStep2:[17.894,0.242],kStep0:[18.287,0.249],kPlace3:[18.685,0.261],kFlip:[19.097,0.43],kCreak:[19.677,0.338],kPlace1:[20.165,0.277],kLatch:[20.592,0.261],kStep5:[21.004,0.276],kStep6:[21.429,0.242],kBelt:[21.821,0.753],kCloth1:[22.725,0.661],kDoor:[23.536,0.714],kSlice:[24.4,0.6]};
 function smpLoad(){if(AU.smp!==undefined)return;AU.smp=null;
  try{fetch('assets/sfx-samples.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();})
   .then(b=>AC.decodeAudioData(b)).then(buf=>{AU.smp=buf;})
@@ -806,7 +808,7 @@ const SFX={
   const rec=sSmp(['swMed','swHard','swHard'][n],(heavy?.85:.7)*v,sP(50)*(heavy?.88:1));
   sBlade(t,[.2,.23,.32][n],(heavy?.52:.44)*v*(rec?.45:1),null,heavy||n===2);
   sCloth(t,.12,.025*v);},
- guard:()=>{const t=sNow();/* levantar a guarda: pano e tok baixo, SEM corte */
+ guard:()=>{if(sSmp('kLatch',.55,sP(40)*.9)){sSmp('kCloth3',.3,1.1);return;}const t=sNow();/* levantar a guarda: pano e tok baixo, SEM corte */
   sCloth(t,.13,.04);sTok(t+.035,.035,300);},
  eswing:(e)=>{const t=sNow(),k=sKind(e),pan=sPanOf(e);
   if(e&&e.tn==='lanceiro'){/* lanca: estocada grave */
@@ -821,16 +823,16 @@ const SFX={
  shing:()=>{const t=sNow();/* contra-golpe garantido: sem swoosh, o impacto
    vem do hitEnemy logo em seguida */
   sCloth(t,.1,.035);sTok(t+.02,.03,280);},
- drawSword:()=>{const t=sNow();/* saque da referencia: raspao metalico longo
+ drawSword:()=>{if(sSmp('kDraw',.9,sP(30)*.92))return;const t=sNow();/* saque da referencia: raspao metalico longo
    e grave da lamina na bainha, anel baixo e curto ao sair, tok do tsuba */
   sNz(t,.48,'bandpass',850,2300,2.6,.09,.1);
   sNz(t,.48,'lowpass',1100,520,.8,.05,.08);
   sMetal(t+.4,1280*sP(30),.032,.16);
   sTok(t+.44,.05,320);},
- sheathe:()=>{const t=sNow();sNz(t,.34,'bandpass',1250,620,2.4,.055,.05);
+ sheathe:()=>{if(sSmp('kDraw',.7,sP(30)*.8))return;const t=sNow();sNz(t,.34,'bandpass',1250,620,2.4,.055,.05);
   sNz(t,.34,'lowpass',760,380,.8,.04,.04);
   sTok(t+.32,.075,290);},
- parry:()=>{const t=sNow();/* parry = choque e deslizamento de laminas:
+ parry:()=>{sSmp('kPot',.55,sP(40)*1.25);const t=sNow();/* parry = choque e deslizamento de laminas:
    clang seco, raspao metalico descendente, corpo grave; zero whoosh.
    Camada de clash real CC0 por baixo, com passa-baixa pra nao tilintar */
   sSmp('clash'+[1,6,10][AU.clI=((AU.clI||0)+1)%3],.2,sP(40),0,3000);
@@ -869,6 +871,7 @@ const SFX={
  /* laminas batendo: o Mukuro acerta quem tem espada ou lanca na mao */
  clash:(pan)=>{sSmp('clash'+[1,6,10][AU.clI=((AU.clI||0)+1)%3],.75,sP(50),pan||0);sSmp('impLight',.35,sP(40)*1.4,pan||0);},
  ehurt:(e)=>{if(!e||e.hp<=0)return;const t=sNow(),k=sKind(e),pan=sPanOf(e);
+  if(k!=='ghost')sSmp('kSlice',.5,sP(70)*1.15,pan);
   SFX.hit(e.T&&(e.T.big||e.T.boss),k==='armor'?'armor':null);
   if(['samurai','veterano','ronin','rival','ninja','assassino','lanceiro','capanga','sumo'].includes(e.tn)&&e.tn!=='sumo')SFX.clash(pan);
   if(k==='ghost')sVoice(t,sR(640,760),sR(340,430),.3,.045,'ghost',pan);
@@ -890,7 +893,7 @@ const SFX={
  hurt:()=>{const t=sNow();sSmp('impMed',.7,sP(50)*.85);sNz(t,.1,'lowpass',680,200,.7,.26,.001);
   sThump(t,.26,108);sCloth(t,.12,.05);sDuck(.22);},
  /* movimento: pano, pe e ar, tudo discreto */
- foot:(arg)=>{const t=sNow(),sf=arg===true?'wood':(typeof arg==='string'?arg:sSurf()),p=sP(100);
+ foot:(arg)=>{if(sSmp(['kStep0','kStep2','kStep5','kStep6','kStep8'][AU.stI=((AU.stI||0)+1+Math.floor(Math.random()*3))%5],.32,sP(80)))return;const t=sNow(),sf=arg===true?'wood':(typeof arg==='string'?arg:sSurf()),p=sP(100);
   if(sf==='wood'){sTok(t,.045,175*p);sNz(t,.04,'bandpass',560*p,360,2,.04,.001);}
   else if(sf==='bamboo'){sTok(t,.04,300*p);sNz(t,.045,'bandpass',900*p,580,2.4,.038,.001);}
   else if(sf==='stone'){sNz(t,.045,'bandpass',1700,850,.9,.04,.001);sThump(t,.05,122);}
@@ -918,7 +921,7 @@ const SFX={
    sNz(t,.055,'bandpass',1500,750,.9,hard?.1:.05,.001);}
   else{sNz(t,.09,'lowpass',430,125,.7,hard?.28:.15,.002);sThump(t,hard?.26:.14,86);}
   if(hard)sDuck(.15);},
- dash:(air)=>{const t=sNow();sWhoosh(t,air?.26:.2,air?520:420,air?1450:1250,air?.13:.12,.85);
+ dash:(air)=>{sSmp('kCloth3',.45,sP(60)*1.15);const t=sNow();sWhoosh(t,air?.26:.2,air?520:420,air?1450:1250,air?.13:.12,.85);
   sCloth(t,.16,.05);},
  crouch:()=>{const t=sNow();sCloth(t,.16,.04);},
  wind:()=>{const t=sNow();/* rajada de ar do finalizador, sem tilintar */
@@ -998,7 +1001,7 @@ const SFX={
   else{/* prata: tok curto e seco, um so */
    sTok(t,.045,640*sP(50),pan);
    sNz(t,.035,'bandpass',1500,900,1.4,.028,.001,pan);}},
- chest:()=>{const t=sNow();/* trava, tampa de madeira rangendo, baque */
+ chest:()=>{if(sSmp('kCreak',.7,sP(30))){sSmp('kLatch',.5,.9);return;}const t=sNow();/* trava, tampa de madeira rangendo, baque */
   sTok(t,.07,330);sNz(t,.04,'bandpass',1300,700,1.6,.05,.001);sTok(t+.04,.11,180);
   sNz(t+.1,.42,'bandpass',430,240,5,.07,.12);
   sOsc(t+.1,'triangle',118,84,.4,.05,.08);
@@ -1010,10 +1013,10 @@ const SFX={
   rin(t+.3,.02,880);},
  rest:()=>{const t=sNow();taiko(t,.16,1.1);shaku(t+.4,nf(2),1.5,.05,null,true);},
  save:()=>{const t=sNow();sSham(t,nf(2),.13);sTok(t+.3,.04,210);},
- door:()=>{const t=sNow();/* shoji deslizando na calha de madeira */
+ door:()=>{if(sSmp('kDoor',.7,sP(40)))return;const t=sNow();/* shoji deslizando na calha de madeira */
   sNz(t,.46,'bandpass',740,520,1.6,.055,.07);
   sTok(t+.44,.06,230);},
- lever:()=>{const t=sNow();sTok(t,.09,260);sTok(t+.03,.04,420);
+ lever:()=>{if(sSmp('kClick',.75,sP(30)*.85)){sSmp('kCreak',.4,.8);return;}const t=sNow();sTok(t,.09,260);sTok(t+.03,.04,420);
   sNz(t+.08,.34,'lowpass',380,140,.7,.11,.05,null,true);
   sThump(t+.4,.2,78);},
  crack:(n)=>{const t=sNow();const big=n>=3;
@@ -1044,12 +1047,12 @@ const SFX={
   sNz(t,.16,'bandpass',900,1400,1.4,.035,.04);
   sCloth(t,.14,.03);},
  sp:(n)=>{const t=sNow();taiko(t,.14+.05*n,.75);sTok(t+.05,.035,240);},
- uiOpen:(kind)=>{const t=sNow();
+ uiOpen:(kind)=>{if(sSmp(kind==='map'?'kFlip':'kBeltH',.5,sP(30)))return;const t=sNow();
   if(kind==='map')sPaper(t,.36,.05);
   else{sCloth(t,.18,.04);sTok(t+.08,.035,300);}},
- uiClose:()=>{const t=sNow();sCloth(t,.15,.035);sTok(t+.06,.03,260);},
+ uiClose:()=>{if(sSmp('kPlace1',.45,sP(30)))return;const t=sNow();sCloth(t,.15,.035);sTok(t+.06,.03,260);},
  uiMove:()=>{const t=sNow();sTok(t,.022,340);},
- uiEquip:()=>{const t=sNow();sCloth(t,.14,.04);sTok(t+.06,.035,380);},
+ uiEquip:()=>{if(sSmp('kClick',.45,sP(30)*1.1))return;const t=sNow();sCloth(t,.14,.04);sTok(t+.06,.035,380);},
  uiBack:()=>{const t=sNow();sTok(t,.026,240);}};
 function sfx(k,a,b){if(!AC||!G.snd||!SFX[k])return;
  /* teto de vozes: TV fraca nao aguenta dezenas de SFX simultaneos;
@@ -1064,7 +1067,7 @@ function sfx(k,a,b){if(!AC||!G.snd||!SFX[k])return;
  const gk=SFXGAIN[k];if(gk&&gk!==1){const real=AU.sfx,g=AC.createGain();g.gain.value=gk;g.connect(real);AU.sfx=g;
   try{SFX[k](a,b);}catch(e){}AU.sfx=real;setTimeout(()=>{try{g.disconnect();}catch(e){}},4000);return;}
  try{SFX[k](a,b);}catch(e){}}
-const SFXGAIN={ehurt:1.9,parry:2.6,hit:1.9,hurt:1.7,arrowHit:2.2,arrowLand:1.6,clash:1.5,guard:3,dash:2.4,drawSword:2.8,
+const SFXGAIN={ehurt:1.9,parry:1.4,hit:1.9,hurt:1.7,arrowHit:2.2,arrowLand:1.6,clash:1.5,guard:1.3,dash:1.0,drawSword:.9,foot:1.6,uiOpen:1.4,
  telegraph:3,jump:1.4,eswing:1.3,swing:1.2,stomp:.75,slam:.75};
 /* --- ambience: camadas por região (vento, chuva, água, mar, grilos, sino) --- */
 function ambLoop(type,f,q,vol){const s=AC.createBufferSource();s.buffer=AU.nb;s.loop=true;const fl=AC.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const g=AC.createGain();g.gain.value=0;s.connect(fl).connect(g).connect(AU.amb);s.start();return{g,fl,vol};}
@@ -5575,7 +5578,7 @@ html.ui-noassets #hud .right .tb,html.ui-noassets .pb,html.ui-noassets #dpad{
  document.documentElement.classList.add('ui-noassets');};im.src='assets/'+k+'.webp';});})();
 </script>
 
-<div id="build" style="position:fixed;left:6px;bottom:4px;font:11px sans-serif;color:#fff;opacity:.35;pointer-events:none;z-index:99">versão 20/12 0h10</div>
+<div id="build" style="position:fixed;left:6px;bottom:4px;font:11px sans-serif;color:#fff;opacity:.35;pointer-events:none;z-index:99">versão 20/12 0h20</div>
 </body>
 </html>
 
