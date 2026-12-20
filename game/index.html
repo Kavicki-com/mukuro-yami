@@ -752,7 +752,9 @@ function sSham(t,f,vol){/* UMA nota de shamisen (Jorge 18/12): mesma sintese da
    Jorge aprovou a sintese do corte ouvindo a amostra. --- */
 const SMP={coin1:[0,.161],coin2:[.251,.339],coin3:[.679,.398],coin4:[1.167,.322],
  jump:[1.579,.417],land:[2.087,.336],impMetal:[2.513,.18],impWood:[2.783,.208],
- impSoft:[3.081,.379],clash1:[3.55,.548],clash6:[4.188,.341],clash10:[4.619,.474]};
+ impSoft:[3.081,.379],clash1:[3.55,.548],clash6:[4.188,.341],clash10:[4.619,.474],
+ /* armas (CC0, SFX Kit da Wyzowl via @fastmotion/sfx): espada, flecha, lanca, batida do sumo */
+ swHard:[5.333,0.175],swMed:[5.657,0.2],swSoft:[6.008,0.223],zipIn:[6.381,0.284],zipMed:[6.814,0.349],impHeavy:[7.313,0.3],impDeep:[7.763,0.7],impLight:[8.613,0.087],impMed:[8.849,0.162],drumBig:[9.161,1.1],slamBig:[10.411,1.2],metalBig:[11.761,0.9],woodTouch:[12.811,0.128],swipeFast:[13.089,0.199]};
 function smpLoad(){if(AU.smp!==undefined)return;AU.smp=null;
  try{fetch('assets/sfx-samples.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();})
   .then(b=>AC.decodeAudioData(b)).then(buf=>{AU.smp=buf;})
@@ -800,17 +802,22 @@ function sPanOf(e){try{return Math.max(-.7,Math.min(.7,(e.x-P.x)/1300));}catch(e
 const SFX={
  /* katana: ar deslocado, direcao muda com o combo */
  swing:(v=1,heavy,combo)=>{const t=sNow(),n=combo==null?(heavy?2:0):combo;
-  sBlade(t,[.2,.23,.32][n],(heavy?.52:.44)*v,null,heavy||n===2);
+  /* espada do Mukuro: corte de ar gravado + fio metalico sintetizado por cima */
+  const rec=sSmp(['swMed','swHard','swHard'][n],(heavy?.85:.7)*v,sP(50)*(heavy?.88:1));
+  sBlade(t,[.2,.23,.32][n],(heavy?.52:.44)*v*(rec?.45:1),null,heavy||n===2);
   sCloth(t,.12,.025*v);},
  guard:()=>{const t=sNow();/* levantar a guarda: pano e tok baixo, SEM corte */
   sCloth(t,.13,.04);sTok(t+.035,.035,300);},
  eswing:(e)=>{const t=sNow(),k=sKind(e),pan=sPanOf(e);
-  if(e&&e.tn==='lanceiro'){sWhoosh(t,.2,380,1300,.1,1.1,pan);
+  if(e&&e.tn==='lanceiro'){/* lanca: estocada grave */
+   if(!sSmp('swHard',.6,sP(40)*.68,pan))sWhoosh(t,.2,380,1300,.1,1.1,pan);
    sTok(t+.13,.03,300,pan);}
-  else if(k==='big')sBlade(t,.3,.17,pan,true);
+  else if(e&&(e.tn==='sumo'||(e.T&&e.T.p==='su'))){/* sumo: batida de mao aberta, pesada */
+   sSmp('impHeavy',.9,sP(40)*.9,pan);sSmp('swSoft',.35,.6,pan);sThump(t,.2,70);}
+  else if(k==='big'){if(!sSmp('swMed',.6,sP(40)*.72,pan))sBlade(t,.3,.17,pan,true);else sBlade(t,.3,.07,pan,true);}
   else if(k==='ghost'){sNz(t,.34,'bandpass',700,1500,2.2,.055,.14,pan,true);
    sVoice(t,sR(560,660),sR(380,450),.3,.02,'ghost',pan);}
-  else sBlade(t,.16,.11,pan);},
+  else{const r=sSmp('swMed',.5,sP(60)*1.05,pan);sBlade(t,.16,r?.05:.11,pan);}},
  shing:()=>{const t=sNow();/* contra-golpe garantido: sem swoosh, o impacto
    vem do hitEnemy logo em seguida */
   sCloth(t,.1,.035);sTok(t+.02,.03,280);},
@@ -874,7 +881,7 @@ const SFX={
   if(k==='ghost')sVoice(t,520,760,.26,.04,'ghost',pan);
   else if(k==='big')sVoice(t,88,116,.24,.09,'big',pan);
   else sVoice(t,sR(205,245),sR(285,330),.14,.05,'human',pan);},
- hurt:()=>{const t=sNow();sNz(t,.1,'lowpass',680,200,.7,.26,.001);
+ hurt:()=>{const t=sNow();sSmp('impMed',.7,sP(50)*.85);sNz(t,.1,'lowpass',680,200,.7,.26,.001);
   sThump(t,.26,108);sVoice(t,178,112,.18,.07,'human');sCloth(t,.12,.05);sDuck(.22);},
  /* movimento: pano, pe e ar, tudo discreto */
  foot:(arg)=>{const t=sNow(),sf=arg===true?'wood':(typeof arg==='string'?arg:sSurf()),p=sP(100);
@@ -915,11 +922,11 @@ const SFX={
   sNz(t,1.5,'bandpass',260,1500,.7,.11,.7,null,true);
   sVoice(t+.2,380,860,1.15,.045,'ghost');
   sOsc(t,'sine',55,41,2.1,.04,.5,null,true);sDuck(2);},
- slam:()=>{const t=sNow();taiko(t,.62,1.8);taiko(t+.012,.36,.9);
+ slam:()=>{const t=sNow();sSmp('slamBig',.75,sP(30));taiko(t,.62,1.8);taiko(t+.012,.36,.9);
   sNz(t,.9,'lowpass',500,72,.6,.28,.002,null,true);
   for(let i=0;i<5;i++)sNz(t+.06+i*sR(.05,.1),.08,'bandpass',sR(300,700),160,1.6,.07,.003,sR(-.5,.5));
   sDuck(.5);},
- stomp:()=>{const t=sNow();taiko(t,.6,1.9);sThump(t,.32,56);
+ stomp:()=>{const t=sNow();sSmp('drumBig',.85,sP(30)*.9);sSmp('impDeep',.6);taiko(t,.6,1.9);sThump(t,.32,56);
   sNz(t,.85,'lowpass',440,62,.55,.28,.002,null,true);
   for(let i=0;i<6;i++)sNz(t+.05+i*sR(.05,.1),.08,'bandpass',sR(240,580),145,1.6,.07,.003,sR(-.5,.5));
   sDuck(.6);},
@@ -930,9 +937,11 @@ const SFX={
  bowDraw:()=>{const t=sNow();/* madeira do arco rangendo + corda esticando */
   sNz(t,.4,'bandpass',1100,1700,6,.026,.16);
   sOsc(t+.05,'triangle',sR(190,230),sR(260,310),.34,.01,.1);},
- arrow:()=>{const t=sNow();sNz(t,.04,'bandpass',800,1300,1.8,.1,.001);
+ arrow:()=>{const t=sNow();/* corda soltando + flecha cortando o ar */
+  if(sSmp('woodTouch',.55,sP(40)*1.35)&&sSmp('zipIn',.6,sP(40)*1.1))return;
+  sNz(t,.04,'bandpass',800,1300,1.8,.1,.001);
   sWhoosh(t+.015,.22,760,1350,.055,1.1);},
- spear:()=>{const t=sNow();sWhoosh(t,.22,520,1300,.1,1.3);
+ spear:()=>{const t=sNow();if(!sSmp('zipMed',.6,sP(40)*.78))sWhoosh(t,.22,520,1300,.1,1.3);
   sTok(t+.14,.025,320);},
  shuriken:()=>{const t=sNow();for(let i=0;i<6;i++)
    sNz(t+i*.05,.04,'bandpass',1050+i*50,780,2,.026,.006,sR(-.25,.25));
@@ -1320,7 +1329,10 @@ window.__mus={MU,MU_REG,setAC:v=>{AC=v;},getAU:()=>AU,sfx,SFX,ambStart,ambUpdate
 /* primeiro gesto (clique/tecla/controle via teclado) no título liga o áudio:
    o tema novo toca já no título, não só depois do Começar */
 ['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,()=>{
- if(G.state==='title'&&!AC)try{auInit();}catch(e){}},{passive:true}));
+ if(!AC){if(G.state==='title')try{auInit();}catch(e){}}
+ /* celular suspende o audio ao trocar de app ou apagar a tela: todo toque religa */
+ else if(AC.state!=='running')try{AC.resume();}catch(e){}},{passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AC&&AC.state!=='running')try{AC.resume();}catch(e){}});
 $('#snd').addEventListener('click',()=>{G.snd=!G.snd;$('#snd').classList.toggle('off',!G.snd);$('#snd').querySelector('.lb').textContent=G.snd?'Som':'Mudo';});
 $('#flashopt').addEventListener('click',()=>{G.flash=!G.flash;$('#flashopt').textContent='Piscar a tela nos especiais: '+(G.flash?'ligado':'desligado');});
 $('#flashopt').textContent='Piscar a tela nos especiais: '+(G.flash?'ligado':'desligado');
@@ -4902,7 +4914,7 @@ function loop(now){requestAnimationFrame(loop);const rawMs=now-last;
  updFx(rdt*(G.hitstop>0?.15:1));render(rdt);
  for(const k in JP)delete JP[k];}
 requestAnimationFrame(loop);
-window.__G={die,RESTS,INX,DOOR,zoneAt,floorAt,PLATS,endIntro,mvPortsOf,G,P,GY,mvObsFor,mvNpcAt,startAtRoom,mvVeilCut,EN:()=>EN,HO,ITEMS,DOOR,INX,DQ:()=>DQ,REG,hit:(e,d)=>hitEnemy(e,d,1),mk:makeEnemy,OBS,RX,STEP,enter:enterRegion,MV,MVROOMS,mvEnter,mvEnterPrologue,mvGivePower,mvAct,mvDoorPos,mvRoom,mvElevY,mvExitKind,mvExitLabel,MVREG,startAt,mvLayout,mvPlatsFor,mvPos,die,respawn,mvPassages,mvAudit,mvGeoAudit,mvRoomAt,mvWalls,mvPassBlocked,mvFloor,mvSetRoom,MVCW,MVCH,MVWX};
+window.__G={au:()=>({ac:AC&&AC.state,snd:G.snd,smp:!!(AU&&AU.smp),n:Object.keys(SFX).length,keys:Object.keys(SFX).join(","),mg:AU.master&&AU.master.gain.value,sg:AU.sfx&&AU.sfx.gain.value}),sfx:(k)=>sfx(k),sfxRaw:(k,a)=>SFX[k](a),die,RESTS,INX,DOOR,zoneAt,floorAt,PLATS,endIntro,mvPortsOf,G,P,GY,mvObsFor,mvNpcAt,startAtRoom,mvVeilCut,EN:()=>EN,HO,ITEMS,DOOR,INX,DQ:()=>DQ,REG,hit:(e,d)=>hitEnemy(e,d,1),mk:makeEnemy,OBS,RX,STEP,enter:enterRegion,MV,MVROOMS,mvEnter,mvEnterPrologue,mvGivePower,mvAct,mvDoorPos,mvRoom,mvElevY,mvExitKind,mvExitLabel,MVREG,startAt,mvLayout,mvPlatsFor,mvPos,die,respawn,mvPassages,mvAudit,mvGeoAudit,mvRoomAt,mvWalls,mvPassBlocked,mvFloor,mvSetRoom,MVCW,MVCH,MVWX};
 }
 </script>
 <style>
@@ -5535,7 +5547,7 @@ html.ui-noassets #hud .right .tb,html.ui-noassets .pb,html.ui-noassets #dpad{
  document.documentElement.classList.add('ui-noassets');};im.src='assets/'+k+'.webp';});})();
 </script>
 
-<div id="build" style="position:fixed;left:6px;bottom:4px;font:11px sans-serif;color:#fff;opacity:.35;pointer-events:none;z-index:99">versão 19/12 23h30</div>
+<div id="build" style="position:fixed;left:6px;bottom:4px;font:11px sans-serif;color:#fff;opacity:.35;pointer-events:none;z-index:99">versão 19/12 23h50</div>
 </body>
 </html>
 
