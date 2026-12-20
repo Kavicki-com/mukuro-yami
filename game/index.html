@@ -761,7 +761,7 @@ const SMP={coin1:[0,.161],coin2:[.251,.339],coin3:[.679,.398],coin4:[1.167,.322]
  /* Kenney Impact Sounds + RPG Audio (CC0), pacotes enviados pelo Jorge */
  iPunch0:[25.149,0.649],iPunch1:[25.948,0.536],iPunch2:[26.634,0.457],iPunch3:[27.242,0.474],iPunch4:[27.866,0.536],iSoftH0:[28.552,0.527],iSoftH1:[29.229,0.569],iSoftH2:[29.948,0.569],iSoftM0:[30.667,0.115],iSoftM1:[30.932,0.18],iSoftM2:[31.263,0.132],iMetM0:[31.545,0.269],iMetM1:[31.964,0.141],iMetM2:[32.255,0.116],iMetM3:[32.521,0.251],iMetM4:[32.922,0.107],iMetH0:[33.178,0.165],iMetH1:[33.493,0.356],iMetH2:[33.999,0.114],iPlate0:[34.264,0.609],iPlate1:[35.023,0.616],iPlate2:[35.789,0.515],iWoodM0:[36.455,0.33],iWoodM1:[36.934,0.33],iWoodM2:[37.414,0.33],iWoodH0:[37.894,0.31],iWoodH1:[38.354,0.31],iGenL0:[38.814,0.161],iGenL1:[39.125,0.115],iGenL2:[39.39,0.161],fWood0:[39.701,0.271],fWood1:[40.122,0.249],fWood2:[40.521,0.248],fWood3:[40.92,0.249],fWood4:[41.318,0.245],fGrass0:[41.713,0.775],fGrass1:[42.638,0.671],fGrass2:[43.459,0.69],fGrass3:[44.298,0.666],fGrass4:[45.114,0.587],fStone0:[45.852,0.103],fStone1:[46.105,0.105],fStone2:[46.36,0.11],fStone3:[46.619,0.108],fStone4:[46.877,0.111],iBell0:[47.138,1.2],iBell1:[48.488,1.2],kSlice2:[49.838,0.569],kChop:[50.557,0.24],kDraw1:[50.948,0.4],kDraw2:[51.497,0.446]};
 function smpLoad(){if(AU.smp!==undefined)return;AU.smp=null;
- try{fetch('assets/sfx-samples.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();})
+ try{fetch('assets/sfx-samples.mp3?v=20122026b').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();})
   .then(b=>AC.decodeAudioData(b)).then(buf=>{AU.smp=buf;})
   .catch(()=>{AU.smp=null;});}catch(e){AU.smp=null;}}
 function sSmp(name,vol,rate,pan,lp){const m=SMP[name];
@@ -5606,7 +5606,7 @@ html.ui-noassets #hud .right .tb,html.ui-noassets .pb,html.ui-noassets #dpad{
  document.documentElement.classList.add('ui-noassets');};im.src='assets/'+k+'.webp';});})();
 </script>
 
-<div id="build" style="position:fixed;left:6px;bottom:4px;font:11px sans-serif;color:#fff;opacity:.35;pointer-events:none;z-index:99">versão 20/12 14h</div>
+<div id="build" style="position:fixed;left:6px;bottom:4px;font:11px sans-serif;color:#fff;opacity:.35;pointer-events:none;z-index:99">versão 20/12 18h</div>
 </body>
 </html>
 
