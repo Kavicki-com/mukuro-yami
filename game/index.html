@@ -756,7 +756,9 @@ const SMP={coin1:[0,.161],coin2:[.251,.339],coin3:[.679,.398],coin4:[1.167,.322]
  /* armas (CC0, SFX Kit da Wyzowl via @fastmotion/sfx): espada, flecha, lanca, batida do sumo */
  swHard:[5.333,0.175],swMed:[5.657,0.2],swSoft:[6.008,0.223],zipIn:[6.381,0.284],zipMed:[6.814,0.349],impHeavy:[7.313,0.3],impDeep:[7.763,0.7],impLight:[8.613,0.087],impMed:[8.849,0.162],drumBig:[9.161,1.1],slamBig:[10.411,1.2],metalBig:[11.761,0.9],woodTouch:[12.811,0.128],swipeFast:[13.089,0.199],
  /* Kenney RPG Audio (CC0), enviados pelo Jorge */
- kBeltH:[13.437,0.477],kStep8:[14.064,0.256],kCloth3:[14.469,0.477],kPot:[15.096,0.938],kCoins:[16.184,0.338],kDraw:[16.672,0.477],kClick:[17.299,0.446],kStep2:[17.894,0.242],kStep0:[18.287,0.249],kPlace3:[18.685,0.261],kFlip:[19.097,0.43],kCreak:[19.677,0.338],kPlace1:[20.165,0.277],kLatch:[20.592,0.261],kStep5:[21.004,0.276],kStep6:[21.429,0.242],kBelt:[21.821,0.753],kCloth1:[22.725,0.661],kDoor:[23.536,0.714],kSlice:[24.4,0.6]};
+ kBeltH:[13.437,0.477],kStep8:[14.064,0.256],kCloth3:[14.469,0.477],kPot:[15.096,0.938],kCoins:[16.184,0.338],kDraw:[16.672,0.477],kClick:[17.299,0.446],kStep2:[17.894,0.242],kStep0:[18.287,0.249],kPlace3:[18.685,0.261],kFlip:[19.097,0.43],kCreak:[19.677,0.338],kPlace1:[20.165,0.277],kLatch:[20.592,0.261],kStep5:[21.004,0.276],kStep6:[21.429,0.242],kBelt:[21.821,0.753],kCloth1:[22.725,0.661],kDoor:[23.536,0.714],kSlice:[24.4,0.6],
+ /* Kenney Impact Sounds + RPG Audio (CC0), pacotes enviados pelo Jorge */
+ iPunch0:[25.12,0.649],iPunch1:[25.889,0.536],iPunch2:[26.545,0.457],iPunch3:[27.123,0.474],iPunch4:[27.717,0.536],iSoftH0:[28.373,0.527],iSoftH1:[29.02,0.569],iSoftH2:[29.709,0.569],iSoftM0:[30.398,0.115],iSoftM1:[30.633,0.18],iSoftM2:[30.934,0.132],iMetM0:[31.186,0.269],iMetM1:[31.575,0.141],iMetM2:[31.835,0.116],iMetM3:[32.072,0.251],iMetM4:[32.443,0.107],iMetH0:[32.669,0.165],iMetH1:[32.954,0.356],iMetH2:[33.43,0.114],iPlate0:[33.665,0.609],iPlate1:[34.394,0.616],iPlate2:[35.13,0.515],iWoodM0:[35.765,0.33],iWoodM1:[36.215,0.33],iWoodM2:[36.665,0.33],iWoodH0:[37.115,0.31],iWoodH1:[37.545,0.31],iGenL0:[37.975,0.161],iGenL1:[38.256,0.115],iGenL2:[38.491,0.161],fWood0:[38.772,0.271],fWood1:[39.163,0.249],fWood2:[39.532,0.248],fWood3:[39.9,0.249],fWood4:[40.269,0.245],fGrass0:[40.634,0.775],fGrass1:[41.529,0.671],fGrass2:[42.319,0.69],fGrass3:[43.129,0.666],fGrass4:[43.915,0.587],fStone0:[44.623,0.103],fStone1:[44.846,0.105],fStone2:[45.07,0.11],fStone3:[45.3,0.108],fStone4:[45.528,0.111],iBell0:[45.759,1.2],iBell1:[47.079,1.2],kSlice2:[48.399,0.569],kChop:[49.088,0.24],kDraw1:[49.448,0.4],kDraw2:[49.968,0.446]};
 function smpLoad(){if(AU.smp!==undefined)return;AU.smp=null;
  try{fetch('assets/sfx-samples.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();})
   .then(b=>AC.decodeAudioData(b)).then(buf=>{AU.smp=buf;})
@@ -771,6 +773,9 @@ function sSmp(name,vol,rate,pan,lp){const m=SMP[name];
  n.connect(g);sOut(g,pan,false);
  try{s.start(sNow(),m[0],m[1]+.05);}catch(e){return false;}
  return true;}
+/* toca uma das variacoes gravadas (nome0..nomeN), sem repetir a ultima */
+function sVar(base,n,vol,rate,pan,lp){AU.vI=AU.vI||{};let i=Math.floor(Math.random()*n);if(n>1&&i===AU.vI[base])i=(i+1)%n;AU.vI[base]=i;
+ return sSmp(base+i,vol,rate,pan,lp);}
 function sVoice(t,f0,f1,dur,vol,kind,pan){/* garganta: sopro + fundamental grave, curto */
  const o=AC.createOscillator();o.type=kind==='ghost'?'sine':'triangle';
  o.frequency.setValueAtTime(f0*sP(70),t);
@@ -815,7 +820,7 @@ const SFX={
    if(!sSmp('swHard',.6,sP(40)*.68,pan))sWhoosh(t,.2,380,1300,.1,1.1,pan);
    sTok(t+.13,.03,300,pan);}
   else if(e&&(e.tn==='sumo'||(e.T&&e.T.p==='su'))){/* sumo: batida de mao aberta, pesada */
-   sSmp('impHeavy',.9,sP(40)*.9,pan);sSmp('swSoft',.35,.6,pan);sThump(t,.2,70);}
+   if(!sVar('iPunch',5,.95,sP(40)*.9,pan))sSmp('impHeavy',.9,sP(40)*.9,pan);sSmp('swSoft',.35,.6,pan);sThump(t,.2,70);}
   else if(k==='big'){if(!sSmp('swMed',.6,sP(40)*.72,pan))sBlade(t,.3,.17,pan,true);else sBlade(t,.3,.07,pan,true);}
   else if(k==='ghost'){sNz(t,.34,'bandpass',700,1500,2.2,.055,.14,pan,true);
    sVoice(t,sR(560,660),sR(380,450),.3,.02,'ghost',pan);}
@@ -823,7 +828,7 @@ const SFX={
  shing:()=>{const t=sNow();/* contra-golpe garantido: sem swoosh, o impacto
    vem do hitEnemy logo em seguida */
   sCloth(t,.1,.035);sTok(t+.02,.03,280);},
- drawSword:()=>{if(sSmp('kDraw',.9,sP(30)*.92))return;const t=sNow();/* saque da referencia: raspao metalico longo
+ drawSword:()=>{if(sSmp(['kDraw','kDraw1','kDraw2'][Math.floor(Math.random()*3)],.9,sP(30)*.92))return;const t=sNow();/* saque da referencia: raspao metalico longo
    e grave da lamina na bainha, anel baixo e curto ao sair, tok do tsuba */
   sNz(t,.48,'bandpass',850,2300,2.6,.09,.1);
   sNz(t,.48,'lowpass',1100,520,.8,.05,.08);
@@ -832,7 +837,7 @@ const SFX={
  sheathe:()=>{if(sSmp('kDraw',.7,sP(30)*.8))return;const t=sNow();sNz(t,.34,'bandpass',1250,620,2.4,.055,.05);
   sNz(t,.34,'lowpass',760,380,.8,.04,.04);
   sTok(t+.32,.075,290);},
- parry:()=>{sSmp('kPot',.55,sP(40)*1.25);const t=sNow();/* parry = choque e deslizamento de laminas:
+ parry:()=>{sVar('iMetH',3,.7,sP(40));sSmp('kPot',.55,sP(40)*1.25);const t=sNow();/* parry = choque e deslizamento de laminas:
    clang seco, raspao metalico descendente, corpo grave; zero whoosh.
    Camada de clash real CC0 por baixo, com passa-baixa pra nao tilintar */
   sSmp('clash'+[1,6,10][AU.clI=((AU.clI||0)+1)%3],.2,sP(40),0,3000);
@@ -864,14 +869,15 @@ const SFX={
    sThump(t,heavy?.32:.23,126);
    sCloth(t,.06,heavy?.06:.045);}
   if(heavy)sDuck(.25);},
- arrowLand:(p)=>{sSmp('woodTouch',.55,sP(60)*.8);sSmp('impLight',.35,sP(60)*1.2);},
- arrowHit:()=>{sSmp('impLight',.8,sP(50));sSmp('woodTouch',.45,sP(50)*.9);},
+ arrowLand:(p)=>{if(!sVar('iWoodM',3,.45,sP(60)*1.3))sSmp('woodTouch',.55,sP(60)*.8);sSmp('impLight',.25,sP(60)*1.2);},
+ arrowHit:()=>{sVar('iSoftM',3,.7,sP(50)*1.1);sSmp('impLight',.6,sP(50));sSmp('woodTouch',.45,sP(50)*.9);},
  arrowDeflect:()=>{sSmp('woodTouch',.6,sP(60)*1.2);},
  deny:()=>{const t=sNow();sTok(t,.05,180);sTok(t+.09,.05,150);},
  /* laminas batendo: o Mukuro acerta quem tem espada ou lanca na mao */
- clash:(pan)=>{sSmp('clash'+[1,6,10][AU.clI=((AU.clI||0)+1)%3],.75,sP(50),pan||0);sSmp('impLight',.35,sP(40)*1.4,pan||0);},
+ clash:(pan)=>{if(sVar('iMetM',5,.85,sP(50),pan||0)){sSmp('clash'+[1,6,10][AU.clI=((AU.clI||0)+1)%3],.3,sP(50),pan||0);return;}sSmp('clash'+[1,6,10][AU.clI=((AU.clI||0)+1)%3],.75,sP(50),pan||0);},
  ehurt:(e)=>{if(!e||e.hp<=0)return;const t=sNow(),k=sKind(e),pan=sPanOf(e);
-  if(k!=='ghost')sSmp('kSlice',.5,sP(70)*1.15,pan);
+  if(k!=='ghost')sSmp(Math.random()<.5?'kSlice':'kSlice2',.5,sP(70)*1.15,pan);
+  if(k==='big')sVar('iSoftH',3,.7,sP(40),pan);else if(k==='armor')sVar('iPlate',3,.55,sP(40),pan);
   SFX.hit(e.T&&(e.T.big||e.T.boss),k==='armor'?'armor':null);
   if(['samurai','veterano','ronin','rival','ninja','assassino','lanceiro','capanga','sumo'].includes(e.tn)&&e.tn!=='sumo')SFX.clash(pan);
   if(k==='ghost')sVoice(t,sR(640,760),sR(340,430),.3,.045,'ghost',pan);
@@ -890,10 +896,10 @@ const SFX={
   if(k==='ghost')sVoice(t,520,760,.26,.04,'ghost',pan);
   else if(k==='big')sVoice(t,88,116,.24,.09,'big',pan);
   else sVoice(t,sR(205,245),sR(285,330),.14,.05,'human',pan);},
- hurt:()=>{const t=sNow();sSmp('impMed',.7,sP(50)*.85);sNz(t,.1,'lowpass',680,200,.7,.26,.001);
+ hurt:()=>{sVar('iSoftM',3,.75,sP(50));const t=sNow();sSmp('impMed',.7,sP(50)*.85);sNz(t,.1,'lowpass',680,200,.7,.26,.001);
   sThump(t,.26,108);sCloth(t,.12,.05);sDuck(.22);},
  /* movimento: pano, pe e ar, tudo discreto */
- foot:(arg)=>{if(sSmp(['kStep0','kStep2','kStep5','kStep6','kStep8'][AU.stI=((AU.stI||0)+1+Math.floor(Math.random()*3))%5],.32,sP(80)))return;const t=sNow(),sf=arg===true?'wood':(typeof arg==='string'?arg:sSurf()),p=sP(100);
+ foot:(arg)=>{{const sf0=arg===true?'wood':(typeof arg==='string'?arg:sSurf());if(sf0!=='water'&&sVar(sf0==='wood'?'fWood':(sf0==='bamboo'||sf0==='dirt')?'fGrass':'fStone',5,.42,sP(80)))return;}const t=sNow(),sf=arg===true?'wood':(typeof arg==='string'?arg:sSurf()),p=sP(100);
   if(sf==='wood'){sTok(t,.045,175*p);sNz(t,.04,'bandpass',560*p,360,2,.04,.001);}
   else if(sf==='bamboo'){sTok(t,.04,300*p);sNz(t,.045,'bandpass',900*p,580,2.4,.038,.001);}
   else if(sf==='stone'){sNz(t,.045,'bandpass',1700,850,.9,.04,.001);sThump(t,.05,122);}
@@ -983,7 +989,7 @@ const SFX={
   if(por==='ph_happy'){sVoice(t+.16,980,820,.2,.024,'ghost',pan);
    sNz(t+.16,.18,'bandpass',950,1400,1.1,.018,.05,pan,true);}},
  hotaruHurt:()=>{const t=sNow();sVoice(t,1040,680,.26,.05,'ghost');},
- hotaruBell:()=>{const t=sNow();sVoice(t,520,390,.34,.04,'ghost');sNz(t,.3,'bandpass',620,420,1,.03,.06,null,true);},/* amuleto: sopro da Hotaru, sem sino (Jorge 18/12) */
+ hotaruBell:()=>{sVar('iBell',2,.35,sP(20));const t=sNow();sVoice(t,520,390,.34,.04,'ghost');sNz(t,.3,'bandpass',620,420,1,.03,.06,null,true);},/* amuleto: sopro da Hotaru, sem sino (Jorge 18/12) */
  dlg:(who)=>{const t=sNow();
   if(who==='Hotaru')sNz(t,.09,'bandpass',780,1100,1.1,.014,.02,null,true);
   else sTok(t,.02,320);},
@@ -1006,7 +1012,7 @@ const SFX={
   sNz(t+.1,.42,'bandpass',430,240,5,.07,.12);
   sOsc(t+.1,'triangle',118,84,.4,.05,.08);
   sTok(t+.52,.1,150);sCloth(t+.5,.2,.04);},
- lantern:()=>{const t=sNow();/* pederneira e chama pegando */
+ lantern:()=>{sVar('iBell',2,.35,sP(20));const t=sNow();/* pederneira e chama pegando */
   sNz(t,.05,'bandpass',1650,950,2,.06,.001);
   sNz(t+.06,.4,'lowpass',1100,500,.8,.09,.07);
   sNz(t+.14,.5,'bandpass',1500,900,1,.035,.12,null,true);
@@ -1067,7 +1073,7 @@ function sfx(k,a,b){if(!AC||!G.snd||!SFX[k])return;
  const gk=SFXGAIN[k];if(gk&&gk!==1){const real=AU.sfx,g=AC.createGain();g.gain.value=gk;g.connect(real);AU.sfx=g;
   try{SFX[k](a,b);}catch(e){}AU.sfx=real;setTimeout(()=>{try{g.disconnect();}catch(e){}},4000);return;}
  try{SFX[k](a,b);}catch(e){}}
-const SFXGAIN={ehurt:1.9,parry:1.4,hit:1.9,hurt:1.7,arrowHit:2.2,arrowLand:1.6,clash:1.5,guard:1.3,dash:1.0,drawSword:.9,foot:1.6,uiOpen:1.4,
+const SFXGAIN={ehurt:1.9,parry:1.4,hit:1.9,hurt:1.7,arrowHit:2.2,arrowLand:1.6,clash:2.2,guard:1.3,dash:1.0,drawSword:.9,foot:1.6,uiOpen:1.4,
  telegraph:3,jump:1.4,eswing:1.3,swing:1.2,stomp:.75,slam:.75};
 /* --- ambience: camadas por região (vento, chuva, água, mar, grilos, sino) --- */
 function ambLoop(type,f,q,vol){const s=AC.createBufferSource();s.buffer=AU.nb;s.loop=true;const fl=AC.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const g=AC.createGain();g.gain.value=0;s.connect(fl).connect(g).connect(AU.amb);s.start();return{g,fl,vol};}
@@ -5578,7 +5584,7 @@ html.ui-noassets #hud .right .tb,html.ui-noassets .pb,html.ui-noassets #dpad{
  document.documentElement.classList.add('ui-noassets');};im.src='assets/'+k+'.webp';});})();
 </script>
 
-<div id="build" style="position:fixed;left:6px;bottom:4px;font:11px sans-serif;color:#fff;opacity:.35;pointer-events:none;z-index:99">versão 20/12 0h20</div>
+<div id="build" style="position:fixed;left:6px;bottom:4px;font:11px sans-serif;color:#fff;opacity:.35;pointer-events:none;z-index:99">versão 20/12 0h35</div>
 </body>
 </html>
 
