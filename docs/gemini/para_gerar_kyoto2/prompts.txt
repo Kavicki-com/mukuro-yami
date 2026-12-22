@@ -1,0 +1,31 @@
+ESTRADA DE KYOTO - O QUE FALTA (3 imagens). Uma conversa nova do Gemini para cada uma.
+
+===== IMAGEM 1 - nome: ky_bambu_quebra =====
+Anexar: ref_bambu.png
+
+2D game sprite sheet for a side-scrolling action game. The attached image is the object: a tall clump of green bamboo tied with rope.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, evenly spaced, wide empty gap between frames, frames do not touch or overlap, nothing cropped. The dirt base sits on the same horizontal line and at the same horizontal center in every frame.
+Solid flat magenta background (#FF00FF) everywhere, no text, no numbers, no frame borders, no grid, no floor.
+Same drawing style, colors and thickness as the attached image. Dark ink outline, crisp edges straight into the magenta. No glow, no halo, no pink and no purple.
+ANIMATION, the bamboo is cut by an invisible sword coming from the left:
+Frame 1: the clump whole, identical to the reference. Frame 2: hit once, stalks bent to the right, a few leaves and splinters flying. Frame 3: back upright, with one visible diagonal cut mark across the stalks and the upper rope snapped. Frame 4: second hit, a clean diagonal cut through all the stalks at mid height, the upper part just starting to separate. Frame 5: the upper part slides and tilts to the right, splinters flying. Frame 6: the cut stalks fall apart separately to the right, rope loose. Frame 7: the stalks land on the ground around the base, leaves in the air. Frame 8: the stalks lie on the ground, last leaves falling. Frame 9: only short cut stumps with clean diagonal tops in the dirt base, and a few leaves.
+Do not draw the sword or any character.
+
+===== IMAGEM 2 - nome: ky_torii =====
+Anexar: estilo_kyoto.webp
+
+ONE single object for a 2D side-scrolling action game: a very large old Japanese torii gate, at night. The attached image is the ART STYLE reference.
+Front view, flat, no perspective, perfectly upright, whole object visible, centered, filling most of the height of the image. Square image.
+Weathered dark red wood, black tiled top beam with moss, a thick straw rope (shimenawa) with white paper strips hanging from the crossbeam, stone bases on both pillars. Between the pillars it is EMPTY: only the flat background color shows through.
+Solid flat magenta background (#FF00FF) everywhere, also between the pillars. No ground, no stairs, no lanterns, no trees, no text, no character.
+Hand-painted dark-fantasy anime style, dark ink outline, even moonlight, crisp edges straight into the magenta. No glow, no halo, no shadow on the background, no pink and no purple.
+
+===== IMAGEM 3 - nome: ky_parede_rachada =====
+Anexar: estilo_kyoto.webp
+
+2D game sprite sheet for a side-scrolling action game. The attached image is the ART STYLE reference.
+EXACTLY 6 frames in ONE single horizontal row, same scale in every frame, evenly spaced, wide empty gap between frames, frames do not touch or overlap, nothing cropped. The base sits on the same horizontal line in every frame.
+OBJECT: a tall narrow wall made of stacked gray stones and packed earth, twice as tall as it is wide, seen from the side, flat, no perspective.
+Frame 1: the wall whole, with a few clear light cracks that show it can be broken. Frame 2: more cracks, a little dust. Frame 3: deep cracks, small stones falling. Frame 4: the wall bursts, stones flying to the right. Frame 5: stones falling to the ground with dust. Frame 6: only a low pile of rubble, the passage is open.
+Solid flat magenta background (#FF00FF) everywhere, no text, no numbers, no frame borders, no grid, no floor, no character.
+Hand-painted dark-fantasy anime style, dark ink outline, gray stones and dark brown earth. Dust is a solid painted shape, not transparent. Crisp edges straight into the magenta. No glow, no halo, no pink and no purple.

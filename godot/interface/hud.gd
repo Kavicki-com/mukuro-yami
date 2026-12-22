@@ -25,6 +25,25 @@ func mensagem(txt: String, tempo: float) -> void:
 	_msg_t = tempo
 
 
+## nome da sala, no alto da tela, na primeira visita
+func titulo(txt: String) -> void:
+	var l := Label.new()
+	l.text = txt
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	l.offset_top = 70.0
+	l.add_theme_font_size_override("font_size", 38)
+	l.add_theme_color_override("font_outline_color", Color.BLACK)
+	l.add_theme_constant_override("outline_size", 10)
+	l.modulate.a = 0.0
+	add_child(l)
+	var tw := l.create_tween()
+	tw.tween_property(l, "modulate:a", 1.0, 0.4)
+	tw.tween_interval(1.8)
+	tw.tween_property(l, "modulate:a", 0.0, 0.6)
+	tw.tween_callback(l.queue_free)
+
+
 func _process(dt: float) -> void:
 	if _msg_t > 0.0:
 		_msg_t -= dt
@@ -76,7 +95,7 @@ func _desenhar() -> void:
 		painel.draw_string(f, Vector2(x + 86, y + 15), "Hotaru", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, VERDE)
 	# onigiri e golpes equipados
 	y += 30.0
-	painel.draw_string(f, Vector2(x, y + 15), "Onigiri: %d  (R)" % Progresso.onigiri, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(1, 0.95, 0.85))
+	painel.draw_string(f, Vector2(x, y + 15), "Onigiri: %d  (R)      Prata: %d" % [Progresso.onigiri, Mapa.prata], HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(1, 0.95, 0.85))
 	y += 24.0
 	var eq := []
 	for k in Progresso.equipados:

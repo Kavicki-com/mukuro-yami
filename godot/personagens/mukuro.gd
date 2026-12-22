@@ -70,7 +70,7 @@ const APARAR_POSE := 0.34
 const KAESHI_JANELA := 0.8   # depois de aparar, ataque dentro deste tempo = Kaeshi-waza
 
 # --- vida, dano e especial (HTML: P.hp, hurtPlayer, die, spAdd, tryGhost) ---
-const VIDA_MAX := 100.0
+var VIDA_MAX := 100.0       # sobe com o Omamori (aplicar_amuletos)
 # fôlego (useSt no HTML): golpe 12, técnica 14, esquiva 18 (25 no ar), pulo da parede 10, golpe de chefe 25.
 # Abaixo de 4 não faz nada; volta 45 por segundo, 0,6 s depois do último gasto.
 const FOLEGO_MAX := 100.0
@@ -310,6 +310,7 @@ func _ready() -> void:
 	_criar_carga()
 	_criar_aura()
 	_limitar_camera()
+	aplicar_amuletos()
 	_mostrar("NMid0")
 
 
@@ -345,9 +346,10 @@ func _limitar_camera() -> void:
 			var r: Rect2i = n.get_used_rect()
 			var t: Vector2i = n.tile_set.tile_size
 			camera.limit_left = r.position.x * t.x
-			camera.limit_top = r.position.y * t.y
+			# o Godot soma o deslocamento da câmera (_foco) depois do limite; desconta aqui para não mostrar fora da sala
+			camera.limit_top = r.position.y * t.y + 140
 			camera.limit_right = r.end.x * t.x
-			camera.limit_bottom = r.end.y * t.y
+			camera.limit_bottom = r.end.y * t.y + 140
 			return
 
 
@@ -916,6 +918,13 @@ func ferir(dano: float, dir: int) -> void:
 		morrer("mukuro")
 
 
+## amuletos que mudam o corpo: Omamori +25 de vida máxima
+func aplicar_amuletos() -> void:
+	var m := 100.0 + (25.0 if Progresso.amuletos.has("omamori") else 0.0)
+	vida += m - VIDA_MAX
+	VIDA_MAX = m
+
+
 ## morte (die no HTML): mensagem e volta ao início da sala
 func morrer(quem: String) -> void:
 	if morto:
@@ -928,6 +937,8 @@ func morrer(quem: String) -> void:
 	var txt := "Hotaru se desfez em vaga-lumes… e a maldição a trouxe de volta." if quem == "hotaru" else "A maldição não deixa você morrer."
 	get_tree().call_group("hud", "mensagem", txt, MORTE_T)
 	await get_tree().create_timer(MORTE_T).timeout
+	if Mapa.voltar_ao_descanso():
+		return   # nas salas do mapa volta para a última lanterna
 	get_tree().call_group("reinicia", "reiniciar")
 
 
@@ -1116,7 +1127,7 @@ func _acertar(c: Dictionary) -> void:
 				atk.hit.append(alvo)
 				var w: Dictionary = atk.w
 				Sons.golpe_de = atk.arma
-				alvo.levar_golpe(c.dmg * w.d * fio, lado, c.heavy, h)
+				alvo.levar_golpe(c.dmg * w.d * fio * Progresso.dano_amuletos(fio), lado, c.heavy, h)
 				Sons.golpe_de = ""
 				fio = maxf(FIO_MIN, fio - FIO_GASTO * w.f)
 				_efeito_arma(alvo, w, c.heavy)
@@ -1353,6 +1364,7 @@ func descansar(lanterna: Node2D) -> void:
 	Progresso.encher_aljava()   # descanso ou morte na lanterna: flechas até o máximo
 	_parar_cura()
 	inicio = Vector2(lanterna.global_position.x + 90.0, global_position.y)
+	Mapa.descanso = {"sala": Mapa.sala(), "pos": inicio}
 	var ho := get_tree().get_first_node_in_group("hotaru")
 	if ho != null:
 		ho.vida = ho.VIDA_MAX

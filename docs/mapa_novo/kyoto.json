@@ -1,0 +1,12 @@
+{"regiao":"Estrada de Kyoto","tela":"1 célula = 1 tela (1536x864)","salas":[
+{"id":"KY1","nome":"Torii da estrada","tipo":"início","x":0,"y":1,"w":3,"h":1,"funcao":"Começo do jogo: andar, pular e cortar o primeiro bambu. Hotaru fala da estrada.","tem":["Mukuro começa aqui"],"inimigos":[]},
+{"id":"KY2","nome":"Estrada de pinheiros","tipo":"luta","x":3,"y":1,"w":3,"h":1,"funcao":"Primeira luta: um capanga sozinho, depois dois juntos, com degraus baixos.","tem":["moedas"],"inimigos":["3 capangas"]},
+{"id":"KY3","nome":"Cemitério de raízes","tipo":"central","x":6,"y":0,"w":2,"h":2,"funcao":"Descanso e centro da região. Embaixo segue a estrada; em cima, a saída do atalho.","tem":["lanterna","cartógrafo","baú: Omamori"],"inimigos":[]},
+{"id":"KY4","nome":"Ponte do riacho","tipo":"plataforma","x":8,"y":1,"w":2,"h":1,"funcao":"Ponte quebrada: pular os vãos com o fantasma atrapalhando.","tem":["Jizō embaixo da ponte"],"inimigos":["1 fantasma","1 capanga"]},
+{"id":"KY5","nome":"Portão de Kyoto","tipo":"arena","x":10,"y":1,"w":2,"h":1,"funcao":"Luta que fecha a região, em chão plano. Vencer libera a alavanca do atalho e o portão.","tem":["alavanca"],"inimigos":["1 samurai","2 capangas"]},
+{"id":"KY6","nome":"Trilha das lápides","tipo":"atalho","x":8,"y":0,"w":3,"h":1,"funcao":"Volta por cima até a lanterna. A porta do cemitério só abre com a alavanca do portão.","tem":["parede rachada"],"inimigos":["2 fantasmas"]},
+{"id":"KY7","nome":"Santuário esquecido","tipo":"secreta","x":11,"y":0,"w":2,"h":1,"funcao":"Segredo para voltar depois: a entrada fica alta e pede o pulo duplo (Casa de chá).","tem":["baú: Magatama"],"inimigos":[]}],
+"portas":[
+{"de":"KY1","para":"KY2","x":3,"y":1,"lado":"v"},{"de":"KY2","para":"KY3","x":6,"y":1,"lado":"v"},{"de":"KY3","para":"KY4","x":8,"y":1,"lado":"v"},{"de":"KY4","para":"KY5","x":10,"y":1,"lado":"v"},
+{"de":"KY5","para":"KY6","x":10,"y":1,"lado":"h","nota":"sobe por plataformas"},{"de":"KY6","para":"KY3","x":8,"y":0,"lado":"v","nota":"abre com a alavanca"},{"de":"KY6","para":"KY7","x":11,"y":0,"lado":"v","nota":"pulo duplo"},
+{"de":"KY5","para":"BAMBUZAL","x":12,"y":1,"lado":"v"}]}

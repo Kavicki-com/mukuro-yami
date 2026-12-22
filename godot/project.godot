@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Mukuro Yami"
-run/main_scene="res://salas/sala_teste.tscn"
+run/main_scene="res://salas/ky1.tscn"
 config/features=PackedStringArray("4.8")
 
 [autoload]
@@ -19,6 +19,7 @@ config/features=PackedStringArray("4.8")
 Sons="*res://sistema/sons.gd"
 Impacto="*res://sistema/impacto.gd"
 Progresso="*res://sistema/progresso.gd"
+Mapa="*res://sistema/mapa.gd"
 
 [display]
 

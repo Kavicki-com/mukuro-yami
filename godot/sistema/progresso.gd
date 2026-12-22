@@ -42,6 +42,23 @@ var flechas := 3
 var flechas_max := 3
 
 
+# amuletos achados em baús (docs/mapa/itens_amuletos.csv). Escolher quais usar vem com a UI; por ora valem todos.
+const AMULETOS := {
+	"omamori": {"nome": "Omamori vermelho", "efeito": "+25 de vida máxima"},
+	"magatama": {"nome": "Magatama de jade", "efeito": "+15% de dano com o fio acima de 50%"},
+}
+var amuletos: Array = []
+
+
+func ganhar_amuleto(k: String) -> void:
+	if not amuletos.has(k):
+		amuletos.append(k)
+
+
+func dano_amuletos(fio: float) -> float:
+	return 1.15 if amuletos.has("magatama") and fio > 0.5 else 1.0
+
+
 func tem_arco() -> bool:
 	return armas.has("yumi")
 

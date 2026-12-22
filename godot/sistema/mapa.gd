@@ -1,0 +1,105 @@
+extends CanvasLayer
+## Troca de sala e o que fica guardado entre as salas (enquanto o jogo está aberto; salvar em arquivo vem depois):
+## vida, fio, barra especial, prata, o que já foi aberto ou vencido e a última lanterna.
+
+const SALAS := ["ky1", "ky2", "ky3", "ky4", "ky5", "ky6", "ky7"]
+const ESCURECE := 0.18
+
+var feito := {}             # "ky3/Bau": true
+var prata := 0
+var descanso := {}          # {sala, pos}: última lanterna (ou o começo do jogo)
+var trocando := false
+var chegou_t := 0.0         # logo que chega, as portas esperam um pouco
+var _tela: ColorRect
+
+
+func _ready() -> void:
+	layer = 90
+	_tela = ColorRect.new()
+	_tela.color = Color(0, 0, 0, 0)
+	_tela.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_tela.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_tela)
+
+
+func _process(delta: float) -> void:
+	chegou_t = maxf(0.0, chegou_t - delta)
+
+
+func _unhandled_input(e: InputEvent) -> void:
+	# só para testar: F4 pula para a próxima sala
+	if e is InputEventKey and e.pressed and not e.echo and e.physical_keycode == KEY_F4:
+		var i := SALAS.find(sala())
+		if i >= 0:
+			ir(SALAS[(i + 1) % SALAS.size()], "")
+
+
+func sala() -> String:
+	var c := get_tree().current_scene
+	return "" if c == null else c.scene_file_path.get_file().get_basename()
+
+
+## nome de um objeto desta sala, para lembrar que já foi usado
+func chave(no: Node) -> String:
+	return sala() + "/" + str(no.name)
+
+
+func ganhar_prata(n: int) -> void:
+	prata += n
+
+
+## vai para outra sala e chega no marcador pedido (vazio = onde o Mukuro está na cena)
+func ir(nome: String, entrada: String) -> void:
+	if trocando:
+		return
+	var mk := get_tree().get_first_node_in_group("mukuro")
+	var ho := get_tree().get_first_node_in_group("hotaru")
+	if mk == null or mk.morto or mk.fin != null or mk.agarrado != null:
+		return
+	var leva := {"vida": mk.vida, "folego": mk.folego, "fio": mk.fio, "especial": mk.especial, "lado": mk.lado, "ho": ho.vida if ho != null else 3}
+	await _trocar(nome, entrada, Vector2.INF, leva)
+
+
+## morreu: volta para a última lanterna. Falso quando a sala não faz parte do mapa (sala de teste).
+func voltar_ao_descanso() -> bool:
+	if descanso.is_empty() or not SALAS.has(sala()):
+		return false
+	_trocar(descanso.sala, "", descanso.pos, {})
+	return true
+
+
+func _trocar(nome: String, entrada: String, pos: Vector2, leva: Dictionary) -> void:
+	trocando = true
+	var velho := get_tree().get_first_node_in_group("mukuro")
+	if velho != null:
+		velho.set_physics_process(false)
+	var tw := create_tween()
+	tw.tween_property(_tela, "color:a", 1.0, ESCURECE)
+	await tw.finished
+	Impacto.lento = 1.0
+	get_tree().change_scene_to_file("res://salas/%s.tscn" % nome)
+	await get_tree().scene_changed
+	var mk := get_tree().get_first_node_in_group("mukuro")
+	var ho := get_tree().get_first_node_in_group("hotaru")
+	if entrada != "":
+		pos = get_tree().current_scene.get_node("Entradas/" + entrada).global_position
+	if pos != Vector2.INF:
+		mk.global_position = pos
+		mk.inicio = pos
+		mk.reset_physics_interpolation()
+	if not leva.is_empty():
+		mk.vida = minf(leva.vida, mk.VIDA_MAX)
+		mk.folego = leva.folego
+		mk.fio = leva.fio
+		mk.especial = leva.especial
+		mk.lado = leva.lado
+		if ho != null:
+			ho.vida = leva.ho
+	if ho != null:
+		ho.global_position = mk.global_position + Vector2(-110 * mk.lado, -18)
+	await get_tree().physics_frame
+	mk.camera.reset_smoothing()
+	chegou_t = 0.35
+	trocando = false
+	tw = create_tween()
+	tw.tween_property(_tela, "color:a", 0.0, ESCURECE * 1.5)
