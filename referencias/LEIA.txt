@@ -1,0 +1,13 @@
+Referências para anexar no Gemini (Claude in Chrome):
+(Fundo magenta, como as folhas que pedimos.)
+
+chefe_oiwa_REFERENCIA.png      -> folhas do Ōiwa (chefe_oiwa_*) e dos mobs de Osaka (Rikishi, Carregador)
+chefe_kagero_REFERENCIA.png    -> folhas da Kagerō e dos mobs de Himeji (Genin, Kunoichi)
+chefe_mukade_REFERENCIA.png    -> folhas do Mukade e dos mobs dos becos (Rato, Ladrão do gancho)
+chefe_ryuga_REFERENCIA.png     -> folhas do Ryūga e dos mobs de Iwakuni (Discípulo, Guarda da ponte)
+chefe_yomikage_REFERENCIA.png  -> folhas do Yomikage e dos mobs de Fukuoka (Monge, Sombra viva)
+mob_estilo_capanga_REFERENCIA.png -> estilo geral de mob comum
+mukuro_REFERENCIA.png          -> folhas do Mukuro
+
+Regra: na 1ª folha de cada personagem anexe a referência daqui;
+da 2ª em diante, anexe a 1ª folha que saiu na mesma conversa.

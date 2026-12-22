@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://objetos/boneco.gd" id="1_boneco"]
+[ext_resource type="Texture2D" path="res://assets/objetos/at_boneco.webp" id="2_tex"]
+[ext_resource type="Shader" path="res://personagens/brilho.gdshader" id="3_brilho"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_flash"]
+shader = ExtResource("3_brilho")
+shader_parameter/cor = Color(1, 1, 1, 1)
+shader_parameter/quanto = 0.0
+
+[node name="Boneco" type="Node2D"]
+script = ExtResource("1_boneco")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_flash")
+texture = ExtResource("2_tex")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 93, 290)

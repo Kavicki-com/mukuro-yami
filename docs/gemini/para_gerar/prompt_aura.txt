@@ -1,0 +1,17 @@
+AURA DO KEKKAI-MARU — 1 folha (fx_aura_kekkai)
+Estilo: aura de ki de anime de luta (chama de energia subindo em volta do corpo), roxa.
+Anexar: at_NMa.webp (só para o tamanho do Mukuro; a aura sai SEM o personagem)
+Salvar como: fx_aura_kekkai
+
+Fundo PRETO liso (não magenta): a aura é roxa e o jogo soma a luz dela por cima do Mukuro,
+então o preto vira transparente sozinho. Se vier com o Mukuro desenhado, pedir de novo:
+"same sprite sheet, only the aura, no character, empty hollow center, pure black background"
+
+----- colar no Gemini -----
+2D game visual effect sprite sheet for a side-scrolling action game, hand-painted anime style.
+EXACTLY 9 frames in ONE single horizontal row, same size in every frame, evenly spaced, clear gap between frames, nothing cropped.
+Solid flat pure BLACK background (#000000) everywhere, no text, no numbers, no frame borders, no grid.
+EFFECT ONLY, NO CHARACTER: a classic anime fighting-game power-up ki aura that will surround a standing human figure of the size of the attached reference. The center is EMPTY and hollow, where the character will stand.
+The aura: a body-shaped burst of violet and purple energy flames rising from the ground and wrapping the whole silhouette, licking upward into tall sharp flame tongues above the head, bright almost white-violet inner edge, deep purple outer edge, a few small energy sparks and short lightning crackles flying upward.
+Seamless loop: the flames flicker and surge upward in every frame; frame 9 flows back into frame 1.
+Bright purple, violet and white on black, no other colors, no ground, no shadow, no dust.

@@ -1,0 +1,125 @@
+class_name Efeitos
+extends Node2D
+## Faíscas e números flutuantes no mundo (burst e float do HTML).
+## e os efeitos desenhados (quadros_efeitos.gd): bola, corte, aparar, poeira, morte, espírito, barril.
+## Fica dentro da sala; quem precisa chama Efeitos.de(no).desenho(...) / .faiscas(...) / .numero(...).
+
+var _pts: Array = []    # [pos, vel, vida, max, tamanho, gravidade, cor, soma]
+var _txt: Array = []    # [Label, posição inicial, tempo]
+var _aneis: Array = []  # [pos, cor, tempo]
+var _des: Array = []    # [Sprite2D, nome, tempo]
+
+
+static func de(no: Node) -> Node2D:
+	return no.get_tree().get_first_node_in_group("efeitos")
+
+
+func _ready() -> void:
+	add_to_group("efeitos")
+	z_index = 20
+
+
+## burst(x, y, n, cor, velocidade, vida, tamanho, gravidade, somar) do HTML
+func faiscas(pos: Vector2, n: int, cor: Color, vel: float, vida: float, tam: float, grav := 900.0) -> void:
+	for i in n:
+		var a := randf() * TAU
+		var v := vel * (0.35 + randf() * 0.65)
+		_pts.append([pos, Vector2(cos(a) * v, sin(a) * v - vel * 0.25), vida, vida, tam * (0.6 + randf() * 0.6), grav, cor])
+
+
+## efeito desenhado, toca uma vez e some. lado -1 espelha; giro em radianos.
+## O corte e o aparar já começam no quadro grande, que é o que fica parado na pausa de impacto.
+const COMECO := {"corte_impacto": 1, "aparar": 2}
+
+
+func desenho(nome: String, pos: Vector2, escala: float, lado := 1, giro := 0.0) -> void:
+	var s := Sprite2D.new()
+	s.texture = QuadrosEfeitos.FX[nome].tex
+	s.centered = false
+	s.region_enabled = true
+	s.scale = Vector2(-escala if lado < 0 else escala, escala)
+	s.rotation = giro
+	add_child(s)
+	s.global_position = pos
+	s.reset_physics_interpolation()
+	var i: int = COMECO.get(nome, 0)
+	por_quadro(s, nome, i)
+	_des.append([s, nome, i / QuadrosEfeitos.FX[nome].fps + 0.001])
+
+
+static func por_quadro(s: Sprite2D, nome: String, i: int) -> void:
+	var q: Array = QuadrosEfeitos.FX[nome].q[i]
+	s.region_rect = Rect2(q[0], q[1], q[2], q[3])
+	s.offset = Vector2(-q[4], -q[5])
+
+
+## onda de choque no chão (ring no HTML): elipse que abre até 960 px em 0,8 s
+func anel(pos: Vector2, cor: Color) -> void:
+	_aneis.append([pos, cor, 0.0])
+
+
+## número que sobe 90 px/s e some em 1 s
+func numero(pos: Vector2, texto: String, cor := Color.WHITE) -> void:
+	var l := Label.new()
+	l.text = texto
+	l.add_theme_font_size_override("font_size", 30)
+	l.add_theme_color_override("font_color", cor)
+	l.add_theme_color_override("font_outline_color", Color.BLACK)
+	l.add_theme_constant_override("outline_size", 8)
+	add_child(l)
+	l.reset_size()
+	l.position = pos - l.size / 2.0
+	_txt.append([l, l.position, 0.0])
+
+
+func _process(delta: float) -> void:
+	var dt := Impacto.dt(delta)
+	for i in range(_pts.size() - 1, -1, -1):
+		var p: Array = _pts[i]
+		p[2] -= dt
+		if p[2] <= 0.0:
+			_pts.remove_at(i)
+			continue
+		p[1].y += p[5] * dt
+		p[0] += p[1] * dt
+	for i in range(_txt.size() - 1, -1, -1):
+		var t: Array = _txt[i]
+		t[2] += dt
+		var l: Label = t[0]
+		l.position = t[1] - Vector2(0, t[2] * 90.0)
+		l.modulate.a = maxf(0.0, 1.0 - t[2])
+		if t[2] >= 1.0:
+			l.queue_free()
+			_txt.remove_at(i)
+	for i in range(_aneis.size() - 1, -1, -1):
+		_aneis[i][2] += dt
+		if _aneis[i][2] > 0.8:
+			_aneis.remove_at(i)
+	for i in range(_des.size() - 1, -1, -1):
+		var d: Array = _des[i]
+		d[2] += dt
+		var k := int(d[2] * QuadrosEfeitos.FX[d[1]].fps)
+		if k >= QuadrosEfeitos.FX[d[1]].q.size():
+			d[0].queue_free()
+			_des.remove_at(i)
+		else:
+			por_quadro(d[0], d[1], k)
+	queue_redraw()
+
+
+func _draw() -> void:
+	for r in _aneis:
+		var p: float = r[2] / 0.8
+		var c: Color = r[1]
+		c.a = maxf(0.0, 1.0 - p)
+		var raio := 60.0 + p * 900.0
+		var pts := PackedVector2Array()
+		for k in 49:
+			var a := TAU * k / 48.0
+			pts.append(r[0] - global_position + Vector2(cos(a) * raio, sin(a) * raio * 0.18))
+		draw_polyline(pts, c, maxf(1.0, 26.0 * (1.0 - p)))
+	for p in _pts:
+		var k: float = p[2] / p[3]
+		var c: Color = p[6]
+		c.a *= k
+		draw_circle(p[0] - global_position, p[4] * k, c)

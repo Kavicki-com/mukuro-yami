@@ -1,0 +1,18 @@
+# Mukuro Yami — regras do projeto
+
+O jogo está sendo refeito no Godot 4.8, na pasta `godot/`. O jogo em HTML (`game/index.html`) e os assets (`game/assets/`) ficam como referência: números, sprites e comportamento saem de lá.
+
+## Regras
+
+- Nada de mapa ou sala gerada por script. Cada sala é montada à mão no TileMap, a partir das peças.
+- Uma etapa por vez. Só começar a próxima depois que o Jorge aprovar.
+- Nunca dizer que algo está pronto se depende de ver, ouvir ou jogar. Mostrar e esperar aprovação.
+- Se o material não serve (arte, som), avisar e parar, sem improvisar.
+- Antes de mostrar, rodar o projeto em modo headless e confirmar que não tem erro.
+
+## Godot
+
+- Executável: `C:\Users\aluga.com\Documents\Godot_v4.8-stable_win64.exe\Godot_v4.8-stable_win64.exe` (o `_console.exe` na mesma pasta serve para rodar no terminal).
+- Checagem headless: `Godot_v4.8-stable_win64_console.exe --headless --path godot --quit-after 120` (não pode aparecer `ERROR` nem `SCRIPT ERROR`).
+- Se o editor do Godot estiver aberto enquanto os arquivos mudam, ele não relê o `project.godot` (comandos, autoloads) e pode salvar versões antigas por cima. Ao entregar, lembrar o Jorge de usar Projeto → Recarregar Projeto Atual (sem salvar).
+- Responder sempre em português.

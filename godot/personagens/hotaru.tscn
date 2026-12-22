@@ -1,0 +1,41 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://personagens/hotaru.gd" id="1_hotaru"]
+[ext_resource type="Texture2D" path="res://assets/hotaru/at_NHi.webp" id="2_tex"]
+[ext_resource type="Texture2D" path="res://assets/hotaru/at_NHg.webp" id="3_fant"]
+
+[sub_resource type="Gradient" id="Gradient_brilho"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_brilho"]
+gradient = SubResource("Gradient_brilho")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_soma"]
+blend_mode = 1
+
+[node name="Hotaru" type="Node2D"]
+z_index = -1
+script = ExtResource("1_hotaru")
+
+[node name="Brilho" type="Sprite2D" parent="."]
+top_level = true
+z_index = -2
+material = SubResource("CanvasItemMaterial_soma")
+texture = SubResource("GradientTexture2D_brilho")
+
+[node name="Fantasma" type="Sprite2D" parent="."]
+top_level = true
+z_index = 2
+texture = ExtResource("3_fant")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 512)
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 79, 220)

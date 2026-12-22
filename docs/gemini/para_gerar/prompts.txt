@@ -1,0 +1,750 @@
+SALVAR COMO: mob_carregador_ataque
+ANEXAR: mob_carregador_andar.jpeg
+
+===== COLE ISTO =====
+2D game sprite sheet for a side-scrolling action game. Side view, character facing RIGHT, full body.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, same ground line (feet on the same line), evenly spaced, frames do not overlap, nothing cropped (weapons, hair, cloth fully visible).
+Smooth animation: each frame is a small step from the previous one, so the 9 frames play as a fluid motion.
+Solid flat magenta background (#FF00FF) everywhere, no ground shadow, no text, no numbers, no frame borders, no grid.
+NO glow, NO halo, NO aura and NO soft light around the character: the edge of the character goes straight into the flat magenta.
+Hand-painted dark-fantasy art, Edo-period Japan, soft dark ink outline, muted desaturated colors, painterly shading, same style as the attached reference. The character keeps the same face, clothes, colors and proportions in every frame.
+
+CHARACTER — burly Osaka harbor porter working for the sumo clan: muscular, bare arms, a headband [hachimaki), short brown work happi coat with a big white circle crest, loincloth and straw sandals, the same white fox mask as the clan pushed up on the forehead.
+
+Attack, 9 frames: frames 1-4 wind-up [clear, readable anticipation, the body coils back), frames 5-6 the strike at full extension with a motion smear, frames 7-9 recovery back to guard. The attack: lifts the wooden barrel above his head with both hands and throws it down hard so it rolls forward on the ground.
+=====================
+
+Se o fundo vier com degradê ou chão desenhado, responda:
+same sprite sheet, completely flat solid magenta #FF00FF background, no floor, no shadow
+
+
+SALVAR COMO: mob_genin_ataque
+ANEXAR: mob_genin_andar.jpeg
+
+===== COLE ISTO =====
+2D game sprite sheet for a side-scrolling action game. Side view, character facing RIGHT, full body.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, same ground line (feet on the same line), evenly spaced, frames do not overlap, nothing cropped (weapons, hair, cloth fully visible).
+Smooth animation: each frame is a small step from the previous one, so the 9 frames play as a fluid motion.
+Solid flat magenta background (#FF00FF) everywhere, no ground shadow, no text, no numbers, no frame borders, no grid.
+NO glow, NO halo, NO aura and NO soft light around the character: the edge of the character goes straight into the flat magenta.
+Hand-painted dark-fantasy art, Edo-period Japan, soft dark ink outline, muted desaturated colors, painterly shading, same style as the attached reference. The character keeps the same face, clothes, colors and proportions in every frame.
+
+CHARACTER — low-rank shadow ninja [genin) of Kagerō's clan: slim, shorter than the hero, black hood and mask showing only the eyes, short dark purple outfit, purple wraps on forearms and shins like Kagerō, a short sword on the back, quick light pose.
+
+Attack, 9 frames: frames 1-4 wind-up [clear, readable anticipation, the body coils back), frames 5-6 the strike at full extension with a motion smear, frames 7-9 recovery back to guard. The attack: leans back and throws three shuriken in a fan with a fast arm snap; the stars themselves are not drawn.
+=====================
+
+Se o fundo vier com degradê ou chão desenhado, responda:
+same sprite sheet, completely flat solid magenta #FF00FF background, no floor, no shadow
+
+
+SALVAR COMO: mob_kunoichi_ataque
+ANEXAR: mob_kunoichi_andar.jpeg
+
+===== COLE ISTO =====
+2D game sprite sheet for a side-scrolling action game. Side view, character facing RIGHT, full body.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, same ground line (feet on the same line), evenly spaced, frames do not overlap, nothing cropped (weapons, hair, cloth fully visible).
+Smooth animation: each frame is a small step from the previous one, so the 9 frames play as a fluid motion.
+Solid flat magenta background (#FF00FF) everywhere, no ground shadow, no text, no numbers, no frame borders, no grid.
+NO glow, NO halo, NO aura and NO soft light around the character: the edge of the character goes straight into the flat magenta.
+Hand-painted dark-fantasy art, Edo-period Japan, soft dark ink outline, muted desaturated colors, painterly shading, same style as the attached reference. The character keeps the same face, clothes, colors and proportions in every frame.
+
+CHARACTER — kunoichi of Kagerō's clan armed with a kusarigama: young woman, half mask over the lower face, dark grey and purple outfit, hair in a tight bun with two long needles, a sickle in one hand and a long chain with an iron weight in the other.
+
+Attack, 9 frames: frames 1-4 wind-up [clear, readable anticipation, the body coils back), frames 5-6 the strike at full extension with a motion smear, frames 7-9 recovery back to guard. The attack: spins the weighted chain over her head [wind-up), then whips it straight forward, the chain fully extended in a long horizontal line, then pulls it back.
+=====================
+
+Se o fundo vier com degradê ou chão desenhado, responda:
+same sprite sheet, completely flat solid magenta #FF00FF background, no floor, no shadow
+
+
+SALVAR COMO: mob_rato_ataque
+ANEXAR: mob_rato_andar.jpeg
+
+===== COLE ISTO =====
+2D game sprite sheet for a side-scrolling action game. Side view, character facing RIGHT, full body.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, same ground line (feet on the same line), evenly spaced, frames do not overlap, nothing cropped (weapons, hair, cloth fully visible).
+Smooth animation: each frame is a small step from the previous one, so the 9 frames play as a fluid motion.
+Solid flat magenta background (#FF00FF) everywhere, no ground shadow, no text, no numbers, no frame borders, no grid.
+NO glow, NO halo, NO aura and NO soft light around the character: the edge of the character goes straight into the flat magenta.
+Hand-painted dark-fantasy art, Edo-period Japan, soft dark ink outline, muted desaturated colors, painterly shading, same style as the attached reference. The character keeps the same face, clothes, colors and proportions in every frame.
+
+CHARACTER — alley cutthroat of Mukade's gang: small, thin and hunched, ragged brown cloak with a hood, dirty bandages on the arms, bare feet, a short dagger dripping sickly green poison, a small brown fur collar like Mukade's mantle.
+
+Attack, 9 frames: frames 1-4 wind-up [clear, readable anticipation, the body coils back), frames 5-6 the strike at full extension with a motion smear, frames 7-9 recovery back to guard. The attack is a leaping stab: crouches deep [wind-up), jumps forward with the poison dagger first, green trail, lands.
+=====================
+
+Se o fundo vier com degradê ou chão desenhado, responda:
+same sprite sheet, completely flat solid magenta #FF00FF background, no floor, no shadow
+
+
+SALVAR COMO: mob_gancho_morte
+ANEXAR: mob_gancho_andar.jpeg
+
+===== COLE ISTO =====
+2D game sprite sheet for a side-scrolling action game. Side view, character facing RIGHT, full body.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, same ground line (feet on the same line), evenly spaced, frames do not overlap, nothing cropped (weapons, hair, cloth fully visible).
+Smooth animation: each frame is a small step from the previous one, so the 9 frames play as a fluid motion.
+Solid flat magenta background (#FF00FF) everywhere, no ground shadow, no text, no numbers, no frame borders, no grid.
+NO glow, NO halo, NO aura and NO soft light around the character: the edge of the character goes straight into the flat magenta.
+Hand-painted dark-fantasy art, Edo-period Japan, soft dark ink outline, muted desaturated colors, painterly shading, same style as the attached reference. The character keeps the same face, clothes, colors and proportions in every frame.
+
+CHARACTER — hook thief of Mukade's gang: tall and lanky, black hood and cloth mask, patched dark clothes, many small chains and hooks hanging from the belt like Mukade, a long rope with a big iron grappling hook coiled on the shoulder.
+
+Damage and death, 9 frames: frame 1 hit recoil; frames 2-3 stunned and wobbling; frames 4-9 falling down until lying still on the ground.
+=====================
+
+Se o fundo vier com degradê ou chão desenhado, responda:
+same sprite sheet, completely flat solid magenta #FF00FF background, no floor, no shadow
+
+
+SALVAR COMO: mob_sombra_morte
+ANEXAR: mob_sombra_andar.jpeg
+
+===== COLE ISTO =====
+2D game sprite sheet for a side-scrolling action game. Side view, character facing RIGHT, full body.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, same ground line (feet on the same line), evenly spaced, frames do not overlap, nothing cropped (weapons, hair, cloth fully visible).
+Smooth animation: each frame is a small step from the previous one, so the 9 frames play as a fluid motion.
+Solid flat magenta background (#FF00FF) everywhere, no ground shadow, no text, no numbers, no frame borders, no grid.
+NO glow, NO halo, NO aura and NO soft light around the character: the edge of the character goes straight into the flat magenta.
+Hand-painted dark-fantasy art, Edo-period Japan, soft dark ink outline, muted desaturated colors, painterly shading, same style as the attached reference. The character keeps the same face, clothes, colors and proportions in every frame.
+
+CHARACTER — living shadow of Yomikage: a humanoid figure made of black smoke and ink, the silhouette of a samurai with a tattered straw hat, two glowing purple eyes, purple sparks at the edges, wisps of black smoke trailing from the body, a blade made of shadow.
+
+Damage and death, 9 frames: frame 1 hit recoil; frames 2-3 stunned and wobbling; frames 4-9 falling down until lying still on the ground. In frames 4-9 the body breaks apart into black smoke and purple sparks that rise and vanish.
+=====================
+
+Se o fundo vier com degradê ou chão desenhado, responda:
+same sprite sheet, completely flat solid magenta #FF00FF background, no floor, no shadow
+
+
+ARMA: kanabo — uma conversa nova no Gemini só para esta arma, as 4 folhas nela.
+
+Folha 1: anexe at_NMa.webp e w_kanabo.webp.
+Folhas 2 a 4: anexe a 1ª folha que saiu.
+
+
+################ SALVAR COMO: arma_kanabo_golpe1 ################
+2D game sprite sheet for a side-scrolling action game. Side view, character facing RIGHT, full body, same character design as the attached reference image.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, same ground line (feet on the same line), evenly spaced, frames do not overlap and keep a clear gap between them, nothing cropped (weapon, hair, scarf fully visible).
+Smooth animation: each frame is a small step from the previous one.
+Solid flat magenta background (#FF00FF) everywhere, no ground shadow, no text, no numbers, no frame borders, no grid.
+NO glow, NO halo, NO aura and NO soft light around the character: the edge goes straight into the flat magenta.
+Hand-painted anime style, clean dark outline, Edo-period Japan, dark fantasy, consistent with the reference.
+CHARACTER — Mukuro, a tall young ronin: long white hair, wide conical straw hat, teal scarf, dark blue kimono, dark grey hakama, straw sandals, a sheathed katana at the hip. Same size as in the reference.
+Keep motion effects small: the game draws the big slash trails itself.
+
+He wields a KANABO: a heavy iron-studded war club as long as his leg, dark wood with rows of iron studs, held with both hands.
+
+Heavy side swing: drags the club back, then a slow powerful horizontal swing.
+
+
+################ SALVAR COMO: arma_kanabo_golpe2 ################
+2D game sprite sheet for a side-scrolling action game. Side view, character facing RIGHT, full body, same character design as the attached reference image.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, same ground line (feet on the same line), evenly spaced, frames do not overlap and keep a clear gap between them, nothing cropped (weapon, hair, scarf fully visible).
+Smooth animation: each frame is a small step from the previous one.
+Solid flat magenta background (#FF00FF) everywhere, no ground shadow, no text, no numbers, no frame borders, no grid.
+NO glow, NO halo, NO aura and NO soft light around the character: the edge goes straight into the flat magenta.
+Hand-painted anime style, clean dark outline, Edo-period Japan, dark fantasy, consistent with the reference.
+CHARACTER — Mukuro, a tall young ronin: long white hair, wide conical straw hat, teal scarf, dark blue kimono, dark grey hakama, straw sandals, a sheathed katana at the hip. Same size as in the reference.
+Keep motion effects small: the game draws the big slash trails itself.
+
+He wields a KANABO: a heavy iron-studded war club as long as his leg, dark wood with rows of iron studs, held with both hands.
+
+Backswing: swings the club back across the other way, body twisting.
+
+
+################ SALVAR COMO: arma_kanabo_golpe3 ################
+2D game sprite sheet for a side-scrolling action game. Side view, character facing RIGHT, full body, same character design as the attached reference image.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, same ground line (feet on the same line), evenly spaced, frames do not overlap and keep a clear gap between them, nothing cropped (weapon, hair, scarf fully visible).
+Smooth animation: each frame is a small step from the previous one.
+Solid flat magenta background (#FF00FF) everywhere, no ground shadow, no text, no numbers, no frame borders, no grid.
+NO glow, NO halo, NO aura and NO soft light around the character: the edge goes straight into the flat magenta.
+Hand-painted anime style, clean dark outline, Edo-period Japan, dark fantasy, consistent with the reference.
+CHARACTER — Mukuro, a tall young ronin: long white hair, wide conical straw hat, teal scarf, dark blue kimono, dark grey hakama, straw sandals, a sheathed katana at the hip. Same size as in the reference.
+Keep motion effects small: the game draws the big slash trails itself.
+
+He wields a KANABO: a heavy iron-studded war club as long as his leg, dark wood with rows of iron studs, held with both hands.
+
+Ground smash: lifts the club high above his head and slams it into the ground in front of him.
+
+
+################ SALVAR COMO: arma_kanabo_ar ################
+2D game sprite sheet for a side-scrolling action game. Side view, character facing RIGHT, full body, same character design as the attached reference image.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, same ground line (feet on the same line), evenly spaced, frames do not overlap and keep a clear gap between them, nothing cropped (weapon, hair, scarf fully visible).
+Smooth animation: each frame is a small step from the previous one.
+Solid flat magenta background (#FF00FF) everywhere, no ground shadow, no text, no numbers, no frame borders, no grid.
+NO glow, NO halo, NO aura and NO soft light around the character: the edge goes straight into the flat magenta.
+Hand-painted anime style, clean dark outline, Edo-period Japan, dark fantasy, consistent with the reference.
+CHARACTER — Mukuro, a tall young ronin: long white hair, wide conical straw hat, teal scarf, dark blue kimono, dark grey hakama, straw sandals, a sheathed katana at the hip. Same size as in the reference.
+Keep motion effects small: the game draws the big slash trails itself.
+
+He wields a KANABO: a heavy iron-studded war club as long as his leg, dark wood with rows of iron studs, held with both hands.
+
+In mid-air, raises the club and swings it straight down.
+
+
+Se o fundo vier com degradê ou chão desenhado, responda:
+same sprite sheet, completely flat solid magenta #FF00FF background, no floor, no shadow
+
+
+ARMA: yari — uma conversa nova no Gemini só para esta arma, as 4 folhas nela.
+
+Folha 1: anexe at_NMa.webp e w_yari.webp.
+Folhas 2 a 4: anexe a 1ª folha que saiu.
+
+
+################ SALVAR COMO: arma_yari_golpe1 ################
+2D game sprite sheet for a side-scrolling action game. Side view, character facing RIGHT, full body, same character design as the attached reference image.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, same ground line (feet on the same line), evenly spaced, frames do not overlap and keep a clear gap between them, nothing cropped (weapon, hair, scarf fully visible).
+Smooth animation: each frame is a small step from the previous one.
+Solid flat magenta background (#FF00FF) everywhere, no ground shadow, no text, no numbers, no frame borders, no grid.
+NO glow, NO halo, NO aura and NO soft light around the character: the edge goes straight into the flat magenta.
+Hand-painted anime style, clean dark outline, Edo-period Japan, dark fantasy, consistent with the reference.
+CHARACTER — Mukuro, a tall young ronin: long white hair, wide conical straw hat, teal scarf, dark blue kimono, dark grey hakama, straw sandals, a sheathed katana at the hip. Same size as in the reference.
+Keep motion effects small: the game draws the big slash trails itself.
+
+He wields a YARI: a long straight Japanese spear, dark wooden shaft twice his height, short straight double-edged steel head, held with both hands.
+
+Fast straight thrust: pulls the spear back at waist height, then stabs straight forward at full reach.
+
+
+################ SALVAR COMO: arma_yari_golpe2 ################
+2D game sprite sheet for a side-scrolling action game. Side view, character facing RIGHT, full body, same character design as the attached reference image.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, same ground line (feet on the same line), evenly spaced, frames do not overlap and keep a clear gap between them, nothing cropped (weapon, hair, scarf fully visible).
+Smooth animation: each frame is a small step from the previous one.
+Solid flat magenta background (#FF00FF) everywhere, no ground shadow, no text, no numbers, no frame borders, no grid.
+NO glow, NO halo, NO aura and NO soft light around the character: the edge goes straight into the flat magenta.
+Hand-painted anime style, clean dark outline, Edo-period Japan, dark fantasy, consistent with the reference.
+CHARACTER — Mukuro, a tall young ronin: long white hair, wide conical straw hat, teal scarf, dark blue kimono, dark grey hakama, straw sandals, a sheathed katana at the hip. Same size as in the reference.
+Keep motion effects small: the game draws the big slash trails itself.
+
+He wields a YARI: a long straight Japanese spear, dark wooden shaft twice his height, short straight double-edged steel head, held with both hands.
+
+Rising sweep: swings the spear from low behind up and forward in a wide arc, the shaft leading.
+
+
+################ SALVAR COMO: arma_yari_golpe3 ################
+2D game sprite sheet for a side-scrolling action game. Side view, character facing RIGHT, full body, same character design as the attached reference image.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, same ground line (feet on the same line), evenly spaced, frames do not overlap and keep a clear gap between them, nothing cropped (weapon, hair, scarf fully visible).
+Smooth animation: each frame is a small step from the previous one.
+Solid flat magenta background (#FF00FF) everywhere, no ground shadow, no text, no numbers, no frame borders, no grid.
+NO glow, NO halo, NO aura and NO soft light around the character: the edge goes straight into the flat magenta.
+Hand-painted anime style, clean dark outline, Edo-period Japan, dark fantasy, consistent with the reference.
+CHARACTER — Mukuro, a tall young ronin: long white hair, wide conical straw hat, teal scarf, dark blue kimono, dark grey hakama, straw sandals, a sheathed katana at the hip. Same size as in the reference.
+Keep motion effects small: the game draws the big slash trails itself.
+
+He wields a YARI: a long straight Japanese spear, dark wooden shaft twice his height, short straight double-edged steel head, held with both hands.
+
+Finishing lunge: deep step forward, body low and stretched, the spear thrust at maximum reach.
+
+
+################ SALVAR COMO: arma_yari_ar ################
+2D game sprite sheet for a side-scrolling action game. Side view, character facing RIGHT, full body, same character design as the attached reference image.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, same ground line (feet on the same line), evenly spaced, frames do not overlap and keep a clear gap between them, nothing cropped (weapon, hair, scarf fully visible).
+Smooth animation: each frame is a small step from the previous one.
+Solid flat magenta background (#FF00FF) everywhere, no ground shadow, no text, no numbers, no frame borders, no grid.
+NO glow, NO halo, NO aura and NO soft light around the character: the edge goes straight into the flat magenta.
+Hand-painted anime style, clean dark outline, Edo-period Japan, dark fantasy, consistent with the reference.
+CHARACTER — Mukuro, a tall young ronin: long white hair, wide conical straw hat, teal scarf, dark blue kimono, dark grey hakama, straw sandals, a sheathed katana at the hip. Same size as in the reference.
+Keep motion effects small: the game draws the big slash trails itself.
+
+He wields a YARI: a long straight Japanese spear, dark wooden shaft twice his height, short straight double-edged steel head, held with both hands.
+
+In mid-air, thrusts the spear diagonally down and forward.
+
+
+Se o fundo vier com degradê ou chão desenhado, responda:
+same sprite sheet, completely flat solid magenta #FF00FF background, no floor, no shadow
+
+
+ARMA: kusarigama — uma conversa nova no Gemini só para esta arma, as 4 folhas nela.
+
+Folha 1: anexe at_NMa.webp e w_kusarigama.webp.
+Folhas 2 a 4: anexe a 1ª folha que saiu.
+
+
+################ SALVAR COMO: arma_kusarigama_golpe1 ################
+2D game sprite sheet for a side-scrolling action game. Side view, character facing RIGHT, full body, same character design as the attached reference image.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, same ground line (feet on the same line), evenly spaced, frames do not overlap and keep a clear gap between them, nothing cropped (weapon, hair, scarf fully visible).
+Smooth animation: each frame is a small step from the previous one.
+Solid flat magenta background (#FF00FF) everywhere, no ground shadow, no text, no numbers, no frame borders, no grid.
+NO glow, NO halo, NO aura and NO soft light around the character: the edge goes straight into the flat magenta.
+Hand-painted anime style, clean dark outline, Edo-period Japan, dark fantasy, consistent with the reference.
+CHARACTER — Mukuro, a tall young ronin: long white hair, wide conical straw hat, teal scarf, dark blue kimono, dark grey hakama, straw sandals, a sheathed katana at the hip. Same size as in the reference.
+Keep motion effects small: the game draws the big slash trails itself.
+
+He wields a KUSARIGAMA: a short sickle with a wooden handle in the right hand, a long iron chain with a weight at the end in the left hand.
+
+Close sickle slash: a quick diagonal cut with the sickle, the chain hanging loose.
+
+
+################ SALVAR COMO: arma_kusarigama_golpe2 ################
+2D game sprite sheet for a side-scrolling action game. Side view, character facing RIGHT, full body, same character design as the attached reference image.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, same ground line (feet on the same line), evenly spaced, frames do not overlap and keep a clear gap between them, nothing cropped (weapon, hair, scarf fully visible).
+Smooth animation: each frame is a small step from the previous one.
+Solid flat magenta background (#FF00FF) everywhere, no ground shadow, no text, no numbers, no frame borders, no grid.
+NO glow, NO halo, NO aura and NO soft light around the character: the edge goes straight into the flat magenta.
+Hand-painted anime style, clean dark outline, Edo-period Japan, dark fantasy, consistent with the reference.
+CHARACTER — Mukuro, a tall young ronin: long white hair, wide conical straw hat, teal scarf, dark blue kimono, dark grey hakama, straw sandals, a sheathed katana at the hip. Same size as in the reference.
+Keep motion effects small: the game draws the big slash trails itself.
+
+He wields a KUSARIGAMA: a short sickle with a wooden handle in the right hand, a long iron chain with a weight at the end in the left hand.
+
+Throws the weighted chain straight forward at full length, then starts pulling it back.
+
+
+################ SALVAR COMO: arma_kusarigama_golpe3 ################
+2D game sprite sheet for a side-scrolling action game. Side view, character facing RIGHT, full body, same character design as the attached reference image.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, same ground line (feet on the same line), evenly spaced, frames do not overlap and keep a clear gap between them, nothing cropped (weapon, hair, scarf fully visible).
+Smooth animation: each frame is a small step from the previous one.
+Solid flat magenta background (#FF00FF) everywhere, no ground shadow, no text, no numbers, no frame borders, no grid.
+NO glow, NO halo, NO aura and NO soft light around the character: the edge goes straight into the flat magenta.
+Hand-painted anime style, clean dark outline, Edo-period Japan, dark fantasy, consistent with the reference.
+CHARACTER — Mukuro, a tall young ronin: long white hair, wide conical straw hat, teal scarf, dark blue kimono, dark grey hakama, straw sandals, a sheathed katana at the hip. Same size as in the reference.
+Keep motion effects small: the game draws the big slash trails itself.
+
+He wields a KUSARIGAMA: a short sickle with a wooden handle in the right hand, a long iron chain with a weight at the end in the left hand.
+
+Throws the sickle forward on the chain at full length, then yanks the chain back hard toward himself.
+
+
+################ SALVAR COMO: arma_kusarigama_ar ################
+2D game sprite sheet for a side-scrolling action game. Side view, character facing RIGHT, full body, same character design as the attached reference image.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, same ground line (feet on the same line), evenly spaced, frames do not overlap and keep a clear gap between them, nothing cropped (weapon, hair, scarf fully visible).
+Smooth animation: each frame is a small step from the previous one.
+Solid flat magenta background (#FF00FF) everywhere, no ground shadow, no text, no numbers, no frame borders, no grid.
+NO glow, NO halo, NO aura and NO soft light around the character: the edge goes straight into the flat magenta.
+Hand-painted anime style, clean dark outline, Edo-period Japan, dark fantasy, consistent with the reference.
+CHARACTER — Mukuro, a tall young ronin: long white hair, wide conical straw hat, teal scarf, dark blue kimono, dark grey hakama, straw sandals, a sheathed katana at the hip. Same size as in the reference.
+Keep motion effects small: the game draws the big slash trails itself.
+
+He wields a KUSARIGAMA: a short sickle with a wooden handle in the right hand, a long iron chain with a weight at the end in the left hand.
+
+In mid-air, spins the weighted chain in a circle around himself.
+
+
+Se o fundo vier com degradê ou chão desenhado, responda:
+same sprite sheet, completely flat solid magenta #FF00FF background, no floor, no shadow
+
+
+ARMA: nodachi — uma conversa nova no Gemini só para esta arma, as 4 folhas nela.
+
+Folha 1: anexe at_NMa.webp e w_nodachi.webp.
+Folhas 2 a 4: anexe a 1ª folha que saiu.
+
+
+################ SALVAR COMO: arma_nodachi_golpe1 ################
+2D game sprite sheet for a side-scrolling action game. Side view, character facing RIGHT, full body, same character design as the attached reference image.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, same ground line (feet on the same line), evenly spaced, frames do not overlap and keep a clear gap between them, nothing cropped (weapon, hair, scarf fully visible).
+Smooth animation: each frame is a small step from the previous one.
+Solid flat magenta background (#FF00FF) everywhere, no ground shadow, no text, no numbers, no frame borders, no grid.
+NO glow, NO halo, NO aura and NO soft light around the character: the edge goes straight into the flat magenta.
+Hand-painted anime style, clean dark outline, Edo-period Japan, dark fantasy, consistent with the reference.
+CHARACTER — Mukuro, a tall young ronin: long white hair, wide conical straw hat, teal scarf, dark blue kimono, dark grey hakama, straw sandals, a sheathed katana at the hip. Same size as in the reference.
+Keep motion effects small: the game draws the big slash trails itself.
+
+He wields a NODACHI: a huge two-handed curved sword, the blade as long as his body, held with both hands.
+
+Heavy horizontal cut: winds the huge sword back over the shoulder, then a slow powerful horizontal swing.
+
+
+################ SALVAR COMO: arma_nodachi_golpe2 ################
+2D game sprite sheet for a side-scrolling action game. Side view, character facing RIGHT, full body, same character design as the attached reference image.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, same ground line (feet on the same line), evenly spaced, frames do not overlap and keep a clear gap between them, nothing cropped (weapon, hair, scarf fully visible).
+Smooth animation: each frame is a small step from the previous one.
+Solid flat magenta background (#FF00FF) everywhere, no ground shadow, no text, no numbers, no frame borders, no grid.
+NO glow, NO halo, NO aura and NO soft light around the character: the edge goes straight into the flat magenta.
+Hand-painted anime style, clean dark outline, Edo-period Japan, dark fantasy, consistent with the reference.
+CHARACTER — Mukuro, a tall young ronin: long white hair, wide conical straw hat, teal scarf, dark blue kimono, dark grey hakama, straw sandals, a sheathed katana at the hip. Same size as in the reference.
+Keep motion effects small: the game draws the big slash trails itself.
+
+He wields a NODACHI: a huge two-handed curved sword, the blade as long as his body, held with both hands.
+
+Rising cut: from low behind, swings the huge sword up and forward over his head.
+
+
+################ SALVAR COMO: arma_nodachi_golpe3 ################
+2D game sprite sheet for a side-scrolling action game. Side view, character facing RIGHT, full body, same character design as the attached reference image.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, same ground line (feet on the same line), evenly spaced, frames do not overlap and keep a clear gap between them, nothing cropped (weapon, hair, scarf fully visible).
+Smooth animation: each frame is a small step from the previous one.
+Solid flat magenta background (#FF00FF) everywhere, no ground shadow, no text, no numbers, no frame borders, no grid.
+NO glow, NO halo, NO aura and NO soft light around the character: the edge goes straight into the flat magenta.
+Hand-painted anime style, clean dark outline, Edo-period Japan, dark fantasy, consistent with the reference.
+CHARACTER — Mukuro, a tall young ronin: long white hair, wide conical straw hat, teal scarf, dark blue kimono, dark grey hakama, straw sandals, a sheathed katana at the hip. Same size as in the reference.
+Keep motion effects small: the game draws the big slash trails itself.
+
+He wields a NODACHI: a huge two-handed curved sword, the blade as long as his body, held with both hands.
+
+Overhead smash: raises the huge sword high above with both hands, then brings it down in front of him to the ground.
+
+
+################ SALVAR COMO: arma_nodachi_ar ################
+2D game sprite sheet for a side-scrolling action game. Side view, character facing RIGHT, full body, same character design as the attached reference image.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, same ground line (feet on the same line), evenly spaced, frames do not overlap and keep a clear gap between them, nothing cropped (weapon, hair, scarf fully visible).
+Smooth animation: each frame is a small step from the previous one.
+Solid flat magenta background (#FF00FF) everywhere, no ground shadow, no text, no numbers, no frame borders, no grid.
+NO glow, NO halo, NO aura and NO soft light around the character: the edge goes straight into the flat magenta.
+Hand-painted anime style, clean dark outline, Edo-period Japan, dark fantasy, consistent with the reference.
+CHARACTER — Mukuro, a tall young ronin: long white hair, wide conical straw hat, teal scarf, dark blue kimono, dark grey hakama, straw sandals, a sheathed katana at the hip. Same size as in the reference.
+Keep motion effects small: the game draws the big slash trails itself.
+
+He wields a NODACHI: a huge two-handed curved sword, the blade as long as his body, held with both hands.
+
+In mid-air, a heavy downward diagonal cut with the huge sword.
+
+
+Se o fundo vier com degradê ou chão desenhado, responda:
+same sprite sheet, completely flat solid magenta #FF00FF background, no floor, no shadow
+
+
+ARMA: naginata — uma conversa nova no Gemini só para esta arma, as 4 folhas nela.
+
+Folha 1: anexe at_NMa.webp e w_naginata.webp.
+Folhas 2 a 4: anexe a 1ª folha que saiu.
+
+
+################ SALVAR COMO: arma_naginata_golpe1 ################
+2D game sprite sheet for a side-scrolling action game. Side view, character facing RIGHT, full body, same character design as the attached reference image.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, same ground line (feet on the same line), evenly spaced, frames do not overlap and keep a clear gap between them, nothing cropped (weapon, hair, scarf fully visible).
+Smooth animation: each frame is a small step from the previous one.
+Solid flat magenta background (#FF00FF) everywhere, no ground shadow, no text, no numbers, no frame borders, no grid.
+NO glow, NO halo, NO aura and NO soft light around the character: the edge goes straight into the flat magenta.
+Hand-painted anime style, clean dark outline, Edo-period Japan, dark fantasy, consistent with the reference.
+CHARACTER — Mukuro, a tall young ronin: long white hair, wide conical straw hat, teal scarf, dark blue kimono, dark grey hakama, straw sandals, a sheathed katana at the hip. Same size as in the reference.
+Keep motion effects small: the game draws the big slash trails itself.
+
+He wields a NAGINATA: a long wooden pole with a long curved single-edged blade at the end, held with both hands.
+
+Wide forward sweep: swings the curved blade in a broad horizontal arc in front of him.
+
+
+################ SALVAR COMO: arma_naginata_golpe2 ################
+2D game sprite sheet for a side-scrolling action game. Side view, character facing RIGHT, full body, same character design as the attached reference image.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, same ground line (feet on the same line), evenly spaced, frames do not overlap and keep a clear gap between them, nothing cropped (weapon, hair, scarf fully visible).
+Smooth animation: each frame is a small step from the previous one.
+Solid flat magenta background (#FF00FF) everywhere, no ground shadow, no text, no numbers, no frame borders, no grid.
+NO glow, NO halo, NO aura and NO soft light around the character: the edge goes straight into the flat magenta.
+Hand-painted anime style, clean dark outline, Edo-period Japan, dark fantasy, consistent with the reference.
+CHARACTER — Mukuro, a tall young ronin: long white hair, wide conical straw hat, teal scarf, dark blue kimono, dark grey hakama, straw sandals, a sheathed katana at the hip. Same size as in the reference.
+Keep motion effects small: the game draws the big slash trails itself.
+
+He wields a NAGINATA: a long wooden pole with a long curved single-edged blade at the end, held with both hands.
+
+Reverse sweep: swings the blade back in a broad arc behind him, then returns to the front.
+
+
+################ SALVAR COMO: arma_naginata_golpe3 ################
+2D game sprite sheet for a side-scrolling action game. Side view, character facing RIGHT, full body, same character design as the attached reference image.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, same ground line (feet on the same line), evenly spaced, frames do not overlap and keep a clear gap between them, nothing cropped (weapon, hair, scarf fully visible).
+Smooth animation: each frame is a small step from the previous one.
+Solid flat magenta background (#FF00FF) everywhere, no ground shadow, no text, no numbers, no frame borders, no grid.
+NO glow, NO halo, NO aura and NO soft light around the character: the edge goes straight into the flat magenta.
+Hand-painted anime style, clean dark outline, Edo-period Japan, dark fantasy, consistent with the reference.
+CHARACTER — Mukuro, a tall young ronin: long white hair, wide conical straw hat, teal scarf, dark blue kimono, dark grey hakama, straw sandals, a sheathed katana at the hip. Same size as in the reference.
+Keep motion effects small: the game draws the big slash trails itself.
+
+He wields a NAGINATA: a long wooden pole with a long curved single-edged blade at the end, held with both hands.
+
+Full spinning sweep: turns a full circle with the naginata extended, the blade passing behind him and in front of him.
+
+
+################ SALVAR COMO: arma_naginata_ar ################
+2D game sprite sheet for a side-scrolling action game. Side view, character facing RIGHT, full body, same character design as the attached reference image.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, same ground line (feet on the same line), evenly spaced, frames do not overlap and keep a clear gap between them, nothing cropped (weapon, hair, scarf fully visible).
+Smooth animation: each frame is a small step from the previous one.
+Solid flat magenta background (#FF00FF) everywhere, no ground shadow, no text, no numbers, no frame borders, no grid.
+NO glow, NO halo, NO aura and NO soft light around the character: the edge goes straight into the flat magenta.
+Hand-painted anime style, clean dark outline, Edo-period Japan, dark fantasy, consistent with the reference.
+CHARACTER — Mukuro, a tall young ronin: long white hair, wide conical straw hat, teal scarf, dark blue kimono, dark grey hakama, straw sandals, a sheathed katana at the hip. Same size as in the reference.
+Keep motion effects small: the game draws the big slash trails itself.
+
+He wields a NAGINATA: a long wooden pole with a long curved single-edged blade at the end, held with both hands.
+
+In mid-air, spins the naginata around himself in a full circle.
+
+
+Se o fundo vier com degradê ou chão desenhado, responda:
+same sprite sheet, completely flat solid magenta #FF00FF background, no floor, no shadow
+
+
+ARMA: tessen — uma conversa nova no Gemini só para esta arma, as 4 folhas nela.
+
+Folha 1: anexe at_NMa.webp e w_tessen.webp.
+Folhas 2 a 4: anexe a 1ª folha que saiu.
+
+
+################ SALVAR COMO: arma_tessen_golpe1 ################
+2D game sprite sheet for a side-scrolling action game. Side view, character facing RIGHT, full body, same character design as the attached reference image.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, same ground line (feet on the same line), evenly spaced, frames do not overlap and keep a clear gap between them, nothing cropped (weapon, hair, scarf fully visible).
+Smooth animation: each frame is a small step from the previous one.
+Solid flat magenta background (#FF00FF) everywhere, no ground shadow, no text, no numbers, no frame borders, no grid.
+NO glow, NO halo, NO aura and NO soft light around the character: the edge goes straight into the flat magenta.
+Hand-painted anime style, clean dark outline, Edo-period Japan, dark fantasy, consistent with the reference.
+CHARACTER — Mukuro, a tall young ronin: long white hair, wide conical straw hat, teal scarf, dark blue kimono, dark grey hakama, straw sandals, a sheathed katana at the hip. Same size as in the reference.
+Keep motion effects small: the game draws the big slash trails itself.
+
+He wields a TESSEN: a Japanese iron war fan with dark iron ribs and a gold-painted surface, held in the right hand.
+
+Quick strike with the closed fan, short and fast.
+
+
+################ SALVAR COMO: arma_tessen_golpe2 ################
+2D game sprite sheet for a side-scrolling action game. Side view, character facing RIGHT, full body, same character design as the attached reference image.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, same ground line (feet on the same line), evenly spaced, frames do not overlap and keep a clear gap between them, nothing cropped (weapon, hair, scarf fully visible).
+Smooth animation: each frame is a small step from the previous one.
+Solid flat magenta background (#FF00FF) everywhere, no ground shadow, no text, no numbers, no frame borders, no grid.
+NO glow, NO halo, NO aura and NO soft light around the character: the edge goes straight into the flat magenta.
+Hand-painted anime style, clean dark outline, Edo-period Japan, dark fantasy, consistent with the reference.
+CHARACTER — Mukuro, a tall young ronin: long white hair, wide conical straw hat, teal scarf, dark blue kimono, dark grey hakama, straw sandals, a sheathed katana at the hip. Same size as in the reference.
+Keep motion effects small: the game draws the big slash trails itself.
+
+He wields a TESSEN: a Japanese iron war fan with dark iron ribs and a gold-painted surface, held in the right hand.
+
+Backhand strike: snaps the fan open and slashes back across with the open edge.
+
+
+################ SALVAR COMO: arma_tessen_golpe3 ################
+2D game sprite sheet for a side-scrolling action game. Side view, character facing RIGHT, full body, same character design as the attached reference image.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, same ground line (feet on the same line), evenly spaced, frames do not overlap and keep a clear gap between them, nothing cropped (weapon, hair, scarf fully visible).
+Smooth animation: each frame is a small step from the previous one.
+Solid flat magenta background (#FF00FF) everywhere, no ground shadow, no text, no numbers, no frame borders, no grid.
+NO glow, NO halo, NO aura and NO soft light around the character: the edge goes straight into the flat magenta.
+Hand-painted anime style, clean dark outline, Edo-period Japan, dark fantasy, consistent with the reference.
+CHARACTER — Mukuro, a tall young ronin: long white hair, wide conical straw hat, teal scarf, dark blue kimono, dark grey hakama, straw sandals, a sheathed katana at the hip. Same size as in the reference.
+Keep motion effects small: the game draws the big slash trails itself.
+
+He wields a TESSEN: a Japanese iron war fan with dark iron ribs and a gold-painted surface, held in the right hand.
+
+Opens the fan fully and sweeps it forward in a wide fast slash.
+
+
+################ SALVAR COMO: arma_tessen_ar ################
+2D game sprite sheet for a side-scrolling action game. Side view, character facing RIGHT, full body, same character design as the attached reference image.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, same ground line (feet on the same line), evenly spaced, frames do not overlap and keep a clear gap between them, nothing cropped (weapon, hair, scarf fully visible).
+Smooth animation: each frame is a small step from the previous one.
+Solid flat magenta background (#FF00FF) everywhere, no ground shadow, no text, no numbers, no frame borders, no grid.
+NO glow, NO halo, NO aura and NO soft light around the character: the edge goes straight into the flat magenta.
+Hand-painted anime style, clean dark outline, Edo-period Japan, dark fantasy, consistent with the reference.
+CHARACTER — Mukuro, a tall young ronin: long white hair, wide conical straw hat, teal scarf, dark blue kimono, dark grey hakama, straw sandals, a sheathed katana at the hip. Same size as in the reference.
+Keep motion effects small: the game draws the big slash trails itself.
+
+He wields a TESSEN: a Japanese iron war fan with dark iron ribs and a gold-painted surface, held in the right hand.
+
+In mid-air, a spinning slash with the open fan.
+
+
+Se o fundo vier com degradê ou chão desenhado, responda:
+same sprite sheet, completely flat solid magenta #FF00FF background, no floor, no shadow
+
+
+ARMA: tanto — uma conversa nova no Gemini só para esta arma, as 4 folhas nela.
+
+Folha 1: anexe at_NMa.webp e w_tanto.webp.
+Folhas 2 a 4: anexe a 1ª folha que saiu.
+
+
+################ SALVAR COMO: arma_tanto_golpe1 ################
+2D game sprite sheet for a side-scrolling action game. Side view, character facing RIGHT, full body, same character design as the attached reference image.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, same ground line (feet on the same line), evenly spaced, frames do not overlap and keep a clear gap between them, nothing cropped (weapon, hair, scarf fully visible).
+Smooth animation: each frame is a small step from the previous one.
+Solid flat magenta background (#FF00FF) everywhere, no ground shadow, no text, no numbers, no frame borders, no grid.
+NO glow, NO halo, NO aura and NO soft light around the character: the edge goes straight into the flat magenta.
+Hand-painted anime style, clean dark outline, Edo-period Japan, dark fantasy, consistent with the reference.
+CHARACTER — Mukuro, a tall young ronin: long white hair, wide conical straw hat, teal scarf, dark blue kimono, dark grey hakama, straw sandals, a sheathed katana at the hip. Same size as in the reference.
+Keep motion effects small: the game draws the big slash trails itself.
+
+He wields TWO TANTO: two short straight daggers, one in each hand.
+
+Fast slash with the right dagger.
+
+
+################ SALVAR COMO: arma_tanto_golpe2 ################
+2D game sprite sheet for a side-scrolling action game. Side view, character facing RIGHT, full body, same character design as the attached reference image.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, same ground line (feet on the same line), evenly spaced, frames do not overlap and keep a clear gap between them, nothing cropped (weapon, hair, scarf fully visible).
+Smooth animation: each frame is a small step from the previous one.
+Solid flat magenta background (#FF00FF) everywhere, no ground shadow, no text, no numbers, no frame borders, no grid.
+NO glow, NO halo, NO aura and NO soft light around the character: the edge goes straight into the flat magenta.
+Hand-painted anime style, clean dark outline, Edo-period Japan, dark fantasy, consistent with the reference.
+CHARACTER — Mukuro, a tall young ronin: long white hair, wide conical straw hat, teal scarf, dark blue kimono, dark grey hakama, straw sandals, a sheathed katana at the hip. Same size as in the reference.
+Keep motion effects small: the game draws the big slash trails itself.
+
+He wields TWO TANTO: two short straight daggers, one in each hand.
+
+Fast slash with the left dagger, stepping in.
+
+
+################ SALVAR COMO: arma_tanto_golpe3 ################
+2D game sprite sheet for a side-scrolling action game. Side view, character facing RIGHT, full body, same character design as the attached reference image.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, same ground line (feet on the same line), evenly spaced, frames do not overlap and keep a clear gap between them, nothing cropped (weapon, hair, scarf fully visible).
+Smooth animation: each frame is a small step from the previous one.
+Solid flat magenta background (#FF00FF) everywhere, no ground shadow, no text, no numbers, no frame borders, no grid.
+NO glow, NO halo, NO aura and NO soft light around the character: the edge goes straight into the flat magenta.
+Hand-painted anime style, clean dark outline, Edo-period Japan, dark fantasy, consistent with the reference.
+CHARACTER — Mukuro, a tall young ronin: long white hair, wide conical straw hat, teal scarf, dark blue kimono, dark grey hakama, straw sandals, a sheathed katana at the hip. Same size as in the reference.
+Keep motion effects small: the game draws the big slash trails itself.
+
+He wields TWO TANTO: two short straight daggers, one in each hand.
+
+Spinning double slash: turns once with both daggers extended.
+
+
+################ SALVAR COMO: arma_tanto_ar ################
+2D game sprite sheet for a side-scrolling action game. Side view, character facing RIGHT, full body, same character design as the attached reference image.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, same ground line (feet on the same line), evenly spaced, frames do not overlap and keep a clear gap between them, nothing cropped (weapon, hair, scarf fully visible).
+Smooth animation: each frame is a small step from the previous one.
+Solid flat magenta background (#FF00FF) everywhere, no ground shadow, no text, no numbers, no frame borders, no grid.
+NO glow, NO halo, NO aura and NO soft light around the character: the edge goes straight into the flat magenta.
+Hand-painted anime style, clean dark outline, Edo-period Japan, dark fantasy, consistent with the reference.
+CHARACTER — Mukuro, a tall young ronin: long white hair, wide conical straw hat, teal scarf, dark blue kimono, dark grey hakama, straw sandals, a sheathed katana at the hip. Same size as in the reference.
+Keep motion effects small: the game draws the big slash trails itself.
+
+He wields TWO TANTO: two short straight daggers, one in each hand.
+
+In mid-air, twirls forward slashing with both daggers.
+
+
+Se o fundo vier com degradê ou chão desenhado, responda:
+same sprite sheet, completely flat solid magenta #FF00FF background, no floor, no shadow
+
+
+ARMA: yumi — uma conversa nova no Gemini só para esta arma, as 4 folhas nela.
+
+Folha 1: anexe at_NMa.webp e w_yumi.webp.
+Folhas 2 a 4: anexe a 1ª folha que saiu.
+
+
+################ SALVAR COMO: arma_yumi_golpe1 ################
+2D game sprite sheet for a side-scrolling action game. Side view, character facing RIGHT, full body, same character design as the attached reference image.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, same ground line (feet on the same line), evenly spaced, frames do not overlap and keep a clear gap between them, nothing cropped (weapon, hair, scarf fully visible).
+Smooth animation: each frame is a small step from the previous one.
+Solid flat magenta background (#FF00FF) everywhere, no ground shadow, no text, no numbers, no frame borders, no grid.
+NO glow, NO halo, NO aura and NO soft light around the character: the edge goes straight into the flat magenta.
+Hand-painted anime style, clean dark outline, Edo-period Japan, dark fantasy, consistent with the reference.
+CHARACTER — Mukuro, a tall young ronin: long white hair, wide conical straw hat, teal scarf, dark blue kimono, dark grey hakama, straw sandals, a sheathed katana at the hip. Same size as in the reference.
+Keep motion effects small: the game draws the big slash trails itself.
+
+He wields a YUMI: a tall Japanese longbow, taller than him, with a quiver of arrows on his back.
+
+Strikes forward with the end of the bow, a short close jab.
+
+
+################ SALVAR COMO: arma_yumi_golpe2 ################
+2D game sprite sheet for a side-scrolling action game. Side view, character facing RIGHT, full body, same character design as the attached reference image.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, same ground line (feet on the same line), evenly spaced, frames do not overlap and keep a clear gap between them, nothing cropped (weapon, hair, scarf fully visible).
+Smooth animation: each frame is a small step from the previous one.
+Solid flat magenta background (#FF00FF) everywhere, no ground shadow, no text, no numbers, no frame borders, no grid.
+NO glow, NO halo, NO aura and NO soft light around the character: the edge goes straight into the flat magenta.
+Hand-painted anime style, clean dark outline, Edo-period Japan, dark fantasy, consistent with the reference.
+CHARACTER — Mukuro, a tall young ronin: long white hair, wide conical straw hat, teal scarf, dark blue kimono, dark grey hakama, straw sandals, a sheathed katana at the hip. Same size as in the reference.
+Keep motion effects small: the game draws the big slash trails itself.
+
+He wields a YUMI: a tall Japanese longbow, taller than him, with a quiver of arrows on his back.
+
+Swings the bow across in a short backhand strike.
+
+
+################ SALVAR COMO: arma_yumi_golpe3 ################
+2D game sprite sheet for a side-scrolling action game. Side view, character facing RIGHT, full body, same character design as the attached reference image.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, same ground line (feet on the same line), evenly spaced, frames do not overlap and keep a clear gap between them, nothing cropped (weapon, hair, scarf fully visible).
+Smooth animation: each frame is a small step from the previous one.
+Solid flat magenta background (#FF00FF) everywhere, no ground shadow, no text, no numbers, no frame borders, no grid.
+NO glow, NO halo, NO aura and NO soft light around the character: the edge goes straight into the flat magenta.
+Hand-painted anime style, clean dark outline, Edo-period Japan, dark fantasy, consistent with the reference.
+CHARACTER — Mukuro, a tall young ronin: long white hair, wide conical straw hat, teal scarf, dark blue kimono, dark grey hakama, straw sandals, a sheathed katana at the hip. Same size as in the reference.
+Keep motion effects small: the game draws the big slash trails itself.
+
+He wields a YUMI: a tall Japanese longbow, taller than him, with a quiver of arrows on his back.
+
+Shoots an arrow: takes an arrow from the quiver, draws the bow fully, releases [the arrow leaves the frame), then lowers the bow.
+
+
+################ SALVAR COMO: arma_yumi_ar ################
+2D game sprite sheet for a side-scrolling action game. Side view, character facing RIGHT, full body, same character design as the attached reference image.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, same ground line (feet on the same line), evenly spaced, frames do not overlap and keep a clear gap between them, nothing cropped (weapon, hair, scarf fully visible).
+Smooth animation: each frame is a small step from the previous one.
+Solid flat magenta background (#FF00FF) everywhere, no ground shadow, no text, no numbers, no frame borders, no grid.
+NO glow, NO halo, NO aura and NO soft light around the character: the edge goes straight into the flat magenta.
+Hand-painted anime style, clean dark outline, Edo-period Japan, dark fantasy, consistent with the reference.
+CHARACTER — Mukuro, a tall young ronin: long white hair, wide conical straw hat, teal scarf, dark blue kimono, dark grey hakama, straw sandals, a sheathed katana at the hip. Same size as in the reference.
+Keep motion effects small: the game draws the big slash trails itself.
+
+He wields a YUMI: a tall Japanese longbow, taller than him, with a quiver of arrows on his back.
+
+In mid-air, draws and shoots an arrow diagonally down and forward.
+
+
+Se o fundo vier com degradê ou chão desenhado, responda:
+same sprite sheet, completely flat solid magenta #FF00FF background, no floor, no shadow
+
+
+ARMA: kekkai — uma conversa nova no Gemini só para esta arma, as 4 folhas nela.
+
+Folha 1: anexe at_NMa.webp e w_misterio.webp.
+Folhas 2 a 4: anexe a 1ª folha que saiu.
+
+
+################ SALVAR COMO: arma_kekkai_golpe1 ################
+2D game sprite sheet for a side-scrolling action game. Side view, character facing RIGHT, full body, same character design as the attached reference image.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, same ground line (feet on the same line), evenly spaced, frames do not overlap and keep a clear gap between them, nothing cropped (weapon, hair, scarf fully visible).
+Smooth animation: each frame is a small step from the previous one.
+Solid flat magenta background (#FF00FF) everywhere, no ground shadow, no text, no numbers, no frame borders, no grid.
+NO glow, NO halo, NO aura and NO soft light around the character: the edge goes straight into the flat magenta.
+Hand-painted anime style, clean dark outline, Edo-period Japan, dark fantasy, consistent with the reference.
+CHARACTER — Mukuro, a tall young ronin: long white hair, wide conical straw hat, teal scarf, dark blue kimono, dark grey hakama, straw sandals, a sheathed katana at the hip. Same size as in the reference.
+Keep motion effects small: the game draws the big slash trails itself.
+
+He wields KEKKAI-MARU: a straight sword completely wrapped in pale cloth bandages, tied with purple cord, with a paper talisman [ofuda) with purple ink hanging from it, held with both hands.
+
+Precise straight cut from high to low.
+
+
+################ SALVAR COMO: arma_kekkai_golpe2 ################
+2D game sprite sheet for a side-scrolling action game. Side view, character facing RIGHT, full body, same character design as the attached reference image.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, same ground line (feet on the same line), evenly spaced, frames do not overlap and keep a clear gap between them, nothing cropped (weapon, hair, scarf fully visible).
+Smooth animation: each frame is a small step from the previous one.
+Solid flat magenta background (#FF00FF) everywhere, no ground shadow, no text, no numbers, no frame borders, no grid.
+NO glow, NO halo, NO aura and NO soft light around the character: the edge goes straight into the flat magenta.
+Hand-painted anime style, clean dark outline, Edo-period Japan, dark fantasy, consistent with the reference.
+CHARACTER — Mukuro, a tall young ronin: long white hair, wide conical straw hat, teal scarf, dark blue kimono, dark grey hakama, straw sandals, a sheathed katana at the hip. Same size as in the reference.
+Keep motion effects small: the game draws the big slash trails itself.
+
+He wields KEKKAI-MARU: a straight sword completely wrapped in pale cloth bandages, tied with purple cord, with a paper talisman [ofuda) with purple ink hanging from it, held with both hands.
+
+Rising diagonal cut, the paper talisman and loose bandage ends fluttering.
+
+
+################ SALVAR COMO: arma_kekkai_golpe3 ################
+2D game sprite sheet for a side-scrolling action game. Side view, character facing RIGHT, full body, same character design as the attached reference image.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, same ground line (feet on the same line), evenly spaced, frames do not overlap and keep a clear gap between them, nothing cropped (weapon, hair, scarf fully visible).
+Smooth animation: each frame is a small step from the previous one.
+Solid flat magenta background (#FF00FF) everywhere, no ground shadow, no text, no numbers, no frame borders, no grid.
+NO glow, NO halo, NO aura and NO soft light around the character: the edge goes straight into the flat magenta.
+Hand-painted anime style, clean dark outline, Edo-period Japan, dark fantasy, consistent with the reference.
+CHARACTER — Mukuro, a tall young ronin: long white hair, wide conical straw hat, teal scarf, dark blue kimono, dark grey hakama, straw sandals, a sheathed katana at the hip. Same size as in the reference.
+Keep motion effects small: the game draws the big slash trails itself.
+
+He wields KEKKAI-MARU: a straight sword completely wrapped in pale cloth bandages, tied with purple cord, with a paper talisman [ofuda) with purple ink hanging from it, held with both hands.
+
+Plants the sword point down in front of him with both hands on the hilt, bandage ends and the talisman fluttering around him, then pulls it out.
+
+
+################ SALVAR COMO: arma_kekkai_ar ################
+2D game sprite sheet for a side-scrolling action game. Side view, character facing RIGHT, full body, same character design as the attached reference image.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, same ground line (feet on the same line), evenly spaced, frames do not overlap and keep a clear gap between them, nothing cropped (weapon, hair, scarf fully visible).
+Smooth animation: each frame is a small step from the previous one.
+Solid flat magenta background (#FF00FF) everywhere, no ground shadow, no text, no numbers, no frame borders, no grid.
+NO glow, NO halo, NO aura and NO soft light around the character: the edge goes straight into the flat magenta.
+Hand-painted anime style, clean dark outline, Edo-period Japan, dark fantasy, consistent with the reference.
+CHARACTER — Mukuro, a tall young ronin: long white hair, wide conical straw hat, teal scarf, dark blue kimono, dark grey hakama, straw sandals, a sheathed katana at the hip. Same size as in the reference.
+Keep motion effects small: the game draws the big slash trails itself.
+
+He wields KEKKAI-MARU: a straight sword completely wrapped in pale cloth bandages, tied with purple cord, with a paper talisman [ofuda) with purple ink hanging from it, held with both hands.
+
+In mid-air, a straight downward cut.
+
+
+Se o fundo vier com degradê ou chão desenhado, responda:
+same sprite sheet, completely flat solid magenta #FF00FF background, no floor, no shadow
+
+
