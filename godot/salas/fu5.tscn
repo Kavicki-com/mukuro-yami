@@ -74,13 +74,13 @@ modulate = Color(0.72, 0.74, 0.8, 1)
 position = Vector2(1184, 160)
 script = ExtResource("apoio")
 tipo = "corda"
-altura = 148.0
+altura = 368.0
 
 [node name="Apoio2" type="Node2D" parent="Apoios"]
 position = Vector2(864, 352)
 script = ExtResource("apoio")
 tipo = "corda"
-altura = 340.0
+altura = 560.0
 
 [node name="Apoio3" type="Node2D" parent="Apoios"]
 position = Vector2(480, 536)
