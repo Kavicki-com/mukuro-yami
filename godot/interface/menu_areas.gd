@@ -25,6 +25,9 @@ const NOMES := {
 	"ko1": "Colina de bambu", "ko2": "Vila do castelo", "ko3": "Fosso seco", "ko4": "Muralha externa",
 	"ko5": "Telhados do castelo", "ko6": "Pátio do castelo", "ko7": "Torre do castelo", "ko8": "Terraço do castelo",
 	"ko9": "Jardim de pedras", "ko10": "Poço da colina",
+	"on1": "Ladeira dos templos", "on2": "Praça do templo", "on3": "Beco estreito", "on4": "Escadaria dos gatos",
+	"on5": "Mercado da ladeira", "on6": "Becos de baixo", "on7": "Cemitério da encosta", "on8": "Beco do assassino",
+	"on9": "Casas geminadas", "on10": "Capela selada",
 }
 const VERDE := Color(0.75, 1.0, 0.5)
 
@@ -75,7 +78,7 @@ func _ready() -> void:
 	linha.add_theme_constant_override("separation", 26)
 	tudo.add_child(linha)
 	linha.add_child(_texto("Liberar para testar:", 19, Color.WHITE))
-	for p in [["pulo_duplo", "Pulo duplo"], ["ar", "Esquiva no ar"], ["parede", "Garra do corvo"]]:
+	for p in [["pulo_duplo", "Pulo duplo"], ["ar", "Esquiva no ar"], ["parede", "Garra do corvo"], ["veu", "Corte do véu"]]:
 		var c := CheckButton.new()
 		c.text = p[1]
 		c.add_theme_font_size_override("font_size", 19)

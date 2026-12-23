@@ -54,6 +54,7 @@ const AMULETOS := {
 	"ema": {"nome": "Ema da fortuna", "efeito": "Toda prata que você ganha vale 20% a mais"},
 	"contas": {"nome": "Contas de oração", "efeito": "O fôlego volta 40% mais rápido"},
 	"cabaca": {"nome": "Cabaça do monge", "efeito": "O onigiri cura 50% a mais"},
+	"carpa": {"nome": "Carpa dourada", "efeito": "Ao morrer, a Hotaru puxa você de volta uma vez. Recarrega na lanterna"},
 }
 var amuletos: Array = []
 

@@ -50,6 +50,8 @@ const TECH := {
 	# topo: quadro que espera começar a cair; cai: quadro que espera tocar o chão.
 	"sobe": {"nome": "登り龍 Nobori-ryū", "p": "NMsob", "fr": [0, 1, 2, 3, 4, 5, 6, 7], "d": [0.03, 0.04, 0.05, 0.05, 0.08, 0.07, 0.08, 0.12], "act": [1, 2, 3], "lunge": 220.0, "arc": [60.0, -95.0, 1.0], "dmg": 30.0, "heavy": true, "topo": 4, "cai": 6},
 	# giro de 360°: sem comando (no HTML: segurar o ataque, que aqui virou o Battōjutsu; no fim do combo o Jorge não gostou).
+	# corte do véu (Mukade, Onomichi): carregar o ataque e soltar com ↑ segurado; rasga maldição roxa (docs/mapa/mecanicas_poderes.csv)
+	"veu": {"nome": "帳斬り Tobari-giri", "p": "NMsen", "fr": [1, 2, 3, 3, 4, 5], "d": [0.03, 0.07, 0.07, 0.08, 0.08, 0.12], "act": [1, 2, 3], "lunge": 160.0, "arc": [300.0, 420.0, 0.6], "dmg": 55.0, "heavy": true},
 	"kaiten": {"nome": "回転斬り Kaiten-giri", "p": "NMkai", "fr": [0, 1, 2, 3, 4, 5, 6, 7], "d": [0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.05, 0.09], "act": [1, 2, 3, 4, 5, 6], "lunge": 60.0, "arc": [-90.0, 270.0, 0.7], "dmg": 28.0, "heavy": true},
 }
 # corte no ar (não existe no HTML, lá o combo normal sai no ar; folha mk_corte_ar)
@@ -89,6 +91,7 @@ const PAREDE_QUEDA := 260.0 # escorregando na parede cai no máximo a isto
 const PAREDE_PULO := 1380.0
 const PAREDE_EMPURRA := 640.0
 const PAREDE_T := 0.36      # wallJT
+const VEU_CD := 2.0          # espera entre dois cortes do véu
 const PULO2_V := 1150.0     # Pulo do vaga-lume: 220 px de altura (docs/mapa/mecanicas_poderes.csv)
 const BM_ESPERA := 3.0      # golpe de chefe recarregando
 const KAGERO_T := 0.3
@@ -278,6 +281,8 @@ var bm_t := 0.0             # Corte-sombra de Kagerō avançando
 var bm_hit: Array = []
 var bm_cd := 0.0
 var bm_anim = null          # {k, i, t, feito}: animação do golpe de chefe
+var veu_cd := 0.0
+var carpa := true           # Carpa dourada: a Hotaru ainda pode puxar o Mukuro de volta (uma vez por descanso)
 var ctr := 0.0              # Contra-golpe de Mukade esperando
 var fin = null              # finalizador: {e, t, feito}
 var descanso_t := 0.0       # ajoelhando
@@ -295,6 +300,7 @@ var inv := 0.0              # invulnerável (usado quando houver dano)
 ## entra no grupo antes do _ready de todos: quem vem antes na sala (guardas da Luta) já o encontra
 func _enter_tree() -> void:
 	add_to_group("mukuro")
+	carpa = Mapa.carpa
 
 
 func _ready() -> void:
@@ -938,6 +944,16 @@ func aplicar_amuletos() -> void:
 func morrer(quem: String) -> void:
 	if morto:
 		return
+	if quem == "mukuro" and carpa and Progresso.amuletos.has("carpa"):
+		carpa = false
+		Mapa.carpa = false
+		vida = roundf(VIDA_MAX * 0.3)
+		inv = 2.0
+		Impacto.clarao(DOURADO, 0.4, 0.6)
+		Sons.tocar("iBell1", 0.6, 20)
+		Efeitos.de(self).faiscas(global_position + Vector2(0, -150), 40, DOURADO, 380, 1.2, 6, -80)
+		get_tree().call_group("hud", "mensagem", "A carpa dourada brilha, e a Hotaru puxa você de volta.", 3.0)
+		return
 	morto = true
 	morto_t = 0.0
 	vida = maxf(vida, 0.0)
@@ -952,6 +968,8 @@ func morrer(quem: String) -> void:
 
 
 func reiniciar() -> void:
+	carpa = true
+	Mapa.carpa = true
 	global_position = inicio
 	velocity = Vector2.ZERO
 	reset_physics_interpolation()
@@ -1009,13 +1027,17 @@ func _altura_do_chao() -> float:
 
 ## segurar o ataque meio segundo e soltar: Battōjutsu (no HTML era o Kaiten-giri, techUpd)
 func _carga(dt: float) -> void:
-	if Input.is_action_pressed("golpe") and Progresso.tem("batto"):
+	veu_cd = maxf(0.0, veu_cd - dt)
+	var tem_veu: bool = Progresso.poderes.get("veu", false)
+	if Input.is_action_pressed("golpe") and (Progresso.tem("batto") or tem_veu):
 		segurar += dt
 		if segurar > CARGA and not carga_som:
 			carga_som = true
 			Sons.tocar("kCloth1", 0.35, 40, 0.8)
 	else:
-		if segurar >= CARGA and not (atk != null and atk.tec != ""):
+		if segurar >= CARGA and tem_veu and veu_cd <= 0.0 and Input.is_action_pressed("cima") and not morto:
+			_cortar_veu()
+		elif segurar >= CARGA and Progresso.tem("batto") and not (atk != null and atk.tec != ""):
 			_iniciar_tecnica("batto", is_on_floor())
 			Sons.variacao("kDraw", 3, 0.9, 30, 0.92)
 		segurar = 0.0
@@ -1026,6 +1048,23 @@ func _carga(dt: float) -> void:
 		var k := minf(1.0, (segurar - 0.2) / 0.3)
 		carga.scale = Vector2.ONE * (60.0 + k * 90.0) * 2.0 / 128.0
 		carga.modulate = Color(1, 0.86, 0.55, 0.25 + k * 0.45) if k >= 1.0 else Color(1, 0.78, 0.47, 0.25 + k * 0.45)
+
+
+## Corte do véu: rasga a maldição roxa que estiver na frente (ou embaixo dos pés)
+func _cortar_veu() -> void:
+	atk = null
+	mergulho = false
+	if not _iniciar_tecnica("veu", is_on_floor()):
+		return
+	veu_cd = VEU_CD
+	Sons.variacao("kDraw", 3, 0.9, 30, 1.15)
+	var fx := Efeitos.de(self)
+	fx.desenho("corte_impacto", global_position + Vector2(lado * 150, -160), 1.1, lado)
+	fx.faiscas(global_position + Vector2(lado * 150, -160), 26, Color("b06bff"), 620, 0.6, 6, 0)
+	fx.faiscas(global_position + Vector2(lado * 90, -160), 16, Color("c8ff8a"), 420, 0.7, 5, -80)
+	for v in get_tree().get_nodes_in_group("veus"):
+		if v.alcanca(global_position, lado):
+			v.rasgar()
 
 
 func _carregando() -> bool:
@@ -1383,6 +1422,8 @@ func pode_descansar() -> bool:
 
 
 func descansar(lanterna: Node2D) -> void:
+	carpa = true
+	Mapa.carpa = true
 	descanso_t = SENTAR_T
 	velocity = Vector2.ZERO
 	vida = VIDA_MAX

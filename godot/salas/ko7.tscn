@@ -143,9 +143,10 @@ entrada = "Leste"
 tamanho = Vector2(64, 512)
 
 [node name="SaidaLeste" type="Node2D" parent="."]
-position = Vector2(1491.2, -928)
+position = Vector2(1523.2, -928)
 script = ExtResource("porta")
-aviso = "Onomichi ainda não existe. Aqui termina Himeji."
+destino = "on1"
+entrada = "Oeste"
 tamanho = Vector2(64, 2560)
 
 [node name="Moeda1" type="Node2D" parent="."]

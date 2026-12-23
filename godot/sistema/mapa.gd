@@ -2,9 +2,10 @@ extends CanvasLayer
 ## Troca de sala e o que fica guardado entre as salas (enquanto o jogo está aberto; salvar em arquivo vem depois):
 ## vida, fio, barra especial, prata, o que já foi aberto ou vencido e a última lanterna.
 
-const SALAS := ["ky1", "ky2", "ky3", "ky4", "ky5", "ky6", "ky7", "bb1", "bb2", "bb3", "bb4", "bb5", "bb6", "bb7", "vi1", "vi2", "vi3", "vi4", "vi5", "vi6", "vi7", "ch1", "ch2", "ch3", "ch4", "ch5", "ch6", "ch7", "po1", "po2", "po3", "po4", "po5", "po6", "po7", "os1", "os2", "os3", "os4", "os5", "os6", "os7", "os8", "os9", "os10", "ko1", "ko2", "ko3", "ko4", "ko5", "ko6", "ko7", "ko8", "ko9", "ko10"]
+const SALAS := ["ky1", "ky2", "ky3", "ky4", "ky5", "ky6", "ky7", "bb1", "bb2", "bb3", "bb4", "bb5", "bb6", "bb7", "vi1", "vi2", "vi3", "vi4", "vi5", "vi6", "vi7", "ch1", "ch2", "ch3", "ch4", "ch5", "ch6", "ch7", "po1", "po2", "po3", "po4", "po5", "po6", "po7", "os1", "os2", "os3", "os4", "os5", "os6", "os7", "os8", "os9", "os10", "ko1", "ko2", "ko3", "ko4", "ko5", "ko6", "ko7", "ko8", "ko9", "ko10", "on1", "on2", "on3", "on4", "on5", "on6", "on7", "on8", "on9", "on10"]
 const ESCURECE := 0.18
 
+var carpa := true            # amuleto da Carpa ainda não usado desde o último descanso
 var feito := {}             # "ky3/Bau": true
 var prata := 0
 var descanso := {}          # {sala, pos}: última lanterna (ou o começo do jogo)
@@ -72,6 +73,7 @@ func ir_teste(nome: String) -> void:
 func voltar_ao_descanso() -> bool:
 	if descanso.is_empty() or not SALAS.has(sala()):
 		return false
+	carpa = true
 	_trocar(descanso.sala, "", descanso.pos, {})
 	return true
 

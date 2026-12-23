@@ -21,6 +21,7 @@ func _ready() -> void:
 		queue_free()
 		return
 	add_to_group("alvos")
+	add_to_group("veus")
 	altura = 40.0 if deitado else comprimento
 	z_index = 1
 	_spr = Sprite2D.new()
@@ -60,7 +61,15 @@ func levar_golpe(_dano: float, _dir: int, _pesado: bool, ponto: Vector2) -> void
 	Efeitos.de(self).faiscas(ponto, 8, Color("b06bff"), 320, 0.4, 5, 0)
 	if _avisou <= 0.0 and _rasgou < 0.0:
 		_avisou = 5.0
-		get_tree().call_group("hud", "mensagem", "Uma maldição roxa. A espada passa sem cortar." if not Progresso.poderes.get("veu", false) else "Só o corte do véu rasga isto.", 2.8)
+		get_tree().call_group("hud", "mensagem", "Uma maldição roxa. A espada passa sem cortar." if not Progresso.poderes.get("veu", false) else "Corte do véu: segure o ataque, segure ↑ e solte.", 2.8)
+
+
+## o corte do véu chega até aqui? em pé: na frente do Mukuro; deitado: embaixo ou logo ao lado
+func alcanca(de: Vector2, lado: int) -> bool:
+	var d := global_position - de
+	if deitado:
+		return absf(d.x) < comprimento / 2.0 + 180.0 and absf(d.y) < 160.0
+	return absf(d.x) < 330.0 and (d.x * lado > 0.0 or absf(d.x) < 70.0) and absf(d.y) < 420.0
 
 
 ## chamado pelo corte do véu

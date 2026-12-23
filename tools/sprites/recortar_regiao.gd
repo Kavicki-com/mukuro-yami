@@ -11,8 +11,8 @@ const BARRAS := [
 	[Rect2i(1840, 1000, 800, 330), Vector3i(15, 8, 5)],
 ]
 # cor do fundo da terra e escala dos objetos
-const TERRA := {"ch": Color(0.125, 0.112, 0.095), "po": Color(0.105, 0.13, 0.15), "os": Color(0.115, 0.115, 0.11), "ko": Color(0.12, 0.122, 0.13)}
-const OBJ := {"ch": 0.5, "po": 0.55, "os": 0.55, "ko": 0.55}
+const TERRA := {"ch": Color(0.125, 0.112, 0.095), "po": Color(0.105, 0.13, 0.15), "os": Color(0.115, 0.115, 0.11), "ko": Color(0.12, 0.122, 0.13), "on": Color(0.135, 0.115, 0.09)}
+const OBJ := {"ch": 0.5, "po": 0.55, "os": 0.55, "ko": 0.55, "on": 0.6}
 
 var p := ""
 
@@ -118,6 +118,7 @@ func _objetos() -> void:
 		elif n <= 2 and ini >= 0:
 			if x - ini > 60: faixas.append(Vector2i(ini, x))
 			ini = -1
+	if p == "on": faixas = [faixas[0], faixas[1], Vector2i(faixas[2].x, faixas[5].y)] + faixas.slice(6)   # varal: a corda é fina demais para contar
 	var ps := []; var larg := 0; var alt := 0
 	for f in faixas:
 		var q := im.get_region(Rect2i(f.x, 0, f.y - f.x, im.get_height())); q = _menor(q.get_region(q.get_used_rect()), OBJ[p])
