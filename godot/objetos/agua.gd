@@ -1,5 +1,6 @@
 extends Sprite2D
 ## Riacho fundo, com correnteza. Quem cai perde vida e volta para o último lugar firme em que pisou.
+## Com o passo da garça (Ryūga, Iwakuni) o Mukuro anda em cima enquanto tiver fôlego; ↓ mergulha.
 
 @export var largura := 640.0
 @export var fundura := 230.0
@@ -8,10 +9,18 @@ extends Sprite2D
 const AFUNDA := 95.0       # quanto os pés passam da superfície até contar como queda
 const FORA := 0.45         # tempo embaixo d'água
 const ESPUMA := Color("bfe3e4")
+const CAMADA := 32           # só o Mukuro pisa na água
+const GASTO_CORRE := 12.0   # fôlego por segundo (docs/mapa/mecanicas_poderes.csv)
+const GASTO_PARADO := 6.0
+const PASSO := 0.2          # tempo entre os círculos de luz
 
 var _firme := Vector2.ZERO
 var _t := 0.0
 var _mk: CharacterBody2D
+var _piso: CollisionShape2D
+var _cansou := false
+var _passo_t := 0.0
+var _aneis: Aneis
 
 
 func _ready() -> void:
@@ -25,6 +34,19 @@ func _ready() -> void:
 	m.shader = preload("res://objetos/agua.gdshader")
 	m.set_shader_parameter("altura", fundura)
 	material = m
+	var corpo := StaticBody2D.new()
+	corpo.collision_layer = CAMADA
+	corpo.collision_mask = 0
+	_piso = CollisionShape2D.new()
+	var r := RectangleShape2D.new()
+	r.size = Vector2(largura, 60)
+	_piso.shape = r
+	_piso.position = Vector2(largura / 2.0, 42)   # topo 12 px abaixo da superfície
+	_piso.disabled = true
+	corpo.add_child(_piso)
+	add_child(corpo)
+	_aneis = Aneis.new()
+	add_child(_aneis)
 
 
 func _dentro(p: Vector2) -> bool:
@@ -37,6 +59,8 @@ func _physics_process(dt: float) -> void:
 		if _mk == null:
 			return
 		_firme = _mk.global_position
+		_mk.collision_mask |= CAMADA
+	_garca(dt)
 	if _t > 0.0:
 		_t -= dt
 		if _t <= 0.0:
@@ -52,9 +76,33 @@ func _physics_process(dt: float) -> void:
 			e.queue_free()
 
 
+func _garca(dt: float) -> void:
+	var p := _mk.global_position
+	var firme := _mk.is_on_floor() and _chao(0.0)
+	if firme:
+		_cansou = false
+	var pode: bool = Progresso.poderes.get("garca", false) and _t <= 0.0 and not _mk.morto
+	_piso.disabled = not pode or _cansou or Input.is_action_pressed("baixo") or p.y > global_position.y + 20.0
+	if _piso.disabled or firme or not _mk.is_on_floor() or p.x < global_position.x or p.x > global_position.x + largura:
+		return
+	var corre := absf(_mk.velocity.x) > 60.0
+	_mk.folego = maxf(0.0, _mk.folego - (GASTO_CORRE if corre else GASTO_PARADO) * dt)
+	_mk.folego_t = maxf(_mk.folego_t, 0.3)
+	if _mk.folego <= 0.0:
+		_cansou = true
+		_mk.sem_folego = 0.5
+	_passo_t -= dt
+	if _passo_t <= 0.0:
+		_passo_t = PASSO if corre else PASSO * 3.0
+		_aneis.lista.append([p.x - global_position.x, 0.0])
+		if corre:
+			Efeitos.de(self).faiscas(p, 4, ESPUMA, 200, 0.35, 4, 900)
+
+
 func _chao(dx: float) -> bool:
 	var de := _mk.global_position + Vector2(dx, -20)
 	var q := PhysicsRayQueryParameters2D.create(de, de + Vector2(0, 45))
+	q.collision_mask = 1
 	q.exclude = [_mk.get_rid()]
 	return not get_world_2d().direct_space_state.intersect_ray(q).is_empty()
 
@@ -83,3 +131,24 @@ func _devolver() -> void:
 		_mk.ferir(dano, 0)
 		_mk.velocity = Vector2.ZERO
 		_mk.inv = 1.2
+
+
+## Círculos de luz que o passo da garça deixa na água.
+class Aneis extends Node2D:
+	const DURA := 0.9
+	var lista := []
+
+	func _process(dt: float) -> void:
+		if lista.is_empty():
+			return
+		for a in lista:
+			a[1] += dt
+		lista = lista.filter(func(a): return a[1] < DURA)
+		queue_redraw()
+
+	func _draw() -> void:
+		for a in lista:
+			var q: float = a[1] / DURA
+			draw_set_transform(Vector2(a[0], 13), 0.0, Vector2(1.0, 0.22))
+			draw_arc(Vector2.ZERO, 14.0 + 74.0 * q, 0.0, TAU, 40, Color(0.78, 1.0, 0.62, 0.85 * (1.0 - q)), 5.0)
+			draw_arc(Vector2.ZERO, 6.0 + 40.0 * q, 0.0, TAU, 32, Color(0.9, 1.0, 0.85, 0.6 * (1.0 - q)), 3.0)

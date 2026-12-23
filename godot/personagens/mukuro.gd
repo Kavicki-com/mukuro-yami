@@ -1020,6 +1020,7 @@ func _chamar_hotaru() -> void:
 ## distância até o chão logo abaixo (para o Kabuto-wari precisar de altura)
 func _altura_do_chao() -> float:
 	var q := PhysicsRayQueryParameters2D.create(global_position, global_position + Vector2(0, 3000))
+	q.collision_mask = 1
 	q.exclude = [get_rid()]
 	var r := get_world_2d().direct_space_state.intersect_ray(q)
 	return 3000.0 if r.is_empty() else r.position.y - global_position.y
@@ -1177,7 +1178,7 @@ func _acertar(c: Dictionary) -> void:
 				Sons.golpe_de = atk.arma
 				alvo.levar_golpe(c.dmg * w.d * fio * Progresso.dano_amuletos(fio), lado, c.heavy, h)
 				Sons.golpe_de = ""
-				fio = maxf(FIO_MIN, fio - FIO_GASTO * w.f)
+				fio = maxf(FIO_MIN, fio - FIO_GASTO * w.f * (0.7 if Progresso.amuletos.has("pente") else 1.0))
 				_efeito_arma(alvo, w, c.heavy)
 				Impacto.pausar(0.085 if c.heavy else 0.05)
 				Impacto.tremer(14.0 if c.heavy else 7.0)

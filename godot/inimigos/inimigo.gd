@@ -288,6 +288,7 @@ func _empurrao(dt: float) -> void:
 ## altura do chão em x, procurando a partir de um pouco acima de y. INF = buraco.
 func _chao(x: float, y: float) -> float:
 	var q := PhysicsRayQueryParameters2D.create(Vector2(x, y - 40.0), Vector2(x, y + 2000.0))
+	q.collision_mask = 1
 	if mk != null:
 		q.exclude = [mk.get_rid()]   # só as peças da sala
 	var r := get_world_2d().direct_space_state.intersect_ray(q)
@@ -302,6 +303,7 @@ func _andar(dx: float, empurrado := false) -> bool:
 	var frente := nx + signf(dx) * 40.0
 	# parede na frente (raio na altura da cintura)
 	var qp := PhysicsRayQueryParameters2D.create(global_position + Vector2(0, -60), Vector2(frente, global_position.y - 60.0))
+	qp.collision_mask = 1
 	if mk != null:
 		qp.exclude = [mk.get_rid()]
 	if not get_world_2d().direct_space_state.intersect_ray(qp).is_empty():
@@ -330,6 +332,7 @@ func _no_ar(dt: float) -> void:
 	var passo_x := vel.x * dt
 	if passo_x != 0.0:
 		var q := PhysicsRayQueryParameters2D.create(global_position + Vector2(0, -8), global_position + Vector2(passo_x + signf(passo_x) * 30.0, -8))
+		q.collision_mask = 1
 		if mk != null:
 			q.exclude = [mk.get_rid()]
 		if not get_world_2d().direct_space_state.intersect_ray(q).is_empty():
@@ -383,6 +386,8 @@ func _pular() -> bool:
 		var beira := 0.0
 		while beira < 800.0 and _chao(global_position.x + sd * (beira + 20.0), global_position.y) <= global_position.y + 30.0:
 			beira += 20.0
+		if _chao(global_position.x + sd * (beira + 90.0), global_position.y) == INF:
+			return false   # embaixo é buraco ou água: espera na beirada
 		vel = Vector2(sd * minf(950.0, (beira + 90.0) / 0.3), -520.0)
 		cai_ataque = true
 		_saltar(dx)
@@ -570,6 +575,7 @@ func _fugir_pulando() -> bool:
 
 func _sem_parede(x: float) -> bool:
 	var q := PhysicsRayQueryParameters2D.create(global_position + Vector2(0, -60), Vector2(x, global_position.y - 60.0))
+	q.collision_mask = 1
 	if mk != null:
 		q.exclude = [mk.get_rid()]
 	return get_world_2d().direct_space_state.intersect_ray(q).is_empty()

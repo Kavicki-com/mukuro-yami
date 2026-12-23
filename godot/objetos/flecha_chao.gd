@@ -32,6 +32,7 @@ func _process(delta: float) -> void:
 	if not no_chao:
 		vy += 2400.0 * dt
 		var q := PhysicsRayQueryParameters2D.create(global_position, global_position + Vector2(0, vy * dt + 12.0))
+		q.collision_mask = 1
 		var mk := get_tree().get_first_node_in_group("mukuro")
 		if mk != null:
 			q.exclude = [mk.get_rid()]

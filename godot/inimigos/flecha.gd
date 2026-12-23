@@ -114,6 +114,7 @@ func _process(delta: float) -> void:
 
 func _bateu_no_chao(dt: float) -> bool:
 	var q := PhysicsRayQueryParameters2D.create(global_position - vel * dt, global_position)
+	q.collision_mask = 1
 	if mk != null:
 		q.exclude = [mk.get_rid()]
 	return not get_world_2d().direct_space_state.intersect_ray(q).is_empty()

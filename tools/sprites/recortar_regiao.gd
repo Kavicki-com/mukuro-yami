@@ -11,8 +11,8 @@ const BARRAS := [
 	[Rect2i(1840, 1000, 800, 330), Vector3i(15, 8, 5)],
 ]
 # cor do fundo da terra e escala dos objetos
-const TERRA := {"ch": Color(0.125, 0.112, 0.095), "po": Color(0.105, 0.13, 0.15), "os": Color(0.115, 0.115, 0.11), "ko": Color(0.12, 0.122, 0.13), "on": Color(0.135, 0.115, 0.09)}
-const OBJ := {"ch": 0.5, "po": 0.55, "os": 0.55, "ko": 0.55, "on": 0.6}
+const TERRA := {"ch": Color(0.125, 0.112, 0.095), "po": Color(0.105, 0.13, 0.15), "os": Color(0.115, 0.115, 0.11), "ko": Color(0.12, 0.122, 0.13), "on": Color(0.135, 0.115, 0.09), "iw": Color(0.1, 0.115, 0.125)}
+const OBJ := {"ch": 0.5, "po": 0.55, "os": 0.55, "ko": 0.55, "on": 0.6, "iw": 0.58}
 
 var p := ""
 
@@ -27,6 +27,7 @@ func _init() -> void:
 
 func _folha(nome: String, corrige := true) -> Image:
 	var im := Image.load_from_file("docs/gemini/cenario/%s_%s.jpeg" % [p, nome])
+	if im.get_width() != 2688: im.resize(2688, 1512, Image.INTERPOLATE_LANCZOS)   # algumas folhas vieram 1% maiores
 	im.convert(Image.FORMAT_RGBA8)
 	for y in im.get_height():
 		for x in im.get_width():

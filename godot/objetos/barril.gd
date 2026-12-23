@@ -41,6 +41,7 @@ func _quadro() -> void:
 
 func _raio(de: Vector2, ate: Vector2) -> Dictionary:
 	var q := PhysicsRayQueryParameters2D.create(de, ate)
+	q.collision_mask = 1
 	if mk != null:
 		q.exclude = [mk.get_rid()]
 	return get_world_2d().direct_space_state.intersect_ray(q)

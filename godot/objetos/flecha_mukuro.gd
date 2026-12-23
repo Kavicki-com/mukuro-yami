@@ -49,6 +49,7 @@ func _process(delta: float) -> void:
 
 func _bateu_no_chao(dt: float) -> bool:
 	var q := PhysicsRayQueryParameters2D.create(global_position - vel * dt, global_position)
+	q.collision_mask = 1
 	var mk := get_tree().get_first_node_in_group("mukuro")
 	if mk != null:
 		q.exclude = [mk.get_rid()]
