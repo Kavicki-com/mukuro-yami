@@ -69,6 +69,9 @@ func _estados(dt: float, dP: float) -> void:
 	if estado == "sp":
 		_especial(dt)
 		return
+	# chefe não desiste: longe na arena, continua vindo atrás (inimigo comum perde o Mukuro de vista)
+	if estado == "parado" and not mk.morto:
+		estado = "persegue"
 	# a espera do especial corre também na recuperação (no HTML só corria perseguindo, e o Yomikage,
 	# que alcança de longe, quase nunca perseguia)
 	if estado == "recupera" or estado == "golpe":

@@ -1,11 +1,15 @@
 extends Interacao
-## Baú: abre uma vez. Dá prata e, se tiver, um amuleto.
+## Baú: abre uma vez. Dá prata e, se tiver, um amuleto, uma chave de portão ou uma aljava maior.
 
 const TEX := preload("res://assets/cenario/at_NChest.webp")
 const Q := [[0, 113, 56.2], [115, 120, 62.2], [237, 139, 69.0], [378, 139, 67.1]]
 
 @export var prata := 0
 @export var amuleto := ""
+## chave de um portão (o mesmo nome que o portão pede) e o recado que aparece
+@export var chave := ""
+@export_multiline var recado := ""
+@export var aljava := false
 
 var aberto := false
 var t := 9.0
@@ -55,3 +59,9 @@ func _usar() -> void:
 		var a: Dictionary = Progresso.AMULETOS[amuleto]
 		get_tree().call_group("hud", "mensagem", "%s\n%s" % [a.nome, a.efeito], 4.0)
 		mk.aplicar_amuletos()
+	if chave != "":
+		Mapa.feito[chave] = true
+	if aljava:
+		Progresso.aumentar_aljava()
+	if recado != "":
+		get_tree().call_group("hud", "mensagem", recado, 4.0)

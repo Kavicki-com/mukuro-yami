@@ -11,8 +11,8 @@ const BARRAS := [
 	[Rect2i(1840, 1000, 800, 330), Vector3i(15, 8, 5)],
 ]
 # cor do fundo da terra e escala dos objetos
-const TERRA := {"ch": Color(0.125, 0.112, 0.095), "po": Color(0.105, 0.13, 0.15)}
-const OBJ := {"ch": 0.5, "po": 0.55}
+const TERRA := {"ch": Color(0.125, 0.112, 0.095), "po": Color(0.105, 0.13, 0.15), "os": Color(0.115, 0.115, 0.11)}
+const OBJ := {"ch": 0.5, "po": 0.55, "os": 0.55}
 
 var p := ""
 

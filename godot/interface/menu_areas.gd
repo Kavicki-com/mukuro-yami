@@ -19,6 +19,9 @@ const NOMES := {
 	"ch5": "Escada de serviço", "ch6": "Salão dos guardas", "ch7": "Fundos da casa",
 	"po1": "Cabeceira da ponte", "po2": "Tabuleiro quebrado", "po3": "Torre do meio", "po4": "Névoa densa",
 	"po5": "Estrada para Osaka", "po6": "Píer dos barcos", "po7": "Torre de vigia",
+	"os1": "Portão do porto", "os2": "Mercado do porto", "os3": "Beco dos barris", "os4": "Poço do cais",
+	"os5": "Margem do canal", "os6": "Docas", "os7": "Telhados dos armazéns", "os8": "Barco de carga",
+	"os9": "Arena do porto", "os10": "Armazém de arroz",
 }
 const VERDE := Color(0.75, 1.0, 0.5)
 
@@ -26,7 +29,7 @@ var mapa: Node
 var _regioes: VBoxContainer
 var _salas: GridContainer
 var _titulo: Label
-var _pulo: CheckButton
+var _poderes := {}            # poder: CheckButton
 
 
 func _ready() -> void:
@@ -65,12 +68,17 @@ func _ready() -> void:
 	_salas.add_theme_constant_override("h_separation", 14)
 	_salas.add_theme_constant_override("v_separation", 12)
 	direita.add_child(_salas)
-	_pulo = CheckButton.new()
-	_pulo.text = "Pulo duplo liberado (no jogo, a Hotaru ensina na CH6)"
-	_pulo.add_theme_font_size_override("font_size", 19)
-	_pulo.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	_pulo.toggled.connect(func(liga: bool): Progresso.poderes["pulo_duplo"] = liga)
-	tudo.add_child(_pulo)
+	var linha := HBoxContainer.new()
+	linha.add_theme_constant_override("separation", 26)
+	tudo.add_child(linha)
+	linha.add_child(_texto("Liberar para testar:", 19, Color.WHITE))
+	for p in [["pulo_duplo", "Pulo duplo"], ["ar", "Esquiva no ar"], ["parede", "Garra do corvo"]]:
+		var c := CheckButton.new()
+		c.text = p[1]
+		c.add_theme_font_size_override("font_size", 19)
+		c.toggled.connect(func(liga: bool): Progresso.poderes[p[0]] = liga)
+		linha.add_child(c)
+		_poderes[p[0]] = c
 	tudo.add_child(_texto("Setas ou mouse: escolher     Enter ou clique: ir     Esc ou F4: fechar", 18, Color(0.7, 0.75, 0.8)))
 	for r in REGIOES:
 		if _da_regiao(r[1]).is_empty(): continue
@@ -95,7 +103,8 @@ func _input(e: InputEvent) -> void:
 func abrir() -> void:
 	visible = true
 	get_tree().paused = true
-	_pulo.set_pressed_no_signal(Progresso.poderes.get("pulo_duplo", false))
+	for p in _poderes:
+		_poderes[p].set_pressed_no_signal(Progresso.poderes.get(p, false))
 	var aqui: String = mapa.sala()
 	var alvo := _regioes.get_child(0) as Button
 	for b in _regioes.get_children():

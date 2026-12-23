@@ -27,7 +27,8 @@ var equipados: Array = ["batto", "sobe"]
 var onigiri := ONIGIRI_MAX
 # poderes do mapa (HTML: air = esquiva aérea, wall = garra do corvo); liberados na sala de teste.
 # pulo_duplo: a Hotaru ensina depois dos guardas da Casa de chá (CH6)
-var poderes := {"ar": true, "parede": true}
+# ar: o Ōiwa ensina em Osaka (OS9). parede: Himeji. O menu do F4 liga e desliga os três para testar.
+var poderes := {}
 # arma equipada (G.wsel no HTML). Sala de teste: todas liberadas; F3 troca.
 const ARMAS := preload("res://personagens/armas.gd")
 var armas: Array = ARMAS.ORDEM.duplicate()
@@ -51,6 +52,7 @@ const AMULETOS := {
 	"kitsune": {"nome": "Máscara de kitsune", "efeito": "Inimigos demoram a notar você. Golpe em inimigo distraído: +50% de dano"},
 	"sino": {"nome": "Sino do santuário", "efeito": "O sino avisa a Hotaru: a cada 20 segundos, um golpe não a acerta"},
 	"ema": {"nome": "Ema da fortuna", "efeito": "Toda prata que você ganha vale 20% a mais"},
+	"contas": {"nome": "Contas de oração", "efeito": "O fôlego volta 40% mais rápido"},
 }
 var amuletos: Array = []
 

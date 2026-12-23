@@ -387,7 +387,7 @@ func _physics_process(delta: float) -> void:
 	morto_t += dt
 	folego_t -= dt
 	if folego_t <= 0.0:
-		folego = minf(FOLEGO_MAX, folego + FOLEGO_VOLTA * dt)
+		folego = minf(FOLEGO_MAX, folego + FOLEGO_VOLTA * (1.4 if Progresso.amuletos.has("contas") else 1.0) * dt)
 	sem_folego = maxf(0.0, sem_folego - dt)
 	parede_t = maxf(0.0, parede_t - dt)
 	bm_cd = maxf(0.0, bm_cd - dt)
