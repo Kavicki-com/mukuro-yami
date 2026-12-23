@@ -36,21 +36,21 @@ z_index = -20
 scroll_scale = Vector2(0.15, 1)
 
 [node name="Parte1" type="Sprite2D" parent="Fundo"]
-position = Vector2(-1581, -10)
-scale = Vector2(1.03, 1.03)
+position = Vector2(-1600, -20)
+scale = Vector2(1.042, 1.042)
 texture = ExtResource("fundo")
 centered = false
 flip_h = true
 
 [node name="Parte2" type="Sprite2D" parent="Fundo"]
-position = Vector2(0, -10)
-scale = Vector2(1.03, 1.03)
+position = Vector2(0, -20)
+scale = Vector2(1.042, 1.042)
 texture = ExtResource("fundo")
 centered = false
 
 [node name="Parte3" type="Sprite2D" parent="Fundo"]
-position = Vector2(1581, -10)
-scale = Vector2(1.03, 1.03)
+position = Vector2(1600, -20)
+scale = Vector2(1.042, 1.042)
 texture = ExtResource("fundo")
 centered = false
 flip_h = true
@@ -91,7 +91,7 @@ region_rect = Rect2(1338, 0, 110, 184)
 
 [node name="Cestos1" type="Sprite2D" parent="Enfeites"]
 z_index = 4
-position = Vector2(2918.4, 638)
+position = Vector2(2918.4, 662)
 scale = Vector2(1, 1)
 texture = ExtResource("on")
 centered = false

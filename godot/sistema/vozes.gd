@@ -6,7 +6,7 @@ extends Object
 const PASTA := "res://assets/sons/vozes/"
 # quantas gravações há de cada fala
 const FALAS := {
-	"mukuro": {"ataque": 3, "forte": 1, "dor": 2, "morte": 1},
+	"mukuro": {"ataque": 2, "forte": 1, "dor": 3, "morte": 1},
 	"hotaru": {"mukuro": 1, "cuidado": 1, "riso": 2, "susto": 1, "consegui": 1, "choro": 4},
 	"inimigo": {"ataque": 3, "dor": 2, "morte": 1},
 	"grande": {"ataque": 3, "dor": 2, "morte": 1},

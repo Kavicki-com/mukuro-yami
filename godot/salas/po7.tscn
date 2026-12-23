@@ -87,7 +87,7 @@ region_rect = Rect2(867, 0, 254, 152)
 
 [node name="Rede1" type="Sprite2D" parent="Enfeites"]
 z_index = 4
-position = Vector2(2905.6, -66)
+position = Vector2(2905.6, -42)
 scale = Vector2(1, 1)
 texture = ExtResource("po")
 centered = false

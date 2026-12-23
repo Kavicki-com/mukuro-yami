@@ -26,7 +26,7 @@ const larg=C=>{let w=0,h=0,t=0;for(const k of C.keys()){const[x,y]=k.split(',').
 // ---- acabamento igual ao da revisão 1: pontas, apoios, enfeites recuados
 function acaba(r,txt,s){const m=motor(r);let b=blocos(txt);const iP=b.findIndex(x=>cab(x).n=='Pecas');const C=cel(b[iP]);const {h}=larg(C);
  const conta={};let nomeE={};(s.enf||[]).forEach(([t,x,y,e,f,fr])=>{conta[t]=(conta[t]||0)+1;nomeE[t[0].toUpperCase()+t.slice(1)+conta[t]]=fr});
- b=b.map(x=>{const c=cab(x);if(c.p!='Enfeites')return x;const bz=/^Bambuzao/.test(c.n);const z=nomeE[c.n]?4:bz?6:-1;return move(x.replace(/^z_index = .*$/m,'z_index = '+z),0,-12)});
+ b=b.map(x=>{const c=cab(x);if(c.p!='Enfeites')return x;const bz=/^Bambuzao/.test(c.n);const z=nomeE[c.n]?4:bz?6:-1;return move(x.replace(/^z_index = .*$/m,'z_index = '+z),0,nomeE[c.n]?12:-12)});
  const nos=[];const col=[];let n=0,uc=0,ua=0;const ps=(s.plats||[]).map(([t,x,y,q])=>({a:m.PL[t],x,y,w:q||m.PL[t][2]})).sort((a,c)=>a.y-c.y);
  for(const p of ps){const x2=p.x+p.w-1;const viz=x=>[-1,0,1].some(q=>C.has(x+','+(p.y+q)));
   for(const[x,v]of[[p.x,p.x-1],[x2,x2+1]]){if(viz(v))continue;for(const q of[-1,0,1]){const c=C.get(x+','+(p.y+q));if(c&&c[0]==1&&c[2]<12&&m.def.has(c[1]+':'+(c[2]+12)))c[2]+=12}}}
@@ -93,8 +93,23 @@ function enxerta(id,X,s){const r=id.slice(0,2).toLowerCase(),k=id.toLowerCase();
 // muda propriedades de um nó: põe('ky7','BauMagatama',{prata:null, position:[x,r]})
 function poeNo(id,n,o){const b=le(id);const i=b.findIndex(x=>cab(x).n==n);if(i<0)return console.log('FALTA NÓ',id,n);for(const[k,v]of Object.entries(o)){const re=new RegExp('\\n'+k+' = .*');if(v===null){b[i]=b[i].replace(re,'');continue}const l=`\n${k} = ${k=='position'?`Vector2(${v[0]*T}, ${v[1]*T+10})`:v}`;b[i]=re.test(b[i])?b[i].replace(re,()=>l):b[i]+l}arq.set(id.toLowerCase(),b)}
 function tira(id,n){const b=le(id);arq.set(id.toLowerCase(),b.filter(x=>cab(x).n!=n))}
+// a arte do meio acaba num corte reto (linha CORTE, de 864): o corte desce até o chão mais fundo e o topo cobre a sala inteira
+const CORTE={bb_meio:729,ky_meio:647,meio_cemiterio:743,meio_ponte:751,meio_vila:663,meio_santuario:751,vi_meio:718};
+function assentaMeio(b,k,no='Meio'){const tx=b.map(x=>/^\[ext_resource.*cenario\/(\w+)\.webp" id="(\w+)"/.exec(x)).find(q=>q&&q[2]==no.toLowerCase()),ip=b.findIndex(x=>cab(x).n==no&&cab(x).p=='.');if(!tx||ip<0||(no=='Meio'&&!CORTE[tx[1]]))return b;
+ const sc=/scroll_scale = Vector2\([-\d.]+, ([-\d.]+)\)/.exec(b[ip]);if(!sc||+sc[1]!=1)return b;const c0=no=='Meio'?CORTE[tx[1]]:864;
+ const C=cel(b.find(x=>cab(x).n=='Pecas'));const{t}=larg(C);let fundo=0;for(const[q,v]of C){if(v[0]==1)continue;const[x,y]=q.split(',').map(Number);const a=C.get(x+','+(y-1));if((!a||a[0]==1)&&y>fundo)fundo=y}
+ const topo=t*T-20;return b.map(x=>{if(cab(x).p!=no)return x;const p=pos(x),e=+/^scale = Vector2\(([-\d.]+)/m.exec(x)[1];const corte=Math.max(p[1]+c0*e,(fundo+1)*T+18),e2=+Math.max(e,(corte-topo)/c0).toFixed(3);if(e2==e&&corte==p[1]+c0*e)return x;
+  const i=Math.round(p[0]/(1536*e-1));return x.replace(/^position = .*$/m,`position = Vector2(${Math.round(i*(1536*e2-1))}, ${Math.round(corte-c0*e2)})`).replace(/^scale = .*$/m,`scale = Vector2(${e2}, ${e2})`)})}
+// vala a céu aberto: sai a parede escura de trás (o fundo pintado aparece); em buraco sem chão ela fica
+function abreValas(b,k){if(k=='ko3'||k=='ko9')return b;   // ali é muro de verdade
+ const it=b.findIndex(x=>cab(x).n=='TerraDeTras');if(it<0||!/PackedByteArray\("[^"]+"\)/.test(b[it]))return b;const C=cel(b.find(x=>cab(x).n=='Pecas')),R=cel(b[it]);const col={};
+ for(const[q,v]of C){if(v[0]==1)continue;const[x,y]=q.split(',').map(Number);if(x==0&&y<0)continue;(col[x]??=[]).push(y)}
+ const R0=new Set(R.keys());let n=0;for(const q of[...R.keys()]){const[x,y]=q.split(',').map(Number);const c=col[x]||[];const cima=Math.max(-99,...c.filter(a=>a<y)),baixo=Math.min(99,...c.filter(a=>a>y));let a=y,z=y;while(R0.has(x+','+(a-1)))a--;while(R0.has(x+','+(z+1)))z++;const faixa=[...Array(z-a+1)].filter((_,i)=>a+i<baixo).length;if(baixo<99&&baixo-cima>9&&faixa<=4){R.delete(q);n++}}
+ if(n){console.log('abre',k,n);b=b.slice();b[it]=poe(b[it],R)}return b}
+// a peça que marca o canto da sala não pode abrir um furo na terra
+function tampaCanto(b){const i=b.findIndex(x=>cab(x).n=='Pecas'),C=cel(b[i]),c=C.get('0,0'),d=C.get('0,1');if(!c||c[0]!=1||!d||d[0]==1||!C.get('1,0')||C.get('1,0')[0]==1)return b;C.set('0,0',[...C.get('1,0')]);b=b.slice();b[i]=poe(b[i],C);return b}
 function grava(){const MAN=path.join(__dirname,'gravadas.json'),man=fs.existsSync(MAN)?JSON.parse(fs.readFileSync(MAN)):{};const hs=t=>require('crypto').createHash('md5').update(t.replace(/\r/g,'')).digest('hex');
- for(const[k,b0]of arq){let b=b0;const soltos=b.filter(x=>/ExtResource\("inimigo"\)\]/.test(cab(x).l)&&cab(x).p=='.').length;const i=b.findIndex(x=>cab(x).n&&cab(x).p===undefined);if(soltos>1)b[i]=b[i].replace(/\nsorteio = .*/,'')+`\nsorteio = Vector2i(${Math.max(1,Math.ceil(soltos*.6))}, ${soltos})`;const txt=junta(b),arqv=DIR+k+'.tscn';
+ for(const[k,b0]of arq){let b=tampaCanto(abreValas(assentaMeio(assentaMeio(b0,k),k,'Fundo'),k));const soltos=b.filter(x=>/ExtResource\("inimigo"\)\]/.test(cab(x).l)&&cab(x).p=='.').length;const i=b.findIndex(x=>cab(x).n&&cab(x).p===undefined);if(soltos>1)b[i]=b[i].replace(/\nsorteio = .*/,'')+`\nsorteio = Vector2i(${Math.max(1,Math.ceil(soltos*.6))}, ${soltos})`;const txt=junta(b),arqv=DIR+k+'.tscn';
   // sala mexida por outra pessoa depois da última montagem: não grava por cima
   if(fs.existsSync(arqv)){const h=hs(fs.readFileSync(arqv,'utf8'));let base='';try{base=hs(cp.execSync(`git show ${BASE}:${arqv}`,{maxBuffer:1e8,stdio:['ignore','pipe','ignore']}).toString())}catch(e){}if(h!=man[k]&&h!=base){console.log('PULEI',k,'(mexida à mão)');continue}}
   fs.writeFileSync(arqv,txt);man[k]=hs(txt)}
@@ -108,4 +123,8 @@ const soma=(...os)=>{const r={};for(const o of os)for(const[k,v]of Object.entrie
 const cofre=(x,g,tipo,parede,bau,props,...telha)=>({madeira:[[x,g-7,11,1],[x+10,g-6,1,6]],tabuas:[[x,g-6,10,6]],plats:telha.map(([t,dx,q])=>[t,x+dx,g-7,q]),esconde:[x,g-6,10,6,2,parede,bau],objs:[[tipo,parede,x+1,g],['bau',bau,x+7,g,props]]});
 // estacas: x da ponta esquerda, linha do chão, largura em blocos
 const espinho=(x,r,w,tipo='madeira')=>['espinho','Espinhos'+x,x,r,[`largura = ${w*64}.0`,`tipo = "${tipo}"`]];
-module.exports={espinho,liga,soma,cofre,nova,enxerta,mais,poeNo,tira,grava,le,cel,cab,pos,larg,C:(n,x,d,e,y=6,h=40)=>({n,x,y,w:1,h,d,e}),agua:(n,x,w,r=10.6,l=[])=>['agua',n,x,r,[`largura = ${w*64}.0`,...l]],queda:(n,x,d,e)=>({n,x,y:16,w:5,h:3,d,e}),sobe:(n,x,t,d,e,w=9)=>({n,x,y:t-6.7,w,h:5,d,e}),T};
+// gruta fechada com a parede no lado direito: mesma terra do esconderijo da KY6, espelhada
+function tapa(id,x,y,w,h,pa,te){const b=le(id).slice();const sp=(n,a,l,rx)=>`[node name="${n}" type="Sprite2D" parent="Esconderijo"]\nposition = Vector2(${a*T}, 0)\ntexture = ExtResource("barranco")\ncentered = false\nflip_h = true\nregion_enabled = true\nregion_rect = Rect2(${rx}, 128, ${l*T}, ${h*T})`;
+ const e=b.findLastIndex(q=>q.startsWith('[ext_resource'));b.splice(e+1,0,'[ext_resource type="Script" path="res://objetos/esconderijo.gd" id="esconderijo"]','[ext_resource type="Texture2D" path="res://assets/cenario/ky_barranco.webp" id="barranco"]');
+ const i=b.findIndex(q=>cab(q).n=='Mukuro');b.splice(i,0,`[node name="Esconderijo" type="Node2D" parent="."]\nposition = Vector2(${x*T}, ${y*T})\nscript = ExtResource("esconderijo")\nparede = NodePath("../${pa}")\ntesouro = NodePath("../${te}")`,sp('Fundo2',0,w-6,256),sp('Resto',w-6,4,128),sp('Frente',w-2,2,0));arq.set(id.toLowerCase(),b)}
+module.exports={tapa,espinho,liga,soma,cofre,nova,enxerta,mais,poeNo,tira,grava,le,cel,cab,pos,larg,C:(n,x,d,e,y=6,h=40)=>({n,x,y,w:1,h,d,e}),agua:(n,x,w,r=10.6,l=[])=>['agua',n,x,r,[`largura = ${w*64}.0`,...l]],queda:(n,x,d,e)=>({n,x,y:16,w:5,h:3,d,e}),sobe:(n,x,t,d,e,w=9)=>({n,x,y:t-6.7,w,h:5,d,e}),T};

@@ -3,7 +3,7 @@
 // Uso, na raiz do projeto: node tools/cortar_vozes.js
 const fs = require('fs'), DE = 'docs/sons/amostras_vozes/', PARA = 'godot/assets/sons/vozes/';
 const V = {
-  mukuro: ['mukuro_neno', { ataque: [[0, .54], [1.68, 2.39], [3.09, 4.38]], forte: [[5.69, 8.26]], dor: [[8.98, 9.87], [11.39, 12.59]], morte: [[13.46, 16.23]] }],
+  mukuro: ['mukuro_neno', { ataque: [[0, .54], [3.09, 4.38]], forte: [[5.69, 8.26]], dor: [[8.98, 9.87], [11.39, 12.59], [1.68, 2.39]], morte: [[13.46, 16.23]] }],
   hotaru: ['hotaru_leda_2_mais_nova', { mukuro: [[0, .92]], cuidado: [[1.92, 3.41]], riso: [[4.05, 4.88], [8.33, 9.15]], susto: [[7.43, 7.64]], consegui: [[9.88, 10.9]], choro: [[11.73, 13.3], [13.67, 14.38], [15.06, 16.36], [16.93, 18.64]] }],
   inimigo: ['inimigo_riko', { ataque: [[0, .54], [1.3, 2.73], [3.46, 3.74]], dor: [[4.41, 4.69], [5.85, 7.14]], morte: [[7.79, 10.24]] }],
   grande: ['grande_algenib', { ataque: [[0, 2.6], [3.48, 4.68], [5.74, 6.16]], dor: [[6.86, 7.46], [8.07, 9.4]], morte: [[10.06, 13.09]] }],

@@ -56,21 +56,21 @@ z_index = -15
 scroll_scale = Vector2(0.45, 1)
 
 [node name="Parte1" type="Sprite2D" parent="Meio"]
-position = Vector2(-1535, -7)
-scale = Vector2(1, 1)
+position = Vector2(-2014, -212)
+scale = Vector2(1.312, 1.312)
 texture = ExtResource("meio")
 centered = false
 flip_h = true
 
 [node name="Parte2" type="Sprite2D" parent="Meio"]
-position = Vector2(0, -7)
-scale = Vector2(1, 1)
+position = Vector2(0, -212)
+scale = Vector2(1.312, 1.312)
 texture = ExtResource("meio")
 centered = false
 
 [node name="Parte3" type="Sprite2D" parent="Meio"]
-position = Vector2(1535, -7)
-scale = Vector2(1, 1)
+position = Vector2(2014, -212)
+scale = Vector2(1.312, 1.312)
 texture = ExtResource("meio")
 centered = false
 flip_h = true

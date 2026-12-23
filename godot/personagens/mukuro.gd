@@ -374,7 +374,7 @@ func _limitar_camera() -> void:
 		if n is TileMapLayer:
 			var r: Rect2i = n.get_used_rect()
 			var t: Vector2i = n.tile_set.tile_size
-			camera.limit_left = r.position.x * t.x
+			camera.limit_left = maxi(0, r.position.x) * t.x   # a ponta de algumas peças passa uma coluna para fora da sala
 			# o Godot soma o deslocamento da câmera (_foco) depois do limite; desconta aqui para não mostrar fora da sala
 			camera.limit_top = r.position.y * t.y + 140
 			camera.limit_right = r.end.x * t.x

@@ -20,6 +20,7 @@ const EFEITOS := [
 	["fx_sangue_sombra", 0.5, [], [87, 690, 1310, 1965, 2591, 3217, 3843, 4469, 5095], 356],
 	["fx_fumaca_sombra", 0.75, [], [], 647],
 	["fx_palha", 0.75, [], [], 640],
+	["fx_anel", 0.8, [607, 1234, 1860, 2481, 3130, 3756, 4386, 5016], [314, 939, 1563, 2190, 2812, 3444, 4068, 4693, 5319], 352],
 	["fx_onda_terra", 0.55, [], [], 614, 5632, 622],   # o último: abaixo desta linha é chão, corta
 ]
 # folha, atlas, altura do quadro 0 do chapéu ao pé, no atlas, como achar a âncora

@@ -170,7 +170,7 @@ region_rect = Rect2(1332, 61, 425, 359)
 
 [node name="Moita1" type="Sprite2D" parent="Enfeites"]
 z_index = 4
-position = Vector2(224, 510)
+position = Vector2(224, 534)
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("estr")
 centered = false

@@ -6,9 +6,9 @@ extends Node2D
 
 var _pts: Array = []    # [pos, vel, vida, max, tamanho, gravidade, cor, soma]
 var _txt: Array = []    # [Label, posição inicial, tempo]
-var _aneis: Array = []  # [pos, cor, tempo]
 var _des: Array = []    # [Sprite2D, nome, tempo]
 var _ondas: Array = []  # [Sprite2D, centro, lado, alcance, tempo]
+var _aneis: Array = []  # [[metade de trás, metade da frente], tempo]
 
 
 static func de(no: Node) -> Node2D:
@@ -33,7 +33,7 @@ func faiscas(pos: Vector2, n: int, cor: Color, vel: float, vida: float, tam: flo
 const COMECO := {"corte_impacto": 1, "aparar": 2, "fx_palha": 1}
 
 
-func desenho(nome: String, pos: Vector2, escala: float, lado := 1, giro := 0.0) -> void:
+func desenho(nome: String, pos: Vector2, escala: float, lado := 1, giro := 0.0) -> Sprite2D:
 	var s := Sprite2D.new()
 	s.texture = QuadrosEfeitos.FX[nome].tex
 	s.centered = false
@@ -46,6 +46,7 @@ func desenho(nome: String, pos: Vector2, escala: float, lado := 1, giro := 0.0) 
 	var i: int = COMECO.get(nome, 0)
 	por_quadro(s, nome, i)
 	_des.append([s, nome, i / QuadrosEfeitos.FX[nome].fps + 0.001])
+	return s
 
 
 static func por_quadro(s: Sprite2D, nome: String, i: int) -> void:
@@ -54,9 +55,33 @@ static func por_quadro(s: Sprite2D, nome: String, i: int) -> void:
 	s.offset = Vector2(-q[4], -q[5])
 
 
-## onda de choque no chão (ring no HTML): elipse que abre até 960 px em 0,8 s
-func anel(pos: Vector2, cor: Color) -> void:
-	_aneis.append([pos, cor, 0.0])
+## anel de luz que envolve a Hotaru (amuletos), tingido da cor pedida. São duas metades presas nela:
+## a de cima do desenho passa por trás do corpo e a de baixo pela frente.
+func anel(quem: Node2D, altura: float, cor: Color) -> void:
+	var metades: Array[Sprite2D] = []
+	for frente: bool in [false, true]:
+		var s := Sprite2D.new()
+		s.texture = QuadrosEfeitos.FX.fx_anel.tex
+		s.centered = false
+		s.region_enabled = true
+		s.scale = Vector2(0.72, 0.72)
+		s.modulate = Color(cor, 0.9)
+		s.position = Vector2(0, -altura)
+		quem.add_child(s)
+		if not frente:
+			quem.move_child(s, 0)   # antes do corpo na ordem de desenho, na mesma camada
+		s.reset_physics_interpolation()
+		metades.append(s)
+	_aneis.append([metades, 0.0])
+	_quadro_anel(metades, 0)
+
+
+func _quadro_anel(m: Array[Sprite2D], i: int) -> void:
+	var q: Array = QuadrosEfeitos.FX.fx_anel.q[i]
+	m[0].region_rect = Rect2(q[0], 0, q[2], q[5])
+	m[0].offset = Vector2(-q[4], -q[5])
+	m[1].region_rect = Rect2(q[0], q[5], q[2], q[3] - q[5])
+	m[1].offset = Vector2(-q[4], 0)
 
 
 ## onda do Ōiwa: uma crista de terra para cada lado, que corre pelo chão até o alcance em 0,8 s.
@@ -128,10 +153,6 @@ func _process(delta: float) -> void:
 		if t[2] >= 1.0:
 			l.queue_free()
 			_txt.remove_at(i)
-	for i in range(_aneis.size() - 1, -1, -1):
-		_aneis[i][2] += dt
-		if _aneis[i][2] > 0.8:
-			_aneis.remove_at(i)
 	for i in range(_des.size() - 1, -1, -1):
 		var d: Array = _des[i]
 		d[2] += dt
@@ -141,21 +162,24 @@ func _process(delta: float) -> void:
 			_des.remove_at(i)
 		else:
 			por_quadro(d[0], d[1], k)
+	for i in range(_aneis.size() - 1, -1, -1):
+		var a: Array = _aneis[i]
+		if not is_instance_valid(a[0][0]):
+			_aneis.remove_at(i)
+			continue
+		a[1] += dt
+		var k := int(a[1] * QuadrosEfeitos.FX.fx_anel.fps)
+		if k >= QuadrosEfeitos.FX.fx_anel.q.size():
+			for s: Sprite2D in a[0]:
+				s.queue_free()
+			_aneis.remove_at(i)
+		else:
+			_quadro_anel(a[0], k)
 	_mover_ondas(dt)
 	queue_redraw()
 
 
 func _draw() -> void:
-	for r in _aneis:
-		var p: float = r[2] / 0.8
-		var c: Color = r[1]
-		c.a = maxf(0.0, 1.0 - p)
-		var raio := 60.0 + p * 900.0
-		var pts := PackedVector2Array()
-		for k in 49:
-			var a := TAU * k / 48.0
-			pts.append(r[0] - global_position + Vector2(cos(a) * raio, sin(a) * raio * 0.18))
-		draw_polyline(pts, c, maxf(1.0, 26.0 * (1.0 - p)))
 	for p in _pts:
 		var k: float = p[2] / p[3]
 		var c: Color = p[6]

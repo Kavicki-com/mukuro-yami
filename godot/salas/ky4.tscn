@@ -232,14 +232,14 @@ position = Vector2(12.8, -640)
 script = ExtResource("porta")
 destino = "ky3"
 entrada = "Leste"
-tamanho = Vector2(64, 2560)
+tamanho = Vector2(64, 2688)
 
 [node name="SaidaLeste" type="Node2D" parent="."]
 position = Vector2(4659.2, -640)
 script = ExtResource("porta")
 destino = "ky9"
 entrada = "Oeste"
-tamanho = Vector2(64, 2560)
+tamanho = Vector2(64, 2688)
 
 [node name="SaidaGruta" type="Node2D" parent="."]
 position = Vector2(12.8, 1267.2)

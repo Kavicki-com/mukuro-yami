@@ -34,21 +34,21 @@ z_index = -20
 scroll_scale = Vector2(0.15, 1)
 
 [node name="Parte1" type="Sprite2D" parent="Fundo"]
-position = Vector2(-1581, -10)
-scale = Vector2(1.03, 1.03)
+position = Vector2(-1600, -20)
+scale = Vector2(1.042, 1.042)
 texture = ExtResource("fundo")
 centered = false
 flip_h = true
 
 [node name="Parte2" type="Sprite2D" parent="Fundo"]
-position = Vector2(0, -10)
-scale = Vector2(1.03, 1.03)
+position = Vector2(0, -20)
+scale = Vector2(1.042, 1.042)
 texture = ExtResource("fundo")
 centered = false
 
 [node name="Parte3" type="Sprite2D" parent="Fundo"]
-position = Vector2(1581, -10)
-scale = Vector2(1.03, 1.03)
+position = Vector2(1600, -20)
+scale = Vector2(1.042, 1.042)
 texture = ExtResource("fundo")
 centered = false
 flip_h = true
@@ -58,28 +58,28 @@ z_index = -15
 scroll_scale = Vector2(0.45, 1)
 
 [node name="Parte1" type="Sprite2D" parent="Meio"]
-position = Vector2(-1535, 150)
-scale = Vector2(1, 1)
+position = Vector2(-1899, -20)
+scale = Vector2(1.237, 1.237)
 texture = ExtResource("meio")
 centered = false
 flip_h = true
 
 [node name="Parte2" type="Sprite2D" parent="Meio"]
-position = Vector2(0, 150)
-scale = Vector2(1, 1)
+position = Vector2(0, -20)
+scale = Vector2(1.237, 1.237)
 texture = ExtResource("meio")
 centered = false
 
 [node name="Parte3" type="Sprite2D" parent="Meio"]
-position = Vector2(1535, 150)
-scale = Vector2(1, 1)
+position = Vector2(1899, -20)
+scale = Vector2(1.237, 1.237)
 texture = ExtResource("meio")
 centered = false
 flip_h = true
 
 [node name="Parte4" type="Sprite2D" parent="Meio"]
-position = Vector2(3070, 150)
-scale = Vector2(1, 1)
+position = Vector2(3798, -20)
+scale = Vector2(1.237, 1.237)
 texture = ExtResource("meio")
 centered = false
 
@@ -88,7 +88,7 @@ z_index = -10
 
 [node name="TerraDeTras" type="TileMapLayer" parent="Tras"]
 modulate = Color(0.42, 0.42, 0.5, 1)
-tile_map_data = PackedByteArray("AAAAAAoAAgAAAAIAAAABAAoAAgABAAIAAAACAAoAAgACAAIAAAADAAoAAgADAAIAAAAEAAoAAgAEAAIAAAAFAAoAAgAFAAIAAAAGAAoAAgAGAAIAAAAHAAoAAgAHAAIAAAAIAAoAAgAIAAIAAAAJAAoAAgAJAAIAAAAKAAoAAgAKAAIAAAALAAoAAgALAAIAAAAMAAoAAgAMAAIAAAANAAoAAgANAAIAAAAOAAoAAgAOAAIAAAAPAAoAAgAPAAIAAAAQAAoAAgAAAAIAAAARAAoAAgABAAIAAAASAAoAAgACAAIAAAATAAoAAgADAAIAAAAUAAoAAgAEAAIAAAAVAAoAAgAFAAIAAAAbAAgAAgALAAAAAAAcAAgAAgAMAAAAAAAdAAgAAgANAAAAAAAeAAgAAgAOAAAAAAAfAAgAAgAPAAAAAAAgAAgAAgAAAAAAAAAhAAgAAgABAAAAAAAiAAgAAgACAAAAAAAjAAgAAgADAAAAAAAkAAgAAgAEAAAAAAAlAAgAAgAFAAAAAAAmAAgAAgAGAAAAAAAnAAgAAgAHAAAAAAAoAAgAAgAIAAAAAAApAAgAAgAJAAAAAAAqAAgAAgAKAAAAAAArAAgAAgALAAAAAAAsAAgAAgAMAAAAAAAtAAgAAgANAAAAAAAuAAgAAgAOAAAAAAAvAAgAAgAPAAAAAAAwAAgAAgAAAAAAAAAxAAgAAgABAAAAAAAyAAgAAgACAAAAAAAzAAoAAgADAAIAAAA0AAoAAgAEAAIAAAA1AAoAAgAFAAIAAAA2AAoAAgAGAAIAAAA3AAoAAgAHAAIAAAA4AAoAAgAIAAIAAAA5AAoAAgAJAAIAAAA6AAoAAgAKAAIAAAA7AAoAAgALAAIAAAA8AAoAAgAMAAIAAAA9AAoAAgANAAIAAAA+AAoAAgAOAAIAAAA/AAoAAgAPAAIAAABAAAoAAgAAAAIAAABBAAoAAgABAAIAAABCAAoAAgACAAIAAABDAAoAAgADAAIAAABEAAoAAgAEAAIAAABFAAoAAgAFAAIAAABGAAoAAgAGAAIAAABHAAoAAgAHAAIAAAA=")
+tile_map_data = PackedByteArray("AAA=")
 tile_set = ExtResource("pecas")
 collision_enabled = false
 

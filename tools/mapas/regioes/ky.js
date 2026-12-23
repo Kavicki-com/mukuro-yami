@@ -1,5 +1,5 @@
 // Estrada de Kyoto: desenho aprovado em docs/mapa_novo/kyoto_ampliada_plataformas.png
-const {espinho,nova,enxerta,mais,poeNo,liga,C,sobe}=require('../motor.js');const E=-.5;
+const {tapa,espinho,nova,enxerta,mais,poeNo,liga,C,sobe}=require('../motor.js');const E=-.5;
 nova({id:'KY2',refaz:1,nome:'Estrada de pinheiros',w:96,h:27,base:23,fundo:'estrada',chao:[[20,23],[12,21],[13,23],[4,25],[13,23],[12,21],[22,23]],inicio:[2,23],
  plats:[['raiz',24,17],['raiz',32,14],['raiz',40,13],['raiz',50,11],['raiz',59,13],['raiz',66,17],['raiz',69,10],['raiz',79,14],['raiz',88,18],['raiz',43,8],['raiz',35,5]],
  enf:[['pinheiro',6,23,1.7],['moita',12,23,.8],['bordo',29,21,1.4],['pinheiro',56,23,1.6,1],['pinheiro',74,21,1.5],['moita',85,23,.7],['placa',93,23,.5],['moita',36.6,5,.75,0,1]],
@@ -15,10 +15,10 @@ nova({id:'KY4',refaz:1,nome:'Ponte do riacho',w:73,h:27,base:23,fundo:'ponte',ch
  inimigos:[['fantasma',22.5,8],['fantasma',50.5,7],['capanga',36,10],['capanga',63,10],['capanga',67,10]],
  falas:[[7,'A ponte quebrou no meio…',3]],
  entradas:[['Oeste',2,10],['Leste',71,10],['Gruta',2,23]],
- portas:[C('SaidaOeste',.2,'ky3','Leste',-10,40),C('SaidaLeste',72.8,'ky9','Oeste',-10,40),C('SaidaGruta',.2,'ky8','Leste',19.8,8)]});
+ portas:[C('SaidaOeste',.2,'ky3','Leste',-10,42),C('SaidaLeste',72.8,'ky9','Oeste',-10,42),C('SaidaGruta',.2,'ky8','Leste',19.8,8)]});
 nova({id:'KY8',nome:'Gruta do riacho',w:48,h:14,fundo:'cemiterio',chao:[[9,8],[12,12],[8,10],[8,12],[11,10]],inicio:[46,10],
  blocos:[[0,-3,8,6,0,0],[8,-3,40,4,0,0]],
- plats:[['raiz',14,8],['raiz',30,8]],enf:[['ema',40,10,.45],['moita',4,8,.7,0,1]],
+ plats:[['raiz',14,8],['raiz',30,8]],enf:[['ema',40,10,.45]],
  objs:[['parede','ParedeRachada',7,8],['bau','BauGrutaRiacho',3.6,8,['fragmento = "vida"']]],
  inimigos:[['fantasma',33,12],['fantasma',25,10],['fantasma',13,12]],
  falas:[[43,'Está frio aqui. Tem alguém chorando lá no fundo?',3.5]],
@@ -50,3 +50,5 @@ mais('KY2',{objs:[espinho(69,21,3,'madeira')]});
 mais('KY6',{objs:[espinho(49,12,3,'madeira')]});
 mais('KY6',{objs:[espinho(88,10,3,'madeira')]});
 mais('KY8',{objs:[espinho(30,12,2,'madeira')]});
+// a terra tapa o canto do baú até a parede rachada quebrar
+tapa('KY8',0,3,8,5,'ParedeRachada','BauGrutaRiacho');

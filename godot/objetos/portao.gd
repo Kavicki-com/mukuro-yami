@@ -4,6 +4,7 @@ extends StaticBody2D
 
 const TEX := preload("res://assets/cenario/rv_portao.webp")
 const Q := [[0, 102, 444, 34.2], [106, 108, 444, 34.1], [218, 140, 444, 34.2], [362, 159, 444, 34.2]]   # x, largura, altura, meio do pilar
+const ESCALA := 1.4         # tamanho do portão na tela
 const ABRE := 0.55          # tempo da folha girando
 const PILAR := 60.0         # largura do pilar da frente, que passa na frente de quem atravessa
 const AFUNDA := 24.0        # o pilar da frente pisa na beira do caminho; o de trás, no fundo
@@ -28,12 +29,13 @@ func _ready() -> void:
 		s.centered = false
 		s.region_enabled = true
 		s.position.y = AFUNDA
+		s.scale = Vector2.ONE * ESCALA
 		add_child(s)
 	frente.z_index = 5   # soma com o do portão: fica na frente do Mukuro, da Hotaru e dos inimigos
 	# a folha abre para o lado da saída mais próxima
 	if _saida_a_esquerda():
-		spr.scale.x = -1.0
-		frente.scale.x = -1.0
+		spr.scale.x = -ESCALA
+		frente.scale.x = -ESCALA
 	_forma = CollisionShape2D.new()
 	var r := RectangleShape2D.new()
 	r.size = Vector2(90, 1600)
@@ -89,17 +91,17 @@ func _process(dt: float) -> void:
 		return
 	_avisou = maxf(0.0, _avisou - dt)
 	var mk := get_tree().get_first_node_in_group("mukuro") as Node2D
-	if mk != null and aviso != "" and _avisou <= 0.0 and (mk.global_position - global_position).length() < 150.0:
+	if mk != null and aviso != "" and _avisou <= 0.0 and (mk.global_position - global_position).length() < 190.0:
 		_avisou = 6.0
 		get_tree().call_group("hud", "mensagem", aviso, 2.8)
 
 
 func _draw() -> void:   # sombra que assenta o portão no chão
-	var lado := spr.scale.x
+	var lado := signf(spr.scale.x)
 	draw_set_transform(Vector2(26.0 * lado, 8.0), 0.0, Vector2(1.0, 0.2))
 	for i in 5:
-		draw_circle(Vector2.ZERO, 86.0 - i * 12.0, Color(0, 0, 0, 0.13))
+		draw_circle(Vector2.ZERO, (86.0 - i * 12.0) * ESCALA, Color(0, 0, 0, 0.13))
 	draw_set_transform(Vector2.ZERO)
 	if not aberto:   # o pilar de trás desce até o caminho
-		draw_set_transform(Vector2.ZERO, 0.0, Vector2(lado, 1.0))
-		draw_texture_rect_region(TEX, Rect2(79.0 - 34.2, -440.0 + 330.0 + AFUNDA + 24.0, 23.0, 67.0), Rect2(79, 330, 23, 67))
+		draw_set_transform(Vector2(0, AFUNDA), 0.0, Vector2(lado, 1.0) * ESCALA)
+		draw_texture_rect_region(TEX, Rect2(79.0 - 34.2, -440.0 + 330.0 + 24.0, 23.0, 67.0), Rect2(79, 330, 23, 67))

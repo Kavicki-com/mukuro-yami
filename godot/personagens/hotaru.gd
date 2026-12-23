@@ -92,7 +92,7 @@ func _process(delta: float) -> void:
 		if sakura_t >= 180.0:
 			sakura_t = 0.0
 			vida += 1
-			Efeitos.de(self).anel(global_position + Vector2(0, -90), Color("ffb7cf"))
+			Efeitos.de(self).anel(self, 80.0, Color("ffb7cf"))
 	else:
 		sakura_t = 0.0
 	aviso_t -= dt
@@ -196,7 +196,7 @@ func ferir() -> void:
 	if Progresso.amuletos.has("sino") and Time.get_ticks_msec() >= sino_ms:
 		sino_ms = Time.get_ticks_msec() + 20000
 		inv = 1.2
-		Efeitos.de(self).anel(global_position + Vector2(0, -90), Color("ffe19a"))
+		Efeitos.de(self).anel(self, 80.0, Color("ffe19a"))
 		Sons.tocar("iBell1", 0.6, 20)
 		return
 	vida -= 1
