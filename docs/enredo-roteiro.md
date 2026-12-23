@@ -1,10 +1,10 @@
-# Mukuro Yami: roteiro, versão 1
+# Mukuro Yami: roteiro, versão 1 (aprovado em 23/12/2026)
 
-> Para o Jorge revisar. Nada daqui entrou no jogo. Substitui `enredo-proposta.md`, que fica só como histórico.
+> Enredo aprovado pelo Jorge. As cenas e falas novas ainda não entraram no jogo. Substitui `enredo-proposta.md`, que fica só como histórico.
 >
-> **Decidido pelo Jorge:** o Mukuro acredita que a Hotaru está viva. Ela é sobrinha dele. No final verdadeiro ele sobrevive e envelhece. Ela o encontra no limbo e o ajuda a voltar, e no caminho o Yomikage tenta raptá-la. Há dois finais, e rezar em todos os Jizōs dá o verdadeiro. A cena do limbo abre o jogo. Passou mais tempo que trinta anos. O Yomikage mostra o número real de mortes do jogador.
+> **Decidido pelo Jorge:** o Mukuro acredita que a Hotaru está viva. Ela é sobrinha dele. No final verdadeiro ele sobrevive e envelhece. Ela o encontra no limbo e o ajuda a voltar, e no caminho o Yomikage tenta raptá-la. Há dois finais, e rezar em todos os Jizōs dá o verdadeiro. A cena do limbo abre o jogo. Passaram-se cinquenta anos desde a noite da ponte. O Yomikage mostra o número real de mortes do jogador. O Ryūga viu a Hotaru na ponte e não ajudou, por inveja, e vive com o remorso.
 >
-> O resto é proposta. O que mais precisa da sua opinião está marcado com **[?]**.
+> A velhinha da casa de chá é a do HTML: quimono rosa, avental azul e bandeja com o bule.
 
 ## A história em um parágrafo
 
@@ -14,17 +14,17 @@ Mukuro morreu procurando a sobrinha. No limbo, foi ela que o encontrou, pegou na
 
 1. **Antes.** Shirō Yamagata é um samurai de Kyoto, bom de espada e ruim de conversa. A sobrinha, Hotaru, de 7 anos, anda atrás dele por toda parte.
 2. **A noite da ponte.** Os dois são atacados na ponte da névoa. Ele fica para lutar e manda: "Corre e não olha para trás". Ela cai no escuro, entre as tábuas quebradas.
-3. **Ryūga chega tarde.** Companheiro de clã de Shirō, ele encontra o corpo da menina, a enterra junto da ponte e põe um Jizō no lugar. Tenta contar, mas Shirō não ouve e puxa a espada.
+3. **Ryūga vê e não ajuda.** Companheiro de clã de Shirō, sempre o segundo, sempre comparado a ele. Naquela noite está na ponte e ouve a menina chamar pelo tio. Pensa: "Que ele perca alguma coisa, uma vez". Espera só um instante. Quando corre, ela já caiu. Ele a enterra junto da ponte, põe um Jizō no lugar e não conta a ninguém.
 4. **Shirō morre.** Procura por dias, sem comer nem dormir, e cai na estrada de Kyoto.
 5. **O limbo.** Uma margem de rio sem lua. Ele não lembra o próprio nome. Um vaga-lume se aproxima: é ela. "Achei você, tio. Vem, é por aqui."
 6. **A volta.** Yomikage vê o que nunca tinha visto: uma alma capaz de trazer um morto de volta. Agarra a menina. Shirō corta a mão dele, e os dois caem no mundo dos vivos.
-7. **Cem anos. [?]** Ele não envelhece, porque é ela que o segura aqui. Os aldeões passam a chamá-lo de Mukuro Yami, "cadáver na escuridão". São os mesmos cem anos do HTML. Todos que ele conheceu já morreram, menos o Ryūga, e ele fala deles como se estivessem em casa esperando. No final verdadeiro os anos chegam de uma vez: ele acorda muito velho, com pouco tempo pela frente, mas vivo.
+7. **Cinquenta anos.** Ele não envelhece, porque é ela que o segura aqui. Os aldeões passam a chamá-lo de Mukuro Yami, "cadáver na escuridão". Quase todos que ele conheceu já morreram, e ele fala deles como se estivessem em casa esperando. No final verdadeiro os anos chegam de uma vez: ele acorda com uns oitenta, velho, mas vivo.
 
 ## As regras do mundo
 
 - **Quem vê a Hotaru:** quem está perto da morte. Os mascarados (já morreram), os guardiões, a velhinha e o Mukuro. As outras pessoas não veem.
 - **Quando o Mukuro morre:** ele volta ao limbo, e ela vai buscá-lo. Isso explica a lanterna depois de cada morte.
-- **Quando ela se desfaz:** nada o segura, e os cem anos chegam de uma vez. É a cena dele velho, que já está no jogo.
+- **Quando ela se desfaz:** nada o segura, e os cinquenta anos chegam de uma vez. É a cena dele velho, que já está no jogo.
 - **O fantasma gigante:** é a Hotaru usando a força que gasta para segurá-lo. Quem protege quem é a pergunta do jogo.
 
 ## A mania do Mukuro
@@ -121,19 +121,31 @@ Médico que matou uma paciente por engano. Pediu para a mão nunca mais tremer. 
 > **Hotaru:** Tio, aquilo que ele falou…
 > **Mukuro:** Médico ruim. Vamos.
 
-## 9. Iwakuni: Ryūga, a verdade [?]
-Fez o pacto para viver até o Mukuro aceitar ouvir. Não quer vencer.
+## 9. Iwakuni: Ryūga, a inveja e o remorso
+Fez o pacto com o Yomikage para vencer o Shirō uma vez na vida. Em cinquenta anos, a inveja virou remorso, e ele não consegue largar nenhum dos dois. Recebe o Mukuro como rival, e a verdade só sai quando perde.
 
-> **Ryūga:** Cem anos, Shirō. Eu a enterrei com as minhas mãos.
+**Antes da luta:**
+> **Ryūga:** Cinquenta anos, Shirō. E ainda é de você que todos falam.
+> **Mukuro:** Sai da ponte, Ryūga. A menina está com frio.
+> **Ryūga:** …Você ainda fala dela assim.
+> **Hotaru:** Oi, tio Ryūga.
+
+Ele não consegue olhar para ela. Puxa a espada.
+
+**Derrotado:**
+> **Ryūga:** Eu estava lá. Na ponte. Ela chamou por você, e eu ouvi.
+> **Mukuro:** Cala a boca.
+> **Ryūga:** Eu quis que você perdesse uma vez. Uma só. Quando corri, já era tarde. Eu a enterrei com as minhas mãos.
 > **Mukuro:** Ela está do meu lado.
 > **Ryūga:** Eu sei. É por isso que ela não descansa.
 
-Derrotado, ele entrega a fita de cabelo que guardou:
+Ele estende a fita de cabelo que guardou por cinquenta anos.
 
-> **Ryūga:** O Jizō da ponte… fui eu que pus. Diga a ela que cheguei tarde.
-> **Hotaru:** Eu ouvi, tio Ryūga. Não foi culpa sua.
+> **Hotaru:** Eu vi você na ponte, tio Ryūga. Eu sempre soube.
+> **Ryūga:** …E nunca contou a ele?
+> **Hotaru:** Ele ia ficar sem mais um amigo.
 
-O Mukuro guarda a fita. "Você deixou cair isto." Ele agora sabe. Só não diz.
+O Mukuro não perdoa e não ataca. Pega a fita: "Você deixou cair isto, Hotaru." Ele agora sabe. Só não diz.
 
 ## 10. Miyajima: o silêncio
 Região sem chefe: as falas diminuem, e a dúvida passa a ser só dele.
@@ -210,7 +222,7 @@ Um por região, em ordem. No começo parecem falar de qualquer pessoa. No fim, s
 | 6 | OS4 | Para os que tinham fome e foram dormir. | novo (órfãos do Ōiwa) |
 | 7 | KO3 | Para o irmão de alguém que esqueceu. | novo (Kagerō) |
 | 8 | ON4 | Para quem confiou na mão errada. | novo (Mukade) |
-| 9 | IW4 | Cheguei tarde. Perdoe este velho amigo do seu tio. | novo (Ryūga) |
+| 9 | IW4 | Eu ouvi você chamar. | novo (Ryūga) |
 | 10 | MI2 | Quem reza por outro nunca reza sozinho. | já está no jogo |
 | 11 | FU2 | Para Hotaru. Pode soltar a mão dele. | novo, precisa ser consertado |
 

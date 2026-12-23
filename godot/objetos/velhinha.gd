@@ -1,9 +1,12 @@
 extends Interacao
-## Velhinha da casa de chá: respira, vira para o Mukuro e, quando ele fala com ela, serve um chá.
+## Velhinha da casa de chá, a do HTML (kp_tray e kp_bow): segura a bandeja, respira, vira para o Mukuro
+## e faz uma reverência quando ele fala com ela. As duas figuras olham para a esquerda.
 
-const TEX := preload("res://assets/cenario/ch_velhinha.webp")
-const QUADROS := [[0, 107, 56], [111, 107, 56], [222, 107, 56], [333, 107, 56], [444, 137, 56], [585, 138, 54]]
-const RESPIRA := [0, 1, 2, 1, 0, 3]
+const BANDEJA := preload("res://assets/cenario/ch_dona_bandeja.webp")
+const REVERENCIA := preload("res://assets/cenario/ch_dona_reverencia.webp")
+const MEIO_BANDEJA := 122.5     # meio dos pés em cada figura (ax do HTML)
+const MEIO_REVERENCIA := 110.2
+const ESCALA := 0.688           # 0,579 x 0,95 do HTML, vezes 1,25 do Godot
 const FALAS := [
 	"Sentem, sentem. O chá ainda está quente.",
 	"Tem gente armada na cozinha e lá em cima. Aqui no salão eles não entram.",
@@ -13,7 +16,7 @@ const FALAS := [
 
 var n := 0
 var t := 0.0
-var servindo := 0.0
+var reverencia := 0.0
 var spr: Sprite2D
 
 
@@ -22,27 +25,22 @@ func _pronto() -> void:
 	altura_aviso = 260.0
 	z_index = -1
 	spr = Sprite2D.new()
-	spr.texture = TEX
 	spr.centered = false
-	spr.region_enabled = true
 	add_child(spr)
 
 
 func _viver(dt: float) -> void:
 	t += dt
-	servindo = maxf(0.0, servindo - dt)
-	var i: int = RESPIRA[int(t * 2.5) % RESPIRA.size()]
-	if servindo > 0.0:
-		i = 4 if servindo > 2.8 else 5
-	var lado := -1.0 if mk != null and mk.global_position.x < global_position.x else 1.0
-	var f: Array = QUADROS[i]
-	spr.scale = Vector2(0.75 * lado, 0.75)
-	spr.region_rect = Rect2(f[0], 0, f[1], 324)
-	spr.offset = Vector2(-f[2], -322)
+	reverencia = maxf(0.0, reverencia - dt)
+	var curva := reverencia > 0.0
+	spr.texture = REVERENCIA if curva else BANDEJA
+	spr.offset = Vector2(-MEIO_REVERENCIA if curva else -MEIO_BANDEJA, -spr.texture.get_height() + 2)
+	var lado := 1.0 if mk.global_position.x < global_position.x else -1.0
+	spr.scale = Vector2(ESCALA * lado, ESCALA * (1.0 + sin(t * 2.0) * 0.01))
 
 
 func _usar() -> void:
 	dizer(FALAS[n % FALAS.size()], 4.0)
 	n += 1
-	servindo = 4.0
+	reverencia = 2.5
 	Sons.tocar("kCloth1", 0.3, 40)
