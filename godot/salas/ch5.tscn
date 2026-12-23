@@ -24,7 +24,7 @@
 size = Vector2(64, 1299.2)
 
 [sub_resource type="RectangleShape2D" id="m1"]
-size = Vector2(64, 6400)
+size = Vector2(64, 2451.2)
 
 [node name="CH5" type="Node2D"]
 script = ExtResource("sala")
@@ -177,7 +177,7 @@ position = Vector2(-32, 1334.4)
 shape = SubResource("m0")
 
 [node name="ParedeDireita" type="StaticBody2D" parent="."]
-position = Vector2(1568, 640)
+position = Vector2(1568, 1654.4)
 
 [node name="Forma" type="CollisionShape2D" parent="ParedeDireita"]
 shape = SubResource("m1")
@@ -197,9 +197,10 @@ entrada = "Leste"
 tamanho = Vector2(64, 2560)
 
 [node name="SaidaLeste" type="Node2D" parent="."]
-position = Vector2(1497.6, -896)
+position = Vector2(1523.2, -896)
 script = ExtResource("porta")
-aviso = "A Ponte da névoa ainda não existe. Aqui termina a Casa de chá."
+destino = "po1"
+entrada = "Oeste"
 tamanho = Vector2(64, 2624)
 
 [node name="Jizo" type="Node2D" parent="."]

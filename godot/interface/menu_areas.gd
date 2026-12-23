@@ -17,6 +17,8 @@ const NOMES := {
 	"vi5": "Saída para a casa de chá", "vi6": "Telhados da vila", "vi7": "Casa de fazenda",
 	"ch1": "Jardim da casa de chá", "ch2": "Salão de chá", "ch3": "Cozinha", "ch4": "Adega de chá",
 	"ch5": "Escada de serviço", "ch6": "Salão dos guardas", "ch7": "Fundos da casa",
+	"po1": "Cabeceira da ponte", "po2": "Tabuleiro quebrado", "po3": "Torre do meio", "po4": "Névoa densa",
+	"po5": "Estrada para Osaka", "po6": "Píer dos barcos", "po7": "Torre de vigia",
 }
 const VERDE := Color(0.75, 1.0, 0.5)
 
