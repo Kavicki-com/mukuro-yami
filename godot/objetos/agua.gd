@@ -96,6 +96,7 @@ func _garca(dt: float) -> void:
 	if _passo_t <= 0.0:
 		_passo_t = PASSO if corre else PASSO * 3.0
 		Efeitos.de(self).desenho("fx_agua_passo", Vector2(p.x, global_position.y + 13.0), 0.55)
+		Sons.efeito("agua_passo", 0.25 if corre else 0.15, 90)
 
 
 func _chao(dx: float) -> bool:
@@ -109,7 +110,7 @@ func _chao(dx: float) -> bool:
 func _espirrar(x: float) -> void:
 	var p := Vector2(x, global_position.y + 10.0)
 	Efeitos.de(self).desenho("fx_agua_queda", p, 0.9)
-	Sons.tocar("impSoft", 0.7, 60, 0.55)
+	Sons.efeito("agua_cai", 0.6)
 
 
 func _afundar() -> void:
@@ -123,7 +124,7 @@ func _afundar() -> void:
 	_z = _mk.z_index
 	_mk.z_index = z_index + 1   # na frente da água, senão ela esconde o corpo
 	_mk.bau_t = 0.0
-	Sons.tocar("impDeep", 0.45, 40, 0.6)
+	get_tree().create_timer(0.25).timeout.connect(func() -> void: Sons.efeito("agua_afunda", 0.5))
 	_mk.velocity = Vector2.ZERO
 	_mk.set_physics_process(false)
 

@@ -76,6 +76,11 @@ var _players: Array[AudioStreamPlayer] = []
 var _fim: Array[float] = []
 var _ultima := {}
 
+# efeitos gravados em arquivo próprio (assets/sons/efeitos/nome_0.wav...), cortados por tools/cortar_efeitos.js
+const EFEITOS := {"agua_cai": 2, "agua_afunda": 1, "agua_passo": 5, "barril_quebra": 3}
+var _gravacoes := {}
+var _livres: Array[AudioStreamPlayer] = []
+
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -85,6 +90,14 @@ func _ready() -> void:
 		add_child(p)
 		_players.append(p)
 		_fim.append(0.0)
+	for base in EFEITOS:
+		_gravacoes[base] = []
+		for i in EFEITOS[base]:
+			_gravacoes[base].append(load("res://assets/sons/efeitos/%s_%d.wav" % [base, i]))
+	for i in 8:
+		var p := AudioStreamPlayer.new()
+		add_child(p)
+		_livres.append(p)
 
 
 func _process(_dt: float) -> void:
@@ -127,6 +140,21 @@ func variacao(base: String, n: int, volume: float, cents := 70.0, afinacao := 1.
 		i = (i + 1) % n
 	_ultima[base] = i
 	tocar(base + str(i), volume, cents, afinacao)
+
+
+## efeito gravado em arquivo: sorteia a variação sem repetir a última
+func efeito(base: String, volume: float, cents := 60.0) -> void:
+	var g: Array = _gravacoes[base]
+	var i := randi() % g.size()
+	if g.size() > 1 and i == _ultima.get(base, -1):
+		i = (i + 1) % g.size()
+	_ultima[base] = i
+	var p: AudioStreamPlayer = _livres.pop_front()   # o usado há mais tempo
+	_livres.append(p)
+	p.stream = g[i]
+	p.volume_db = linear_to_db(volume)
+	p.pitch_scale = pow(2.0, randf_range(-cents, cents) / 1200.0)
+	p.play()
 
 
 func _voz_livre() -> int:
