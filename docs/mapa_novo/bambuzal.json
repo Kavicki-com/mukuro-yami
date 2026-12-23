@@ -1,0 +1,13 @@
+{"regiao":"Bambuzal","tela":"1 célula = 1 tela (1536x864)","inicio":"BB1","salas":[
+{"id":"BB1","nome":"Entrada do bambuzal","tipo":"luta","x":0,"y":1,"w":3,"h":1,"funcao":"Bambus fecham a estrada: cortar para passar. Primeiro lanceiro do jogo, sozinho, para aprender o alcance da lança.","tem":["bambus para cortar","moedas"],"inimigos":["1 capanga","1 lanceiro"]},
+{"id":"BB2","nome":"Clareira da raposa","tipo":"central","x":3,"y":0,"w":2,"h":2,"funcao":"Descanso e centro da região. Dá para ver no alto a trilha do santuário, ainda sem alcançar.","tem":["lanterna"],"inimigos":[]},
+{"id":"BB3","nome":"Poço de bambu","tipo":"poço","x":5,"y":1,"w":1,"h":2,"funcao":"Descida entre as touceiras, de plataforma em plataforma, com o arqueiro atirando de baixo.","tem":["baú: prata, num canto alto"],"inimigos":["1 arqueiro"]},
+{"id":"BB4","nome":"Riacho escondido","tipo":"plataforma","x":6,"y":2,"w":3,"h":1,"funcao":"Fundo do vale: atravessar o riacho pelas pedras e subir pela encosta no fim.","tem":["Jizō atrás dos bambus"],"inimigos":["1 lanceiro","1 fantasma"]},
+{"id":"BB5","nome":"Saída do bambuzal","tipo":"arena","x":7,"y":1,"w":2,"h":1,"funcao":"Luta que fecha a região, em chão plano. Vencer abre a saída para a Vila e a subida do atalho.","tem":[],"inimigos":["2 lanceiros","1 arqueiro"]},
+{"id":"BB6","nome":"Trilha das copas","tipo":"atalho","x":5,"y":0,"w":3,"h":1,"funcao":"Volta por cima, em passarelas de bambu, até a lanterna. A alavanca no fim abre o portão para sempre.","tem":["alavanca"],"inimigos":["2 capangas"]},
+{"id":"BB7","nome":"Santuário da raposa","tipo":"secreta","x":1,"y":0,"w":2,"h":1,"funcao":"Segredo para voltar depois: a entrada fica no alto da clareira e pede o pulo duplo (Casa de chá).","tem":["baú: Onda de Hokusai"],"inimigos":[]}],
+"portas":[
+{"de":"BB1","para":"KYOTO","x":0,"y":1,"lado":"v"},{"de":"BB1","para":"BB2","x":3,"y":1,"lado":"v"},{"de":"BB2","para":"BB3","x":5,"y":1,"lado":"v"},
+{"de":"BB3","para":"BB4","x":6,"y":2,"lado":"v"},{"de":"BB4","para":"BB5","x":8,"y":2,"lado":"h","nota":"sobe pela encosta"},
+{"de":"BB5","para":"BB6","x":7,"y":1,"lado":"h","nota":"sobe por plataformas"},{"de":"BB6","para":"BB2","x":5,"y":0,"lado":"v","nota":"abre com a alavanca"},
+{"de":"BB2","para":"BB7","x":3,"y":0,"lado":"v","nota":"pulo duplo"},{"de":"BB5","para":"VILA","x":9,"y":1,"lado":"v"}]}

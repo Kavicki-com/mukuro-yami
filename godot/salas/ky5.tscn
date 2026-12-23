@@ -125,6 +125,9 @@ region_rect = Rect2(303, 716, 368, 185)
 
 [node name="Entradas" type="Node2D" parent="."]
 
+[node name="Leste" type="Marker2D" parent="Entradas"]
+position = Vector2(2944, 650)
+
 [node name="Oeste" type="Marker2D" parent="Entradas"]
 position = Vector2(128, 650)
 
@@ -154,7 +157,8 @@ tamanho = Vector2(576, 384)
 [node name="SaidaLeste" type="Node2D" parent="."]
 position = Vector2(3027.2, 384)
 script = ExtResource("porta")
-aviso = "O Bambuzal ainda não existe. Aqui termina a Estrada de Kyoto."
+destino = "bb1"
+entrada = "Oeste"
 tamanho = Vector2(64, 2560)
 
 [node name="Alavanca" type="Node2D" parent="."]
