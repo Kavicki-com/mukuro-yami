@@ -178,7 +178,7 @@ tipo = "fantasma"
 [node name="Fala1" type="Node2D" parent="."]
 position = Vector2(256, 400)
 script = ExtResource("fala")
-texto = "Não dá para ver quase nada. Olha os vaga-lumes!"
+texto = "Não dá para ver quase nada. Fica com a espada pronta!"
 tempo = 3.5
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
