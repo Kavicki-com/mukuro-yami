@@ -144,8 +144,8 @@ altura = 232.0
 [node name="Enfeites" type="Node2D" parent="."]
 
 [node name="Bambuzao3" type="Sprite2D" parent="Enfeites"]
-z_index = -1
-position = Vector2(3104, 638)
+z_index = 6
+position = Vector2(3104, 656.0)
 scale = Vector2(1, 1)
 texture = ExtResource("bb")
 centered = false

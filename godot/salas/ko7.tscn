@@ -106,7 +106,7 @@ region_enabled = true
 region_rect = Rect2(0, 0, 190, 566)
 
 [node name="Tambor1" type="Sprite2D" parent="Enfeites"]
-z_index = -1
+z_index = -4
 position = Vector2(704, 1470)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("ko")
