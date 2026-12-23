@@ -76,53 +76,9 @@ offset = Vector2(-72, -287)
 region_enabled = true
 region_rect = Rect2(769, 0, 144, 293)
 
-[node name="Iwposte2" type="Sprite2D" parent="Enfeites"]
-z_index = -1
-position = Vector2(2720, 650)
-scale = Vector2(1, 1)
-texture = ExtResource("iw")
-centered = false
-modulate = Color(0.84, 0.88, 0.95, 1)
-offset = Vector2(-72, -287)
-region_enabled = true
-region_rect = Rect2(769, 0, 144, 293)
-
-[node name="Iwjunco1" type="Sprite2D" parent="Enfeites"]
-z_index = -1
-position = Vector2(512, 650)
-scale = Vector2(1, 1)
-texture = ExtResource("iw")
-centered = false
-modulate = Color(0.84, 0.88, 0.95, 1)
-offset = Vector2(-107, -118)
-region_enabled = true
-region_rect = Rect2(1129, 0, 214, 124)
-
-[node name="Iwguarda1" type="Sprite2D" parent="Enfeites"]
-z_index = -1
-position = Vector2(1280, 650)
-scale = Vector2(1, 1)
-texture = ExtResource("iw")
-centered = false
-modulate = Color(0.84, 0.88, 0.95, 1)
-offset = Vector2(-146.5, -134)
-region_enabled = true
-region_rect = Rect2(164, 0, 293, 140)
-
 [node name="Iwguarda2" type="Sprite2D" parent="Enfeites"]
 z_index = -1
 position = Vector2(2112, 650)
-scale = Vector2(1.1, 1.1)
-texture = ExtResource("iw")
-centered = false
-modulate = Color(0.84, 0.88, 0.95, 1)
-offset = Vector2(-146.5, -134)
-region_enabled = true
-region_rect = Rect2(164, 0, 293, 140)
-
-[node name="Iwguarda3" type="Sprite2D" parent="Enfeites"]
-z_index = -1
-position = Vector2(2432, 650)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("iw")
 centered = false

@@ -73,17 +73,6 @@ offset = Vector2(-110, -233)
 region_enabled = true
 region_rect = Rect2(840, 0, 220, 239)
 
-[node name="Mitoro1" type="Sprite2D" parent="Enfeites"]
-z_index = -1
-position = Vector2(320, 650)
-scale = Vector2(1, 1)
-texture = ExtResource("mi")
-centered = false
-modulate = Color(0.8, 0.84, 0.94, 1)
-offset = Vector2(-57.5, -317)
-region_enabled = true
-region_rect = Rect2(721, 0, 115, 323)
-
 [node name="Mirocha1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
 position = Vector2(1472, 650)
@@ -94,17 +83,6 @@ modulate = Color(0.8, 0.84, 0.94, 1)
 offset = Vector2(-88, -167)
 region_enabled = true
 region_rect = Rect2(1376, 0, 176, 173)
-
-[node name="Mitoro2" type="Sprite2D" parent="Enfeites"]
-z_index = -1
-position = Vector2(2592, 650)
-scale = Vector2(1, 1)
-texture = ExtResource("mi")
-centered = false
-modulate = Color(0.8, 0.84, 0.94, 1)
-offset = Vector2(-57.5, -317)
-region_enabled = true
-region_rect = Rect2(721, 0, 115, 323)
 
 [node name="Entradas" type="Node2D" parent="."]
 

@@ -84,17 +84,6 @@ vertex_colors = PackedColorArray(0.06, 0.05, 0.06, 0, 0.06, 0.05, 0.06, 0, 0.06,
 
 [node name="Enfeites" type="Node2D" parent="."]
 
-[node name="Barris1" type="Sprite2D" parent="Enfeites"]
-z_index = -1
-position = Vector2(384, 650)
-scale = Vector2(1, 1)
-texture = ExtResource("os")
-centered = false
-modulate = Color(0.8, 0.84, 0.9, 1)
-offset = Vector2(-88.5, -151)
-region_enabled = true
-region_rect = Rect2(315, 0, 177, 157)
-
 [node name="Pilha1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
 position = Vector2(640, 650)
@@ -116,28 +105,6 @@ modulate = Color(0.8, 0.84, 0.9, 1)
 offset = Vector2(-88.5, -151)
 region_enabled = true
 region_rect = Rect2(315, 0, 177, 157)
-
-[node name="Barris3" type="Sprite2D" parent="Enfeites"]
-z_index = -1
-position = Vector2(2752, 650)
-scale = Vector2(1.1, 1.1)
-texture = ExtResource("os")
-centered = false
-modulate = Color(0.8, 0.84, 0.9, 1)
-offset = Vector2(-88.5, -151)
-region_enabled = true
-region_rect = Rect2(315, 0, 177, 157)
-
-[node name="Pilha2" type="Sprite2D" parent="Enfeites"]
-z_index = -1
-position = Vector2(2368, 650)
-scale = Vector2(1, 1)
-texture = ExtResource("os")
-centered = false
-modulate = Color(0.8, 0.84, 0.9, 1)
-offset = Vector2(-96.5, -151)
-region_enabled = true
-region_rect = Rect2(813, 0, 193, 157)
 
 [node name="Entradas" type="Node2D" parent="."]
 

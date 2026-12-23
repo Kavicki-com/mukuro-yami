@@ -109,27 +109,6 @@ offset = Vector2(-181.5, -324)
 region_enabled = true
 region_rect = Rect2(1400, 368, 363, 330)
 
-[node name="Bordo2" type="Sprite2D" parent="Enfeites"]
-z_index = -1
-position = Vector2(2432, 650)
-scale = Vector2(1.4, 1.4)
-texture = ExtResource("estr")
-centered = false
-offset = Vector2(-181.5, -324)
-flip_h = true
-region_enabled = true
-region_rect = Rect2(1400, 368, 363, 330)
-
-[node name="Moita1" type="Sprite2D" parent="Enfeites"]
-z_index = -1
-position = Vector2(320, 650)
-scale = Vector2(0.8, 0.8)
-texture = ExtResource("estr")
-centered = false
-offset = Vector2(-184, -179)
-region_enabled = true
-region_rect = Rect2(303, 716, 368, 185)
-
 [node name="Ema1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
 position = Vector2(2208, 650)
@@ -139,16 +118,6 @@ centered = false
 offset = Vector2(-212.5, -353)
 region_enabled = true
 region_rect = Rect2(1332, 61, 425, 359)
-
-[node name="Moita2" type="Sprite2D" parent="Enfeites"]
-z_index = -1
-position = Vector2(2816, 650)
-scale = Vector2(0.8, 0.8)
-texture = ExtResource("estr")
-centered = false
-offset = Vector2(-184, -179)
-region_enabled = true
-region_rect = Rect2(303, 716, 368, 185)
 
 [node name="Entradas" type="Node2D" parent="."]
 

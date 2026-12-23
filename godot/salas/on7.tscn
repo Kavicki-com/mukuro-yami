@@ -72,32 +72,9 @@ offset = Vector2(-119.5, -173)
 region_enabled = true
 region_rect = Rect2(0, 0, 239, 179)
 
-[node name="Tumulos2" type="Sprite2D" parent="Enfeites"]
-z_index = -1
-position = Vector2(512, 650)
-scale = Vector2(0.9, 0.9)
-texture = ExtResource("on")
-centered = false
-modulate = Color(0.8, 0.84, 0.92, 1)
-offset = Vector2(-119.5, -173)
-flip_h = true
-region_enabled = true
-region_rect = Rect2(0, 0, 239, 179)
-
 [node name="Tumulos3" type="Sprite2D" parent="Enfeites"]
 z_index = -1
 position = Vector2(1280, 586)
-scale = Vector2(1.1, 1.1)
-texture = ExtResource("on")
-centered = false
-modulate = Color(0.8, 0.84, 0.92, 1)
-offset = Vector2(-119.5, -173)
-region_enabled = true
-region_rect = Rect2(0, 0, 239, 179)
-
-[node name="Tumulos4" type="Sprite2D" parent="Enfeites"]
-z_index = -1
-position = Vector2(2112, 650)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("on")
 centered = false
@@ -116,17 +93,6 @@ modulate = Color(0.8, 0.84, 0.92, 1)
 offset = Vector2(-55, -178)
 region_enabled = true
 region_rect = Rect2(1338, 0, 110, 184)
-
-[node name="Tumulos5" type="Sprite2D" parent="Enfeites"]
-z_index = -1
-position = Vector2(2816, 650)
-scale = Vector2(1.1, 1.1)
-texture = ExtResource("on")
-centered = false
-modulate = Color(0.8, 0.84, 0.92, 1)
-offset = Vector2(-119.5, -173)
-region_enabled = true
-region_rect = Rect2(0, 0, 239, 179)
 
 [node name="Entradas" type="Node2D" parent="."]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://qvthmkmuswks"
-path="res://.godot/imported/dojo_provisorio.webp-e3b59e2d560e09d3439a1df6d6c90a74.ctex"
+uid="uid://exp2h3a6r0qc"
+path="res://.godot/imported/rv_apoios.webp-6b295e4b1b70f25f3514f963ba9b4831.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/cenario/dojo_provisorio.webp"
-dest_files=["res://.godot/imported/dojo_provisorio.webp-e3b59e2d560e09d3439a1df6d6c90a74.ctex"]
+source_file="res://assets/cenario/rv_apoios.webp"
+dest_files=["res://.godot/imported/rv_apoios.webp-6b295e4b1b70f25f3514f963ba9b4831.ctex"]
 
 [params]
 
