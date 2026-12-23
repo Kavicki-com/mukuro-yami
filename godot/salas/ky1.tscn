@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" path="res://interface/comandos.tscn" id="comandos"]
 [ext_resource type="Script" path="res://salas/sala.gd" id="sala"]
 [ext_resource type="Script" path="res://efeitos/efeitos.gd" id="efeitos"]
+[ext_resource type="Texture2D" path="res://assets/cenario/ky_torii.webp" id="torii"]
 [ext_resource type="Texture2D" path="res://assets/cenario/at_estruturas.webp" id="estr"]
 [ext_resource type="Texture2D" path="res://assets/cenario/at_obj1.webp" id="obj"]
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
@@ -105,9 +106,19 @@ vertex_colors = PackedColorArray(0.06, 0.05, 0.06, 0, 0.06, 0.05, 0.06, 0, 0.06,
 
 [node name="Enfeites" type="Node2D" parent="."]
 
+[node name="Torii1" type="Sprite2D" parent="Enfeites"]
+z_index = -4
+position = Vector2(736, 650)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("torii")
+centered = false
+offset = Vector2(-472.5, -832)
+region_enabled = true
+region_rect = Rect2(0, 0, 945, 838)
+
 [node name="Pinheiro1" type="Sprite2D" parent="Enfeites"]
 z_index = -6
-position = Vector2(620.8, 650)
+position = Vector2(307.2, 650)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("estr")
 centered = false
