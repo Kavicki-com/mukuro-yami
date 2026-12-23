@@ -213,7 +213,7 @@ shape = SubResource("m1")
 [node name="SaidaOeste" type="Node2D" parent="."]
 position = Vector2(12.8, 1344)
 script = ExtResource("porta")
-destino = "bb1"
+destino = "bb9"
 entrada = "Leste"
 tamanho = Vector2(64, 768)
 
@@ -281,4 +281,3 @@ tempo = 4
 
 [node name="Efeitos" type="Node2D" parent="."]
 script = ExtResource("efeitos")
-

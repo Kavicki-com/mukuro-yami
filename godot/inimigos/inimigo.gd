@@ -4,6 +4,10 @@ extends Node2D
 ## enemyFrame, archerAI, enemyJump, enemyAir e pick. Diferença da sala de teste: quem é invocado pelo menu
 ## some depois de morrer e deixa moeda. Vencido, só volta quando o Mukuro descansa (ou morre).
 
+const VOZ := preload("res://sistema/vozes.gd")
+# quem não está aqui usa a voz do inimigo comum
+const VOZ_DE := {"veterano": "grande", "brutamontes": "grande", "rikishi": "grande", "carregador": "grande",
+	"kunoichi": "kunoichi", "naginata": "kunoichi", "fantasma": "fantasma", "sombra": "fantasma"}
 const ESCALA := 0.75
 # os inimigos saíam uns 10% mais baixos que o Mukuro (256 px contra 281 na tela); o Jorge pediu do tamanho dele.
 # Vale para desenho, altura do acerto e alcance do golpe.
@@ -79,6 +83,8 @@ const FLECHA_CHAO := preload("res://objetos/flecha_chao.gd")
 @export var tipo := "samurai"
 ## volta 2 s depois de morrer; quem é invocado pelo menu some de vez
 @export var volta := false
+## luta em levas: só aparece quando a leva anterior acaba (objetos/luta.gd)
+@export var leva := 1
 
 @onready var sprite: Sprite2D = $Sprite
 
@@ -135,6 +141,10 @@ var ho: Node2D
 
 func _dados() -> Dictionary:
 	return TIPOS[tipo]
+
+
+func _voz() -> String:
+	return VOZ_DE.get(tipo, "inimigo")
 
 
 func _ready() -> void:
@@ -329,6 +339,8 @@ func _andar(dx: float, empurrado := false) -> bool:
 		return false   # degrau ou parede
 	if c > global_position.y + 30.0 and not empurrado:
 		return false   # beirada ou buraco: não anda para lá
+	if not empurrado and Espinho.em(self, Vector2(frente, c)) and not Espinho.em(self, Vector2(global_position.x, c)):
+		return false   # estacas: não pisa
 	global_position.x = nx
 	return true
 
@@ -625,6 +637,7 @@ func _soltar_barril() -> void:
 
 
 func _atirar() -> void:
+	VOZ.falar(self, _voz(), "ataque", 0.35)
 	var arco: bool = not T.get("thrower", false)
 	var proj: String = T.get("proj", "flecha" if arco else "lanca")
 	var s := global_position + Vector2(lado * 60.0, -T.h * 0.75)
@@ -689,6 +702,8 @@ func _preparar(k: String, tempo_preparo: float) -> void:
 	wt = tempo_preparo
 	t = wt
 	Sons.tocar("kCloth1", 0.3, 60, 1.3)
+	if ho != null and golpe.get("hv", false):
+		ho.avisar()
 
 
 func _escolher_alvo() -> void:
@@ -699,6 +714,7 @@ func _escolher_alvo() -> void:
 ## o golpe sai (strike no HTML)
 func _golpear() -> void:
 	var fx := Efeitos.de(self)
+	VOZ.falar(self, _voz(), "ataque", 0.7)
 	if golpe.get("barril", false):
 		return   # o barril sai no fim do golpe
 	if golpe.get("st", false):
@@ -765,6 +781,7 @@ func levar_golpe(dano: float, dir: int, pesado: bool, ponto: Vector2) -> void:
 	if vida <= 0.0:
 		_morrer()
 		return
+	VOZ.falar(self, _voz(), "dor", 0.6)
 	if estado == "prepara" and T.get("light", false):
 		estado = "recupera"   # os leves perdem o golpe se apanham no preparo
 		t = 0.4
@@ -805,6 +822,7 @@ func _morrer() -> void:
 	morto_t = 0.0
 	alvo_h = false
 	Sons.tocar("impMed", 0.6, 40, 0.8)
+	VOZ.falar(self, _voz(), "morte")
 	if ho != null:
 		ho.acenar()
 	_soltar_flecha()
@@ -812,12 +830,12 @@ func _morrer() -> void:
 		_pagar()
 
 
-## 1 de prata por inimigo comum, 1 de ouro por inimigo grande (regra do Jorge). Chefe: 5 de ouro
+## 2 de prata por inimigo comum, 10 por inimigo grande. Chefe: 1 de ouro. Baú não dá dinheiro.
 func _pagar() -> void:
 	if casa_id != "":
 		Mapa.vencidos[casa_id] = true
 	var grande: bool = T.get("big", false)
-	MOEDA.soltar(get_parent(), global_position + Vector2(0, -90), 1, grande)
+	MOEDA.soltar(get_parent(), global_position + Vector2(0, -90), 10 if grande else 2, false)
 
 
 func _dormir() -> void:

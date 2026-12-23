@@ -50,6 +50,13 @@ func _ready() -> void:
 	_criar_barra()
 
 
+var _apresentou := false   # a fala de entrada, quando o Mukuro chega perto
+
+
+func _voz() -> String:
+	return tipo
+
+
 func _fase2() -> bool:
 	return vida < VIDA_MAX * 0.5
 
@@ -58,6 +65,9 @@ func _process(delta: float) -> void:
 	# soltou o Mukuro se saiu do golpe de agarrar
 	if mk != null and mk.agarrado != null and mk.agarrado.e == self and estado != "sp":
 		mk.agarrado = null
+	if not _apresentou and mk != null and not mk.morto and mk.global_position.distance_to(global_position) < 1000.0:
+		_apresentou = true
+		VOZ.falar(self, tipo, "entrada")
 	if sombra:
 		sombra_t += Impacto.dt(delta)
 	super(delta)
@@ -147,6 +157,9 @@ func _comecar(k: String) -> void:
 	pousou = false
 	lado = int(signf(mk.global_position.x - global_position.x)) if mk.global_position.x != global_position.x else lado
 	Sons.tocar("kCloth3", 0.45, 40, 0.8)
+	VOZ.falar(self, tipo, "ataque", 0.75)
+	if ho != null:
+		ho.avisar()
 
 
 func _fim(rec: float) -> void:
@@ -445,8 +458,7 @@ func _tremor() -> void:
 	Impacto.pausar(0.06)
 	Sons.tocar("slamBig", 0.7, 30, 0.9)
 	var fx := Efeitos.de(self)
-	fx.faiscas(global_position + Vector2(lado * 110, 0), 42, Color("b9a58a"), 760, 0.7, 7, 520)
-	fx.anel(global_position + Vector2(lado * 110, 0), Color("d8c8a8"))
+	fx.onda_terra(global_position + Vector2(lado * 110, 0), 960.0, 0.8)
 	if mk.morto:
 		return
 	var dir := int(signf(mk.global_position.x - global_position.x))
@@ -485,6 +497,7 @@ func _orbe(s: Vector2, v: Vector2, espera: float, segue: bool) -> void:
 
 func _golpear() -> void:
 	if T.get("ranged", false):
+		VOZ.falar(self, tipo, "ataque", 0.5)
 		var y := -200.0
 		_orbe(global_position + Vector2(lado * 90, y), Vector2(lado * 620.0, 0), 0.0, false)
 		if _fase2():
@@ -563,6 +576,7 @@ func levar_golpe(dano: float, dir: int, pesado: bool, ponto: Vector2) -> void:
 		_soltar()
 		_morrer()
 		return
+	VOZ.falar(self, tipo, "dor", 0.3)
 	if (stag == 0 and vida <= VIDA_MAX * 0.5) or (stag == 1 and vida <= VIDA_MAX * 0.2):
 		stag += 1
 		_soltar()
@@ -620,7 +634,7 @@ func pode_finalizar() -> bool:
 
 
 func _pagar() -> void:
-	MOEDA.soltar(get_parent(), global_position + Vector2(0, -altura * 0.5), 5, true)
+	MOEDA.soltar(get_parent(), global_position + Vector2(0, -altura * 0.5), 1, true)
 
 
 func _morrer() -> void:

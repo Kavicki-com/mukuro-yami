@@ -80,7 +80,7 @@ func _desenhar() -> void:
 	painel.draw_string(f, Vector2(x + wf + 12, y + 9), "Fôlego", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(0.75, 0.9, 0.95))
 	# barra especial: 3 partes
 	y += 24.0
-	for i in 3:
+	for i in ho.VIDA_MAX:
 		var r := Rect2(x + i * 70.0, y, 62, 12)
 		painel.draw_rect(r.grow(2), Color(0, 0, 0, 0.6))
 		painel.draw_rect(r, LILAS if i < mk.especial else Color(0.25, 0.2, 0.3))
@@ -92,7 +92,7 @@ func _desenhar() -> void:
 			var c := Vector2(x + 9 + i * 26.0, y + 9)
 			painel.draw_circle(c, 10, Color(0, 0, 0, 0.6))
 			painel.draw_circle(c, 7, VERDE if i < ho.vida else Color(0.2, 0.25, 0.2))
-		painel.draw_string(f, Vector2(x + 86, y + 15), "Hotaru", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, VERDE)
+		painel.draw_string(f, Vector2(x + 8 + 26.0 * ho.VIDA_MAX, y + 15), "Hotaru", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, VERDE)
 	# onigiri e golpes equipados
 	y += 30.0
 	painel.draw_string(f, Vector2(x, y + 15), "Onigiri: %d  (R)    Ouro: %d   Prata: %d" % [Progresso.onigiri, Mapa.prata / 100, Mapa.prata % 100], HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(1, 0.95, 0.85))

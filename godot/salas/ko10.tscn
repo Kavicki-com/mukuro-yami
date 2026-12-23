@@ -133,7 +133,6 @@ position = Vector2(960, 650)
 [node name="BauAljava" type="Node2D" parent="."]
 position = Vector2(1344, 650)
 script = ExtResource("bau")
-prata = 40
 aljava = true
 recado = "Aljava maior: cabe mais uma flecha."
 
@@ -192,4 +191,3 @@ tempo = 3.5
 
 [node name="Efeitos" type="Node2D" parent="."]
 script = ExtResource("efeitos")
-

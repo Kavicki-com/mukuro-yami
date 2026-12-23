@@ -3,9 +3,12 @@ extends Node2D
 ## e, no especial, vira o fantasma gigante que dá uma garrada em volta.
 ## Números de game/index.html: HO, updHotaru, hurtHotaru, updGhost e o desenho dela (NH*, NHg).
 
+const VOZ := preload("res://sistema/vozes.gd")
+
 const ESCALA := 0.75
 const ESCALA_FANTASMA := 1.02
-const VIDA_MAX := 3
+var VIDA_MAX: int:
+	get: return 4 if Progresso.amuletos.has("vagalume") else 3
 const VERDE := Color("c9ff8a")
 const FANTASMA_T := 2.6      # GH_T
 const GARRA_T := 1.45        # momento da garrada
@@ -45,7 +48,8 @@ const IDLE_SEQ := [0, 0, 1, 2, 0, 3, 4, 5, 0]
 @onready var fantasma_spr: Sprite2D = $Fantasma
 @onready var brilho: Sprite2D = $Brilho
 
-var vida := VIDA_MAX
+var vida := 3
+var sakura_t := 0.0         # Pétala de sakura: tempo sem levar golpe
 var inv := 0.0
 var lado := 1
 var vel := 0.0
@@ -55,6 +59,9 @@ var aceno := -1.0          # tempo do aceno (hoWaveAt no HTML); < 0 = sem aceno
 var fant := -1.0           # tempo dentro do especial; < 0 = normal
 var garrou := false
 var chora := -1.0          # o Mukuro morreu: tempo de choro; < 0 = normal
+var aviso_t := 0.0         # espera entre um "cuidado!" e outro
+var riso_t := 0.0          # e entre um risinho e outro
+var soluco := 0            # qual choro vem agora
 var sumiu := false         # ela morreu: virou vaga-lumes até a volta
 var mk: CharacterBody2D
 
@@ -79,6 +86,17 @@ func _process(delta: float) -> void:
 		return
 	tempo += dt
 	inv = maxf(0.0, inv - dt)
+	# Pétala de sakura: 3 minutos sem levar golpe devolvem 1 de vida
+	if Progresso.amuletos.has("sakura") and vida < VIDA_MAX and fant < 0.0 and not mk.morto:
+		sakura_t += dt
+		if sakura_t >= 180.0:
+			sakura_t = 0.0
+			vida += 1
+			Efeitos.de(self).anel(global_position + Vector2(0, -90), Color("ffb7cf"))
+	else:
+		sakura_t = 0.0
+	aviso_t -= dt
+	riso_t -= dt
 	if aceno >= 0.0:
 		aceno += dt
 		if aceno > 2.2:
@@ -118,7 +136,11 @@ func _chorar(dt: float) -> void:
 	if chora < 0.0:
 		chora = 0.0
 		inv = 0.0
+		soluco = 0
 	chora += dt
+	if chora > 0.5 and not VOZ.falando(self):
+		VOZ.falar(self, "hotaru", "choro", 1.0, soluco % 4)
+		soluco += 1
 	vel = 0.0
 	lado = 1 if mk.global_position.x > global_position.x else -1
 	global_position.y += (mk.global_position.y - global_position.y) * (1.0 - exp(-dt * 8.0))
@@ -178,11 +200,13 @@ func ferir() -> void:
 		Sons.tocar("iBell1", 0.6, 20)
 		return
 	vida -= 1
+	sakura_t = 0.0
 	inv = 1.2
 	var fx := Efeitos.de(self)
 	fx.desenho("espirito_verde", global_position, 0.24)
 	fx.numero(global_position + Vector2(0, -160), "Hotaru!", VERDE)
 	Sons.tocar("impSoft", 0.45, 40, 1.6)
+	VOZ.falar(self, "hotaru", "susto")
 	if vida <= 0:
 		sumiu = true
 		fx.desenho("fx_vagalumes", global_position, 1.0)
@@ -191,9 +215,24 @@ func ferir() -> void:
 
 func acenar() -> void:
 	aceno = 0.0
+	if riso_t <= 0.0 and fant < 0.0 and not mk.morto and VOZ.falar(self, "hotaru", "riso", 0.4):
+		riso_t = 15.0
+
+
+## um golpe pesado vem vindo perto do Mukuro
+func avisar() -> void:
+	if aviso_t <= 0.0 and fant < 0.0 and not sumiu and not mk.morto and VOZ.falar(self, "hotaru", "cuidado", 0.5):
+		aviso_t = 12.0
+
+
+## aprendeu um poder para ensinar ao Mukuro
+func comemorar() -> void:
+	aceno = 0.0
+	VOZ.falar(self, "hotaru", "consegui")
 
 
 func reiniciar() -> void:
+	VOZ.calar(self)
 	vida = VIDA_MAX
 	chora = -1.0
 	sumiu = false
@@ -213,6 +252,7 @@ func transformar() -> void:
 	fx.numero(global_position + Vector2(0, -260), "Hotaru!", VERDE)
 	Sons.tocar("impSoft", 0.8, 20, 0.5)
 	Sons.tocar("kCloth1", 0.5, 20, 0.6)
+	VOZ.falar(self, "hotaru", "mukuro")
 
 
 func _fantasma(dt: float) -> void:

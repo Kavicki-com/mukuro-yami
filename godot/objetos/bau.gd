@@ -1,10 +1,9 @@
 extends Interacao
-## Baú: abre uma vez. Dá prata e, se tiver, um amuleto, uma chave de portão ou uma aljava maior.
+## Baú: abre uma vez. Só guarda item (regra do Jorge): amuleto, chave de portão, aljava maior, vida ou fragmento.
 
 const TEX := preload("res://assets/cenario/at_NChest.webp")
 const Q := [[0, 113, 56.2], [115, 120, 62.2], [237, 139, 69.0], [378, 139, 67.1]]
 
-@export var prata := 0
 @export var amuleto := ""
 ## chave de um portão (o mesmo nome que o portão pede) e o recado que aparece
 @export var chave := ""
@@ -12,6 +11,8 @@ const Q := [[0, 113, 56.2], [115, 120, 62.2], [237, 139, 69.0], [378, 139, 67.1]
 @export var aljava := false
 ## vida máxima a mais, para sempre
 @export var vida := 0
+## "vida" ou "folego": 4 iguais aumentam o máximo em 25
+@export var fragmento := ""
 
 var aberto := false
 var t := 9.0
@@ -63,11 +64,6 @@ func _abrir() -> void:
 	Sons.tocar("kCreak", 0.6, 40)
 	Sons.tocar("iBell1", 0.45, 20)
 	Impacto.tremer(4.0)
-	var fx := Efeitos.de(self)
-	if prata > 0:
-		Mapa.ganhar_prata(prata)
-		fx.numero(global_position + Vector2(0, -150), "%d prata" % prata, Color("e4e8f0"))
-		Sons.tocar("kCoins", 0.5, 40)
 	if amuleto != "":
 		Progresso.ganhar_amuleto(amuleto)
 		var a: Dictionary = Progresso.AMULETOS[amuleto]
@@ -79,6 +75,9 @@ func _abrir() -> void:
 		Progresso.vida_extra += vida
 		mk.aplicar_amuletos()
 		mk.vida = mk.VIDA_MAX
+	if fragmento != "":
+		get_tree().call_group("hud", "mensagem", Progresso.ganhar_fragmento(fragmento), 4.0)
+		mk.aplicar_amuletos()
 	if aljava:
 		Progresso.aumentar_aljava()
 	if recado != "":

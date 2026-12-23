@@ -8,6 +8,7 @@ var _pts: Array = []    # [pos, vel, vida, max, tamanho, gravidade, cor, soma]
 var _txt: Array = []    # [Label, posição inicial, tempo]
 var _aneis: Array = []  # [pos, cor, tempo]
 var _des: Array = []    # [Sprite2D, nome, tempo]
+var _ondas: Array = []  # [Sprite2D, centro, lado, alcance, tempo]
 
 
 static func de(no: Node) -> Node2D:
@@ -58,6 +59,42 @@ func anel(pos: Vector2, cor: Color) -> void:
 	_aneis.append([pos, cor, 0.0])
 
 
+## onda do Ōiwa: uma crista de terra para cada lado, que corre pelo chão até o alcance em 0,8 s.
+## Para na parede e na beirada (sem chão embaixo ela some).
+const ONDA_DURA := 0.8
+
+
+func onda_terra(pos: Vector2, alcance: float, escala: float) -> void:
+	for lado: int in [-1, 1]:
+		var s := Sprite2D.new()
+		s.texture = QuadrosEfeitos.FX.fx_onda_terra.tex
+		s.centered = false
+		s.region_enabled = true
+		s.scale = Vector2(escala * lado, escala)
+		add_child(s)
+		s.global_position = pos + Vector2(lado * 60.0, 0)
+		s.reset_physics_interpolation()
+		por_quadro(s, "fx_onda_terra", 0)
+		_ondas.append([s, pos, lado, alcance, 0.0])
+
+
+func _mover_ondas(dt: float) -> void:
+	for i in range(_ondas.size() - 1, -1, -1):
+		var o: Array = _ondas[i]
+		o[4] += dt
+		var p: float = o[4] / ONDA_DURA
+		var x: float = o[1].x + o[2] * lerpf(60.0, o[3], minf(p, 1.0))
+		var y: float = o[0].global_position.y
+		var r := PhysicsRayQueryParameters2D.create(Vector2(x, y - 50.0), Vector2(x, y + 60.0), 1)
+		var c := get_world_2d().direct_space_state.intersect_ray(r)
+		if p >= 1.0 or c.is_empty() or c.position.y < y - 49.0:
+			o[0].queue_free()
+			_ondas.remove_at(i)
+			continue
+		o[0].global_position = Vector2(x, c.position.y)
+		por_quadro(o[0], "fx_onda_terra", int(p * 9.0))
+
+
 ## número que sobe 90 px/s e some em 1 s
 func numero(pos: Vector2, texto: String, cor := Color.WHITE) -> void:
 	var l := Label.new()
@@ -104,6 +141,7 @@ func _process(delta: float) -> void:
 			_des.remove_at(i)
 		else:
 			por_quadro(d[0], d[1], k)
+	_mover_ondas(dt)
 	queue_redraw()
 
 

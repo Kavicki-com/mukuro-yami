@@ -58,9 +58,24 @@ const AMULETOS := {
 	"contas": {"nome": "Contas de oração", "efeito": "O fôlego volta 40% mais rápido"},
 	"cabaca": {"nome": "Cabaça do monge", "efeito": "O onigiri cura 50% a mais"},
 	"pente": {"nome": "Pente de tartaruga", "efeito": "O fio da espada desgasta 30% mais devagar"},
+	"tsuru": {"nome": "Tsuru dourado", "efeito": "Levar dano tira só 1 parte da barra especial, em vez de zerar"},
+	"vagalume": {"nome": "Lanterna de vaga-lume", "efeito": "A Hotaru aguenta 1 golpe a mais"},
+	"sakura": {"nome": "Pétala de sakura", "efeito": "A Hotaru recupera 1 de vida a cada 3 minutos sem levar golpe"},
+	"lua": {"nome": "Lua cheia de prata", "efeito": "Mais tempo para aparar"},
 	"carpa": {"nome": "Carpa dourada", "efeito": "Ao morrer, a Hotaru puxa você de volta uma vez. Recarrega na lanterna"},
 }
 var amuletos: Array = []
+# fragmentos achados em baús (docs/mapa/itens_progresso.csv): 4 de vida = +25 de vida; 4 de fôlego = +25 de fôlego
+var fragmentos := {"vida": 0, "folego": 0}
+
+
+## guarda o fragmento e devolve a mensagem para a tela
+func ganhar_fragmento(k: String) -> String:
+	fragmentos[k] += 1
+	var nm := "vida" if k == "vida" else "fôlego"
+	if fragmentos[k] % 4 == 0:
+		return "Fragmento de %s: completou os 4\nO máximo de %s aumentou em 25" % [nm, nm]
+	return "Fragmento de %s  %d/4\nJunte 4 para aumentar o máximo" % [nm, fragmentos[k] % 4]
 
 
 func ganhar_amuleto(k: String) -> void:

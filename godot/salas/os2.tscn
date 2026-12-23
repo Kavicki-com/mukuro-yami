@@ -159,7 +159,7 @@ tamanho = Vector2(64, 768)
 [node name="SaidaLeste" type="Node2D" parent="."]
 position = Vector2(3059.2, 1344)
 script = ExtResource("porta")
-destino = "os3"
+destino = "os11"
 entrada = "Oeste"
 tamanho = Vector2(64, 768)
 
@@ -201,4 +201,3 @@ tempo = 4.5
 
 [node name="Efeitos" type="Node2D" parent="."]
 script = ExtResource("efeitos")
-

@@ -3,6 +3,8 @@ extends CharacterBody2D
 ## Os números vêm de game/index.html (updPlayer, CMB, startAtk, atkStep, playerFrame e SFX).
 ## No HTML o eixo Y sobe; no Godot ele desce, por isso os sinais do Y estão trocados.
 
+const VOZ := preload("res://sistema/vozes.gd")
+
 # --- movimento (HTML) ---
 const RUN := 560.0          # velocidade de corrida
 const JV := 1500.0          # velocidade do pulo
@@ -75,7 +77,7 @@ const KAESHI_JANELA := 0.8   # depois de aparar, ataque dentro deste tempo = Kae
 var VIDA_MAX := 100.0       # sobe com o Omamori (aplicar_amuletos)
 # fôlego (useSt no HTML): golpe 12, técnica 14, esquiva 18 (25 no ar), pulo da parede 10, golpe de chefe 25.
 # Abaixo de 4 não faz nada; volta 45 por segundo, 0,6 s depois do último gasto.
-const FOLEGO_MAX := 100.0
+var FOLEGO_MAX := 100.0       # sobe com os fragmentos de fôlego
 const FOLEGO_VOLTA := 45.0
 const FOLEGO_ESPERA := 0.6
 const FERIDO_T := 0.3
@@ -277,7 +279,7 @@ var velho := false          # a Hotaru morreu: ele envelhece em pé, não cai
 var afogando := false       # caiu na água: afunda na pose de ferido (objetos/agua.gd)
 var ferido := 0.0           # recuo de levar golpe (sem controle)
 var morto := false
-var folego := FOLEGO_MAX
+var folego := 100.0
 var folego_t := 0.0         # espera para o fôlego voltar
 var sem_folego := 0.0       # a barra pisca quando falta fôlego
 var especial := 0           # barra especial: 3 combos completos acertando sem levar dano
@@ -544,7 +546,7 @@ func _physics_process(delta: float) -> void:
 
 	# aparar
 	if _apertos.has("aparar") and dash <= 0.0 and pcd <= 0.0:
-		parry_t = APARAR_JANELA * Progresso.arma_stat().get("parry", 1.0)
+		parry_t = APARAR_JANELA * Progresso.arma_stat().get("parry", 1.0) + (0.04 if Progresso.amuletos.has("lua") else 0.0)
 		pcd = APARAR_ESPERA
 		par_p = APARAR_POSE
 		_parar_golpe(false)
@@ -681,6 +683,8 @@ func _iniciar(c: Dictionary, som: int) -> void:
 	snd /= w.v
 	atk = {"c": c, "n": -1, "i": 0, "t": 0.0, "el": 0.0, "snd": snd, "som": som, "hit": [], "tec": "", "w": w, "arma": ak, "tiro": c.get("tiro", false)}
 	atk_fila = false
+	if not atk.tiro:
+		VOZ.falar(self, "mukuro", "ataque", 0.8 if som == 2 else 0.45)
 
 
 func _iniciar_tecnica(k: String, no_chao: bool) -> bool:
@@ -697,6 +701,8 @@ func _iniciar_tecnica(k: String, no_chao: bool) -> bool:
 		c = _com_atraso(c)
 	_iniciar(c, 2)
 	atk.tec = k
+	if k in ["batto", "kabuto"]:
+		VOZ.falar(self, "mukuro", "forte")
 	if no_chao:
 		velocity.x = lado * c.lunge
 	if k == "senko":
@@ -923,7 +929,7 @@ func cortando() -> bool:
 ## levar dano (hurtPlayer no HTML)
 func ferir(dano: float, dir: int) -> void:
 	if especial > 0:
-		especial = 0
+		especial = especial - 1 if Progresso.amuletos.has("tsuru") else 0   # Tsuru dourado: perde só uma parte
 		Efeitos.de(self).numero(global_position + Vector2(0, -330), "Barra perdida", Color("b48cff"))
 	corrente = null
 	if cura_t > 0.0:
@@ -948,13 +954,15 @@ func ferir(dano: float, dir: int) -> void:
 	Efeitos.de(self).desenho("fx_sangue_sombra", global_position + Vector2(0, -150), 0.6, 1 if dir >= 0 else -1)
 	Sons.variacao("iSoftM", 3, 0.75, 50)
 	Sons.tocar("impMed", 0.7, 50, 0.85)
+	VOZ.falar(self, "mukuro", "dor", 0.85)
 	if vida <= 0.0:
 		morrer("mukuro")
 
 
 ## amuletos que mudam o corpo: Omamori +25 de vida máxima
 func aplicar_amuletos() -> void:
-	var m := 100.0 + Progresso.vida_extra + (25.0 if Progresso.amuletos.has("omamori") else 0.0)
+	FOLEGO_MAX = 100.0 + 25.0 * (Progresso.fragmentos.folego / 4)
+	var m: float = 100.0 + Progresso.vida_extra + 25.0 * (Progresso.fragmentos.vida / 4) + (25.0 if Progresso.amuletos.has("omamori") else 0.0)
 	vida += m - VIDA_MAX
 	VIDA_MAX = m
 
@@ -975,6 +983,7 @@ func morrer(quem: String) -> void:
 		return
 	morto = true
 	velho = quem == "hotaru"
+	VOZ.falar(self, "mukuro", "dor" if velho else "morte", 1.0, 1 if velho else -1)
 	morto_t = 0.0
 	vida = maxf(vida, 0.0)
 	fantasma = 0.0
@@ -988,6 +997,7 @@ func morrer(quem: String) -> void:
 
 
 func reiniciar() -> void:
+	VOZ.calar(self)
 	carpa = true
 	Mapa.carpa = true
 	global_position = inicio
@@ -1317,6 +1327,7 @@ func _golpe_chefe(k: String) -> void:
 		return
 	bm_cd = BM_ESPERA
 	agachado = false
+	VOZ.falar(self, "mukuro", "forte")
 	fx.numero(global_position + Vector2(0, -340), Progresso.ARVORE[k].nome, Color("d8b4ff"))
 	if k == "mukade":
 		_bm_efeito(k)   # a postura de espera começa na hora
@@ -1369,8 +1380,7 @@ func _bm_efeito(k: String) -> void:
 			Impacto.tremer(24.0)
 			Impacto.pausar(0.08)
 			Sons.tocar("slamBig", 0.75, 30)
-			fx.anel(global_position, Color("d8c8a8"))
-			fx.faiscas(global_position, 40, Color("d8c8a8"), 800, 0.7, 7, 500)
+			fx.onda_terra(global_position, 480.0, 0.65)   # 480 = até onde o golpe acerta
 			for a in get_tree().get_nodes_in_group("alvos"):
 				var d: Vector2 = a.global_position - global_position
 				if absf(d.x) < 480.0 and absf(d.y) < 120.0:
@@ -1411,6 +1421,7 @@ func _comecar_finalizador(e: Node2D) -> void:
 	fin = {"e": e, "t": 0.0, "feito": false}
 	atk = null
 	e.prender()
+	VOZ.falar(self, "mukuro", "forte")
 	inv = 2.0
 	velocity = Vector2.ZERO
 	Impacto.lento = FIN_LENTO
@@ -1484,7 +1495,7 @@ func descansar(lanterna: Node2D) -> void:
 	if ho != null:
 		ho.vida = ho.VIDA_MAX
 	# os inimigos voltam; os onigiri não
-	Mapa.vencidos.clear()
+	Mapa.esquecer_vencidos()
 	get_tree().call_group("inimigos", "reiniciar")
 	get_tree().call_group("dormindo", "acordar")
 	Impacto.clarao(DOURADO, 0.3, 0.6)

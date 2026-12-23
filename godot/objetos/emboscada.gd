@@ -29,7 +29,7 @@ func _process(dt: float) -> void:
 	Sons.tocar("kCloth3", 0.7, 40, 0.8)
 	var espera := 0.0
 	for e: Node2D in get_children():
-		if e.dorme:
+		if not "leva" in e or e.dorme or e.leva > 1:
 			continue
 		var chao := e.position.y
 		e.position.y = chao - 900.0
@@ -41,12 +41,3 @@ func _process(dt: float) -> void:
 		tw.tween_property(e, "position:y", chao, 0.42).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 		tw.tween_callback(_pousar.bind(e))
 		espera += 0.22
-
-
-func _pousar(e: Node2D) -> void:
-	e.process_mode = Node.PROCESS_MODE_INHERIT
-	e.add_to_group("alvos")
-	e.add_to_group("inimigos")
-	Efeitos.de(self).desenho("poeira", e.global_position, 0.6)
-	Sons.tocar("impSoft", 0.5, 40)
-	Impacto.tremer(5.0)

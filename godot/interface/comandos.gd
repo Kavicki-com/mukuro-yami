@@ -1,5 +1,5 @@
 extends CanvasLayer
-## Lista de comandos no canto da tela. F1 mostra/esconde.
+## Lista de comandos no canto da tela. Começa escondida; F1 mostra/esconde.
 ## Só entra aqui o que já funciona no jogo; cada golpe novo é acrescentado quando for ligado.
 
 const BOTOES := preload("res://sistema/botoes.gd")
@@ -44,6 +44,7 @@ lilás alto (agache para passar por baixo)"""
 
 
 func _ready() -> void:
+	painel.visible = false
 	_escrever()
 	Input.joy_connection_changed.connect(func(_j, _l): _escrever())
 

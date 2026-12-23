@@ -1,6 +1,6 @@
 extends Node2D
 ## Moeda que cai de um inimigo: pula, quica no chão e voa para o Mukuro. Não existe moeda parada no cenário.
-## Prata vale 1; ouro vale 100 (inimigo grande deixa 1 de ouro, chefe deixa 5).
+## Prata vale 1; ouro vale 100. Comum deixa 2 de prata, grande 10 de prata, chefe 1 de ouro.
 
 const TEX_P := preload("res://assets/cenario/at_NCoinS.webp")
 const TEX_O := preload("res://assets/cenario/at_NCoinG.webp")
