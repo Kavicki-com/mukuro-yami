@@ -13,7 +13,6 @@
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="Script" path="res://objetos/alavanca.gd" id="alavanca"]
 [ext_resource type="Script" path="res://objetos/portao.gd" id="portao"]
-[ext_resource type="Script" path="res://objetos/moeda.gd" id="moeda"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
 [ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/ko_telhados.webp" id="fundo"]
@@ -98,7 +97,7 @@ vertex_colors = PackedColorArray(0.06, 0.05, 0.06, 0, 0.06, 0.05, 0.06, 0, 0.06,
 [node name="Enfeites" type="Node2D" parent="."]
 
 [node name="Bandeira1" type="Sprite2D" parent="Enfeites"]
-z_index = -6
+z_index = -1
 position = Vector2(896, 650)
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("ko")
@@ -109,7 +108,7 @@ region_enabled = true
 region_rect = Rect2(0, 0, 190, 566)
 
 [node name="Bandeira2" type="Sprite2D" parent="Enfeites"]
-z_index = -6
+z_index = -1
 position = Vector2(2176, 522)
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("ko")
@@ -167,19 +166,6 @@ position = Vector2(230.4, 650)
 script = ExtResource("portao")
 chave = "alavanca_ko5"
 aviso = "Trancado. A alavanca fica aqui perto."
-
-[node name="Moeda1" type="Node2D" parent="."]
-position = Vector2(2528, 324)
-script = ExtResource("moeda")
-
-[node name="Moeda2" type="Node2D" parent="."]
-position = Vector2(1312, 324)
-script = ExtResource("moeda")
-
-[node name="Moeda3" type="Node2D" parent="."]
-position = Vector2(1888, 260)
-script = ExtResource("moeda")
-ouro = true
 
 [node name="Mukuro" parent="." instance=ExtResource("mukuro")]
 position = Vector2(2880, 650)

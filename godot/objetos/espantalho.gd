@@ -10,7 +10,14 @@ var altura := 250.0         # para o golpe do Mukuro acertar
 
 
 func _ready() -> void:
+	if Mapa.vencidos.has(_id()):
+		queue_free()   # já foi vencido: só volta depois do descanso
+		return
 	add_to_group("alvos")
+
+
+func _id() -> String:
+	return owner.scene_file_path.get_file().get_basename() + "/" + str(name)
 
 
 func _process(_dt: float) -> void:
@@ -35,6 +42,7 @@ func _revelar(mk: Node2D) -> Node2D:
 	var e := INIMIGO.instantiate()
 	e.tipo = tipo
 	e.position = position
+	e.casa_id = _id()
 	e.lado = 1 if mk.global_position.x > global_position.x else -1
 	get_parent().add_child(e)
 	for i in 10:

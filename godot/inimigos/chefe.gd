@@ -605,6 +605,7 @@ func _sombras() -> void:
 				continue
 			var e := CENA.instantiate()
 			e.tipo = "fantasma"
+			e.extra = true
 			e.position = Vector2(x, c)
 			get_parent().add_child(e)
 			e.estado = "persegue"
@@ -617,6 +618,10 @@ func atordoar(_tt: float) -> void:
 
 func pode_finalizar() -> bool:
 	return false
+
+
+func _pagar() -> void:
+	MOEDA.soltar(get_parent(), global_position + Vector2(0, -altura * 0.5), 5, true)
 
 
 func _morrer() -> void:

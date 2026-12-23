@@ -14,7 +14,6 @@
 [ext_resource type="Script" path="res://objetos/nevoa.gd" id="nevoa"]
 [ext_resource type="Script" path="res://objetos/agua.gd" id="agua"]
 [ext_resource type="Script" path="res://objetos/veu.gd" id="veu"]
-[ext_resource type="Script" path="res://objetos/moeda.gd" id="moeda"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
 [ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/fu_passo.webp" id="fundo"]
@@ -65,8 +64,19 @@ vertex_colors = PackedColorArray(0.06, 0.05, 0.06, 0, 0.06, 0.05, 0.06, 0, 0.06,
 
 [node name="Enfeites" type="Node2D" parent="."]
 
+[node name="Morta1" type="Sprite2D" parent="Enfeites"]
+z_index = -1
+position = Vector2(3840, 650)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("fu")
+centered = false
+modulate = Color(0.78, 0.8, 0.9, 1)
+offset = Vector2(-239.5, -579)
+region_enabled = true
+region_rect = Rect2(478, 0, 479, 585)
+
 [node name="Braseiro1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(320, 650)
 scale = Vector2(1, 1)
 texture = ExtResource("fu")
@@ -77,7 +87,7 @@ region_enabled = true
 region_rect = Rect2(961, 0, 147, 196)
 
 [node name="Armaduras1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(2016, 650)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("fu")
@@ -87,19 +97,8 @@ offset = Vector2(-131, -221)
 region_enabled = true
 region_rect = Rect2(1304, 0, 262, 227)
 
-[node name="Morta1" type="Sprite2D" parent="Enfeites"]
-z_index = -7
-position = Vector2(3840, 650)
-scale = Vector2(0.9, 0.9)
-texture = ExtResource("fu")
-centered = false
-modulate = Color(0.78, 0.8, 0.9, 1)
-offset = Vector2(-239.5, -579)
-region_enabled = true
-region_rect = Rect2(478, 0, 479, 585)
-
 [node name="Braseiro2" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(4288, 650)
 scale = Vector2(1, 1)
 texture = ExtResource("fu")
@@ -156,31 +155,6 @@ script = ExtResource("veu")
 [node name="Veu2" type="StaticBody2D" parent="."]
 position = Vector2(3648, 650)
 script = ExtResource("veu")
-
-[node name="Moeda1" type="Node2D" parent="."]
-position = Vector2(896, 580)
-script = ExtResource("moeda")
-
-[node name="Moeda2" type="Node2D" parent="."]
-position = Vector2(1088, 580)
-script = ExtResource("moeda")
-
-[node name="Moeda3" type="Node2D" parent="."]
-position = Vector2(1344, 580)
-script = ExtResource("moeda")
-
-[node name="Moeda4" type="Node2D" parent="."]
-position = Vector2(2432, 580)
-script = ExtResource("moeda")
-
-[node name="Moeda5" type="Node2D" parent="."]
-position = Vector2(2688, 580)
-script = ExtResource("moeda")
-
-[node name="Moeda6" type="Node2D" parent="."]
-position = Vector2(2944, 548)
-script = ExtResource("moeda")
-ouro = true
 
 [node name="Mukuro" parent="." instance=ExtResource("mukuro")]
 position = Vector2(128, 650)

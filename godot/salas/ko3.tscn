@@ -13,7 +13,6 @@
 [ext_resource type="Texture2D" path="res://assets/cenario/at_estruturas.webp" id="estr"]
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="Script" path="res://objetos/jizo.gd" id="jizo"]
-[ext_resource type="Script" path="res://objetos/moeda.gd" id="moeda"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
 [ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/ko_fundo.webp" id="fundo"]
@@ -78,19 +77,8 @@ vertex_colors = PackedColorArray(0.06, 0.05, 0.06, 0, 0.06, 0.05, 0.06, 0, 0.06,
 
 [node name="Enfeites" type="Node2D" parent="."]
 
-[node name="Escudo1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
-position = Vector2(448, 650)
-scale = Vector2(1, 1)
-texture = ExtResource("ko")
-centered = false
-modulate = Color(0.78, 0.82, 0.9, 1)
-offset = Vector2(-89.5, -266)
-region_enabled = true
-region_rect = Rect2(827, 0, 179, 272)
-
 [node name="Lancas1" type="Sprite2D" parent="Enfeites"]
-z_index = -6
+z_index = -1
 position = Vector2(1280, 650)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("ko")
@@ -101,7 +89,7 @@ region_enabled = true
 region_rect = Rect2(194, 0, 260, 372)
 
 [node name="Pinheiro1" type="Sprite2D" parent="Enfeites"]
-z_index = -6
+z_index = -1
 position = Vector2(1664, 650)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("estr")
@@ -110,8 +98,30 @@ offset = Vector2(-179, -331)
 region_enabled = true
 region_rect = Rect2(1038, 368, 358, 337)
 
+[node name="Bandeira1" type="Sprite2D" parent="Enfeites"]
+z_index = -1
+position = Vector2(2720, 650)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("ko")
+centered = false
+modulate = Color(0.78, 0.82, 0.9, 1)
+offset = Vector2(-95, -560)
+region_enabled = true
+region_rect = Rect2(0, 0, 190, 566)
+
+[node name="Escudo1" type="Sprite2D" parent="Enfeites"]
+z_index = -1
+position = Vector2(448, 650)
+scale = Vector2(1, 1)
+texture = ExtResource("ko")
+centered = false
+modulate = Color(0.78, 0.82, 0.9, 1)
+offset = Vector2(-89.5, -266)
+region_enabled = true
+region_rect = Rect2(827, 0, 179, 272)
+
 [node name="Escudo2" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(2432, 650)
 scale = Vector2(1, 1)
 texture = ExtResource("ko")
@@ -121,17 +131,6 @@ offset = Vector2(-89.5, -266)
 flip_h = true
 region_enabled = true
 region_rect = Rect2(827, 0, 179, 272)
-
-[node name="Bandeira1" type="Sprite2D" parent="Enfeites"]
-z_index = -6
-position = Vector2(2720, 650)
-scale = Vector2(0.9, 0.9)
-texture = ExtResource("ko")
-centered = false
-modulate = Color(0.78, 0.82, 0.9, 1)
-offset = Vector2(-95, -560)
-region_enabled = true
-region_rect = Rect2(0, 0, 190, 566)
 
 [node name="Entradas" type="Node2D" parent="."]
 
@@ -162,18 +161,6 @@ tamanho = Vector2(64, 2560)
 position = Vector2(704, 650)
 script = ExtResource("jizo")
 escrito = "Para os que caíram no fosso, dos dois lados do muro."
-
-[node name="Moeda1" type="Node2D" parent="."]
-position = Vector2(992, 324)
-script = ExtResource("moeda")
-
-[node name="Moeda2" type="Node2D" parent="."]
-position = Vector2(1120, 324)
-script = ExtResource("moeda")
-
-[node name="Moeda3" type="Node2D" parent="."]
-position = Vector2(2080, 260)
-script = ExtResource("moeda")
 
 [node name="Mukuro" parent="." instance=ExtResource("mukuro")]
 position = Vector2(128, 650)

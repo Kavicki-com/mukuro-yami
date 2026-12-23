@@ -13,7 +13,6 @@
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="Script" path="res://objetos/nevoa.gd" id="nevoa"]
 [ext_resource type="Script" path="res://objetos/agua.gd" id="agua"]
-[ext_resource type="Script" path="res://objetos/moeda.gd" id="moeda"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
 [ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/fundo_ponte.webp" id="fundo"]
@@ -89,7 +88,7 @@ vertex_colors = PackedColorArray(0.06, 0.05, 0.06, 0, 0.06, 0.05, 0.06, 0, 0.06,
 [node name="Enfeites" type="Node2D" parent="."]
 
 [node name="Junco1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(320, 650)
 scale = Vector2(1, 1)
 texture = ExtResource("po")
@@ -100,7 +99,7 @@ region_enabled = true
 region_rect = Rect2(1125, 0, 196, 146)
 
 [node name="Junco2" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(550.4, 650)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("po")
@@ -112,7 +111,7 @@ region_enabled = true
 region_rect = Rect2(1125, 0, 196, 146)
 
 [node name="Poste1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(1088, 586)
 scale = Vector2(1, 1)
 texture = ExtResource("po")
@@ -123,7 +122,7 @@ region_enabled = true
 region_rect = Rect2(0, 0, 150, 262)
 
 [node name="Guarda1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(1408, 586)
 scale = Vector2(1, 1)
 texture = ExtResource("po")
@@ -134,7 +133,7 @@ region_enabled = true
 region_rect = Rect2(867, 0, 254, 152)
 
 [node name="Guarda2" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(1728, 586)
 scale = Vector2(1, 1)
 texture = ExtResource("po")
@@ -146,7 +145,7 @@ region_enabled = true
 region_rect = Rect2(867, 0, 254, 152)
 
 [node name="Guarda3" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(2304, 586)
 scale = Vector2(1, 1)
 texture = ExtResource("po")
@@ -157,7 +156,7 @@ region_enabled = true
 region_rect = Rect2(867, 0, 254, 152)
 
 [node name="Guarda4" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(2624, 586)
 scale = Vector2(1, 1)
 texture = ExtResource("po")
@@ -169,7 +168,7 @@ region_enabled = true
 region_rect = Rect2(867, 0, 254, 152)
 
 [node name="Poste2" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(2976, 586)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("po")
@@ -212,18 +211,6 @@ densa = 0.72
 position = Vector2(1152, 797.2)
 script = ExtResource("agua")
 largura = 1920.0
-
-[node name="Moeda1" type="Node2D" parent="."]
-position = Vector2(768, 356)
-script = ExtResource("moeda")
-
-[node name="Moeda2" type="Node2D" parent="."]
-position = Vector2(1920, 452)
-script = ExtResource("moeda")
-
-[node name="Moeda3" type="Node2D" parent="."]
-position = Vector2(2048, 452)
-script = ExtResource("moeda")
 
 [node name="Mukuro" parent="." instance=ExtResource("mukuro")]
 position = Vector2(128, 650)

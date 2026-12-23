@@ -12,7 +12,6 @@
 [ext_resource type="Texture2D" path="res://assets/cenario/vi_objetos.webp" id="vi"]
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="Script" path="res://objetos/portao.gd" id="portao"]
-[ext_resource type="Script" path="res://objetos/moeda.gd" id="moeda"]
 [ext_resource type="Script" path="res://objetos/luta.gd" id="luta"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
 [ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
@@ -88,19 +87,8 @@ vertex_colors = PackedColorArray(0.06, 0.05, 0.06, 0, 0.06, 0.05, 0.06, 0, 0.06,
 
 [node name="Enfeites" type="Node2D" parent="."]
 
-[node name="Cerca1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
-position = Vector2(320, 650)
-scale = Vector2(1, 1)
-texture = ExtResource("vi")
-centered = false
-modulate = Color(0.8, 0.83, 0.88, 1)
-offset = Vector2(-115, -146)
-region_enabled = true
-region_rect = Rect2(1181, 0, 230, 152)
-
 [node name="Varal1" type="Sprite2D" parent="Enfeites"]
-z_index = -6
+z_index = -1
 position = Vector2(672, 650)
 scale = Vector2(0.85, 0.85)
 texture = ExtResource("vi")
@@ -110,30 +98,8 @@ offset = Vector2(-211.5, -491)
 region_enabled = true
 region_rect = Rect2(209, 0, 423, 497)
 
-[node name="Espantalho1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
-position = Vector2(1100.8, 586)
-scale = Vector2(1, 1)
-texture = ExtResource("vi")
-centered = false
-modulate = Color(0.8, 0.83, 0.88, 1)
-offset = Vector2(-102.5, -263)
-region_enabled = true
-region_rect = Rect2(0, 0, 205, 269)
-
-[node name="Fardos1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
-position = Vector2(2016, 586)
-scale = Vector2(1, 1)
-texture = ExtResource("vi")
-centered = false
-modulate = Color(0.8, 0.83, 0.88, 1)
-offset = Vector2(-124.5, -197)
-region_enabled = true
-region_rect = Rect2(636, 0, 249, 203)
-
 [node name="Varal2" type="Sprite2D" parent="Enfeites"]
-z_index = -6
+z_index = -1
 position = Vector2(2432, 650)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("vi")
@@ -144,8 +110,41 @@ flip_h = true
 region_enabled = true
 region_rect = Rect2(209, 0, 423, 497)
 
+[node name="Cerca1" type="Sprite2D" parent="Enfeites"]
+z_index = -1
+position = Vector2(320, 650)
+scale = Vector2(1, 1)
+texture = ExtResource("vi")
+centered = false
+modulate = Color(0.8, 0.83, 0.88, 1)
+offset = Vector2(-115, -146)
+region_enabled = true
+region_rect = Rect2(1181, 0, 230, 152)
+
+[node name="Espantalho1" type="Sprite2D" parent="Enfeites"]
+z_index = -1
+position = Vector2(1100.8, 586)
+scale = Vector2(1, 1)
+texture = ExtResource("vi")
+centered = false
+modulate = Color(0.8, 0.83, 0.88, 1)
+offset = Vector2(-102.5, -263)
+region_enabled = true
+region_rect = Rect2(0, 0, 205, 269)
+
+[node name="Fardos1" type="Sprite2D" parent="Enfeites"]
+z_index = -1
+position = Vector2(2016, 586)
+scale = Vector2(1, 1)
+texture = ExtResource("vi")
+centered = false
+modulate = Color(0.8, 0.83, 0.88, 1)
+offset = Vector2(-124.5, -197)
+region_enabled = true
+region_rect = Rect2(636, 0, 249, 203)
+
 [node name="Arroz1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(2656, 650)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("vi")
@@ -182,18 +181,6 @@ position = Vector2(2860.8, 650)
 script = ExtResource("portao")
 chave = "luta_vi5"
 aviso = "O portão só abre quando os guardas caírem."
-
-[node name="Moeda1" type="Node2D" parent="."]
-position = Vector2(1344, 196)
-script = ExtResource("moeda")
-
-[node name="Moeda2" type="Node2D" parent="."]
-position = Vector2(1568, 196)
-script = ExtResource("moeda")
-
-[node name="Moeda3" type="Node2D" parent="."]
-position = Vector2(1792, 196)
-script = ExtResource("moeda")
 
 [node name="Luta" type="Node2D" parent="."]
 position = Vector2(0, 0)

@@ -12,7 +12,6 @@
 [ext_resource type="Texture2D" path="res://assets/cenario/bb_objetos.webp" id="bb"]
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="PackedScene" path="res://objetos/bambu.tscn" id="bambu"]
-[ext_resource type="Script" path="res://objetos/moeda.gd" id="moeda"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
 [ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/bb_fundo.webp" id="fundo"]
@@ -103,7 +102,7 @@ vertex_colors = PackedColorArray(0.06, 0.05, 0.06, 0, 0.06, 0.05, 0.06, 0, 0.06,
 [node name="Enfeites" type="Node2D" parent="."]
 
 [node name="Bambuzao1" type="Sprite2D" parent="Enfeites"]
-z_index = -7
+z_index = -1
 position = Vector2(320, 650)
 scale = Vector2(1, 1)
 texture = ExtResource("bb")
@@ -113,29 +112,8 @@ offset = Vector2(-184.5, -727)
 region_enabled = true
 region_rect = Rect2(0, 0, 369, 733)
 
-[node name="Samambaia1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
-position = Vector2(704, 650)
-scale = Vector2(0.8, 0.8)
-texture = ExtResource("bb")
-centered = false
-offset = Vector2(-124, -147)
-region_enabled = true
-region_rect = Rect2(1021, 0, 248, 153)
-
-[node name="Bambuzinho1" type="Sprite2D" parent="Enfeites"]
-z_index = -6
-position = Vector2(1024, 586)
-scale = Vector2(1.1, 1.1)
-texture = ExtResource("bb")
-centered = false
-modulate = Color(0.62, 0.72, 0.78, 1)
-offset = Vector2(-117, -403)
-region_enabled = true
-region_rect = Rect2(373, 0, 234, 409)
-
 [node name="Bambuzao2" type="Sprite2D" parent="Enfeites"]
-z_index = -7
+z_index = -1
 position = Vector2(1344, 522)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("bb")
@@ -146,40 +124,8 @@ flip_h = true
 region_enabled = true
 region_rect = Rect2(0, 0, 369, 733)
 
-[node name="Samambaia2" type="Sprite2D" parent="Enfeites"]
-z_index = -5
-position = Vector2(1728, 522)
-scale = Vector2(0.7, 0.7)
-texture = ExtResource("bb")
-centered = false
-offset = Vector2(-124, -147)
-flip_h = true
-region_enabled = true
-region_rect = Rect2(1021, 0, 248, 153)
-
-[node name="Bambuzinho2" type="Sprite2D" parent="Enfeites"]
-z_index = -6
-position = Vector2(2176, 778)
-scale = Vector2(1, 1)
-texture = ExtResource("bb")
-centered = false
-modulate = Color(0.62, 0.72, 0.78, 1)
-offset = Vector2(-117, -403)
-region_enabled = true
-region_rect = Rect2(373, 0, 234, 409)
-
-[node name="Feixe1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
-position = Vector2(2656, 778)
-scale = Vector2(0.9, 0.9)
-texture = ExtResource("bb")
-centered = false
-offset = Vector2(-108.5, -89)
-region_enabled = true
-region_rect = Rect2(1273, 0, 217, 95)
-
 [node name="Bambuzao3" type="Sprite2D" parent="Enfeites"]
-z_index = -7
+z_index = -1
 position = Vector2(3136, 650)
 scale = Vector2(1.05, 1.05)
 texture = ExtResource("bb")
@@ -189,30 +135,8 @@ offset = Vector2(-184.5, -727)
 region_enabled = true
 region_rect = Rect2(0, 0, 369, 733)
 
-[node name="Bambuzinho3" type="Sprite2D" parent="Enfeites"]
-z_index = -6
-position = Vector2(3456, 650)
-scale = Vector2(1.1, 1.1)
-texture = ExtResource("bb")
-centered = false
-modulate = Color(0.62, 0.72, 0.78, 1)
-offset = Vector2(-117, -403)
-flip_h = true
-region_enabled = true
-region_rect = Rect2(373, 0, 234, 409)
-
-[node name="Samambaia3" type="Sprite2D" parent="Enfeites"]
-z_index = -5
-position = Vector2(3776, 650)
-scale = Vector2(0.9, 0.9)
-texture = ExtResource("bb")
-centered = false
-offset = Vector2(-124, -147)
-region_enabled = true
-region_rect = Rect2(1021, 0, 248, 153)
-
 [node name="Bambuzao4" type="Sprite2D" parent="Enfeites"]
-z_index = -7
+z_index = -1
 position = Vector2(3968, 650)
 scale = Vector2(0.95, 0.95)
 texture = ExtResource("bb")
@@ -223,8 +147,42 @@ flip_h = true
 region_enabled = true
 region_rect = Rect2(0, 0, 369, 733)
 
+[node name="Bambuzinho1" type="Sprite2D" parent="Enfeites"]
+z_index = -1
+position = Vector2(1024, 586)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("bb")
+centered = false
+modulate = Color(0.62, 0.72, 0.78, 1)
+offset = Vector2(-117, -403)
+region_enabled = true
+region_rect = Rect2(373, 0, 234, 409)
+
+[node name="Bambuzinho2" type="Sprite2D" parent="Enfeites"]
+z_index = -1
+position = Vector2(2176, 778)
+scale = Vector2(1, 1)
+texture = ExtResource("bb")
+centered = false
+modulate = Color(0.62, 0.72, 0.78, 1)
+offset = Vector2(-117, -403)
+region_enabled = true
+region_rect = Rect2(373, 0, 234, 409)
+
+[node name="Bambuzinho3" type="Sprite2D" parent="Enfeites"]
+z_index = -1
+position = Vector2(3456, 650)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("bb")
+centered = false
+modulate = Color(0.62, 0.72, 0.78, 1)
+offset = Vector2(-117, -403)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(373, 0, 234, 409)
+
 [node name="Bambuzinho4" type="Sprite2D" parent="Enfeites"]
-z_index = -6
+z_index = -1
 position = Vector2(4448, 650)
 scale = Vector2(1, 1)
 texture = ExtResource("bb")
@@ -233,6 +191,47 @@ modulate = Color(0.62, 0.72, 0.78, 1)
 offset = Vector2(-117, -403)
 region_enabled = true
 region_rect = Rect2(373, 0, 234, 409)
+
+[node name="Samambaia1" type="Sprite2D" parent="Enfeites"]
+z_index = -1
+position = Vector2(704, 650)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("bb")
+centered = false
+offset = Vector2(-124, -147)
+region_enabled = true
+region_rect = Rect2(1021, 0, 248, 153)
+
+[node name="Samambaia2" type="Sprite2D" parent="Enfeites"]
+z_index = -1
+position = Vector2(1728, 522)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("bb")
+centered = false
+offset = Vector2(-124, -147)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1021, 0, 248, 153)
+
+[node name="Feixe1" type="Sprite2D" parent="Enfeites"]
+z_index = -1
+position = Vector2(2656, 778)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("bb")
+centered = false
+offset = Vector2(-108.5, -89)
+region_enabled = true
+region_rect = Rect2(1273, 0, 217, 95)
+
+[node name="Samambaia3" type="Sprite2D" parent="Enfeites"]
+z_index = -1
+position = Vector2(3776, 650)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("bb")
+centered = false
+offset = Vector2(-124, -147)
+region_enabled = true
+region_rect = Rect2(1021, 0, 248, 153)
 
 [node name="Entradas" type="Node2D" parent="."]
 
@@ -261,27 +260,6 @@ position = Vector2(544, 650)
 
 [node name="Bambu2" parent="." instance=ExtResource("bambu")]
 position = Vector2(4192, 650)
-
-[node name="Moeda1" type="Node2D" parent="."]
-position = Vector2(2080, 388)
-script = ExtResource("moeda")
-
-[node name="Moeda2" type="Node2D" parent="."]
-position = Vector2(2208, 388)
-script = ExtResource("moeda")
-
-[node name="Moeda3" type="Node2D" parent="."]
-position = Vector2(2400, 356)
-script = ExtResource("moeda")
-
-[node name="Moeda4" type="Node2D" parent="."]
-position = Vector2(2592, 452)
-script = ExtResource("moeda")
-
-[node name="Moeda5" type="Node2D" parent="."]
-position = Vector2(2752, 708)
-script = ExtResource("moeda")
-ouro = true
 
 [node name="Mukuro" parent="." instance=ExtResource("mukuro")]
 position = Vector2(128, 650)

@@ -14,7 +14,6 @@
 [ext_resource type="Script" path="res://objetos/agua.gd" id="agua"]
 [ext_resource type="Script" path="res://objetos/bau.gd" id="bau"]
 [ext_resource type="Script" path="res://objetos/portao.gd" id="portao"]
-[ext_resource type="Script" path="res://objetos/moeda.gd" id="moeda"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
 [ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/os_fundo.webp" id="fundo"]
@@ -64,8 +63,19 @@ vertex_colors = PackedColorArray(0.06, 0.05, 0.06, 0, 0.06, 0.05, 0.06, 0, 0.06,
 
 [node name="Enfeites" type="Node2D" parent="."]
 
+[node name="Guindaste1" type="Sprite2D" parent="Enfeites"]
+z_index = -1
+position = Vector2(608, 650)
+scale = Vector2(1, 1)
+texture = ExtResource("os")
+centered = false
+modulate = Color(0.8, 0.84, 0.9, 1)
+offset = Vector2(-154.5, -399)
+region_enabled = true
+region_rect = Rect2(0, 0, 309, 405)
+
 [node name="Pilha1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(4160, 650)
 scale = Vector2(1, 1)
 texture = ExtResource("os")
@@ -76,7 +86,7 @@ region_enabled = true
 region_rect = Rect2(813, 0, 193, 157)
 
 [node name="Amarra1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(3936, 650)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("os")
@@ -87,7 +97,7 @@ region_enabled = true
 region_rect = Rect2(1348, 0, 154, 153)
 
 [node name="Barris1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(2176, 650)
 scale = Vector2(1, 1)
 texture = ExtResource("os")
@@ -98,7 +108,7 @@ region_enabled = true
 region_rect = Rect2(315, 0, 177, 157)
 
 [node name="Amarra2" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(2739.2, 650)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("os")
@@ -108,19 +118,8 @@ offset = Vector2(-77, -147)
 region_enabled = true
 region_rect = Rect2(1348, 0, 154, 153)
 
-[node name="Guindaste1" type="Sprite2D" parent="Enfeites"]
-z_index = -6
-position = Vector2(608, 650)
-scale = Vector2(1, 1)
-texture = ExtResource("os")
-centered = false
-modulate = Color(0.8, 0.84, 0.9, 1)
-offset = Vector2(-154.5, -399)
-region_enabled = true
-region_rect = Rect2(0, 0, 309, 405)
-
 [node name="Amarra3" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(819.2, 650)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("os")
@@ -174,31 +173,6 @@ position = Vector2(192, 650)
 script = ExtResource("portao")
 poder = "parede"
 aviso = "O casco do barco é liso demais. Só com garras daria para subir."
-
-[node name="Moeda1" type="Node2D" parent="."]
-position = Vector2(3296, 452)
-script = ExtResource("moeda")
-
-[node name="Moeda2" type="Node2D" parent="."]
-position = Vector2(3616, 388)
-script = ExtResource("moeda")
-
-[node name="Moeda3" type="Node2D" parent="."]
-position = Vector2(2336, 260)
-script = ExtResource("moeda")
-
-[node name="Moeda4" type="Node2D" parent="."]
-position = Vector2(2464, 260)
-script = ExtResource("moeda")
-ouro = true
-
-[node name="Moeda5" type="Node2D" parent="."]
-position = Vector2(1696, 452)
-script = ExtResource("moeda")
-
-[node name="Moeda6" type="Node2D" parent="."]
-position = Vector2(1248, 452)
-script = ExtResource("moeda")
 
 [node name="Mukuro" parent="." instance=ExtResource("mukuro")]
 position = Vector2(4480, 650)

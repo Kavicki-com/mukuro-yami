@@ -78,7 +78,8 @@ func _process(delta: float) -> void:
 		aceno += dt
 		if aceno > 2.2:
 			aceno = -1.0
-	_seguir(dt)
+	if not mk.afogando:   # o Mukuro caiu na água: ela espera na margem
+		_seguir(dt)
 	if fant >= 0.0:
 		_fantasma(dt)
 	_mostrar()

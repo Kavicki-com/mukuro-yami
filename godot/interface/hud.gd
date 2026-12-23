@@ -95,7 +95,7 @@ func _desenhar() -> void:
 		painel.draw_string(f, Vector2(x + 86, y + 15), "Hotaru", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, VERDE)
 	# onigiri e golpes equipados
 	y += 30.0
-	painel.draw_string(f, Vector2(x, y + 15), "Onigiri: %d  (R)      Prata: %d" % [Progresso.onigiri, Mapa.prata], HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(1, 0.95, 0.85))
+	painel.draw_string(f, Vector2(x, y + 15), "Onigiri: %d  (R)    Ouro: %d   Prata: %d" % [Progresso.onigiri, Mapa.prata / 100, Mapa.prata % 100], HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(1, 0.95, 0.85))
 	y += 24.0
 	var eq := []
 	for k in Progresso.equipados:

@@ -14,8 +14,8 @@
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="PackedScene" path="res://objetos/lanterna.tscn" id="lanterna"]
 [ext_resource type="Script" path="res://objetos/portao.gd" id="portao"]
-[ext_resource type="Script" path="res://objetos/moeda.gd" id="moeda"]
 [ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
+[ext_resource type="Script" path="res://objetos/entrada.gd" id="entrada"]
 [ext_resource type="Texture2D" path="res://assets/cenario/vi_fundo.webp" id="fundo"]
 [ext_resource type="Texture2D" path="res://assets/cenario/vi_meio.webp" id="meio"]
 
@@ -95,7 +95,7 @@ vertex_colors = PackedColorArray(0.06, 0.05, 0.06, 0, 0.06, 0.05, 0.06, 0, 0.06,
 [node name="Enfeites" type="Node2D" parent="."]
 
 [node name="Dojo1" type="Sprite2D" parent="Enfeites"]
-z_index = -7
+z_index = -1
 position = Vector2(1152, 1482)
 scale = Vector2(1, 1)
 texture = ExtResource("vi_dojo")
@@ -106,7 +106,7 @@ region_enabled = true
 region_rect = Rect2(0, 0, 1687, 734)
 
 [node name="Poco1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(2784, 1482)
 scale = Vector2(1, 1)
 texture = ExtResource("vi")
@@ -117,7 +117,7 @@ region_enabled = true
 region_rect = Rect2(889, 0, 288, 331)
 
 [node name="Cerca1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(140.8, 1482)
 scale = Vector2(1, 1)
 texture = ExtResource("vi")
@@ -128,7 +128,7 @@ region_enabled = true
 region_rect = Rect2(1181, 0, 230, 152)
 
 [node name="Fardos1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(2163.2, 1482)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("vi")
@@ -139,7 +139,7 @@ region_enabled = true
 region_rect = Rect2(636, 0, 249, 203)
 
 [node name="Arroz1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(2982.4, 1482)
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("vi")
@@ -150,7 +150,7 @@ region_enabled = true
 region_rect = Rect2(1415, 0, 256, 191)
 
 [node name="Fardos2" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(2528, 1098)
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("vi")
@@ -170,6 +170,9 @@ position = Vector2(2944, 1482)
 
 [node name="Alto" type="Marker2D" parent="Entradas"]
 position = Vector2(2726.4, 586)
+
+[node name="Dojo" type="Marker2D" parent="Entradas"]
+position = Vector2(1152, 1482)
 
 [node name="Fazenda" type="Marker2D" parent="Entradas"]
 position = Vector2(358.4, 586)
@@ -229,41 +232,22 @@ script = ExtResource("portao")
 poder = "pulo_duplo"
 aviso = "Selado por vaga-lumes. Volte quando a Hotaru ensinar o Pulo do vaga-lume."
 
-[node name="Moeda1" type="Node2D" parent="."]
-position = Vector2(2208, 1156)
-script = ExtResource("moeda")
-
-[node name="Moeda2" type="Node2D" parent="."]
-position = Vector2(2560, 964)
-script = ExtResource("moeda")
-
-[node name="Moeda3" type="Node2D" parent="."]
-position = Vector2(2016, 772)
-script = ExtResource("moeda")
-
-[node name="Moeda4" type="Node2D" parent="."]
-position = Vector2(1408, 644)
-script = ExtResource("moeda")
-
-[node name="Moeda5" type="Node2D" parent="."]
-position = Vector2(896, 644)
-script = ExtResource("moeda")
-
-[node name="Moeda6" type="Node2D" parent="."]
-position = Vector2(640, 644)
-script = ExtResource("moeda")
-ouro = true
-
 [node name="Mukuro" parent="." instance=ExtResource("mukuro")]
 position = Vector2(128, 1482)
 
 [node name="Hotaru" parent="." instance=ExtResource("hotaru")]
 position = Vector2(18, 1462)
 
+[node name="PortaDoDojo" type="Node2D" parent="."]
+position = Vector2(1152, 1482)
+script = ExtResource("entrada")
+destino = "vi8"
+entrada = "Porta"
+
 [node name="Fala1" type="Node2D" parent="."]
 position = Vector2(576, 400)
 script = ExtResource("fala")
-texto = "Um dojo! Mas a porta está trancada…"
+texto = "Um dojo! A porta está aberta. Dá para treinar lá dentro."
 tempo = 3.5
 
 [node name="Fala2" type="Node2D" parent="."]

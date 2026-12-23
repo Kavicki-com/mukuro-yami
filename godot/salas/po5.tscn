@@ -12,7 +12,6 @@
 [ext_resource type="Texture2D" path="res://assets/cenario/po_objetos.webp" id="po"]
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="Script" path="res://objetos/portao.gd" id="portao"]
-[ext_resource type="Script" path="res://objetos/moeda.gd" id="moeda"]
 [ext_resource type="Script" path="res://objetos/luta.gd" id="luta"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
 [ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
@@ -88,8 +87,19 @@ vertex_colors = PackedColorArray(0.06, 0.05, 0.06, 0, 0.06, 0.05, 0.06, 0, 0.06,
 
 [node name="Enfeites" type="Node2D" parent="."]
 
+[node name="Vigia1" type="Sprite2D" parent="Enfeites"]
+z_index = -1
+position = Vector2(1984, 586)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("po")
+centered = false
+modulate = Color(0.78, 0.84, 0.92, 1)
+offset = Vector2(-109, -435)
+region_enabled = true
+region_rect = Rect2(422, 0, 218, 441)
+
 [node name="Junco1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(320, 650)
 scale = Vector2(1, 1)
 texture = ExtResource("po")
@@ -100,7 +110,7 @@ region_enabled = true
 region_rect = Rect2(1125, 0, 196, 146)
 
 [node name="Poste1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(736, 650)
 scale = Vector2(1, 1)
 texture = ExtResource("po")
@@ -110,19 +120,8 @@ offset = Vector2(-75, -256)
 region_enabled = true
 region_rect = Rect2(0, 0, 150, 262)
 
-[node name="Vigia1" type="Sprite2D" parent="Enfeites"]
-z_index = -6
-position = Vector2(1984, 586)
-scale = Vector2(0.9, 0.9)
-texture = ExtResource("po")
-centered = false
-modulate = Color(0.78, 0.84, 0.92, 1)
-offset = Vector2(-109, -435)
-region_enabled = true
-region_rect = Rect2(422, 0, 218, 441)
-
 [node name="Bote1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(2464, 650)
 scale = Vector2(1, 1)
 texture = ExtResource("po")
@@ -134,7 +133,7 @@ region_enabled = true
 region_rect = Rect2(154, 0, 264, 140)
 
 [node name="Junco2" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(1152, 586)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("po")
@@ -171,14 +170,6 @@ position = Vector2(2841.6, 650)
 script = ExtResource("portao")
 chave = "luta_po5"
 aviso = "O portão só abre quando os guardas caírem."
-
-[node name="Moeda1" type="Node2D" parent="."]
-position = Vector2(1408, 196)
-script = ExtResource("moeda")
-
-[node name="Moeda2" type="Node2D" parent="."]
-position = Vector2(1568, 196)
-script = ExtResource("moeda")
 
 [node name="Luta" type="Node2D" parent="."]
 position = Vector2(0, 0)

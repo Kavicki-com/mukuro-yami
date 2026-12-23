@@ -1,0 +1,54 @@
+REVISAO 1 - ARTE QUE FALTA (4 folhas)
+
+Uma conversa nova do Gemini para cada folha. Anexe as imagens indicadas, NA ORDEM.
+Baixe em tamanho original e salve em Downloads com o nome da folha.
+
+==================================================
+FOLHA 1 - SALVAR COMO: rv_portao_lateral
+ANEXAR: 1) portao_atual.png
+==================================================
+The attached image shows a red torii gate with wooden doors seen from the FRONT, closed and open. Redraw the SAME gate seen exactly from the SIDE (90 degree profile), for a 2D side-scrolling action game. The character walks left to right THROUGH it, so we look along the thickness of the gate, not at its front.
+One horizontal row of 4 frames, same size, same scale, same ground line, evenly spaced with wide empty gaps between them:
+1) CLOSED: in profile the gate is TALL and NARROW: one thick red pillar on a black stone base, the end of the curved black and red roof beam on top, and the thick edge of the closed wooden door, with iron bands and a padlock seen from the side.
+2) OPENING: the door leaf begins to swing toward the viewer, so a narrow slice of its planks appears.
+3) HALF OPEN: the door leaf is at 45 degrees, wider slice of planks.
+4) OPEN: the door leaf is fully turned to the viewer and rests against the pillar, planks and iron bands visible, padlock hanging open. The passage is free.
+The pillar, base and roof beam are IDENTICAL and in the same place in the 4 frames. Only the door changes. Height of the gate is about 3 times its closed width.
+Pure flat side view, no perspective, even moonlight. NO character, NO ground, NO shadow on the floor, NO text, NO lines between frames.
+Background: solid flat magenta (#FF00FF), crisp edges, no glow. No pink or purple in the gate.
+Hand-painted dark-fantasy anime style, dark ink outline, same colors as the attached image.
+
+==================================================
+FOLHA 2 - SALVAR COMO: rv_apoios
+ANEXAR: 1) estilo_vila.webp
+==================================================
+Sprite sheet of SUPPORTS that hold up platforms in a 2D side-scrolling action game, night in old Japan, same art style as the attached image.
+One horizontal row of 7 separate objects, all seen exactly from the front at eye level, all the same height, tops cut perfectly flat and at the same line, bottoms at the same line, wide empty gaps between them:
+1) one tall round dark wooden post. 2) two dark wooden posts joined by an X brace. 3) scaffolding of bamboo poles tied with rope. 4) one tall green bamboo post tied with rope. 5) one tall square pillar of small gray stones. 6) one thick wet wooden pier post with moss at the bottom. 7) two long hanging ropes, parallel, with an iron ring at the bottom of each one.
+In objects 1 to 6 the middle part has an even repeating pattern, so it can be cut and repeated to make taller supports.
+No platform on top of them. NO character, NO ground, NO lantern, NO text.
+Background: solid flat magenta (#FF00FF), crisp edges, no glow and no shadow. No pink or purple in the objects.
+Hand-painted dark-fantasy anime style, dark ink outline, even moonlight, low contrast, calm details.
+
+==================================================
+FOLHA 3 - SALVAR COMO: rv_telhados
+ANEXAR: 1) estilo_dojo.jpeg   2) estilo_vila.webp
+==================================================
+Sprite sheet of 2 COMPLETE long roofs to walk on, for a 2D side-scrolling action game, night in old Japan. Image 1 shows the tile style, image 2 the thatch style.
+Two roofs, one above the other, with a wide empty gap between them. Each roof fills almost the whole width of the canvas:
+TOP: long dark gray TILED roof. BOTTOM: long dark THATCHED straw roof tied with rope.
+Each roof: the ridge on top is ONE PERFECTLY FLAT HORIZONTAL LINE from end to end, because the character walks on it. Below the ridge the roof face comes down to the eaves, and under the eaves there is a strip of the house wall with dark wooden beams. Left end and right end are finished with a curved eave. The middle part has an even repeating pattern, so it can be cut and repeated to make a longer roof.
+Pure flat front view at eye level, the plane on top is NOT visible.
+NO character, NO lantern, NO tree, NO door, NO text.
+Background: solid flat magenta (#FF00FF), crisp edges, no glow and no shadow. No pink or purple in the roofs.
+Hand-painted dark-fantasy anime style, dark ink outline, even moonlight.
+
+==================================================
+FOLHA 4 - SALVAR COMO: rv_dojo
+ANEXAR: 1) estilo_interior.webp
+==================================================
+Background for ONE room of a 2D side-scrolling action game: the inside of an old village DOJO at night. Same art style, same camera, same horizon and same wooden floor height as the attached image, 16:9.
+Large EMPTY training hall: plain wooden wall panels, dark beams on the ceiling, paper windows with soft warm light, one rack with wooden training swords on the wall at the left, one hanging scroll with a simple ink brush circle in the center, two paper lanterns. The polished wooden floor is completely empty.
+Calm and simple: few objects, large plain areas, low contrast, darker than a character standing in front of it.
+NO buddha statue, NO altar, NO candles, NO table, NO training dummy, NO character, NO readable text.
+The picture fills the whole canvas, no border, no magenta.

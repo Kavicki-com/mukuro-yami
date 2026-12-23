@@ -29,6 +29,8 @@ func _process(dt: float) -> void:
 	Sons.tocar("kCloth3", 0.7, 40, 0.8)
 	var espera := 0.0
 	for e: Node2D in get_children():
+		if e.dorme:
+			continue
 		var chao := e.position.y
 		e.position.y = chao - 900.0
 		e.lado = 1 if mk.global_position.x > e.global_position.x else -1

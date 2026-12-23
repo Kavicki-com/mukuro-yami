@@ -260,6 +260,7 @@ var rip_t := 0.0            # janela do Kaeshi-waza
 
 # vida e especial
 var vida := VIDA_MAX
+var afogando := false       # caiu na água: afunda na pose de ferido (objetos/agua.gd)
 var ferido := 0.0           # recuo de levar golpe (sem controle)
 var morto := false
 var folego := FOLEGO_MAX
@@ -1442,7 +1443,9 @@ func descansar(lanterna: Node2D) -> void:
 	if ho != null:
 		ho.vida = ho.VIDA_MAX
 	# os inimigos voltam; os onigiri não
+	Mapa.vencidos.clear()
 	get_tree().call_group("inimigos", "reiniciar")
+	get_tree().call_group("dormindo", "acordar")
 	Impacto.clarao(DOURADO, 0.3, 0.6)
 	Sons.tocar("iBell0", 0.5, 20)
 	Efeitos.de(self).faiscas(lanterna.global_position + Vector2(0, -120), 22, DOURADO, 160, 1.4, 4, -140)
@@ -1517,6 +1520,8 @@ func _quadro() -> String:
 		return "Mt1" if t < 0.2 else "Mt2" if t < 0.3 else "Mt3" if t < 0.45 else "Mt4" if t < 0.6 else "Mt5"
 	if agarrado != null:
 		return "NMh%d" % (1 + int(tempo * 10.0) % 2)
+	if afogando:
+		return "NMh%d" % (1 + int(tempo * 6.0) % 2)
 	if ferido > 0.0:
 		return "NMh%d" % clampi(int((FERIDO_T - ferido) / FERIDO_T * 4.0), 0, 3)
 	if bm_anim != null:

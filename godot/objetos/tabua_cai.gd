@@ -1,5 +1,5 @@
 extends StaticBody2D
-## Tábua solta: treme quando o Mukuro pisa, cai logo depois e volta depois de um tempo.
+## Tábua podre: racha e solta lascas quando o Mukuro pisa, quebra em pedaços e volta depois de um tempo.
 
 @export var aguenta := 0.55
 @export var volta := 3.0
@@ -9,9 +9,11 @@ const LARG := 320.0
 
 var _t := -1.0        # tempo pisado (-1 = ninguém pisou)
 var _fora := 0.0      # tempo até voltar
-var _vy := 0.0
 var _spr: Sprite2D
 var _forma: CollisionShape2D
+var _cacos := []        # [sprite, velocidade, giro, atraso]
+var _rachas := Node2D.new()
+var _lasca := 0.0
 
 
 func _ready() -> void:
@@ -23,6 +25,26 @@ func _ready() -> void:
 	_spr.position.y = -10
 	_spr.z_index = -1
 	add_child(_spr)
+	# seis pedaços de larguras diferentes, com o corte torto
+	var cortes := [0.0, 46.0, 104.0, 150.0, 214.0, 262.0, LARG]
+	for i in 6:
+		var c := Sprite2D.new()
+		c.texture = _spr.texture
+		c.region_enabled = true
+		c.region_rect = Rect2(704 + cortes[i], 256, cortes[i + 1] - cortes[i], 64)
+		c.z_index = -1
+		c.visible = false
+		add_child(c)
+		_cacos.append([c, Vector2.ZERO, 0.0, 0.0, Vector2((cortes[i] + cortes[i + 1]) / 2.0, 22.0)])
+	for i in range(1, 6):
+		var l := Line2D.new()
+		var x: float = cortes[i]
+		l.points = PackedVector2Array([Vector2(x - 5, -4), Vector2(x + 4, 5), Vector2(x - 3, 12), Vector2(x + 5, 21), Vector2(x, 29)])
+		l.width = 3.5
+		l.default_color = Color(0.05, 0.03, 0.02)
+		_rachas.add_child(l)
+	add_child(_rachas)
+	_rachar(0.0)
 	_forma = CollisionShape2D.new()
 	var r := RectangleShape2D.new()
 	r.size = Vector2(LARG, 24)
@@ -35,9 +57,14 @@ func _ready() -> void:
 func _physics_process(dt: float) -> void:
 	if _fora > 0.0:
 		_fora -= dt
-		_vy += 2200.0 * dt
-		_spr.position.y += _vy * dt
-		_spr.modulate.a = maxf(0.0, _spr.modulate.a - dt * 1.6)
+		for c in _cacos:
+			c[3] -= dt
+			if c[3] > 0.0:
+				continue
+			c[1].y += 1900.0 * dt
+			c[0].position += c[1] * dt
+			c[0].rotation += c[2] * dt
+			c[0].modulate.a = maxf(0.0, c[0].modulate.a - dt * 1.1)
 		if _fora <= 0.0:
 			_voltar()
 		return
@@ -50,18 +77,53 @@ func _physics_process(dt: float) -> void:
 		return
 	_t += dt
 	_spr.position = Vector2(sin(_t * 70.0) * 3.0, -10.0 + absf(sin(_t * 52.0)) * 3.0)
+	_rachas.position = _spr.position + Vector2(0, 10)
+	_rachar(_t / aguenta)
+	_lasca -= dt
+	if _lasca <= 0.0:
+		_lasca = 0.09
+		Efeitos.de(self).faiscas(global_position + Vector2(randf() * LARG, 20), 2, Color("7a5c3c"), 90, 0.7, 6, 1300)
 	if _t >= aguenta:
 		_fora = volta
-		_vy = 60.0
+		_quebrar()
 		_forma.set_deferred("disabled", true)
 		Sons.tocar("impSoft", 0.6, 40, 0.8)
 		for i in 6:
 			Efeitos.de(self).faiscas(global_position + Vector2(randf() * LARG, 8), 3, Color("7a5c3c"), 220, 0.6, 8, 1300)
 
 
+## as rachaduras aparecem uma depois da outra e descem
+func _rachar(q: float) -> void:
+	for i in _rachas.get_child_count():
+		var l := _rachas.get_child(i) as Line2D
+		var k := clampf(q * 1.6 - [0.45, 0.1, 0.3, 0.0, 0.55][i], 0.0, 0.5) * 2.0
+		l.visible = k > 0.0
+		l.scale.y = k
+
+
+func _quebrar() -> void:
+	_spr.visible = false
+	_rachar(0.0)
+	var ordem := [0.12, 0.05, 0.0, 0.03, 0.08, 0.16]
+	for i in _cacos.size():
+		var c: Array = _cacos[i]
+		c[0].visible = true
+		c[0].modulate.a = 1.0
+		c[0].position = c[4]
+		c[0].rotation = 0.0
+		c[1] = Vector2(randf_range(-70, 70), randf_range(-120, 40))
+		c[2] = randf_range(-3.5, 3.5)
+		c[3] = ordem[i]
+	Sons.tocar("kChop", 0.5, 60, 0.8)
+
+
 func _voltar() -> void:
 	_t = -1.0
-	_vy = 0.0
+	_spr.visible = true
+	_spr.modulate.a = 0.0
+	_rachar(0.0)
+	for c in _cacos:
+		c[0].visible = false
 	_spr.position = Vector2(0, -10)
 	_forma.set_deferred("disabled", false)
 	create_tween().tween_property(_spr, "modulate:a", 1.0, 0.25)

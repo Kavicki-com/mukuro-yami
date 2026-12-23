@@ -66,7 +66,7 @@ vertex_colors = PackedColorArray(0.06, 0.05, 0.06, 0, 0.06, 0.05, 0.06, 0, 0.06,
 [node name="Enfeites" type="Node2D" parent="."]
 
 [node name="Bandeira1" type="Sprite2D" parent="Enfeites"]
-z_index = -6
+z_index = -1
 position = Vector2(576, 650)
 scale = Vector2(1, 1)
 texture = ExtResource("ko")
@@ -76,8 +76,20 @@ offset = Vector2(-95, -560)
 region_enabled = true
 region_rect = Rect2(0, 0, 190, 566)
 
+[node name="Bandeira2" type="Sprite2D" parent="Enfeites"]
+z_index = -1
+position = Vector2(2496, 650)
+scale = Vector2(1, 1)
+texture = ExtResource("ko")
+centered = false
+modulate = Color(0.78, 0.82, 0.9, 1)
+offset = Vector2(-95, -560)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(0, 0, 190, 566)
+
 [node name="Lampiao1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(1024, 650)
 scale = Vector2(1, 1)
 texture = ExtResource("ko")
@@ -88,7 +100,7 @@ region_enabled = true
 region_rect = Rect2(458, 0, 135, 344)
 
 [node name="Tambor1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(1536, 650)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("ko")
@@ -99,7 +111,7 @@ region_enabled = true
 region_rect = Rect2(597, 0, 226, 323)
 
 [node name="Lampiao2" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(2048, 650)
 scale = Vector2(1, 1)
 texture = ExtResource("ko")
@@ -108,18 +120,6 @@ modulate = Color(0.78, 0.82, 0.9, 1)
 offset = Vector2(-67.5, -338)
 region_enabled = true
 region_rect = Rect2(458, 0, 135, 344)
-
-[node name="Bandeira2" type="Sprite2D" parent="Enfeites"]
-z_index = -6
-position = Vector2(2496, 650)
-scale = Vector2(1, 1)
-texture = ExtResource("ko")
-centered = false
-modulate = Color(0.78, 0.82, 0.9, 1)
-offset = Vector2(-95, -560)
-flip_h = true
-region_enabled = true
-region_rect = Rect2(0, 0, 190, 566)
 
 [node name="Entradas" type="Node2D" parent="."]
 

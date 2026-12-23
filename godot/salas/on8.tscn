@@ -64,7 +64,7 @@ vertex_colors = PackedColorArray(0.06, 0.05, 0.06, 0, 0.06, 0.05, 0.06, 0, 0.06,
 [node name="Enfeites" type="Node2D" parent="."]
 
 [node name="Roupas1" type="Sprite2D" parent="Enfeites"]
-z_index = -6
+z_index = -1
 position = Vector2(640, 650)
 scale = Vector2(1, 1)
 texture = ExtResource("on")
@@ -74,19 +74,8 @@ offset = Vector2(-137.5, -191)
 region_enabled = true
 region_rect = Rect2(546, 0, 275, 197)
 
-[node name="Cestos1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
-position = Vector2(1088, 650)
-scale = Vector2(1, 1)
-texture = ExtResource("on")
-centered = false
-modulate = Color(0.8, 0.84, 0.92, 1)
-offset = Vector2(-107, -176)
-region_enabled = true
-region_rect = Rect2(1120, 0, 214, 182)
-
 [node name="Carroca1" type="Sprite2D" parent="Enfeites"]
-z_index = -6
+z_index = -1
 position = Vector2(1536, 650)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("on")
@@ -96,8 +85,30 @@ offset = Vector2(-145.5, -259)
 region_enabled = true
 region_rect = Rect2(825, 0, 291, 265)
 
+[node name="Roupas2" type="Sprite2D" parent="Enfeites"]
+z_index = -1
+position = Vector2(2400, 650)
+scale = Vector2(1, 1)
+texture = ExtResource("on")
+centered = false
+modulate = Color(0.8, 0.84, 0.92, 1)
+offset = Vector2(-137.5, -191)
+region_enabled = true
+region_rect = Rect2(546, 0, 275, 197)
+
+[node name="Cestos1" type="Sprite2D" parent="Enfeites"]
+z_index = -1
+position = Vector2(1088, 650)
+scale = Vector2(1, 1)
+texture = ExtResource("on")
+centered = false
+modulate = Color(0.8, 0.84, 0.92, 1)
+offset = Vector2(-107, -176)
+region_enabled = true
+region_rect = Rect2(1120, 0, 214, 182)
+
 [node name="Cestos2" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(2048, 650)
 scale = Vector2(1, 1)
 texture = ExtResource("on")
@@ -107,17 +118,6 @@ offset = Vector2(-107, -176)
 flip_h = true
 region_enabled = true
 region_rect = Rect2(1120, 0, 214, 182)
-
-[node name="Roupas2" type="Sprite2D" parent="Enfeites"]
-z_index = -6
-position = Vector2(2400, 650)
-scale = Vector2(1, 1)
-texture = ExtResource("on")
-centered = false
-modulate = Color(0.8, 0.84, 0.92, 1)
-offset = Vector2(-137.5, -191)
-region_enabled = true
-region_rect = Rect2(546, 0, 275, 197)
 
 [node name="Entradas" type="Node2D" parent="."]
 

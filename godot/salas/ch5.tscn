@@ -13,7 +13,6 @@
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="Script" path="res://objetos/jizo.gd" id="jizo"]
 [ext_resource type="Script" path="res://objetos/portao.gd" id="portao"]
-[ext_resource type="Script" path="res://objetos/moeda.gd" id="moeda"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
 [ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/ch_jardim.webp" id="fundo"]
@@ -137,19 +136,8 @@ vertex_colors = PackedColorArray(0.06, 0.05, 0.06, 0, 0.06, 0.05, 0.06, 0, 0.06,
 
 [node name="Enfeites" type="Node2D" parent="."]
 
-[node name="Caixotes1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
-position = Vector2(1248, 2378)
-scale = Vector2(0.9, 0.9)
-texture = ExtResource("ch")
-centered = false
-modulate = Color(0.72, 0.75, 0.82, 1)
-offset = Vector2(-107.5, -178)
-region_enabled = true
-region_rect = Rect2(527, 0, 215, 184)
-
 [node name="Armario1" type="Sprite2D" parent="Enfeites"]
-z_index = -6
+z_index = -1
 position = Vector2(768, 2378)
 scale = Vector2(1, 1)
 texture = ExtResource("ch")
@@ -158,6 +146,17 @@ modulate = Color(0.72, 0.75, 0.82, 1)
 offset = Vector2(-95, -336)
 region_enabled = true
 region_rect = Rect2(333, 0, 190, 342)
+
+[node name="Caixotes1" type="Sprite2D" parent="Enfeites"]
+z_index = -1
+position = Vector2(1248, 2378)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("ch")
+centered = false
+modulate = Color(0.72, 0.75, 0.82, 1)
+offset = Vector2(-107.5, -178)
+region_enabled = true
+region_rect = Rect2(527, 0, 215, 184)
 
 [node name="Entradas" type="Node2D" parent="."]
 
@@ -213,31 +212,6 @@ position = Vector2(1363.2, 394)
 script = ExtResource("portao")
 poder = "pulo_duplo"
 aviso = "Selado por vaga-lumes. A Hotaru ainda não sabe abrir este."
-
-[node name="Moeda1" type="Node2D" parent="."]
-position = Vector2(1056, 2052)
-script = ExtResource("moeda")
-
-[node name="Moeda2" type="Node2D" parent="."]
-position = Vector2(640, 1860)
-script = ExtResource("moeda")
-
-[node name="Moeda3" type="Node2D" parent="."]
-position = Vector2(1120, 1668)
-script = ExtResource("moeda")
-
-[node name="Moeda4" type="Node2D" parent="."]
-position = Vector2(704, 1092)
-script = ExtResource("moeda")
-
-[node name="Moeda5" type="Node2D" parent="."]
-position = Vector2(1120, 900)
-script = ExtResource("moeda")
-
-[node name="Moeda6" type="Node2D" parent="."]
-position = Vector2(1280, 260)
-script = ExtResource("moeda")
-ouro = true
 
 [node name="Mukuro" parent="." instance=ExtResource("mukuro")]
 position = Vector2(128, 2378)

@@ -14,7 +14,6 @@
 [ext_resource type="Script" path="res://objetos/roda.gd" id="roda"]
 [ext_resource type="Script" path="res://objetos/agua.gd" id="agua"]
 [ext_resource type="Script" path="res://objetos/jizo.gd" id="jizo"]
-[ext_resource type="Script" path="res://objetos/moeda.gd" id="moeda"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
 [ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/vi_fundo.webp" id="fundo"]
@@ -112,7 +111,7 @@ vertex_colors = PackedColorArray(0.06, 0.05, 0.06, 0, 0.06, 0.05, 0.06, 0, 0.06,
 [node name="Enfeites" type="Node2D" parent="."]
 
 [node name="Fardos1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(352, 2378)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("vi")
@@ -123,7 +122,7 @@ region_enabled = true
 region_rect = Rect2(636, 0, 249, 203)
 
 [node name="Cerca1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(128, 2378)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("vi")
@@ -134,7 +133,7 @@ region_enabled = true
 region_rect = Rect2(1181, 0, 230, 152)
 
 [node name="Arroz1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(294.4, 1482)
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("vi")
@@ -145,7 +144,7 @@ region_enabled = true
 region_rect = Rect2(1415, 0, 256, 191)
 
 [node name="Arroz2" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(300.8, 778)
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("vi")
@@ -219,31 +218,6 @@ largura = 1024.0
 position = Vector2(128, 778)
 script = ExtResource("jizo")
 escrito = "Para quem carregou água a vida inteira e nunca reclamou do peso."
-
-[node name="Moeda1" type="Node2D" parent="."]
-position = Vector2(672, 2052)
-script = ExtResource("moeda")
-
-[node name="Moeda2" type="Node2D" parent="."]
-position = Vector2(1056, 1860)
-script = ExtResource("moeda")
-
-[node name="Moeda3" type="Node2D" parent="."]
-position = Vector2(704, 1668)
-script = ExtResource("moeda")
-
-[node name="Moeda4" type="Node2D" parent="."]
-position = Vector2(1120, 1476)
-script = ExtResource("moeda")
-
-[node name="Moeda5" type="Node2D" parent="."]
-position = Vector2(1120, 1092)
-script = ExtResource("moeda")
-
-[node name="Moeda6" type="Node2D" parent="."]
-position = Vector2(704, 900)
-script = ExtResource("moeda")
-ouro = true
 
 [node name="Mukuro" parent="." instance=ExtResource("mukuro")]
 position = Vector2(128, 2378)

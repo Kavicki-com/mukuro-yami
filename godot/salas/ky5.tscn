@@ -13,7 +13,6 @@
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="Script" path="res://objetos/alavanca.gd" id="alavanca"]
 [ext_resource type="Script" path="res://objetos/portao.gd" id="portao"]
-[ext_resource type="Script" path="res://objetos/moeda.gd" id="moeda"]
 [ext_resource type="Script" path="res://objetos/luta.gd" id="luta"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
 [ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
@@ -92,18 +91,8 @@ vertex_colors = PackedColorArray(0.06, 0.05, 0.06, 0, 0.06, 0.05, 0.06, 0, 0.06,
 
 [node name="Enfeites" type="Node2D" parent="."]
 
-[node name="Moita1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
-position = Vector2(192, 650)
-scale = Vector2(0.7, 0.7)
-texture = ExtResource("estr")
-centered = false
-offset = Vector2(-184, -179)
-region_enabled = true
-region_rect = Rect2(303, 716, 368, 185)
-
 [node name="Bordo1" type="Sprite2D" parent="Enfeites"]
-z_index = -6
+z_index = -1
 position = Vector2(1280, 650)
 scale = Vector2(1.4, 1.4)
 texture = ExtResource("estr")
@@ -112,8 +101,18 @@ offset = Vector2(-181.5, -324)
 region_enabled = true
 region_rect = Rect2(1400, 368, 363, 330)
 
+[node name="Moita1" type="Sprite2D" parent="Enfeites"]
+z_index = -1
+position = Vector2(192, 650)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("estr")
+centered = false
+offset = Vector2(-184, -179)
+region_enabled = true
+region_rect = Rect2(303, 716, 368, 185)
+
 [node name="Moita2" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(2304, 650)
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("estr")
@@ -172,14 +171,6 @@ position = Vector2(2848, 650)
 script = ExtResource("portao")
 chave = "luta_ky5"
 aviso = "O portão só abre quando os guardas caírem."
-
-[node name="Moeda1" type="Node2D" parent="."]
-position = Vector2(480, 260)
-script = ExtResource("moeda")
-
-[node name="Moeda2" type="Node2D" parent="."]
-position = Vector2(864, 68)
-script = ExtResource("moeda")
 
 [node name="Luta" type="Node2D" parent="."]
 position = Vector2(0, 0)

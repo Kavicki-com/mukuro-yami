@@ -13,7 +13,6 @@
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="Script" path="res://objetos/agua.gd" id="agua"]
 [ext_resource type="Script" path="res://objetos/bau.gd" id="bau"]
-[ext_resource type="Script" path="res://objetos/moeda.gd" id="moeda"]
 [ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/ch_jardim.webp" id="fundo"]
 
@@ -66,7 +65,7 @@ vertex_colors = PackedColorArray(0.06, 0.05, 0.06, 0, 0.06, 0.05, 0.06, 0, 0.06,
 [node name="Enfeites" type="Node2D" parent="."]
 
 [node name="Toro1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(2176, 650)
 scale = Vector2(1, 1)
 texture = ExtResource("ch")
@@ -77,7 +76,7 @@ region_enabled = true
 region_rect = Rect2(0, 0, 113, 276)
 
 [node name="Bonsai1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(2560, 650)
 scale = Vector2(1, 1)
 texture = ExtResource("ch")
@@ -88,7 +87,7 @@ region_enabled = true
 region_rect = Rect2(997, 0, 205, 193)
 
 [node name="Toro2" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(1088, 650)
 scale = Vector2(1, 1)
 texture = ExtResource("ch")
@@ -99,7 +98,7 @@ region_enabled = true
 region_rect = Rect2(0, 0, 113, 276)
 
 [node name="Caixotes1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(384, 650)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("ch")
@@ -110,7 +109,7 @@ region_enabled = true
 region_rect = Rect2(527, 0, 215, 184)
 
 [node name="Bonsai2" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(768, 650)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("ch")
@@ -148,16 +147,6 @@ position = Vector2(384, 202)
 script = ExtResource("bau")
 prata = 40
 amuleto = "sino"
-
-[node name="Moeda1" type="Node2D" parent="."]
-position = Vector2(1600, 324)
-script = ExtResource("moeda")
-ouro = true
-
-[node name="Moeda2" type="Node2D" parent="."]
-position = Vector2(704, 68)
-script = ExtResource("moeda")
-ouro = true
 
 [node name="Mukuro" parent="." instance=ExtResource("mukuro")]
 position = Vector2(2880, 650)

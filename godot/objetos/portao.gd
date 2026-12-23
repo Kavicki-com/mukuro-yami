@@ -18,7 +18,7 @@ var _forma: CollisionShape2D
 
 
 func _ready() -> void:
-	z_index = -3
+	z_index = -1   # por cima do piso, como todo elemento de cenário
 	spr.texture = TEX
 	spr.centered = false
 	spr.region_enabled = true

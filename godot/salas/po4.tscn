@@ -14,7 +14,6 @@
 [ext_resource type="Script" path="res://objetos/nevoa.gd" id="nevoa"]
 [ext_resource type="Script" path="res://objetos/agua.gd" id="agua"]
 [ext_resource type="Script" path="res://objetos/jizo.gd" id="jizo"]
-[ext_resource type="Script" path="res://objetos/moeda.gd" id="moeda"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
 [ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/po_fundo.webp" id="fundo"]
@@ -65,7 +64,7 @@ vertex_colors = PackedColorArray(0.06, 0.05, 0.06, 0, 0.06, 0.05, 0.06, 0, 0.06,
 [node name="Enfeites" type="Node2D" parent="."]
 
 [node name="Junco1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(384, 650)
 scale = Vector2(1, 1)
 texture = ExtResource("po")
@@ -76,7 +75,7 @@ region_enabled = true
 region_rect = Rect2(1125, 0, 196, 146)
 
 [node name="Poste1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(1056, 650)
 scale = Vector2(1, 1)
 texture = ExtResource("po")
@@ -87,7 +86,7 @@ region_enabled = true
 region_rect = Rect2(0, 0, 150, 262)
 
 [node name="Rede1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(1664, 586)
 scale = Vector2(1, 1)
 texture = ExtResource("po")
@@ -98,7 +97,7 @@ region_enabled = true
 region_rect = Rect2(644, 0, 219, 198)
 
 [node name="Junco2" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(2176, 586)
 scale = Vector2(1, 1)
 texture = ExtResource("po")
@@ -110,7 +109,7 @@ region_enabled = true
 region_rect = Rect2(1125, 0, 196, 146)
 
 [node name="Bote1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(2944, 586)
 scale = Vector2(1, 1)
 texture = ExtResource("po")
@@ -121,7 +120,7 @@ region_enabled = true
 region_rect = Rect2(154, 0, 264, 140)
 
 [node name="Junco3" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(3520, 650)
 scale = Vector2(1, 1)
 texture = ExtResource("po")
@@ -132,7 +131,7 @@ region_enabled = true
 region_rect = Rect2(1125, 0, 196, 146)
 
 [node name="Poste2" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(3904, 650)
 scale = Vector2(1, 1)
 texture = ExtResource("po")
@@ -144,7 +143,7 @@ region_enabled = true
 region_rect = Rect2(0, 0, 150, 262)
 
 [node name="Junco4" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(4288, 650)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("po")
@@ -196,23 +195,6 @@ largura = 320.0
 position = Vector2(3180.8, 586)
 script = ExtResource("jizo")
 escrito = "Para quem atravessou sem ver o outro lado."
-
-[node name="Moeda1" type="Node2D" parent="."]
-position = Vector2(736, 260)
-script = ExtResource("moeda")
-
-[node name="Moeda2" type="Node2D" parent="."]
-position = Vector2(1312, 388)
-script = ExtResource("moeda")
-
-[node name="Moeda3" type="Node2D" parent="."]
-position = Vector2(2528, 388)
-script = ExtResource("moeda")
-
-[node name="Moeda4" type="Node2D" parent="."]
-position = Vector2(3392, 356)
-script = ExtResource("moeda")
-ouro = true
 
 [node name="Mukuro" parent="." instance=ExtResource("mukuro")]
 position = Vector2(128, 650)

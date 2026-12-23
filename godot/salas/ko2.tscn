@@ -15,7 +15,6 @@
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="PackedScene" path="res://objetos/lanterna.tscn" id="lanterna"]
 [ext_resource type="Script" path="res://objetos/portao.gd" id="portao"]
-[ext_resource type="Script" path="res://objetos/moeda.gd" id="moeda"]
 [ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/ko_fundo.webp" id="fundo"]
 
@@ -71,7 +70,7 @@ vertex_colors = PackedColorArray(0.06, 0.05, 0.06, 0, 0.06, 0.05, 0.06, 0, 0.06,
 [node name="Enfeites" type="Node2D" parent="."]
 
 [node name="Dojo1" type="Sprite2D" parent="Enfeites"]
-z_index = -7
+z_index = -1
 position = Vector2(1216, 1482)
 scale = Vector2(1, 1)
 texture = ExtResource("vi_dojo")
@@ -82,7 +81,7 @@ region_enabled = true
 region_rect = Rect2(0, 0, 1687, 734)
 
 [node name="Pinheiro1" type="Sprite2D" parent="Enfeites"]
-z_index = -6
+z_index = -1
 position = Vector2(179.2, 1482)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("estr")
@@ -91,19 +90,8 @@ offset = Vector2(-179, -331)
 region_enabled = true
 region_rect = Rect2(1038, 368, 358, 337)
 
-[node name="Lampiao1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
-position = Vector2(2208, 1482)
-scale = Vector2(1, 1)
-texture = ExtResource("ko")
-centered = false
-modulate = Color(0.78, 0.82, 0.9, 1)
-offset = Vector2(-67.5, -338)
-region_enabled = true
-region_rect = Rect2(458, 0, 135, 344)
-
 [node name="Bandeira1" type="Sprite2D" parent="Enfeites"]
-z_index = -6
+z_index = -1
 position = Vector2(2880, 1482)
 scale = Vector2(1, 1)
 texture = ExtResource("ko")
@@ -114,7 +102,7 @@ region_enabled = true
 region_rect = Rect2(0, 0, 190, 566)
 
 [node name="Pinheiro2" type="Sprite2D" parent="Enfeites"]
-z_index = -6
+z_index = -1
 position = Vector2(2688, 1098)
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("estr")
@@ -122,6 +110,17 @@ centered = false
 offset = Vector2(-179, -331)
 region_enabled = true
 region_rect = Rect2(1038, 368, 358, 337)
+
+[node name="Lampiao1" type="Sprite2D" parent="Enfeites"]
+z_index = -1
+position = Vector2(2208, 1482)
+scale = Vector2(1, 1)
+texture = ExtResource("ko")
+centered = false
+modulate = Color(0.78, 0.82, 0.9, 1)
+offset = Vector2(-67.5, -338)
+region_enabled = true
+region_rect = Rect2(458, 0, 135, 344)
 
 [node name="Entradas" type="Node2D" parent="."]
 
@@ -191,27 +190,6 @@ position = Vector2(217.6, 586)
 script = ExtResource("portao")
 poder = "parede"
 aviso = "Um poço de paredes lisas. Só com garras daria para sair de lá."
-
-[node name="Moeda1" type="Node2D" parent="."]
-position = Vector2(2336, 1156)
-script = ExtResource("moeda")
-
-[node name="Moeda2" type="Node2D" parent="."]
-position = Vector2(2720, 964)
-script = ExtResource("moeda")
-
-[node name="Moeda3" type="Node2D" parent="."]
-position = Vector2(1760, 644)
-script = ExtResource("moeda")
-
-[node name="Moeda4" type="Node2D" parent="."]
-position = Vector2(1248, 580)
-script = ExtResource("moeda")
-
-[node name="Moeda5" type="Node2D" parent="."]
-position = Vector2(736, 516)
-script = ExtResource("moeda")
-ouro = true
 
 [node name="Mukuro" parent="." instance=ExtResource("mukuro")]
 position = Vector2(128, 1482)

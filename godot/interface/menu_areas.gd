@@ -14,7 +14,7 @@ const NOMES := {
 	"bb1": "Entrada do bambuzal", "bb2": "Clareira da raposa", "bb3": "Poço de bambu", "bb4": "Riacho escondido",
 	"bb5": "Saída do bambuzal", "bb6": "Trilha das copas", "bb7": "Santuário da raposa",
 	"vi1": "Arrozal alagado", "vi2": "Praça dos aldeões", "vi3": "Celeiro", "vi4": "Roda d'água",
-	"vi5": "Saída para a casa de chá", "vi6": "Telhados da vila", "vi7": "Casa de fazenda",
+	"vi5": "Saída para a casa de chá", "vi6": "Telhados da vila", "vi7": "Casa de fazenda", "vi8": "Dojo",
 	"ch1": "Jardim da casa de chá", "ch2": "Salão de chá", "ch3": "Cozinha", "ch4": "Adega de chá",
 	"ch5": "Escada de serviço", "ch6": "Salão dos guardas", "ch7": "Fundos da casa",
 	"po1": "Cabeceira da ponte", "po2": "Tabuleiro quebrado", "po3": "Torre do meio", "po4": "Névoa densa",

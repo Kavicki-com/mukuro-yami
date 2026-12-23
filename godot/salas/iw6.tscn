@@ -13,7 +13,6 @@
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="Script" path="res://objetos/chuva.gd" id="chuva"]
 [ext_resource type="Script" path="res://objetos/veu.gd" id="veu"]
-[ext_resource type="Script" path="res://objetos/moeda.gd" id="moeda"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
 [ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/iw_fundo.webp" id="fundo"]
@@ -64,7 +63,7 @@ vertex_colors = PackedColorArray(0.06, 0.05, 0.06, 0, 0.06, 0.05, 0.06, 0, 0.06,
 [node name="Enfeites" type="Node2D" parent="."]
 
 [node name="Iwtenda1" type="Sprite2D" parent="Enfeites"]
-z_index = -6
+z_index = -1
 position = Vector2(448, 650)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("iw")
@@ -75,7 +74,7 @@ region_enabled = true
 region_rect = Rect2(461, 0, 304, 198)
 
 [node name="Iwposte1" type="Sprite2D" parent="Enfeites"]
-z_index = -6
+z_index = -1
 position = Vector2(800, 650)
 scale = Vector2(1, 1)
 texture = ExtResource("iw")
@@ -85,19 +84,8 @@ offset = Vector2(-72, -287)
 region_enabled = true
 region_rect = Rect2(769, 0, 144, 293)
 
-[node name="Iwtreino1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
-position = Vector2(1056, 650)
-scale = Vector2(1, 1)
-texture = ExtResource("iw")
-centered = false
-modulate = Color(0.84, 0.88, 0.95, 1)
-offset = Vector2(-104, -169)
-region_enabled = true
-region_rect = Rect2(917, 0, 208, 175)
-
 [node name="Iwtenda2" type="Sprite2D" parent="Enfeites"]
-z_index = -6
+z_index = -1
 position = Vector2(1984, 650)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("iw")
@@ -108,8 +96,19 @@ flip_h = true
 region_enabled = true
 region_rect = Rect2(461, 0, 304, 198)
 
+[node name="Iwtreino1" type="Sprite2D" parent="Enfeites"]
+z_index = -1
+position = Vector2(1056, 650)
+scale = Vector2(1, 1)
+texture = ExtResource("iw")
+centered = false
+modulate = Color(0.84, 0.88, 0.95, 1)
+offset = Vector2(-104, -169)
+region_enabled = true
+region_rect = Rect2(917, 0, 208, 175)
+
 [node name="Iwtreino2" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(2336, 650)
 scale = Vector2(1, 1)
 texture = ExtResource("iw")
@@ -121,7 +120,7 @@ region_enabled = true
 region_rect = Rect2(917, 0, 208, 175)
 
 [node name="Iwjunco1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(2880, 650)
 scale = Vector2(1, 1)
 texture = ExtResource("iw")
@@ -171,14 +170,6 @@ forca = 0.5
 [node name="Veu" type="StaticBody2D" parent="."]
 position = Vector2(2624, 650)
 script = ExtResource("veu")
-
-[node name="Moeda1" type="Node2D" parent="."]
-position = Vector2(1376, 388)
-script = ExtResource("moeda")
-
-[node name="Moeda2" type="Node2D" parent="."]
-position = Vector2(1504, 388)
-script = ExtResource("moeda")
 
 [node name="Mukuro" parent="." instance=ExtResource("mukuro")]
 position = Vector2(128, 650)

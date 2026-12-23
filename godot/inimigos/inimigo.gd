@@ -2,7 +2,7 @@ extends Node2D
 ## Mob genérico: capanga, lanceiro, samurai, veterano, lanceiro arremessador, arqueiro, brutamontes e fantasma.
 ## Números e comportamento de game/index.html: TYPES, MOVES, MOVESET, updEnemy, strike, hitEnemy, tryParry,
 ## enemyFrame, archerAI, enemyJump, enemyAir e pick. Diferença da sala de teste: quem é invocado pelo menu
-## some depois de morrer; não há moedas ainda.
+## some depois de morrer e deixa moeda. Vencido, só volta quando o Mukuro descansa (ou morre).
 
 const ESCALA := 0.75
 # os inimigos saíam uns 10% mais baixos que o Mukuro (256 px contra 281 na tela); o Jorge pediu do tamanho dele.
@@ -49,7 +49,7 @@ const TIPOS := {
 		"golpes": ["rapido", "pesado", "alto"]},
 	"naginata": {"w": "Mnagw", "a": "Mnaga", "d": "Mnagd", "n": 9, "hp": 70, "dmg": 17, "spd": 210, "wind": 0.75, "reach": 290, "rec": 0.75, "h": 260, "stride": 34,
 		"golpes": ["rasteira", "estocada", "rasteira"]},
-	"monge": {"w": "Mmonw", "a": "Mmona", "d": "Mmond", "n": 9, "hp": 48, "dmg": 13, "spd": 0, "wind": 0.9, "reach": 0, "rec": 0.9, "light": true, "h": 260, "stride": 30, "archer": true, "proj": "orbe", "float": true,
+	"monge": {"w": "Mmonw", "a": "Mmona", "d": "Mmond", "n": 9, "hp": 48, "dmg": 13, "spd": 0, "wind": 0.9, "reach": 0, "rec": 0.9, "light": true, "h": 260, "stride": 30, "archer": true, "proj": "orbe", "float": true, "ronda": 80.0,
 		"golpes": ["rapido"]},
 	"sombra": {"w": "Msomw", "a": "Msoma", "d": "Msomd", "n": 9, "hp": 70, "dmg": 20, "spd": 260, "wind": 0.55, "reach": 230, "rec": 0.65, "sees": true, "h": 265, "stride": 38, "ciclo": [3, 4], "voo": "7",
 		"golpes": ["alto", "rapido", "estocada"]},
@@ -72,6 +72,7 @@ const GOLPES := {
 
 const Q := preload("res://inimigos/quadros_inimigos.gd")
 const FLECHA := preload("res://inimigos/flecha.tscn")
+const MOEDA := preload("res://objetos/moeda.gd")
 const BARRIL := preload("res://objetos/barril.gd")
 const FLECHA_CHAO := preload("res://objetos/flecha_chao.gd")
 
@@ -100,6 +101,9 @@ var alvo_h := false
 var rcd := 0.0
 var lado_mk := 0
 var casa := Vector2.ZERO
+var casa_id := ""             # "ky2/Capanga1": para lembrar que já foi vencido
+var dorme := false             # vencido: fica guardado, invisível, até o próximo descanso
+var extra := false             # chamado no meio da luta: não deixa moeda nem volta
 var patrulha := 0.0
 var pdir := 1
 var andando := false
@@ -141,6 +145,10 @@ func _ready() -> void:
 	add_to_group("alvos")
 	add_to_group("inimigos")
 	add_to_group("reinicia")
+	if owner != null and not volta:   # posto na sala; quem é invocado não tem dono e some de vez
+		casa_id = owner.scene_file_path.get_file().get_basename() + "/" + str(owner.get_path_to(self))
+	if casa_id != "" and Mapa.vencidos.has(casa_id):
+		_dormir.call_deferred()
 	casa = global_position
 	fase = randf() * 6.0
 	if tipo == "capanga" and randf() < 0.3:
@@ -443,11 +451,11 @@ func _saltar(dx: float) -> void:
 func _patrulhar(dt: float) -> void:
 	patrulha -= dt
 	andando = false
-	if T.spd <= 0:
+	if T.spd <= 0 and not T.has("ronda"):
 		lado = int(signf(mk.global_position.x - global_position.x)) if mk.global_position.x != global_position.x else lado
 		return
 	if patrulha < 0.0:
-		var sp: float = T.spd * 0.35
+		var sp: float = T.get("ronda", T.spd * 0.35)
 		lado = pdir
 		andando = true
 		var andou := _andar(pdir * sp * dt)
@@ -455,7 +463,7 @@ func _patrulhar(dt: float) -> void:
 			dist += sp * dt
 		if not andou or (pdir < 0 and global_position.x <= casa.x - 260.0) or (pdir > 0 and global_position.x >= casa.x + 260.0):
 			pdir = -pdir
-			patrulha = 0.7 + randf() * 1.5
+			patrulha = 0.3 + randf() * 0.6
 
 
 func _perseguir(dt: float, dP: float) -> void:
@@ -547,6 +555,8 @@ func _arqueiro(dt: float) -> void:
 			_atirar()
 	elif not mk.morto and absf(dx) < 260.0 and jcd <= 0.0 and absf(mk.global_position.y - global_position.y) < 150.0 and _fugir_pulando():
 		pass
+	elif T.has("ronda") and (mk.morto or absf(dx) >= 1100.0 or cd > 0.0):
+		_patrulhar(dt)   # monge: flutua de um lado para o outro entre um orbe e outro
 	elif T.spd > 0 and not mk.morto and absf(dx) < 1100.0 and cd > 0.0:
 		_ninja_anda(dt, absf(dx))
 	elif T.spd > 0 and (mk.morto or absf(dx) >= 1100.0):
@@ -798,6 +808,50 @@ func _morrer() -> void:
 	if ho != null:
 		ho.acenar()
 	_soltar_flecha()
+	if not extra:
+		_pagar()
+
+
+## 1 de prata por inimigo comum, 1 de ouro por inimigo grande (regra do Jorge). Chefe: 5 de ouro
+func _pagar() -> void:
+	if casa_id != "":
+		Mapa.vencidos[casa_id] = true
+	var grande: bool = T.get("big", false)
+	MOEDA.soltar(get_parent(), global_position + Vector2(0, -90), 1, grande)
+
+
+func _dormir() -> void:
+	dorme = true
+	estado = "morto"
+	visible = false
+	remove_from_group("alvos")
+	remove_from_group("inimigos")
+	set_process(false)
+	set_physics_process(false)
+	add_to_group("dormindo")
+
+
+## caiu na água: vale como vencido
+func afogar() -> void:
+	if estado != "morto" and not extra:
+		_pagar()
+	estado = "morto"
+	if casa_id == "" or extra:
+		queue_free()
+	else:
+		_dormir()
+
+
+## o Mukuro descansou: os vencidos desta sala voltam
+func acordar() -> void:
+	dorme = false
+	visible = true
+	remove_from_group("dormindo")
+	add_to_group("alvos")
+	add_to_group("inimigos")
+	set_process(true)
+	set_physics_process(true)
+	reiniciar()
 
 
 ## flechas da Yumi caem de inimigos (regra do Jorge). Chances minhas: arqueiro 60%, os outros 12%.
@@ -826,8 +880,10 @@ func _morto(dt: float) -> void:
 	if t <= -VOLTA_T:
 		if volta:
 			reiniciar()
-		else:
+		elif extra or casa_id == "":
 			queue_free()
+		else:
+			_dormir()
 
 
 func reiniciar() -> void:

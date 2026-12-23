@@ -66,19 +66,8 @@ vertex_colors = PackedColorArray(0.06, 0.05, 0.06, 0, 0.06, 0.05, 0.06, 0, 0.06,
 
 [node name="Enfeites" type="Node2D" parent="."]
 
-[node name="Mitoro1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
-position = Vector2(512, 650)
-scale = Vector2(1, 1)
-texture = ExtResource("mi")
-centered = false
-modulate = Color(0.8, 0.84, 0.94, 1)
-offset = Vector2(-57.5, -317)
-region_enabled = true
-region_rect = Rect2(721, 0, 115, 323)
-
 [node name="Miplacas1" type="Sprite2D" parent="Enfeites"]
-z_index = -6
+z_index = -1
 position = Vector2(896, 650)
 scale = Vector2(1, 1)
 texture = ExtResource("mi")
@@ -88,8 +77,30 @@ offset = Vector2(-110, -233)
 region_enabled = true
 region_rect = Rect2(840, 0, 220, 239)
 
+[node name="Mibarco1" type="Sprite2D" parent="Enfeites"]
+z_index = -1
+position = Vector2(2656, 816.4)
+scale = Vector2(1.9, 1.9)
+texture = ExtResource("mi")
+centered = false
+modulate = Color(0.8, 0.84, 0.94, 1)
+offset = Vector2(-154, -293)
+region_enabled = true
+region_rect = Rect2(1064, 0, 308, 299)
+
+[node name="Mitoro1" type="Sprite2D" parent="Enfeites"]
+z_index = -1
+position = Vector2(512, 650)
+scale = Vector2(1, 1)
+texture = ExtResource("mi")
+centered = false
+modulate = Color(0.8, 0.84, 0.94, 1)
+offset = Vector2(-57.5, -317)
+region_enabled = true
+region_rect = Rect2(721, 0, 115, 323)
+
 [node name="Micorrimao1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(1280, 650)
 scale = Vector2(1, 1)
 texture = ExtResource("mi")
@@ -100,7 +111,7 @@ region_enabled = true
 region_rect = Rect2(446, 0, 271, 149)
 
 [node name="Micorrimao2" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(1561.6, 650)
 scale = Vector2(1, 1)
 texture = ExtResource("mi")
@@ -111,7 +122,7 @@ region_enabled = true
 region_rect = Rect2(446, 0, 271, 149)
 
 [node name="Mitoro2" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(1856, 650)
 scale = Vector2(1, 1)
 texture = ExtResource("mi")
@@ -120,17 +131,6 @@ modulate = Color(0.8, 0.84, 0.94, 1)
 offset = Vector2(-57.5, -317)
 region_enabled = true
 region_rect = Rect2(721, 0, 115, 323)
-
-[node name="Mibarco1" type="Sprite2D" parent="Enfeites"]
-z_index = -6
-position = Vector2(2656, 816.4)
-scale = Vector2(1.9, 1.9)
-texture = ExtResource("mi")
-centered = false
-modulate = Color(0.8, 0.84, 0.94, 1)
-offset = Vector2(-154, -293)
-region_enabled = true
-region_rect = Rect2(1064, 0, 308, 299)
 
 [node name="Entradas" type="Node2D" parent="."]
 

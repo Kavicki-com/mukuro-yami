@@ -14,7 +14,6 @@
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="PackedScene" path="res://objetos/lanterna.tscn" id="lanterna"]
 [ext_resource type="Script" path="res://objetos/portao.gd" id="portao"]
-[ext_resource type="Script" path="res://objetos/moeda.gd" id="moeda"]
 [ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/os_fundo.webp" id="fundo"]
 
@@ -70,7 +69,7 @@ vertex_colors = PackedColorArray(0.06, 0.05, 0.06, 0, 0.06, 0.05, 0.06, 0, 0.06,
 [node name="Enfeites" type="Node2D" parent="."]
 
 [node name="Dojo1" type="Sprite2D" parent="Enfeites"]
-z_index = -7
+z_index = -1
 position = Vector2(960, 1482)
 scale = Vector2(1, 1)
 texture = ExtResource("vi_dojo")
@@ -81,7 +80,7 @@ region_enabled = true
 region_rect = Rect2(0, 0, 1687, 734)
 
 [node name="Barraca1" type="Sprite2D" parent="Enfeites"]
-z_index = -6
+z_index = -1
 position = Vector2(2176, 1482)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("os")
@@ -92,7 +91,7 @@ region_enabled = true
 region_rect = Rect2(498, 0, 309, 257)
 
 [node name="Barraca2" type="Sprite2D" parent="Enfeites"]
-z_index = -6
+z_index = -1
 position = Vector2(2816, 1482)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("os")
@@ -104,7 +103,7 @@ region_enabled = true
 region_rect = Rect2(498, 0, 309, 257)
 
 [node name="Barris1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(1920, 1482)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("os")
@@ -115,7 +114,7 @@ region_enabled = true
 region_rect = Rect2(315, 0, 177, 157)
 
 [node name="Pilha1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(179.2, 1482)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("os")
@@ -126,7 +125,7 @@ region_enabled = true
 region_rect = Rect2(813, 0, 193, 157)
 
 [node name="Barris2" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(2688, 586)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("os")
@@ -188,23 +187,6 @@ position = Vector2(2880, 586)
 script = ExtResource("portao")
 chave = "alavanca_os7"
 aviso = "Trancado. Abre pelo outro lado, por cima dos armazéns."
-
-[node name="Moeda1" type="Node2D" parent="."]
-position = Vector2(2080, 1156)
-script = ExtResource("moeda")
-
-[node name="Moeda2" type="Node2D" parent="."]
-position = Vector2(2464, 964)
-script = ExtResource("moeda")
-
-[node name="Moeda3" type="Node2D" parent="."]
-position = Vector2(2080, 708)
-script = ExtResource("moeda")
-
-[node name="Moeda4" type="Node2D" parent="."]
-position = Vector2(2528, 452)
-script = ExtResource("moeda")
-ouro = true
 
 [node name="Mukuro" parent="." instance=ExtResource("mukuro")]
 position = Vector2(128, 1482)

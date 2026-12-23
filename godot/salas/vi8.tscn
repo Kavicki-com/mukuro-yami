@@ -1,0 +1,71 @@
+[gd_scene format=4]
+
+[ext_resource type="TileSet" path="res://salas/pecas_casa_de_cha.tres" id="pecas"]
+[ext_resource type="PackedScene" path="res://personagens/mukuro.tscn" id="mukuro"]
+[ext_resource type="PackedScene" path="res://personagens/hotaru.tscn" id="hotaru"]
+[ext_resource type="PackedScene" path="res://interface/hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://interface/arvore.tscn" id="arvore"]
+[ext_resource type="PackedScene" path="res://interface/invocar.tscn" id="invocar"]
+[ext_resource type="PackedScene" path="res://interface/comandos.tscn" id="comandos"]
+[ext_resource type="Script" path="res://salas/sala.gd" id="sala"]
+[ext_resource type="Script" path="res://efeitos/efeitos.gd" id="efeitos"]
+[ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
+[ext_resource type="PackedScene" path="res://objetos/boneco.tscn" id="boneco"]
+[ext_resource type="Texture2D" path="res://assets/cenario/dojo_provisorio.webp" id="fundo"]
+
+[sub_resource type="RectangleShape2D" id="parede"]
+size = Vector2(64, 2400)
+
+[node name="VI8" type="Node2D"]
+script = ExtResource("sala")
+nome = "Dojo"
+
+[node name="Fundo" type="Sprite2D" parent="."]
+z_index = -20
+position = Vector2(0, -103)
+texture = ExtResource("fundo")
+centered = false
+
+[node name="Pecas" type="TileMapLayer" parent="."]
+z_index = -2
+tile_map_data = PackedByteArray("AAAAAAsAAgAAAAMAAAAAAAwAAgAAAAQAAAAAAA0AAgAAAAUAAAABAAsAAgABAAMAAAABAAwAAgABAAQAAAABAA0AAgABAAUAAAACAAsAAgACAAMAAAACAAwAAgACAAQAAAACAA0AAgACAAUAAAADAAsAAgADAAMAAAADAAwAAgADAAQAAAADAA0AAgADAAUAAAAEAAsAAgAEAAMAAAAEAAwAAgAEAAQAAAAEAA0AAgAEAAUAAAAFAAsAAgAFAAMAAAAFAAwAAgAFAAQAAAAFAA0AAgAFAAUAAAAGAAsAAgAGAAMAAAAGAAwAAgAGAAQAAAAGAA0AAgAGAAUAAAAHAAsAAgAHAAMAAAAHAAwAAgAHAAQAAAAHAA0AAgAHAAUAAAAIAAsAAgAIAAMAAAAIAAwAAgAIAAQAAAAIAA0AAgAIAAUAAAAJAAsAAgAJAAMAAAAJAAwAAgAJAAQAAAAJAA0AAgAJAAUAAAAKAAsAAgAKAAMAAAAKAAwAAgAKAAQAAAAKAA0AAgAKAAUAAAALAAsAAgALAAMAAAALAAwAAgALAAQAAAALAA0AAgALAAUAAAAMAAsAAgAMAAMAAAAMAAwAAgAMAAQAAAAMAA0AAgAMAAUAAAANAAsAAgANAAMAAAANAAwAAgANAAQAAAANAA0AAgANAAUAAAAOAAsAAgAOAAMAAAAOAAwAAgAOAAQAAAAOAA0AAgAOAAUAAAAPAAsAAgAPAAMAAAAPAAwAAgAPAAQAAAAPAA0AAgAPAAUAAAAQAAsAAgAAAAMAAAAQAAwAAgAAAAQAAAAQAA0AAgAAAAUAAAARAAsAAgABAAMAAAARAAwAAgABAAQAAAARAA0AAgABAAUAAAASAAsAAgACAAMAAAASAAwAAgACAAQAAAASAA0AAgACAAUAAAATAAsAAgADAAMAAAATAAwAAgADAAQAAAATAA0AAgADAAUAAAAUAAsAAgAEAAMAAAAUAAwAAgAEAAQAAAAUAA0AAgAEAAUAAAAVAAsAAgAFAAMAAAAVAAwAAgAFAAQAAAAVAA0AAgAFAAUAAAAWAAsAAgAGAAMAAAAWAAwAAgAGAAQAAAAWAA0AAgAGAAUAAAAXAAsAAgAHAAMAAAAXAAwAAgAHAAQAAAAXAA0AAgAHAAUAAAAAAAkAAQABAAAAAAAAAAoAAQABAAEAAAABAAkAAQACAAAAAAABAAoAAQACAAEAAAACAAkAAQADAAAAAAACAAoAAQADAAEAAAADAAkAAQAEAAAAAAADAAoAAQAEAAEAAAAEAAkAAQAFAAAAAAAEAAoAAQAFAAEAAAAFAAkAAQAGAAAAAAAFAAoAAQAGAAEAAAAGAAkAAQABAAAAAAAGAAoAAQABAAEAAAAHAAkAAQACAAAAAAAHAAoAAQACAAEAAAAIAAkAAQADAAAAAAAIAAoAAQADAAEAAAAJAAkAAQAEAAAAAAAJAAoAAQAEAAEAAAAKAAkAAQAFAAAAAAAKAAoAAQAFAAEAAAALAAkAAQAGAAAAAAALAAoAAQAGAAEAAAAMAAkAAQABAAAAAAAMAAoAAQABAAEAAAANAAkAAQACAAAAAAANAAoAAQACAAEAAAAOAAkAAQADAAAAAAAOAAoAAQADAAEAAAAPAAkAAQAEAAAAAAAPAAoAAQAEAAEAAAAQAAkAAQAFAAAAAAAQAAoAAQAFAAEAAAARAAkAAQAGAAAAAAARAAoAAQAGAAEAAAASAAkAAQABAAAAAAASAAoAAQABAAEAAAATAAkAAQACAAAAAAATAAoAAQACAAEAAAAUAAkAAQADAAAAAAAUAAoAAQADAAEAAAAVAAkAAQAEAAAAAAAVAAoAAQAEAAEAAAAWAAkAAQAFAAAAAAAWAAoAAQAFAAEAAAAXAAkAAQAGAAAAAAAXAAoAAQAGAAEAAAAAAAAAAQABAAIAAAA=")
+tile_set = ExtResource("pecas")
+
+[node name="Parede" type="StaticBody2D" parent="."]
+position = Vector2(1552, 300)
+
+[node name="Forma" type="CollisionShape2D" parent="Parede"]
+shape = SubResource("parede")
+
+[node name="Entradas" type="Node2D" parent="."]
+
+[node name="Porta" type="Marker2D" parent="Entradas"]
+position = Vector2(220, 650)
+
+[node name="Saida" type="Node2D" parent="."]
+position = Vector2(12.8, 384)
+script = ExtResource("porta")
+destino = "vi2"
+entrada = "Dojo"
+tamanho = Vector2(64, 2560)
+
+[node name="Boneco" parent="." instance=ExtResource("boneco")]
+z_index = -1
+position = Vector2(900, 650)
+
+[node name="Mukuro" parent="." instance=ExtResource("mukuro")]
+position = Vector2(220, 650)
+
+[node name="Hotaru" parent="." instance=ExtResource("hotaru")]
+position = Vector2(110, 630)
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
+
+[node name="Arvore" parent="." instance=ExtResource("arvore")]
+
+[node name="Invocar" parent="." instance=ExtResource("invocar")]
+
+[node name="Comandos" parent="." instance=ExtResource("comandos")]
+
+[node name="Efeitos" type="Node2D" parent="."]
+script = ExtResource("efeitos")

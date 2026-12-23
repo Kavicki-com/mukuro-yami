@@ -12,7 +12,6 @@
 [ext_resource type="Texture2D" path="res://assets/cenario/os_objetos.webp" id="os"]
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="Script" path="res://objetos/agua.gd" id="agua"]
-[ext_resource type="Script" path="res://objetos/moeda.gd" id="moeda"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
 [ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/os_fundo.webp" id="fundo"]
@@ -62,8 +61,19 @@ vertex_colors = PackedColorArray(0.06, 0.05, 0.06, 0, 0.06, 0.05, 0.06, 0, 0.06,
 
 [node name="Enfeites" type="Node2D" parent="."]
 
+[node name="Guindaste1" type="Sprite2D" parent="Enfeites"]
+z_index = -1
+position = Vector2(1824, 650)
+scale = Vector2(1.15, 1.15)
+texture = ExtResource("os")
+centered = false
+modulate = Color(0.8, 0.84, 0.9, 1)
+offset = Vector2(-154.5, -399)
+region_enabled = true
+region_rect = Rect2(0, 0, 309, 405)
+
 [node name="Pilha1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(352, 650)
 scale = Vector2(1, 1)
 texture = ExtResource("os")
@@ -74,7 +84,7 @@ region_enabled = true
 region_rect = Rect2(813, 0, 193, 157)
 
 [node name="Amarra1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(787.2, 650)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("os")
@@ -84,19 +94,8 @@ offset = Vector2(-77, -147)
 region_enabled = true
 region_rect = Rect2(1348, 0, 154, 153)
 
-[node name="Guindaste1" type="Sprite2D" parent="Enfeites"]
-z_index = -6
-position = Vector2(1824, 650)
-scale = Vector2(1.15, 1.15)
-texture = ExtResource("os")
-centered = false
-modulate = Color(0.8, 0.84, 0.9, 1)
-offset = Vector2(-154.5, -399)
-region_enabled = true
-region_rect = Rect2(0, 0, 309, 405)
-
 [node name="Amarra2" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(1555.2, 650)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("os")
@@ -107,7 +106,7 @@ region_enabled = true
 region_rect = Rect2(1348, 0, 154, 153)
 
 [node name="Barris1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(2912, 650)
 scale = Vector2(1, 1)
 texture = ExtResource("os")
@@ -118,7 +117,7 @@ region_enabled = true
 region_rect = Rect2(315, 0, 177, 157)
 
 [node name="Amarra3" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(2560, 650)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("os")
@@ -159,22 +158,6 @@ largura = 576.0
 position = Vector2(2112, 688.4)
 script = ExtResource("agua")
 largura = 384.0
-
-[node name="Moeda1" type="Node2D" parent="."]
-position = Vector2(1184, 452)
-script = ExtResource("moeda")
-
-[node name="Moeda2" type="Node2D" parent="."]
-position = Vector2(1760, 260)
-script = ExtResource("moeda")
-
-[node name="Moeda3" type="Node2D" parent="."]
-position = Vector2(1888, 260)
-script = ExtResource("moeda")
-
-[node name="Moeda4" type="Node2D" parent="."]
-position = Vector2(2304, 388)
-script = ExtResource("moeda")
 
 [node name="Mukuro" parent="." instance=ExtResource("mukuro")]
 position = Vector2(128, 650)

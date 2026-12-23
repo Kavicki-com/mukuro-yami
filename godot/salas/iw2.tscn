@@ -15,7 +15,6 @@
 [ext_resource type="Script" path="res://objetos/chuva.gd" id="chuva"]
 [ext_resource type="PackedScene" path="res://objetos/lanterna.tscn" id="lanterna"]
 [ext_resource type="Script" path="res://objetos/veu.gd" id="veu"]
-[ext_resource type="Script" path="res://objetos/moeda.gd" id="moeda"]
 [ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/iw_fundo.webp" id="fundo"]
 
@@ -71,7 +70,7 @@ vertex_colors = PackedColorArray(0.06, 0.05, 0.06, 0, 0.06, 0.05, 0.06, 0, 0.06,
 [node name="Enfeites" type="Node2D" parent="."]
 
 [node name="Dojo1" type="Sprite2D" parent="Enfeites"]
-z_index = -7
+z_index = -1
 position = Vector2(1536, 1482)
 scale = Vector2(1, 1)
 texture = ExtResource("vi_dojo")
@@ -82,7 +81,7 @@ region_enabled = true
 region_rect = Rect2(0, 0, 1687, 734)
 
 [node name="Iwposte1" type="Sprite2D" parent="Enfeites"]
-z_index = -6
+z_index = -1
 position = Vector2(416, 586)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("iw")
@@ -93,7 +92,7 @@ region_enabled = true
 region_rect = Rect2(769, 0, 144, 293)
 
 [node name="Iwposte2" type="Sprite2D" parent="Enfeites"]
-z_index = -6
+z_index = -1
 position = Vector2(2656, 586)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("iw")
@@ -105,7 +104,7 @@ region_enabled = true
 region_rect = Rect2(769, 0, 144, 293)
 
 [node name="Iwjunco1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(512, 1482)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("iw")
@@ -116,7 +115,7 @@ region_enabled = true
 region_rect = Rect2(1129, 0, 214, 124)
 
 [node name="Iwtreino1" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(2368, 1482)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("iw")
@@ -127,7 +126,7 @@ region_enabled = true
 region_rect = Rect2(917, 0, 208, 175)
 
 [node name="Iwjunco2" type="Sprite2D" parent="Enfeites"]
-z_index = -5
+z_index = -1
 position = Vector2(2688, 1482)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("iw")
@@ -203,22 +202,6 @@ position = Vector2(2112, 1482)
 [node name="Veu" type="StaticBody2D" parent="."]
 position = Vector2(281.6, 1482)
 script = ExtResource("veu")
-
-[node name="Moeda1" type="Node2D" parent="."]
-position = Vector2(928, 1156)
-script = ExtResource("moeda")
-
-[node name="Moeda2" type="Node2D" parent="."]
-position = Vector2(1280, 900)
-script = ExtResource("moeda")
-
-[node name="Moeda3" type="Node2D" parent="."]
-position = Vector2(1792, 900)
-script = ExtResource("moeda")
-
-[node name="Moeda4" type="Node2D" parent="."]
-position = Vector2(2144, 1156)
-script = ExtResource("moeda")
 
 [node name="Mukuro" parent="." instance=ExtResource("mukuro")]
 position = Vector2(128, 586)

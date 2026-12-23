@@ -9,7 +9,7 @@ extends Sprite2D
 @export var esforco := 1.0
 
 const AFUNDA := 95.0       # quanto os pés passam da superfície até contar como queda
-const FORA := 0.45         # tempo embaixo d'água
+const FORA := 0.95         # tempo afundando
 const ESPUMA := Color("bfe3e4")
 const CAMADA := 32           # só o Mukuro pisa na água
 const GASTO_CORRE := 12.0   # fôlego por segundo (docs/mapa/mecanicas_poderes.csv)
@@ -22,6 +22,8 @@ var _mk: CharacterBody2D
 var _piso: CollisionShape2D
 var _cansou := false
 var _passo_t := 0.0
+var _bolha := 0.0
+var _anel_t := 0.0
 var _aneis: Aneis
 
 
@@ -65,6 +67,7 @@ func _physics_process(dt: float) -> void:
 	_garca(dt)
 	if _t > 0.0:
 		_t -= dt
+		_afundando(dt)
 		if _t <= 0.0:
 			_devolver()
 		return
@@ -75,7 +78,7 @@ func _physics_process(dt: float) -> void:
 	for e in get_tree().get_nodes_in_group("inimigos"):
 		if _dentro(e.global_position):
 			_espirrar(e.global_position.x)
-			e.queue_free()
+			e.afogar()
 
 
 func _garca(dt: float) -> void:
@@ -113,18 +116,49 @@ func _espirrar(x: float) -> void:
 	var p := Vector2(x, global_position.y + 10.0)
 	Efeitos.de(self).faiscas(p, 26, ESPUMA, 620, 0.6, 7, 1500)
 	Efeitos.de(self).faiscas(p, 14, Color("4f9aa3"), 380, 0.5, 9, 1300)
+	# coroa de água: jatos dos dois lados
+	for d in [-1.0, 1.0]:
+		for k in 5:
+			Efeitos.de(self).faiscas(p + Vector2(d * (12.0 + k * 11.0), -k * 16.0), 5, ESPUMA, 260.0 + k * 60.0, 0.7, 8 - k, 1500)
 	Sons.tocar("impSoft", 0.7, 60, 0.55)
 
 
 func _afundar() -> void:
 	_espirrar(_mk.global_position.x)
 	_t = FORA
-	_mk.visible = false
+	_bolha = 0.0
+	_mk.atk = null
+	_mk.dash = 0.0
+	_mk.afogando = true
+	_aneis.lista.append([_mk.global_position.x - global_position.x, 0.0])
+	Sons.tocar("impDeep", 0.45, 40, 0.6)
 	_mk.velocity = Vector2.ZERO
 	_mk.set_physics_process(false)
 
 
+## o corpo desce girando devagar, escurece e solta bolhas; os braços somem por último
+func _afundando(dt: float) -> void:
+	var q := 1.0 - _t / FORA
+	_mk.global_position.y += lerpf(420.0, 170.0, q) * dt
+	_mk.tempo += dt
+	_mk._mostrar(_mk._quadro())
+	_mk.sprite.rotation = -0.18 * smoothstep(0.0, 1.0, q) * _mk.lado
+	_mk.modulate = Color(0.55, 0.8, 0.95, 1.0 - smoothstep(0.65, 1.0, q))
+	_bolha -= dt
+	if _bolha <= 0.0:
+		_bolha = 0.07
+		var x := _mk.global_position.x + randf_range(-45, 45)
+		Efeitos.de(self).faiscas(Vector2(x, global_position.y + randf_range(20, 90)), 2, Color(0.85, 0.97, 1.0, 0.8), 40, 0.6, 5, -260)
+	if _anel_t <= 0.0:
+		_anel_t = 0.22
+		_aneis.lista.append([_mk.global_position.x - global_position.x, 0.0])
+	_anel_t -= dt
+
+
 func _devolver() -> void:
+	_mk.afogando = false
+	_mk.sprite.rotation = 0.0
+	_mk.modulate = Color.WHITE
 	_mk.global_position = _firme
 	_mk.reset_physics_interpolation()
 	_mk.visible = true
