@@ -11,8 +11,8 @@ const BARRAS := [
 	[Rect2i(1840, 1000, 800, 330), Vector3i(15, 8, 5)],
 ]
 # cor do fundo da terra e escala dos objetos
-const TERRA := {"ch": Color(0.125, 0.112, 0.095), "po": Color(0.105, 0.13, 0.15), "os": Color(0.115, 0.115, 0.11)}
-const OBJ := {"ch": 0.5, "po": 0.55, "os": 0.55}
+const TERRA := {"ch": Color(0.125, 0.112, 0.095), "po": Color(0.105, 0.13, 0.15), "os": Color(0.115, 0.115, 0.11), "ko": Color(0.12, 0.122, 0.13)}
+const OBJ := {"ch": 0.5, "po": 0.55, "os": 0.55, "ko": 0.55}
 
 var p := ""
 
@@ -181,3 +181,21 @@ func _media(i: Image, r: Rect2i) -> float:
 	for y in range(r.position.y, r.end.y, 3):
 		for x in range(r.position.x, r.end.x, 3): s += i.get_pixel(x, y).get_luminance(); n += 1
 	return s / n
+
+
+## terra do mesmo tom em qualquer altura: sem degrau de cor embaixo dos degraus do chão nem na base dos blocos. Rodar uma vez, depois do chao
+func _tom() -> void:
+	var f := "godot/assets/pecas/%s_chao.png" % p
+	var o := Image.load_from_file(f); o.convert(Image.FORMAT_RGBA8)
+	var alvo := _media(o, Rect2i(64, 4 * 64, 512, 64)); var fator := []
+	for y in range(64, 5 * 64): fator.append(1.0 if y < 64 + 40 else alvo / _media(o, Rect2i(64, maxi(64 + 40, y - 8), 512, mini(17, 5 * 64 - y + 8))))
+	for y in range(64, 5 * 64):
+		for x in o.get_width(): _escala(o, x, y, lerpf(1.0, fator[y - 64], clampf((y - 64 - 34) / 12.0, 0, 1)))
+	var base := alvo / _media(o, Rect2i(4 * 64, 8 * 64, 256, 14))
+	for y in range(8 * 64, 9 * 64):
+		for x in range(4 * 64, 8 * 64): _escala(o, x, y, lerpf(base, 1.0, clampf((y - 8 * 64 - 22) / 14.0, 0, 1)))
+	o.save_png(f); print("tom: ", fator[60], " base ", base)
+
+
+func _escala(i: Image, x: int, y: int, k: float) -> void:
+	var c := i.get_pixel(x, y); i.set_pixel(x, y, Color(c.r * k, c.g * k, c.b * k, c.a))

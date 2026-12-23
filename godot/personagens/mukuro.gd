@@ -1177,7 +1177,7 @@ func _comendo(dt: float) -> void:
 		Efeitos.de(self).faiscas(global_position + Vector2(randf_range(-40, 40), -60 - randf() * 180), 1, Color(0.79, 1, 0.54, 0.8), 40, 0.6, 6, -150)
 	if cura_t <= 0.0:
 		cura_t = 0.0
-		var h := roundf(VIDA_MAX * CURA)
+		var h := roundf(VIDA_MAX * CURA * (1.5 if Progresso.amuletos.has("cabaca") else 1.0))
 		vida = minf(VIDA_MAX, vida + h)
 		var fx := Efeitos.de(self)
 		fx.numero(global_position + Vector2(0, -320), "+%d" % h, Color("c9ff8a"))

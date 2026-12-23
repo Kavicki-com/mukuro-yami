@@ -53,6 +53,7 @@ const AMULETOS := {
 	"sino": {"nome": "Sino do santuário", "efeito": "O sino avisa a Hotaru: a cada 20 segundos, um golpe não a acerta"},
 	"ema": {"nome": "Ema da fortuna", "efeito": "Toda prata que você ganha vale 20% a mais"},
 	"contas": {"nome": "Contas de oração", "efeito": "O fôlego volta 40% mais rápido"},
+	"cabaca": {"nome": "Cabaça do monge", "efeito": "O onigiri cura 50% a mais"},
 }
 var amuletos: Array = []
 

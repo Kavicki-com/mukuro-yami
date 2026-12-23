@@ -16,9 +16,6 @@
 [ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/os_arena.webp" id="fundo"]
 
-[sub_resource type="RectangleShape2D" id="m0"]
-size = Vector2(64, 3840)
-
 [node name="OS9" type="Node2D"]
 script = ExtResource("sala")
 nome = "Arena do porto"
@@ -72,12 +69,6 @@ position = Vector2(320, 650)
 [node name="Leste" type="Marker2D" parent="Entradas"]
 position = Vector2(2713.6, 650)
 
-[node name="ParedeDireita" type="StaticBody2D" parent="."]
-position = Vector2(3104, -640)
-
-[node name="Forma" type="CollisionShape2D" parent="ParedeDireita"]
-shape = SubResource("m0")
-
 [node name="SaidaOeste" type="Node2D" parent="."]
 position = Vector2(12.8, 384)
 script = ExtResource("porta")
@@ -86,9 +77,10 @@ entrada = "Leste"
 tamanho = Vector2(64, 2560)
 
 [node name="SaidaLeste" type="Node2D" parent="."]
-position = Vector2(3027.2, 384)
+position = Vector2(3059.2, 384)
 script = ExtResource("porta")
-aviso = "Himeji ainda não existe. Aqui termina Osaka."
+destino = "ko1"
+entrada = "Oeste"
 tamanho = Vector2(64, 2560)
 
 [node name="PortaoEntrada" type="StaticBody2D" parent="."]

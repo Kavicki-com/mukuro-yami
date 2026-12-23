@@ -22,6 +22,9 @@ const NOMES := {
 	"os1": "Portão do porto", "os2": "Mercado do porto", "os3": "Beco dos barris", "os4": "Poço do cais",
 	"os5": "Margem do canal", "os6": "Docas", "os7": "Telhados dos armazéns", "os8": "Barco de carga",
 	"os9": "Arena do porto", "os10": "Armazém de arroz",
+	"ko1": "Colina de bambu", "ko2": "Vila do castelo", "ko3": "Fosso seco", "ko4": "Muralha externa",
+	"ko5": "Telhados do castelo", "ko6": "Pátio do castelo", "ko7": "Torre do castelo", "ko8": "Terraço do castelo",
+	"ko9": "Jardim de pedras", "ko10": "Poço da colina",
 }
 const VERDE := Color(0.75, 1.0, 0.5)
 

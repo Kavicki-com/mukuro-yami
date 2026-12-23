@@ -1,0 +1,194 @@
+[gd_scene format=4]
+
+[ext_resource type="TileSet" path="res://salas/pecas_himeji.tres" id="pecas"]
+[ext_resource type="PackedScene" path="res://personagens/mukuro.tscn" id="mukuro"]
+[ext_resource type="PackedScene" path="res://personagens/hotaru.tscn" id="hotaru"]
+[ext_resource type="PackedScene" path="res://interface/hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://interface/arvore.tscn" id="arvore"]
+[ext_resource type="PackedScene" path="res://interface/invocar.tscn" id="invocar"]
+[ext_resource type="PackedScene" path="res://interface/comandos.tscn" id="comandos"]
+[ext_resource type="Script" path="res://salas/sala.gd" id="sala"]
+[ext_resource type="Script" path="res://efeitos/efeitos.gd" id="efeitos"]
+[ext_resource type="Texture2D" path="res://assets/cenario/ko_objetos.webp" id="ko"]
+[ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
+[ext_resource type="Script" path="res://objetos/moeda.gd" id="moeda"]
+[ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
+[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
+[ext_resource type="Texture2D" path="res://assets/cenario/ko_torre.webp" id="fundo"]
+
+[sub_resource type="RectangleShape2D" id="m0"]
+size = Vector2(64, 3136)
+
+[sub_resource type="RectangleShape2D" id="m1"]
+size = Vector2(64, 2944)
+
+[node name="KO7" type="Node2D"]
+script = ExtResource("sala")
+nome = "Torre do castelo"
+
+[node name="Ceu" type="Polygon2D" parent="."]
+z_index = -25
+color = Color(0.09, 0.12, 0.16, 1)
+polygon = PackedVector2Array(-1500, -1500, 3036, -1500, 3036, 1728, -1500, 1728)
+
+[node name="Fundo" type="Parallax2D" parent="."]
+z_index = -20
+scroll_scale = Vector2(0.15, 0.25)
+
+[node name="Parte1" type="Sprite2D" parent="Fundo"]
+position = Vector2(-1954, -10)
+scale = Vector2(1.273, 1.273)
+texture = ExtResource("fundo")
+centered = false
+flip_h = true
+
+[node name="Parte2" type="Sprite2D" parent="Fundo"]
+position = Vector2(0, -10)
+scale = Vector2(1.273, 1.273)
+texture = ExtResource("fundo")
+centered = false
+
+[node name="Pecas" type="TileMapLayer" parent="."]
+z_index = -2
+tile_map_data = PackedByteArray("AAAAABYAAAABAAAAAAAAABcAAAABAAEAAAAAABgAAAABAAIAAAAAABkAAAABAAMAAAAAABoAAAABAAQAAAABABYAAAACAAAAAAABABcAAAACAAEAAAABABgAAAACAAIAAAABABkAAAACAAMAAAABABoAAAACAAQAAAACABYAAAADAAAAAAACABcAAAADAAEAAAACABgAAAADAAIAAAACABkAAAADAAMAAAACABoAAAADAAQAAAADABYAAAAEAAAAAAADABcAAAAEAAEAAAADABgAAAAEAAIAAAADABkAAAAEAAMAAAADABoAAAAEAAQAAAAEABYAAAAFAAAAAAAEABcAAAAFAAEAAAAEABgAAAAFAAIAAAAEABkAAAAFAAMAAAAEABoAAAAFAAQAAAAFABYAAAAGAAAAAAAFABcAAAAGAAEAAAAFABgAAAAGAAIAAAAFABkAAAAGAAMAAAAFABoAAAAGAAQAAAAGABYAAAAHAAAAAAAGABcAAAAHAAEAAAAGABgAAAAHAAIAAAAGABkAAAAHAAMAAAAGABoAAAAHAAQAAAAHABYAAAAIAAAAAAAHABcAAAAIAAEAAAAHABgAAAAIAAIAAAAHABkAAAAIAAMAAAAHABoAAAAIAAQAAAAIABYAAAABAAAAAAAIABcAAAABAAEAAAAIABgAAAABAAIAAAAIABkAAAABAAMAAAAIABoAAAABAAQAAAAJABYAAAACAAAAAAAJABcAAAACAAEAAAAJABgAAAACAAIAAAAJABkAAAACAAMAAAAJABoAAAACAAQAAAAKABYAAAADAAAAAAAKABcAAAADAAEAAAAKABgAAAADAAIAAAAKABkAAAADAAMAAAAKABoAAAADAAQAAAALABYAAAAEAAAAAAALABcAAAAEAAEAAAALABgAAAAEAAIAAAALABkAAAAEAAMAAAALABoAAAAEAAQAAAAMABYAAAAFAAAAAAAMABcAAAAFAAEAAAAMABgAAAAFAAIAAAAMABkAAAAFAAMAAAAMABoAAAAFAAQAAAANABYAAAAGAAAAAAANABcAAAAGAAEAAAANABgAAAAGAAIAAAANABkAAAAGAAMAAAANABoAAAAGAAQAAAAOABYAAAAHAAAAAAAOABcAAAAHAAEAAAAOABgAAAAHAAIAAAAOABkAAAAHAAMAAAAOABoAAAAHAAQAAAAPABYAAAAIAAAAAAAPABcAAAAIAAEAAAAPABgAAAAIAAIAAAAPABkAAAAIAAMAAAAPABoAAAAIAAQAAAAQABYAAAABAAAAAAAQABcAAAABAAEAAAAQABgAAAABAAIAAAAQABkAAAABAAMAAAAQABoAAAABAAQAAAARABYAAAACAAAAAAARABcAAAACAAEAAAARABgAAAACAAIAAAARABkAAAACAAMAAAARABoAAAACAAQAAAASABYAAAADAAAAAAASABcAAAADAAEAAAASABgAAAADAAIAAAASABkAAAADAAMAAAASABoAAAADAAQAAAATABYAAgADAAYAAAATABcAAAAEAAEAAAATABgAAAAEAAIAAAATABkAAAAEAAMAAAATABoAAAAEAAQAAAAUABYAAgAEAAYAAAAUABcAAAAFAAEAAAAUABgAAAAFAAIAAAAUABkAAAAFAAMAAAAUABoAAAAFAAQAAAAVABYAAgAFAAYAAAAVABcAAAAGAAEAAAAVABgAAAAGAAIAAAAVABkAAAAGAAMAAAAVABoAAAAGAAQAAAAWABYAAgAGAAYAAAAWABcAAAAHAAEAAAAWABgAAAAHAAIAAAAWABkAAAAHAAMAAAAWABoAAAAHAAQAAAAXABYAAgAHAAYAAAAXABcAAAAIAAEAAAAXABgAAAAIAAIAAAAXABkAAAAIAAMAAAAXABoAAAAIAAQAAAAAAA8AAAAFAAAAAAAAABAAAAAFAAEAAAAAABEAAAAEAAgAAAABAA8AAAAGAAAAAAABABAAAAAGAAEAAAABABEAAAAFAAgAAAACAA8AAAAHAAAAAAACABAAAAAHAAEAAAACABEAAAAGAAgAAAADAA8AAAAIAAAAAAADABAAAAAIAAEAAAADABEAAAAHAAgAAAAEAA8AAAAKAAAAAAAEABAAAAAKAAEAAAAEABEAAAAEAAgAAAAFAA8AAAALAAAAAAAFABAAAAALAAEAAAAFABEAAAAFAAgAAAAGAA8AAAAMAAAAAAAGABAAAAAMAAEAAAAGABEAAAAGAAgAAAANAAUAAgANAAUAAAANAAYAAgANAAYAAAANAAcAAgANAAcAAAANAAgAAgANAAAAAAANAAkAAgANAAEAAAANAAoAAgANAAIAAAAOAAUAAgAOAAUAAAAOAAYAAgAOAAYAAAAOAAcAAgAOAAcAAAAOAAgAAgAOAAAAAAAOAAkAAgAOAAEAAAAOAAoAAgAOAAIAAAATAAUAAgADAAUAAAATAAYAAgADAAYAAAATAAcAAgADAAcAAAATAAgAAgADAAAAAAATAAkAAgADAAEAAAATAAoAAgADAAIAAAATAAsAAgADAAMAAAATAAwAAgADAAQAAAATAA0AAgADAAUAAAATAA4AAgADAAYAAAATAA8AAgADAAcAAAATABAAAgADAAAAAAATABEAAgADAAEAAAATABIAAgADAAIAAAATABMAAgADAAMAAAATABQAAgADAAQAAAATABUAAgADAAUAAAAUAAUAAgAEAAUAAAAUAAYAAgAEAAYAAAAUAAcAAgAEAAcAAAAUAAgAAgAEAAAAAAAUAAkAAgAEAAEAAAAUAAoAAgAEAAIAAAAUAAsAAgAEAAMAAAAUAAwAAgAEAAQAAAAUAA0AAgAEAAUAAAAUAA4AAgAEAAYAAAAUAA8AAgAEAAcAAAAUABAAAgAEAAAAAAAUABEAAgAEAAEAAAAUABIAAgAEAAIAAAAUABMAAgAEAAMAAAAUABQAAgAEAAQAAAAUABUAAgAEAAUAAAAVAAUAAgAFAAUAAAAVAAYAAgAFAAYAAAAVAAcAAgAFAAcAAAAVAAgAAgAFAAAAAAAVAAkAAgAFAAEAAAAVAAoAAgAFAAIAAAAVAAsAAgAFAAMAAAAVAAwAAgAFAAQAAAAVAA0AAgAFAAUAAAAVAA4AAgAFAAYAAAAVAA8AAgAFAAcAAAAVABAAAgAFAAAAAAAVABEAAgAFAAEAAAAVABIAAgAFAAIAAAAVABMAAgAFAAMAAAAVABQAAgAFAAQAAAAVABUAAgAFAAUAAAAWAAUAAgAGAAUAAAAWAAYAAgAGAAYAAAAWAAcAAgAGAAcAAAAWAAgAAgAGAAAAAAAWAAkAAgAGAAEAAAAWAAoAAgAGAAIAAAAWAAsAAgAGAAMAAAAWAAwAAgAGAAQAAAAWAA0AAgAGAAUAAAAWAA4AAgAGAAYAAAAWAA8AAgAGAAcAAAAWABAAAgAGAAAAAAAWABEAAgAGAAEAAAAWABIAAgAGAAIAAAAWABMAAgAGAAMAAAAWABQAAgAGAAQAAAAWABUAAgAGAAUAAAAXAAUAAgAHAAUAAAAXAAYAAgAHAAYAAAAXAAcAAgAHAAcAAAAXAAgAAgAHAAAAAAAXAAkAAgAHAAEAAAAXAAoAAgAHAAIAAAAXAAsAAgAHAAMAAAAXAAwAAgAHAAQAAAAXAA0AAgAHAAUAAAAXAA4AAgAHAAYAAAAXAA8AAgAHAAcAAAAXABAAAgAHAAAAAAAXABEAAgAHAAEAAAAXABIAAgAHAAIAAAAXABMAAgAHAAMAAAAXABQAAgAHAAQAAAAXABUAAgAHAAUAAAAIABMAAQABAAcAAAAIABQAAQABAAgAAAAIABUAAQABAAkAAAAJABMAAQACAAcAAAAJABQAAQACAAgAAAAJABUAAQACAAkAAAAKABMAAQADAAcAAAAKABQAAQADAAgAAAAKABUAAQADAAkAAAALABMAAQAEAAcAAAALABQAAQAEAAgAAAALABUAAQAEAAkAAAAMABMAAQAFAAcAAAAMABQAAQAFAAgAAAAMABUAAQAFAAkAAAAMAA8AAQABAAcAAAAMABAAAQABAAgAAAAMABEAAQABAAkAAAANAA8AAQACAAcAAAANABAAAQACAAgAAAANABEAAQACAAkAAAAOAA8AAQADAAcAAAAOABAAAQADAAgAAAAOABEAAQADAAkAAAAPAA8AAQAEAAcAAAAPABAAAQAEAAgAAAAPABEAAQAEAAkAAAAQAA8AAQAFAAcAAAAQABAAAQAFAAgAAAAQABEAAQAFAAkAAAAAAAAAAQABAAIAAAA=")
+tile_set = ExtResource("pecas")
+
+[node name="Contorno1" type="Line2D" parent="."]
+z_index = -2
+points = PackedVector2Array(832, 704, 832, 320, 960, 320, 960, 704, 832, 704)
+width = 7.0
+default_color = Color(0.07, 0.055, 0.05, 1)
+
+[node name="Contorno2" type="Line2D" parent="."]
+z_index = -2
+points = PackedVector2Array(1216, 1472, 1216, 320, 1536, 320)
+width = 7.0
+default_color = Color(0.07, 0.055, 0.05, 1)
+
+[node name="Escuro" type="Polygon2D" parent="."]
+z_index = -2
+polygon = PackedVector2Array(-200, 1627, 1736, 1627, 1736, 1732, -200, 1732)
+vertex_colors = PackedColorArray(0.06, 0.05, 0.06, 0, 0.06, 0.05, 0.06, 0, 0.06, 0.05, 0.06, 0.85, 0.06, 0.05, 0.06, 0.85)
+
+[node name="Enfeites" type="Node2D" parent="."]
+
+[node name="Lancas1" type="Sprite2D" parent="Enfeites"]
+z_index = -6
+position = Vector2(320, 1482)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("ko")
+centered = false
+modulate = Color(0.78, 0.82, 0.9, 1)
+offset = Vector2(-130, -366)
+region_enabled = true
+region_rect = Rect2(194, 0, 260, 372)
+
+[node name="Tambor1" type="Sprite2D" parent="Enfeites"]
+z_index = -5
+position = Vector2(704, 1482)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("ko")
+centered = false
+modulate = Color(0.78, 0.82, 0.9, 1)
+offset = Vector2(-113, -317)
+region_enabled = true
+region_rect = Rect2(597, 0, 226, 323)
+
+[node name="Bandeira1" type="Sprite2D" parent="Enfeites"]
+z_index = -6
+position = Vector2(230.4, 1034)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("ko")
+centered = false
+modulate = Color(0.78, 0.82, 0.9, 1)
+offset = Vector2(-95, -560)
+region_enabled = true
+region_rect = Rect2(0, 0, 190, 566)
+
+[node name="Entradas" type="Node2D" parent="."]
+
+[node name="Baixo" type="Marker2D" parent="Entradas"]
+position = Vector2(128, 1482)
+
+[node name="Terraco" type="Marker2D" parent="Entradas"]
+position = Vector2(128, 1034)
+
+[node name="Leste" type="Marker2D" parent="Entradas"]
+position = Vector2(1395.2, 330)
+
+[node name="ParedeEsquerda" type="StaticBody2D" parent="."]
+position = Vector2(-32, -992)
+
+[node name="Forma" type="CollisionShape2D" parent="ParedeEsquerda"]
+shape = SubResource("m0")
+
+[node name="ParedeDireita" type="StaticBody2D" parent="."]
+position = Vector2(1568, -1088)
+
+[node name="Forma" type="CollisionShape2D" parent="ParedeDireita"]
+shape = SubResource("m1")
+
+[node name="SaidaBaixo" type="Node2D" parent="."]
+position = Vector2(12.8, 1408)
+script = ExtResource("porta")
+destino = "ko6"
+entrada = "Leste"
+tamanho = Vector2(64, 512)
+
+[node name="SaidaTerraco" type="Node2D" parent="."]
+position = Vector2(12.8, 832)
+script = ExtResource("porta")
+destino = "ko8"
+entrada = "Leste"
+tamanho = Vector2(64, 512)
+
+[node name="SaidaLeste" type="Node2D" parent="."]
+position = Vector2(1491.2, -928)
+script = ExtResource("porta")
+aviso = "Onomichi ainda não existe. Aqui termina Himeji."
+tamanho = Vector2(64, 2560)
+
+[node name="Moeda1" type="Node2D" parent="."]
+position = Vector2(672, 1156)
+script = ExtResource("moeda")
+
+[node name="Moeda2" type="Node2D" parent="."]
+position = Vector2(1088, 772)
+script = ExtResource("moeda")
+
+[node name="Moeda3" type="Node2D" parent="."]
+position = Vector2(1088, 580)
+script = ExtResource("moeda")
+
+[node name="Moeda4" type="Node2D" parent="."]
+position = Vector2(1088, 388)
+script = ExtResource("moeda")
+ouro = true
+
+[node name="Mukuro" parent="." instance=ExtResource("mukuro")]
+position = Vector2(128, 1482)
+
+[node name="Hotaru" parent="." instance=ExtResource("hotaru")]
+position = Vector2(18, 1462)
+
+[node name="Kunoichi1" parent="." instance=ExtResource("inimigo")]
+position = Vector2(896, 1482)
+tipo = "kunoichi"
+
+[node name="Fala1" type="Node2D" parent="."]
+position = Vector2(256, 400)
+script = ExtResource("fala")
+texto = "A saída fica lá no alto, entre duas paredes lisas. Não dá para subir assim."
+tempo = 4
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
+
+[node name="Arvore" parent="." instance=ExtResource("arvore")]
+
+[node name="Invocar" parent="." instance=ExtResource("invocar")]
+
+[node name="Comandos" parent="." instance=ExtResource("comandos")]
+
+[node name="Efeitos" type="Node2D" parent="."]
+script = ExtResource("efeitos")
+
