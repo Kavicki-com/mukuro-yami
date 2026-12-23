@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://objetos/quebravel.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/cenario/fu_parede_quebra.webp" id="2"]
+
+[sub_resource type="RectangleShape2D" id="forma"]
+size = Vector2(128, 384)
+
+[node name="ParedeFeiticeiro" type="StaticBody2D"]
+z_index = -3
+script = ExtResource("1")
+textura = ExtResource("2")
+quadros = Array[PackedFloat32Array]([PackedFloat32Array(0, 132, 401, 65, 384, 1), PackedFloat32Array(136, 153, 401, 74, 384, 1), PackedFloat32Array(293, 160, 401, 80, 384, 1), PackedFloat32Array(457, 215, 401, 87, 384, 1), PackedFloat32Array(676, 194, 401, 97, 384, 1), PackedFloat32Array(874, 170, 401, 85, 384, 1)])
+golpes = Array[PackedInt32Array]([PackedInt32Array(1), PackedInt32Array(2)])
+quebra = PackedInt32Array(3, 4, 5)
+altura = 380.0
+som = "impDeep"
+
+[node name="Corpo" type="CollisionShape2D" parent="."]
+position = Vector2(0, -192)
+shape = SubResource("forma")

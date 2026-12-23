@@ -1066,6 +1066,10 @@ func _cortar_veu() -> void:
 	for v in get_tree().get_nodes_in_group("veus"):
 		if v.alcanca(global_position, lado):
 			v.rasgar()
+	for o in get_tree().get_nodes_in_group("orbes"):   # orbes de maldição também se desfazem
+		var d: Vector2 = o.global_position - global_position - Vector2(0, -160)
+		if absf(d.y) < 260.0 and d.x * lado > -120.0 and d.x * lado < 460.0:
+			o.desfazer()
 
 
 func _carregando() -> bool:

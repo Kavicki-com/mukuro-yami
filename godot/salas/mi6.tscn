@@ -156,7 +156,8 @@ tamanho = Vector2(64, 2560)
 [node name="SaidaLeste" type="Node2D" parent="."]
 position = Vector2(2777.6, 384)
 script = ExtResource("porta")
-aviso = "Fukuoka ainda não existe. Aqui termina Miyajima."
+destino = "fu1"
+entrada = "Oeste"
 tamanho = Vector2(76.8, 2560)
 
 [node name="Mar" type="Sprite2D" parent="."]

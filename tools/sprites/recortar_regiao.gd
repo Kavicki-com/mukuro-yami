@@ -11,8 +11,8 @@ const BARRAS := [
 	[Rect2i(1840, 1000, 800, 330), Vector3i(15, 8, 5)],
 ]
 # cor do fundo da terra e escala dos objetos
-const TERRA := {"ch": Color(0.125, 0.112, 0.095), "po": Color(0.105, 0.13, 0.15), "os": Color(0.115, 0.115, 0.11), "ko": Color(0.12, 0.122, 0.13), "on": Color(0.135, 0.115, 0.09), "iw": Color(0.1, 0.115, 0.125), "mi": Color(0.13, 0.115, 0.095)}
-const OBJ := {"ch": 0.5, "po": 0.55, "os": 0.55, "ko": 0.55, "on": 0.6, "iw": 0.58, "mi": 0.6}
+const TERRA := {"ch": Color(0.125, 0.112, 0.095), "po": Color(0.105, 0.13, 0.15), "os": Color(0.115, 0.115, 0.11), "ko": Color(0.12, 0.122, 0.13), "on": Color(0.135, 0.115, 0.09), "iw": Color(0.1, 0.115, 0.125), "mi": Color(0.13, 0.115, 0.095), "fu": Color(0.085, 0.093, 0.108)}
+const OBJ := {"ch": 0.5, "po": 0.55, "os": 0.55, "ko": 0.55, "on": 0.6, "iw": 0.58, "mi": 0.6, "fu": 0.55}
 
 var p := ""
 
@@ -121,7 +121,7 @@ func _objetos() -> void:
 			ini = -1
 	if p == "on": faixas = [faixas[0], faixas[1], Vector2i(faixas[2].x, faixas[5].y)] + faixas.slice(6)   # varal: a corda é fina demais para contar
 	var ps := []; var larg := 0; var alt := 0
-	var soltos := _ilhas(im) if p == "mi" else []   # objetos que se cruzam na largura sem se tocar
+	var soltos := _ilhas(im) if p in ["mi", "fu"] else []   # objetos que se cruzam na largura sem se tocar
 	if not soltos.is_empty(): faixas = range(soltos.size())
 	for f in faixas:
 		var q: Image = soltos[f] if not soltos.is_empty() else im.get_region(Rect2i(f.x, 0, f.y - f.x, im.get_height()))

@@ -517,6 +517,15 @@ func _aparado() -> void:
 	flash = 0.15
 
 
+## nada de parede nem portão fechado entre o Mukuro e esse ponto (com folga para o corpo)
+func _livre_ate(x: float) -> bool:
+	var de: Vector2 = mk.global_position + Vector2(0, -120)
+	var q := PhysicsRayQueryParameters2D.create(de, Vector2(x + signf(x - de.x) * 70.0, de.y))
+	q.collision_mask = 1
+	q.exclude = [mk.get_rid()]
+	return get_world_2d().direct_space_state.intersect_ray(q).is_empty()
+
+
 ## Yomikage some e reaparece do outro lado (bossAfterRecover)
 func _depois_recuperar() -> void:
 	if not T.get("blink", false) or randf() >= (0.9 if _fase2() else 0.5):
@@ -528,7 +537,7 @@ func _depois_recuperar() -> void:
 	for s in [-lado_mk, lado_mk]:
 		var x: float = mk.global_position.x + s * 650.0
 		var c := _chao(x, global_position.y - 100.0)
-		if c != INF and absf(c - global_position.y) < 60.0:
+		if c != INF and absf(c - global_position.y) < 60.0 and _livre_ate(x):
 			fx.desenho("morte_sombra", global_position, altura * 1.1 / 812.0)
 			global_position = Vector2(x, c)
 			reset_physics_interpolation()
@@ -592,7 +601,7 @@ func _sombras() -> void:
 		for s in [-1.0, 1.0]:
 			var x: float = global_position.x + s * 450.0
 			var c := _chao(x, global_position.y - 100.0)
-			if c == INF:
+			if c == INF or not _livre_ate(x):
 				continue
 			var e := CENA.instantiate()
 			e.tipo = "fantasma"

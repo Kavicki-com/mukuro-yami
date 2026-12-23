@@ -33,6 +33,8 @@ const NOMES := {
 	"iw9": "Píer selado",
 	"mi1": "Praia de Miyajima", "mi2": "Pátio do santuário", "mi3": "Corredores sobre palafitas", "mi4": "Poço da maré",
 	"mi5": "Torii no mar", "mi6": "Barco para Fukuoka", "mi7": "Bosque sagrado", "mi8": "Passarela de madeira",
+	"fu1": "Portão amaldiçoado", "fu2": "Pátio morto", "fu3": "Fosso de névoa", "fu4": "Celas", "fu5": "Cela do ferreiro",
+	"fu6": "Muralha roxa", "fu7": "Salão dos orbes", "fu8": "Trono do feiticeiro", "fu9": "Passagem dos guardas", "fu10": "Jardim morto",
 }
 const VERDE := Color(0.75, 1.0, 0.5)
 

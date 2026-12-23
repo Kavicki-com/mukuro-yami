@@ -35,6 +35,7 @@ func _ready() -> void:
 			s.offset = Vector2(-150.5, -160.5)
 			s.scale = Vector2.ONE * 0.17445
 		"orbe":
+			add_to_group("orbes")
 			s.texture = TEX_ORBE
 			_quadro_orbe()
 		_:
@@ -123,6 +124,14 @@ func _bateu_no_chao(dt: float) -> bool:
 ## a bola bateu: a caveira explode
 func _estourar(fx: Node) -> void:
 	fx.desenho("bola_impacto", global_position, tamanho * 1.4, -1 if vel.x < 0.0 else 1)
+
+
+## corte do véu do Mukuro
+func desfazer() -> void:
+	if meu or espera > 0.0:
+		return
+	Efeitos.de(self).desenho("bola_cortada", global_position, tamanho * 1.1, -1 if vel.x < 0.0 else 1)
+	queue_free()
 
 
 ## bola de energia do Yomikage
