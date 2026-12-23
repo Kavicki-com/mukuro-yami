@@ -64,7 +64,7 @@ vertex_colors = PackedColorArray(0.06, 0.05, 0.06, 0, 0.06, 0.05, 0.06, 0, 0.06,
 
 [node name="Cerca1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(288, 650)
+position = Vector2(288, 638)
 scale = Vector2(1, 1)
 texture = ExtResource("vi")
 centered = false
@@ -75,7 +75,7 @@ region_rect = Rect2(1181, 0, 230, 152)
 
 [node name="Espantalho1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(1152, 586)
+position = Vector2(1152, 574)
 scale = Vector2(1, 1)
 texture = ExtResource("vi")
 centered = false
@@ -86,7 +86,7 @@ region_rect = Rect2(0, 0, 205, 269)
 
 [node name="Arroz3" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(2432, 522)
+position = Vector2(2432, 510)
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("vi")
 centered = false
@@ -97,7 +97,7 @@ region_rect = Rect2(1415, 0, 256, 191)
 
 [node name="Espantalho2" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(2656, 522)
+position = Vector2(2656, 510)
 scale = Vector2(1, 1)
 texture = ExtResource("vi")
 centered = false
@@ -109,7 +109,7 @@ region_rect = Rect2(0, 0, 205, 269)
 
 [node name="Arrozal1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(3936, 650)
+position = Vector2(3936, 638)
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("vi")
 centered = false

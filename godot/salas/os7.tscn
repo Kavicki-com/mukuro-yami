@@ -145,7 +145,7 @@ altura = 400.0
 
 [node name="Pilha1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(2816, 522)
+position = Vector2(2816, 510)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("os")
 centered = false
@@ -156,7 +156,7 @@ region_rect = Rect2(813, 0, 193, 157)
 
 [node name="Barris2" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(4544, 586)
+position = Vector2(4544, 574)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("os")
 centered = false

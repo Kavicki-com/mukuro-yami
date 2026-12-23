@@ -75,7 +75,7 @@ region_rect = Rect2(0, 0, 442, 415)
 
 [node name="Mirocha1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(2176, 650)
+position = Vector2(2176, 638)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("mi")
 centered = false
@@ -86,7 +86,7 @@ region_rect = Rect2(1376, 0, 176, 173)
 
 [node name="Mitoro2" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(4064, 650)
+position = Vector2(4064, 638)
 scale = Vector2(1, 1)
 texture = ExtResource("mi")
 centered = false

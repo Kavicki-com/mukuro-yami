@@ -153,7 +153,7 @@ altura = 336.0
 
 [node name="Bambuzao2" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(2720, 1482)
+position = Vector2(2720, 1470)
 scale = Vector2(1.2, 1.2)
 texture = ExtResource("bb")
 centered = false
@@ -165,7 +165,7 @@ region_rect = Rect2(0, 0, 369, 733)
 
 [node name="Raposa1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(1184, 1418)
+position = Vector2(1184, 1406)
 scale = Vector2(1.15, 1.15)
 texture = ExtResource("bb")
 centered = false
@@ -175,7 +175,7 @@ region_rect = Rect2(611, 0, 139, 235)
 
 [node name="Raposa2" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(1856, 1418)
+position = Vector2(1856, 1406)
 scale = Vector2(1.15, 1.15)
 texture = ExtResource("bb")
 centered = false

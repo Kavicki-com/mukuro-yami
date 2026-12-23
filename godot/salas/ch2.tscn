@@ -188,7 +188,7 @@ altura = 400.0
 
 [node name="Armario1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(2688, 1482)
+position = Vector2(2688, 1470)
 scale = Vector2(0.95, 0.95)
 texture = ExtResource("ch")
 centered = false
@@ -199,7 +199,7 @@ region_rect = Rect2(333, 0, 190, 342)
 
 [node name="Biombo1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(544, 1482)
+position = Vector2(544, 1470)
 scale = Vector2(1, 1)
 texture = ExtResource("ch")
 centered = false

@@ -80,7 +80,7 @@ altura = 400.0
 
 [node name="Braseiro1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(320, 1482)
+position = Vector2(320, 1470)
 scale = Vector2(1, 1)
 texture = ExtResource("fu")
 centered = false
@@ -91,7 +91,7 @@ region_rect = Rect2(961, 0, 147, 196)
 
 [node name="Altar1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(1280, 1482)
+position = Vector2(1280, 1470)
 scale = Vector2(1, 1)
 texture = ExtResource("fu")
 centered = false

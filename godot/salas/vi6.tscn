@@ -151,7 +151,7 @@ altura = 336.0
 
 [node name="Fardos2" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(3648, 650)
+position = Vector2(3648, 638)
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("vi")
 centered = false
@@ -162,7 +162,7 @@ region_rect = Rect2(636, 0, 249, 203)
 
 [node name="Cerca1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(1248, 650)
+position = Vector2(1248, 638)
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("vi")
 centered = false

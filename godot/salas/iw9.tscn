@@ -67,7 +67,7 @@ vertex_colors = PackedColorArray(0.06, 0.05, 0.06, 0, 0.06, 0.05, 0.06, 0, 0.06,
 
 [node name="Iwposte1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(160, 650)
+position = Vector2(160, 638)
 scale = Vector2(1, 1)
 texture = ExtResource("iw")
 centered = false
@@ -78,7 +78,7 @@ region_rect = Rect2(769, 0, 144, 293)
 
 [node name="Iwguarda2" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(2112, 650)
+position = Vector2(2112, 638)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("iw")
 centered = false

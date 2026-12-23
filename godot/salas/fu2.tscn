@@ -111,7 +111,7 @@ altura = 208.0
 
 [node name="Morta2" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(2432, 1482)
+position = Vector2(2432, 1470)
 scale = Vector2(1, 1)
 texture = ExtResource("fu")
 centered = false
@@ -123,7 +123,7 @@ region_rect = Rect2(478, 0, 479, 585)
 
 [node name="Jizoq1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(1184, 1482)
+position = Vector2(1184, 1470)
 scale = Vector2(1, 1)
 texture = ExtResource("fu")
 centered = false
@@ -134,7 +134,7 @@ region_rect = Rect2(1112, 0, 188, 196)
 
 [node name="Altar1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(1440, 1482)
+position = Vector2(1440, 1470)
 scale = Vector2(1, 1)
 texture = ExtResource("fu")
 centered = false

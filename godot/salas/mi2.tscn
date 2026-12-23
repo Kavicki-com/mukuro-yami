@@ -136,7 +136,7 @@ altura = 208.0
 
 [node name="Miplacas1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(2560, 1482)
+position = Vector2(2560, 1470)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("mi")
 centered = false
@@ -147,7 +147,7 @@ region_rect = Rect2(840, 0, 220, 239)
 
 [node name="Mitoro2" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(2272, 1482)
+position = Vector2(2272, 1470)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("mi")
 centered = false

@@ -63,7 +63,7 @@ vertex_colors = PackedColorArray(0.06, 0.05, 0.06, 0, 0.06, 0.05, 0.06, 0, 0.06,
 
 [node name="Tumulos1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(256, 650)
+position = Vector2(256, 638)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("on")
 centered = false
@@ -74,7 +74,7 @@ region_rect = Rect2(0, 0, 239, 179)
 
 [node name="Tumulos3" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(1280, 586)
+position = Vector2(1280, 574)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("on")
 centered = false
@@ -85,7 +85,7 @@ region_rect = Rect2(0, 0, 239, 179)
 
 [node name="Gato1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(2278.4, 650)
+position = Vector2(2278.4, 638)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("on")
 centered = false

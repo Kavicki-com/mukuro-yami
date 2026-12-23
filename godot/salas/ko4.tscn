@@ -84,7 +84,7 @@ altura = 720.0
 
 [node name="Lancas1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(640, 2378)
+position = Vector2(640, 2366)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("ko")
 centered = false
@@ -95,7 +95,7 @@ region_rect = Rect2(194, 0, 260, 372)
 
 [node name="Bandeira1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(1312, 650)
+position = Vector2(1312, 638)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("ko")
 centered = false

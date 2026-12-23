@@ -64,7 +64,7 @@ vertex_colors = PackedColorArray(0.06, 0.05, 0.06, 0, 0.06, 0.05, 0.06, 0, 0.06,
 
 [node name="Morta2" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(2368, 650)
+position = Vector2(2368, 638)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("fu")
 centered = false
@@ -76,7 +76,7 @@ region_rect = Rect2(478, 0, 479, 585)
 
 [node name="Armaduras1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(1216, 650)
+position = Vector2(1216, 638)
 scale = Vector2(1, 1)
 texture = ExtResource("fu")
 centered = false
@@ -87,7 +87,7 @@ region_rect = Rect2(1304, 0, 262, 227)
 
 [node name="Braseiro2" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(1792, 650)
+position = Vector2(1792, 638)
 scale = Vector2(1, 1)
 texture = ExtResource("fu")
 centered = false

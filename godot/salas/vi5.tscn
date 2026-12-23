@@ -101,7 +101,7 @@ palha = true
 
 [node name="Varal2" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(2432, 650)
+position = Vector2(2432, 638)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("vi")
 centered = false
@@ -113,7 +113,7 @@ region_rect = Rect2(209, 0, 423, 497)
 
 [node name="Espantalho1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(1100.8, 586)
+position = Vector2(1100.8, 574)
 scale = Vector2(1, 1)
 texture = ExtResource("vi")
 centered = false

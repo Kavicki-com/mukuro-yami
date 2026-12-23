@@ -141,7 +141,7 @@ altura = 1384.0
 
 [node name="Fardos1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(352, 2378)
+position = Vector2(352, 2366)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("vi")
 centered = false

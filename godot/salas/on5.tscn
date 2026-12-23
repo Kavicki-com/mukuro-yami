@@ -115,7 +115,7 @@ altura = 208.0
 
 [node name="Carroca1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(448, 650)
+position = Vector2(448, 638)
 scale = Vector2(1, 1)
 texture = ExtResource("on")
 centered = false
@@ -126,7 +126,7 @@ region_rect = Rect2(825, 0, 291, 265)
 
 [node name="Roupas1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(1344, 650)
+position = Vector2(1344, 638)
 scale = Vector2(1, 1)
 texture = ExtResource("on")
 centered = false
@@ -137,7 +137,7 @@ region_rect = Rect2(546, 0, 275, 197)
 
 [node name="Gato1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(2816, 650)
+position = Vector2(2816, 638)
 scale = Vector2(1, 1)
 texture = ExtResource("on")
 centered = false

@@ -77,7 +77,7 @@ altura = 478.0
 
 [node name="Toro1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(2176, 650)
+position = Vector2(2176, 638)
 scale = Vector2(1, 1)
 texture = ExtResource("ch")
 centered = false
@@ -88,7 +88,7 @@ region_rect = Rect2(0, 0, 113, 276)
 
 [node name="Bonsai1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(2560, 650)
+position = Vector2(2560, 638)
 scale = Vector2(1, 1)
 texture = ExtResource("ch")
 centered = false

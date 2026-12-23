@@ -104,7 +104,7 @@ region_rect = Rect2(0, 0, 160, 334)
 
 [node name="Iwjunco3" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(2720, 650)
+position = Vector2(2720, 638)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("iw")
 centered = false

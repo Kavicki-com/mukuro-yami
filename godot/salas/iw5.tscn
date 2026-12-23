@@ -126,7 +126,7 @@ altura = 272.0
 
 [node name="Iwtenda1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(448, 2378)
+position = Vector2(448, 2366)
 scale = Vector2(1, 1)
 texture = ExtResource("iw")
 centered = false
@@ -137,7 +137,7 @@ region_rect = Rect2(461, 0, 304, 198)
 
 [node name="Iwtreino2" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(256, 1482)
+position = Vector2(256, 1470)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("iw")
 centered = false

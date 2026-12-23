@@ -152,7 +152,7 @@ altura = 344.0
 
 [node name="Guarda1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(320, 586)
+position = Vector2(320, 574)
 scale = Vector2(1, 1)
 texture = ExtResource("po")
 centered = false
@@ -163,7 +163,7 @@ region_rect = Rect2(867, 0, 254, 152)
 
 [node name="Guarda2" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(2240, 522)
+position = Vector2(2240, 510)
 scale = Vector2(1, 1)
 texture = ExtResource("po")
 centered = false
@@ -174,7 +174,7 @@ region_rect = Rect2(867, 0, 254, 152)
 
 [node name="Guarda3" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(4416, 586)
+position = Vector2(4416, 574)
 scale = Vector2(1, 1)
 texture = ExtResource("po")
 centered = false

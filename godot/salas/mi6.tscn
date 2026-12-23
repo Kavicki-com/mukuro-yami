@@ -68,7 +68,7 @@ vertex_colors = PackedColorArray(0.06, 0.05, 0.06, 0, 0.06, 0.05, 0.06, 0, 0.06,
 
 [node name="Miplacas1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(896, 650)
+position = Vector2(896, 638)
 scale = Vector2(1, 1)
 texture = ExtResource("mi")
 centered = false
@@ -90,7 +90,7 @@ region_rect = Rect2(1064, 0, 308, 299)
 
 [node name="Mitoro2" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(1856, 650)
+position = Vector2(1856, 638)
 scale = Vector2(1, 1)
 texture = ExtResource("mi")
 centered = false

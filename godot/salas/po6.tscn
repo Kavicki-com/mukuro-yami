@@ -120,7 +120,7 @@ altura = 232.0
 
 [node name="Rede1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(256, 650)
+position = Vector2(256, 638)
 scale = Vector2(1, 1)
 texture = ExtResource("po")
 centered = false
@@ -131,7 +131,7 @@ region_rect = Rect2(644, 0, 219, 198)
 
 [node name="Bote1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(4160, 650)
+position = Vector2(4160, 638)
 scale = Vector2(1, 1)
 texture = ExtResource("po")
 centered = false

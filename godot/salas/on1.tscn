@@ -73,7 +73,7 @@ altura = 208.0
 
 [node name="Cestos1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(864, 650)
+position = Vector2(864, 638)
 scale = Vector2(1, 1)
 texture = ExtResource("on")
 centered = false
@@ -84,7 +84,7 @@ region_rect = Rect2(1120, 0, 214, 182)
 
 [node name="Tumulos1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(1344, -54)
+position = Vector2(1344, -66)
 scale = Vector2(1, 1)
 texture = ExtResource("on")
 centered = false
@@ -95,7 +95,7 @@ region_rect = Rect2(0, 0, 239, 179)
 
 [node name="Gato3" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(2816, 650)
+position = Vector2(2816, 638)
 scale = Vector2(1, 1)
 texture = ExtResource("on")
 centered = false

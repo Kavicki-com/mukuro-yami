@@ -91,7 +91,7 @@ vertex_colors = PackedColorArray(0.06, 0.05, 0.06, 0, 0.06, 0.05, 0.06, 0, 0.06,
 
 [node name="Santuario1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(1600, 522)
+position = Vector2(1600, 510)
 scale = Vector2(1.15, 1.15)
 texture = ExtResource("estr")
 centered = false
@@ -101,7 +101,7 @@ region_rect = Rect2(918, 0, 423, 344)
 
 [node name="Bordo1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(704, 650)
+position = Vector2(704, 638)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("estr")
 centered = false
@@ -111,7 +111,7 @@ region_rect = Rect2(1400, 368, 363, 330)
 
 [node name="Ema1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(2208, 650)
+position = Vector2(2208, 638)
 scale = Vector2(0.45, 0.45)
 texture = ExtResource("obj")
 centered = false

@@ -119,7 +119,7 @@ altura = 144.0
 
 [node name="Iwtreino2" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(2918.4, 650)
+position = Vector2(2918.4, 638)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("iw")
 centered = false

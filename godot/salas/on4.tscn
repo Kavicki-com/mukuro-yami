@@ -100,7 +100,7 @@ altura = 720.0
 
 [node name="Gato1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(371.2, 650)
+position = Vector2(371.2, 638)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("on")
 centered = false
@@ -111,7 +111,7 @@ region_rect = Rect2(1338, 0, 110, 184)
 
 [node name="Gato2" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(1312, 1930)
+position = Vector2(1312, 1918)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("on")
 centered = false
@@ -123,7 +123,7 @@ region_rect = Rect2(1338, 0, 110, 184)
 
 [node name="Gato4" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(928, 1674)
+position = Vector2(928, 1662)
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("on")
 centered = false

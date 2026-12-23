@@ -116,7 +116,7 @@ altura = 286.0
 
 [node name="Bordo1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(1280, 650)
+position = Vector2(1280, 638)
 scale = Vector2(1.4, 1.4)
 texture = ExtResource("estr")
 centered = false

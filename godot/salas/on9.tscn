@@ -69,7 +69,7 @@ vertex_colors = PackedColorArray(0.06, 0.05, 0.06, 0, 0.06, 0.05, 0.06, 0, 0.06,
 
 [node name="Roupas1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(2848, 650)
+position = Vector2(2848, 638)
 scale = Vector2(1, 1)
 texture = ExtResource("on")
 centered = false
@@ -80,7 +80,7 @@ region_rect = Rect2(546, 0, 275, 197)
 
 [node name="Gato1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(460.8, 650)
+position = Vector2(460.8, 638)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("on")
 centered = false

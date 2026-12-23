@@ -97,7 +97,7 @@ altura = 208.0
 
 [node name="Varal1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(1792, 650)
+position = Vector2(1792, 638)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("vi")
 centered = false
@@ -108,7 +108,7 @@ region_rect = Rect2(209, 0, 423, 497)
 
 [node name="Fardos2" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(1408, 650)
+position = Vector2(1408, 638)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("vi")
 centered = false

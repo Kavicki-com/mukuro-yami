@@ -117,7 +117,7 @@ altura = 216.0
 
 [node name="Mitoro1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(320, 650)
+position = Vector2(320, 638)
 scale = Vector2(1, 1)
 texture = ExtResource("mi")
 centered = false
@@ -128,7 +128,7 @@ region_rect = Rect2(721, 0, 115, 323)
 
 [node name="Micorrimao2" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(1113.6, 650)
+position = Vector2(1113.6, 638)
 scale = Vector2(1, 1)
 texture = ExtResource("mi")
 centered = false
@@ -139,7 +139,7 @@ region_rect = Rect2(446, 0, 271, 149)
 
 [node name="Micorrimao4" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(2137.6, 650)
+position = Vector2(2137.6, 638)
 scale = Vector2(1, 1)
 texture = ExtResource("mi")
 centered = false
@@ -150,7 +150,7 @@ region_rect = Rect2(446, 0, 271, 149)
 
 [node name="Micorrimao7" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(3481.6, 650)
+position = Vector2(3481.6, 638)
 scale = Vector2(1, 1)
 texture = ExtResource("mi")
 centered = false
@@ -161,7 +161,7 @@ region_rect = Rect2(446, 0, 271, 149)
 
 [node name="Mitoro2" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(4416, 650)
+position = Vector2(4416, 638)
 scale = Vector2(1, 1)
 texture = ExtResource("mi")
 centered = false

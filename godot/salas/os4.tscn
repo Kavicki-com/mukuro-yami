@@ -76,7 +76,7 @@ altura = 400.0
 
 [node name="Guindaste1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(1312, 650)
+position = Vector2(1312, 638)
 scale = Vector2(1, 1)
 texture = ExtResource("os")
 centered = false

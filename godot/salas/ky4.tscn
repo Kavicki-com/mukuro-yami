@@ -126,7 +126,7 @@ altura = 272.0
 
 [node name="Pinheiro2" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(2816, 650)
+position = Vector2(2816, 638)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("estr")
 centered = false
@@ -137,7 +137,7 @@ region_rect = Rect2(1038, 368, 358, 337)
 
 [node name="Moita2" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(896, 778)
+position = Vector2(896, 766)
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("estr")
 centered = false

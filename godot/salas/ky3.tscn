@@ -150,7 +150,7 @@ altura = 1456.0
 
 [node name="Seca1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(320, 1482)
+position = Vector2(320, 1470)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("estr")
 centered = false
@@ -160,7 +160,7 @@ region_rect = Rect2(0, 718, 298, 335)
 
 [node name="Ema1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(1696, 1482)
+position = Vector2(1696, 1470)
 scale = Vector2(0.45, 0.45)
 texture = ExtResource("obj")
 centered = false

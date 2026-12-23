@@ -134,7 +134,7 @@ altura = 656.0
 
 [node name="Vigia1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(1760, 1098)
+position = Vector2(1760, 1086)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("po")
 centered = false
@@ -145,7 +145,7 @@ region_rect = Rect2(422, 0, 218, 441)
 
 [node name="Bote1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(2688, 1482)
+position = Vector2(2688, 1470)
 scale = Vector2(1, 1)
 texture = ExtResource("po")
 centered = false
@@ -156,7 +156,7 @@ region_rect = Rect2(154, 0, 264, 140)
 
 [node name="Guarda2" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(2528, 586)
+position = Vector2(2528, 574)
 scale = Vector2(1, 1)
 texture = ExtResource("po")
 centered = false

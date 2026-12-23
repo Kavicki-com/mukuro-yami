@@ -76,7 +76,7 @@ altura = 272.0
 
 [node name="Guindaste1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(608, 650)
+position = Vector2(608, 638)
 scale = Vector2(1, 1)
 texture = ExtResource("os")
 centered = false
@@ -87,7 +87,7 @@ region_rect = Rect2(0, 0, 309, 405)
 
 [node name="Barris1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(2176, 650)
+position = Vector2(2176, 638)
 scale = Vector2(1, 1)
 texture = ExtResource("os")
 centered = false
@@ -98,7 +98,7 @@ region_rect = Rect2(315, 0, 177, 157)
 
 [node name="Amarra2" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(2739.2, 650)
+position = Vector2(2739.2, 638)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("os")
 centered = false

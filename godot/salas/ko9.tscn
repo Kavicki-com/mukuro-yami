@@ -107,7 +107,7 @@ altura = 144.0
 
 [node name="Pinheiro2" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(1536, 650)
+position = Vector2(1536, 638)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("estr")
 centered = false
@@ -118,7 +118,7 @@ region_rect = Rect2(1038, 368, 358, 337)
 
 [node name="Pinheiro3" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(2688, 650)
+position = Vector2(2688, 638)
 scale = Vector2(1.2, 1.2)
 texture = ExtResource("estr")
 centered = false
@@ -128,7 +128,7 @@ region_rect = Rect2(1038, 368, 358, 337)
 
 [node name="Lampiao2" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(1984, 650)
+position = Vector2(1984, 638)
 scale = Vector2(1, 1)
 texture = ExtResource("ko")
 centered = false

@@ -124,7 +124,7 @@ altura = 464.0
 
 [node name="Dojo1" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(1536, 1482)
+position = Vector2(1536, 1470)
 scale = Vector2(1, 1)
 texture = ExtResource("vi_dojo")
 centered = false
@@ -135,7 +135,7 @@ region_rect = Rect2(0, 0, 1687, 734)
 
 [node name="Iwposte2" type="Sprite2D" parent="Enfeites"]
 z_index = -1
-position = Vector2(2656, 586)
+position = Vector2(2656, 574)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("iw")
 centered = false
