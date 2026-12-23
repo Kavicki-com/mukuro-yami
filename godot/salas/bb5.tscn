@@ -189,6 +189,9 @@ position = Vector2(2240, 650)
 [node name="Alto" type="Marker2D" parent="Entradas"]
 position = Vector2(896, 202)
 
+[node name="Leste" type="Marker2D" parent="Entradas"]
+position = Vector2(2944, 650)
+
 [node name="ParedeEsquerda" type="StaticBody2D" parent="."]
 position = Vector2(-32, -640)
 
@@ -218,7 +221,8 @@ tamanho = Vector2(256, 192)
 [node name="SaidaLeste" type="Node2D" parent="."]
 position = Vector2(3027.2, 384)
 script = ExtResource("porta")
-aviso = "A Vila dos arrozais ainda não existe. Aqui termina o Bambuzal."
+destino = "vi1"
+entrada = "Oeste"
 tamanho = Vector2(64, 2560)
 
 [node name="Tampa" type="StaticBody2D" parent="."]

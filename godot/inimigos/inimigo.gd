@@ -120,6 +120,7 @@ var passeio_dir := 0
 var no_ar := false
 var vel := Vector2.ZERO
 var cai_ataque := false     # pulou de cima para cair em cima do Mukuro
+var notou := 0.0            # há quanto tempo o Mukuro está à vista (Máscara de kitsune)
 var caiu := false           # caiu no buraco
 var fase := 0.0
 var alt_b := false          # lanceiro com o outro desenho (NLb)
@@ -215,7 +216,8 @@ func _estados(dt: float, dP: float) -> void:
 	match estado:
 		"parado":
 			_patrulhar(dt)
-			if dP < VE and not mk.morto:
+			notou = notou + dt if dP < VE and not mk.morto else 0.0
+			if notou > (0.8 if Progresso.amuletos.has("kitsune") else 0.0):
 				estado = "persegue"
 				_escolher_alvo()
 				Sons.tocar("kCloth3", 0.35, 60, 0.9)
@@ -735,6 +737,8 @@ func _aparado() -> void:
 func levar_golpe(dano: float, dir: int, pesado: bool, ponto: Vector2) -> void:
 	if estado == "morto":
 		return
+	if estado == "parado" and Progresso.amuletos.has("kitsune"):
+		dano *= 1.5
 	vida -= dano
 	kb = dir * 420.0
 	flash = 0.1
