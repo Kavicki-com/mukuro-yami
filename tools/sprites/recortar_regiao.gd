@@ -153,3 +153,31 @@ func _velhinha() -> void:
 		var q := _menor(im.get_region(r), 0.325)
 		o.blit_rect(q, Rect2i(Vector2i.ZERO, q.get_size()), Vector2i(x, 0)); print("quadro [", x, ", ", q.get_width(), ", ", q.get_height(), "]"); x += q.get_width() + 4
 	o.get_region(Rect2i(0, 0, x, 324)).save_webp("godot/assets/cenario/ch_velhinha.webp", false)
+
+
+## parede da adega quebrando (ch_parede_quebra.png, 3840x2160): 6 quadros de 640 em 640, parede de 240x718 = 2x6 blocos
+func _quebra() -> void:
+	var im := Image.load_from_file("docs/gemini/cenario/%s_parede_quebra.png" % p); im.convert(Image.FORMAT_RGBA8)
+	var e := 384.0 / 718.0; var alvo := _media(Image.load_from_file("godot/assets/pecas/%s_parede.png" % p), Rect2i(0, 0, 512, 512))
+	var m := _media(im, Rect2i(160, 660, 210, 690)); var k := alvo / m; print("brilho x", k)
+	var ps := []; var larg := 0
+	for f: Vector2i in [Vector2i(146, 387), Vector2i(774, 1077), Vector2i(1424, 1753), Vector2i(2064, 2444), Vector2i(2711, 3058), Vector2i(3345, 3694)]:
+		var q := im.get_region(Rect2i(f.x, 600, f.y - f.x, 769))
+		for y in q.get_height():
+			for x in q.get_width():
+				var c := q.get_pixel(x, y); var s := minf(c.r, c.b) - c.g
+				if s > 0.12: q.set_pixel(x, y, Color(0, 0, 0, 0))
+				else: q.set_pixel(x, y, Color((c.r - maxf(s, 0)) * k, c.g * k, (c.b - maxf(s, 0)) * k))
+		q = _menor(q, e); ps.append([q, (266 + 640 * ps.size() - f.x) * e]); larg += q.get_width() + 4
+	var o := Image.create(larg, ps[0][0].get_height(), false, Image.FORMAT_RGBA8); var x := 0; var t := []
+	for q in ps:
+		o.blit_rect(q[0], Rect2i(Vector2i.ZERO, q[0].get_size()), Vector2i(x, 0))
+		t.append("PackedFloat32Array(%d, %d, %d, %d, %d, 1)" % [x, q[0].get_width(), q[0].get_height(), roundi(q[1]), q[0].get_height()]); x += q[0].get_width() + 4
+	o.save_webp("godot/assets/cenario/%s_parede_quebra.webp" % p, false); print("QUADROS ", ", ".join(t))
+
+
+func _media(i: Image, r: Rect2i) -> float:
+	var s := 0.0; var n := 0
+	for y in range(r.position.y, r.end.y, 3):
+		for x in range(r.position.x, r.end.x, 3): s += i.get_pixel(x, y).get_luminance(); n += 1
+	return s / n
