@@ -1,0 +1,155 @@
+extends SceneTree
+## Folhas de uma região (docs/gemini/cenario/<p>_*.jpeg) -> peças do jogo. Serve da Casa de chá em diante.
+## Uso: Godot --headless --script tools/sprites/recortar_regiao.gd -- <p> chao|plataformas|objetos|parede|quebra|velhinha
+## chao: rodar antes o recortar_pecas.gd.
+
+# onde o gabarito põe cada barra na folha, e onde ela vai no atlas em blocos (x, y, largura)
+const BARRAS := [
+	[Rect2i(100, 100, 850, 330), Vector3i(1, 1, 6)], [Rect2i(1080, 100, 1560, 330), Vector3i(9, 1, 11)],
+	[Rect2i(100, 560, 1130, 330), Vector3i(1, 4, 8)], [Rect2i(1340, 560, 800, 330), Vector3i(11, 4, 5)],
+	[Rect2i(100, 1000, 750, 330), Vector3i(1, 8, 5)], [Rect2i(960, 1000, 780, 330), Vector3i(8, 8, 5)],
+	[Rect2i(1840, 1000, 800, 330), Vector3i(15, 8, 5)],
+]
+# cor do fundo da terra e escala dos objetos
+const TERRA := {"ch": Color(0.125, 0.112, 0.095)}
+const OBJ := {"ch": 0.5}
+
+var p := ""
+
+
+func _init() -> void:
+	var a := OS.get_cmdline_user_args()
+	p = a[0]
+	for k in a.slice(1):
+		call("_" + k)
+	quit()
+
+
+func _folha(nome: String, corrige := true) -> Image:
+	var im := Image.load_from_file("docs/gemini/cenario/%s_%s.jpeg" % [p, nome])
+	im.convert(Image.FORMAT_RGBA8)
+	for y in im.get_height():
+		for x in im.get_width():
+			var c := im.get_pixel(x, y)
+			var s := minf(c.r, c.b) - c.g
+			if s <= 0.0:
+				continue
+			var al := 1.0 - clampf((s - 0.22) / 0.2, 0.0, 1.0)
+			c.r -= s; c.b -= s; c.a = al
+			if corrige and c.r > c.g * 1.14 and c.b > c.g * 0.8:
+				c.g = maxf(c.g, c.r * 0.86); c.b = minf(c.b, c.r * 0.72)
+			im.set_pixel(x, y, c if al > 0.35 else Color(0, 0, 0, 0))
+	return im
+
+
+func _menor(i: Image, e: float) -> Image:
+	i.fix_alpha_edges()
+	i.resize(roundi(i.get_width() * e), roundi(i.get_height() * e), Image.INTERPOLATE_LANCZOS)
+	return i
+
+
+## a terra escurece com a fundura, para as emendas sumirem; as pedras da beirada continuam claras
+func _chao() -> void:
+	var f := "godot/assets/pecas/%s_chao.png" % p
+	var i := Image.load_from_file(f); i.convert(Image.FORMAT_RGBA8)
+	_miolo(i)
+	var fundo: Color = TERRA[p]
+	for r: Rect2i in [Rect2i(1, 1, 19, 4), Rect2i(1, 7, 10, 4), Rect2i(12, 7, 2, 4)]:
+		for x in range(r.position.x * 64, r.end.x * 64):
+			var topo := 192 if r.position.y == 1 and x >= 13 * 64 and x < 17 * 64 else r.position.y * 64
+			for y in range(topo, r.end.y * 64):
+				var c := i.get_pixel(x, y)
+				if c.a < 0.9: continue
+				var cinza := clampf((c.g + c.b - c.r * 1.7) * 9.0, 0.0, 1.0)
+				var n := c.lerp(fundo, clampf((y - topo - 42) / 50.0, 0.0, 1.0) * 0.7 * (1.0 - cinza * 0.7)); n.a = c.a
+				i.set_pixel(x, y, n)
+	_beirada_funda(i, 17, 18, 15, false)
+	_beirada_funda(i, 12, 11, 16, true)
+	i.save_png(f)
+
+
+## cópia do 2º bloco da beirada com a terra já escura e igual à vizinha: é ela que se repete para baixo (15,9 e 16,9)
+func _beirada_funda(i: Image, col: int, viz: int, alvo: int, direita: bool) -> void:
+	var fundo: Color = TERRA[p]
+	for y in 64:
+		for x in 64:
+			var c := i.get_pixel(col * 64 + x, 128 + y)
+			if c.a >= 0.9:
+				var d := 63 - x if direita else x   # distância da borda de fora
+				if d > 44:
+					c = c.lerp(i.get_pixel(viz * 64 + 63 - x, 256 + y), smoothstep(44.0, 56.0, d))
+				elif (c.g + c.b - c.r * 1.7) * 9.0 < 0.5:
+					c = c.lerp(fundo, 0.45)
+				c.a = 1.0
+			i.set_pixel(alvo * 64 + x, 9 * 64 + y, c)
+
+
+## a pedra da beirada fica dentro dos blocos que se repetem (1, 8, 10 e 19): eles recebem a terra vizinha
+func _miolo(i: Image) -> void:
+	var o := i.duplicate() as Image
+	for y in 320:
+		for k in 128:
+			var c := o.get_pixel(511 - k, y).lerp(o.get_pixel(128 + 127 - k, y), smoothstep(0.42, 0.58, k / 127.0))
+			i.set_pixel(512 + k if k < 64 else k, y, c)
+		for k in 64:
+			var q := smoothstep(0.3, 0.7, k / 63.0)
+			i.set_pixel(1216 + k, y, o.get_pixel(1215 - k, y).lerp(o.get_pixel(192 + k, y), q))
+			i.set_pixel(640 + k, y, o.get_pixel(255 - 64 - k, y).lerp(o.get_pixel(704 + 63 - k, y), q))
+
+
+func _plataformas() -> void:
+	var im := _folha("plataformas")
+	var o := Image.create(1344, 768, false, Image.FORMAT_RGBA8)
+	for b in BARRAS:
+		var q := im.get_region(b[0]); q = q.get_region(q.get_used_rect())
+		q.fix_alpha_edges(); q.resize(b[1].z * 64, roundi(q.get_height() * 0.5), Image.INTERPOLATE_LANCZOS)
+		o.blit_rect(q, Rect2i(Vector2i.ZERO, q.get_size()), Vector2i(b[1].x * 64, b[1].y * 64 + 3))
+		print("barra ", b[1], " espessura ", q.get_height())
+	o.save_png("godot/assets/pecas/%s_plataformas.png" % p)
+
+
+func _objetos() -> void:
+	var im := _folha("objetos"); var faixas := []; var ini := -1
+	for x in im.get_width():
+		var n := 0
+		for y in range(0, im.get_height(), 2):
+			if im.get_pixel(x, y).a > 0.5: n += 1
+		if n > 2 and ini < 0: ini = x
+		elif n <= 2 and ini >= 0:
+			if x - ini > 60: faixas.append(Vector2i(ini, x))
+			ini = -1
+	var ps := []; var larg := 0; var alt := 0
+	for f in faixas:
+		var q := im.get_region(Rect2i(f.x, 0, f.y - f.x, im.get_height())); q = _menor(q.get_region(q.get_used_rect()), OBJ[p])
+		if p == "ch" and ps.size() in [1, 2, 3, 4]: _menos_verde(q)   # móveis de dentro: sem limo vivo
+		ps.append(q); larg += q.get_width() + 4; alt = maxi(alt, q.get_height())
+	var o := Image.create(larg, alt, false, Image.FORMAT_RGBA8); var x := 0
+	for q in ps:
+		o.blit_rect(q, Rect2i(Vector2i.ZERO, q.get_size()), Vector2i(x, 0))
+		print("objeto [", x, ",0,", q.get_width(), ",", q.get_height(), "]"); x += q.get_width() + 4
+	o.save_webp("godot/assets/cenario/%s_objetos.webp" % p, false)
+
+
+func _menos_verde(q: Image) -> void:
+	for y in q.get_height():
+		for x in q.get_width():
+			var c := q.get_pixel(x, y)
+			if c.g > c.r: c.g = lerpf(c.r, c.g, 0.25); q.set_pixel(x, y, c)
+
+
+## 8 fiadas = 8 blocos; as colunas 8 a 15 são o espelho das outras
+func _parede() -> void:
+	var i := Image.load_from_file("docs/gemini/cenario/%s_parede.jpeg" % p); i.convert(Image.FORMAT_RGBA8)
+	i.resize(512, 512, Image.INTERPOLATE_LANCZOS); i.adjust_bcs(0.72, 1.0, 1.0)
+	var o := Image.create(1024, 512, false, Image.FORMAT_RGBA8)
+	o.blit_rect(i, Rect2i(0, 0, 512, 512), Vector2i.ZERO)
+	i.flip_x(); o.blit_rect(i, Rect2i(0, 0, 512, 512), Vector2i(512, 0))
+	o.save_png("godot/assets/pecas/%s_parede.png" % p)
+
+
+func _velhinha() -> void:
+	var im := _folha("velhinha", false); var o := Image.create(2560, 324, false, Image.FORMAT_RGBA8); var x := 0
+	for r: Rect2i in [Rect2i(88, 300, 328, 996), Rect2i(492, 300, 328, 996), Rect2i(900, 300, 328, 996), Rect2i(1304, 300, 328, 996), Rect2i(1716, 300, 420, 996), Rect2i(2196, 300, 424, 996)]:
+		var q := _menor(im.get_region(r), 0.325)
+		o.blit_rect(q, Rect2i(Vector2i.ZERO, q.get_size()), Vector2i(x, 0)); print("quadro [", x, ", ", q.get_width(), ", ", q.get_height(), "]"); x += q.get_width() + 4
+	o.get_region(Rect2i(0, 0, x, 324)).save_webp("godot/assets/cenario/ch_velhinha.webp", false)

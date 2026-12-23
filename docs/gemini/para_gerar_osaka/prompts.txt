@@ -1,0 +1,52 @@
+OSAKA - PECAS DO CENARIO (3 folhas)
+
+Uma conversa nova do Gemini para cada folha. Anexe as imagens indicadas, NA ORDEM.
+Baixe em tamanho original e salve em Downloads com o nome da folha.
+
+==================================================
+FOLHA 1 - SALVAR COMO: os_chao
+ANEXAR: 1) gabarito_chao.png   2) estilo_1.webp
+==================================================
+Image 1 is a LAYOUT TEMPLATE. Image 2 is the ART STYLE reference.
+Paint over the template: turn every gray shape into solid terrain for a 2D side-scrolling action game, at night, in the old merchant harbor of Osaka.
+KEEP THE LAYOUT EXACTLY: same canvas size and 16:9 proportion, same position, same size and same outline of every gray shape. Do not move, resize, merge, add or remove shapes. Edges stay straight, vertical and horizontal, with right-angle corners. No rounded cliffs, no slopes.
+The light gray strip is the walkable TOP: flat worn gray harbor paving stones, fitted together, slightly wet. The walking surface is one perfectly flat horizontal line.
+The dark gray area is the INSIDE of the ground: dark gray packed earth and rubble with very few small stones, calm and low contrast. The color must have EXACTLY the same tone and brightness everywhere: left, right, top and bottom, in every shape, because it will be cut into squares and repeated side by side. No horizontal layers, no stripes, no big unique stones, no mist, no gradient, no lighter or darker areas.
+Vertical sides: a harbor wall of large fitted granite blocks with a dark wet lower part, inside the shape, with a dark edge. Undersides: the same material as the inside, slightly darker.
+Pure flat side view, no perspective, no visible top plane. Same even moonlight everywhere, no light pools.
+NO water, NO lantern, NO fence, NO tree, NO building, NO character, NO text, NO grid lines.
+Everything magenta in the template stays solid flat magenta (#FF00FF), with crisp edges, no glow and no shadow on it. No pink or purple in the terrain.
+Hand-painted dark-fantasy anime style, dark ink outline, same colors and drawing style as image 2.
+
+==================================================
+FOLHA 2 - SALVAR COMO: os_plataformas
+ANEXAR: 1) gabarito_plataformas.png   2) estilo_1.webp
+==================================================
+Image 1 is a LAYOUT TEMPLATE. Image 2 is the ART STYLE reference.
+Paint over the template: turn each of the 7 gray bars into a THIN platform for a 2D side-scrolling action game, at night, in the old merchant harbor of Osaka.
+KEEP THE LAYOUT EXACTLY: same canvas size and 16:9 proportion, same position, length and thickness of every bar. The bars are thin: do NOT make them thicker than in the template. Do not move, resize, merge, add or remove bars. The top of every bar is one perfectly flat horizontal line.
+Top row, left: harbor crane beam, one very thick squared timber with iron bands. Top row, right: long flat ridge of a dark gray tiled warehouse roof, round tile ends in a row, straight top.
+Middle row, left: pier deck, thick planks over a beam, wet. Middle row, right: the flat deck edge of a cargo boat seen from the side, dark hull board.
+Bottom row, left: a row of wooden sake crates side by side, flat lids. Bottom row, center: a cargo platform of planks with iron corners. Bottom row, right: scaffold of two thick bamboo poles tied together under thin planks.
+In every bar the middle part has an even repeating pattern, so it can be cut and repeated to make longer platforms. Only the two ends are different.
+Seen exactly from the side at eye level: only the front face is visible, no perspective, the top plane is NOT visible, not even a little. Same even moonlight everywhere.
+NO posts, NO legs, NO hanging ropes, NO lantern, NO railing, NO character, NO text, NO grid lines.
+Everything magenta in the template stays solid flat magenta (#FF00FF), with crisp edges, no glow and no shadow on it. No pink or purple in the platforms.
+Hand-painted dark-fantasy anime style, dark ink outline, same colors and drawing style as image 2.
+
+==================================================
+FOLHA 3 - SALVAR COMO: os_objetos
+ANEXAR: 1) estilo_1.webp
+==================================================
+Sheet of scenery objects for a 2D side-scrolling action game, at night, in the old merchant harbor of Osaka. The attached image is ONLY the art style reference.
+EXACTLY 6 separate objects in ONE single horizontal row, wide 16:9 image, wide empty gap between objects, objects do not touch or overlap, nothing cropped. All bases sit on the same horizontal line.
+From left to right:
+1) a tall wooden harbor crane with a rope and a hook;
+2) a stack of straw-wrapped sake barrels;
+3) a closed market stall with a rolled cloth awning, no letters;
+4) a stack of wooden cargo crates tied with rope;
+5) a small moored cargo boat with a folded sail, side view;
+6) a stone harbor bollard with a thick rope.
+Flat front view, no perspective, no ground plane under the objects, each object ends in its own base. No text, no letters, no numbers, no frames, no character.
+Solid flat magenta background (#FF00FF) everywhere, crisp edges straight into the magenta. No glow, no halo, no shadow on the background, no pink and no purple. The magenta also shows through every hole.
+Hand-painted dark-fantasy anime style, dark ink outline, same colors and drawing style as the attached image, even moonlight.

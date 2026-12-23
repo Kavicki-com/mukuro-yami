@@ -1,0 +1,88 @@
+CASA DE CHA - PECAS DO CENARIO (6 folhas)
+
+Uma conversa nova do Gemini para cada folha. Anexe as imagens indicadas, NA ORDEM.
+Baixe em tamanho original e salve em Downloads com o nome da folha.
+A folha 5 usa a folha 4 ja pronta: faca a 4 antes.
+
+==================================================
+FOLHA 1 - SALVAR COMO: ch_chao
+ANEXAR: 1) gabarito_chao.png   2) estilo_1.webp
+==================================================
+Image 1 is a LAYOUT TEMPLATE. Image 2 is the ART STYLE reference.
+Paint over the template: turn every gray shape into solid terrain for a 2D side-scrolling action game, at night, in the garden and halls of an old Japanese tea house.
+KEEP THE LAYOUT EXACTLY: same canvas size and 16:9 proportion, same position, same size and same outline of every gray shape. Do not move, resize, merge, add or remove shapes. Edges stay straight, vertical and horizontal, with right-angle corners. No rounded cliffs, no slopes.
+The light gray strip is the walkable TOP: flat worn garden paving stones, fitted together, with thin lines of moss between them. The walking surface is one perfectly flat horizontal line.
+The dark gray area is the INSIDE of the ground: dark gray-brown packed earth with very few small stones, calm and low contrast. The color must have EXACTLY the same tone and brightness everywhere: left, right, top and bottom, in every shape, because it will be cut into squares and repeated side by side. No horizontal layers, no stripes, no big unique stones, no mist, no gradient, no lighter or darker areas.
+Vertical sides: a retaining edge of neat cut stone blocks, inside the shape, with a dark edge. Undersides: the same material as the inside, slightly darker.
+Pure flat side view, no perspective, no visible top plane. Same even moonlight everywhere, no light pools.
+NO water, NO lantern, NO fence, NO tree, NO building, NO character, NO text, NO grid lines.
+Everything magenta in the template stays solid flat magenta (#FF00FF), with crisp edges, no glow and no shadow on it. No pink or purple in the terrain.
+Hand-painted dark-fantasy anime style, dark ink outline, same colors and drawing style as image 2.
+
+==================================================
+FOLHA 2 - SALVAR COMO: ch_plataformas
+ANEXAR: 1) gabarito_plataformas.png   2) estilo_1.webp
+==================================================
+Image 1 is a LAYOUT TEMPLATE. Image 2 is the ART STYLE reference.
+Paint over the template: turn each of the 7 gray bars into a THIN platform for a 2D side-scrolling action game, at night, in the garden and halls of an old Japanese tea house.
+KEEP THE LAYOUT EXACTLY: same canvas size and 16:9 proportion, same position, length and thickness of every bar. The bars are thin: do NOT make them thicker than in the template. Do not move, resize, merge, add or remove bars. The top of every bar is one perfectly flat horizontal line.
+Top row, left: polished dark wooden floor of a tea house gallery, one thick beam with plank ends above it. Top row, right: long flat ridge of a dark gray tiled roof, round tile ends in a row, straight top.
+Middle row, left: kitchen shelf, thick dark board on a beam with iron nails. Middle row, right: stack edge of folded tatami mats, dark green cloth border, flat top.
+Bottom row, left: a row of wooden tea crates side by side, flat lids. Bottom row, center: one flat garden stepping stone, long and thin, wet, a little moss. Bottom row, right: old attic floor boards nailed together, slightly cracked.
+In every bar the middle part has an even repeating pattern, so it can be cut and repeated to make longer platforms. Only the two ends are different.
+Seen exactly from the side at eye level: only the front face is visible, no perspective, the top plane is NOT visible, not even a little. Same even moonlight everywhere.
+NO posts, NO legs, NO hanging ropes, NO lantern, NO railing, NO character, NO text, NO grid lines.
+Everything magenta in the template stays solid flat magenta (#FF00FF), with crisp edges, no glow and no shadow on it. No pink or purple in the platforms.
+Hand-painted dark-fantasy anime style, dark ink outline, same colors and drawing style as image 2.
+
+==================================================
+FOLHA 3 - SALVAR COMO: ch_objetos
+ANEXAR: 1) estilo_2.webp
+==================================================
+Sheet of scenery objects for a 2D side-scrolling action game, at night, in the garden and halls of an old Japanese tea house. The attached image is ONLY the art style reference.
+EXACTLY 6 separate objects in ONE single horizontal row, wide 16:9 image, wide empty gap between objects, objects do not touch or overlap, nothing cropped. All bases sit on the same horizontal line.
+From left to right:
+1) a stone garden lantern, unlit, with moss;
+2) a big clay kitchen stove with an iron rice pot on it;
+3) a tall wooden shelf full of tea jars and small boxes;
+4) a stack of wooden tea crates and two large ceramic jars;
+5) a folding paper screen with a faded mountain painting, no letters;
+6) a low trimmed pine bush in a stone planter.
+Flat front view, no perspective, no ground plane under the objects, each object ends in its own base. No text, no letters, no numbers, no frames, no character.
+Solid flat magenta background (#FF00FF) everywhere, crisp edges straight into the magenta. No glow, no halo, no shadow on the background, no pink and no purple. The magenta also shows through every hole.
+Hand-painted dark-fantasy anime style, dark ink outline, same colors and drawing style as the attached image, even moonlight.
+
+==================================================
+FOLHA 4 - SALVAR COMO: ch_parede
+ANEXAR: 1) estilo_2.webp
+==================================================
+SEAMLESS TEXTURE for a 2D side-scrolling action game: the thick inner wall of an old tea house cellar. The attached image is ONLY the art style reference.
+SQUARE image, completely filled edge to edge, no magenta, no border, no frame.
+Large dark plastered stone blocks of equal size in even rows, exactly 8 rows from top to bottom, dark gray-brown. Seen exactly from the front, flat, no perspective.
+It must repeat in all four directions: left edge continues from the right edge, top edge continues from the bottom edge. EXACTLY the same tone and brightness everywhere, no gradient, no light pool, no big unique detail, no hole, no moss patch, no crack.
+No posts, no windows, no text, no character. No pink and no purple.
+Hand-painted dark-fantasy anime style, dark ink outline, same colors and drawing style as the attached image.
+
+==================================================
+FOLHA 5 - SALVAR COMO: ch_parede_quebra
+ANEXAR: 1) ch_parede (a folha 4 que voce acabou de gerar)
+==================================================
+2D game sprite sheet for a side-scrolling action game. The attached image is the MATERIAL: use exactly the same surface, colors and drawing style.
+EXACTLY 6 frames in ONE single horizontal row, wide 16:9 image, same scale in every frame, evenly spaced, wide empty gap between frames, frames do not touch or overlap, nothing cropped. The base sits on the same horizontal line in every frame.
+OBJECT: a tall narrow piece of that wall, three times as tall as it is wide, straight edges, seen from the front, flat, no perspective.
+Frame 1: the wall with a few thin cracks. Frame 2: deeper cracks, chips flying. Frame 3: big holes, pieces hanging. Frame 4: the wall bursts, pieces flying to the right. Frame 5: pieces falling to the ground with dust. Frame 6: only a low pile of rubble, the passage is open.
+Behind the holes there is only the flat background color. No text, no numbers, no frame borders, no grid, no floor, no character. Dust is a solid painted shape, not transparent.
+Solid flat magenta background (#FF00FF) everywhere, crisp edges straight into the magenta. No glow, no halo, no shadow on the background, no pink and no purple.
+Dark ink outline.
+
+==================================================
+FOLHA 6 - SALVAR COMO: ch_tsuru
+ANEXAR: 1) estilo_2.webp
+==================================================
+2D game sprite sheet for a side-scrolling action game. The attached image is ONLY the art style reference.
+EXACTLY 6 frames in ONE single horizontal row, wide 16:9 image, same scale in every frame, evenly spaced, wide empty gap between frames, frames do not touch or overlap, nothing cropped. The feet or knees sit on the same horizontal line in every frame.
+CHARACTER, identical in every frame: a very old, small, kind Japanese woman who runs a tea house. White hair in a low bun, wrinkled gentle face, plain dark blue kimono, brown apron, straw sandals. Side view, facing RIGHT.
+Frames 1 to 4: standing, a calm breathing idle loop, hands folded over the apron, very small movement. Frame 5: bows and offers a cup of tea with both hands. Frame 6: the same pose, smiling with closed eyes.
+No text, no numbers, no frame borders, no floor, no furniture, no steam.
+Solid flat magenta background (#FF00FF) everywhere, crisp edges straight into the magenta. No glow, no halo, no shadow on the background, no pink and no purple.
+Hand-painted dark-fantasy anime style, dark ink outline.

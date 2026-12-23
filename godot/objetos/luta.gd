@@ -3,6 +3,8 @@ extends Node2D
 
 @export var chave := ""
 @export var recado := ""
+## poder que a Hotaru ensina quando a luta acaba (Progresso.poderes)
+@export var ensina := ""
 
 var _acabou := false
 
@@ -27,5 +29,12 @@ func _process(_dt: float) -> void:
 			return
 	_acabou = true
 	Mapa.feito[chave] = true
+	if ensina != "":
+		Progresso.poderes[ensina] = true
+		Sons.tocar("iBell1", 0.6, 20)
+		var ho := get_tree().get_first_node_in_group("hotaru") as Node2D
+		if ho != null:
+			ho.acenar()
+			Efeitos.de(self).faiscas(ho.global_position + Vector2(0, -110), 40, Color("c8ff8a"), 320, 1.4, 6, 60)
 	if recado != "":
-		get_tree().call_group("hud", "mensagem", recado, 3.0)
+		get_tree().call_group("hud", "mensagem", recado, 3.0 if ensina == "" else 6.0)

@@ -1,0 +1,23 @@
+{"regiao":"Iwakuni","tela":"1 célula = 1 tela (1536x864)","inicio":"IW1","ganha":{"IW7":"passo da garça"},"salas":[
+{"id":"IW1","nome":"Margem do rio","tipo":"luta","x":0,"y":1,"w":2,"h":1,"funcao":"Chegada na chuva. Os discípulos do Ryūga testam você um de cada vez.","tem":["chuva"],"inimigos":["2 discípulos"]},
+{"id":"IW2","nome":"Posto da ponte","tipo":"central","x":2,"y":1,"w":2,"h":2,"funcao":"Descanso na cabeceira das pontes. A fachada do dojo fica aqui.","tem":["lanterna","dojo"],"inimigos":[]},
+{"id":"IW3","nome":"Pontes Kintai","tipo":"plataforma","x":4,"y":1,"w":4,"h":1,"funcao":"Cinco arcos sobre o rio. Entre um e outro, vãos largos: quem cai vai para as pedras.","tem":["arcos","moedas"],"inimigos":["1 naginata","1 arqueiro"]},
+{"id":"IW4","nome":"Pedras do rio","tipo":"atalho","x":4,"y":2,"w":4,"h":1,"funcao":"Caminho de baixo, de pedra em pedra sobre água funda. Liga os dois lados da ponte.","tem":["água funda","Jizō"],"inimigos":["1 fantasma"]},
+{"id":"IW5","nome":"Torre da margem","tipo":"poço","x":8,"y":0,"w":1,"h":3,"funcao":"Subida por dentro da torre até a última ponte.","tem":["paredes lisas"],"inimigos":["1 samurai","1 arqueiro"]},
+{"id":"IW6","nome":"Acampamento","tipo":"luta","x":9,"y":0,"w":2,"h":1,"funcao":"A última guarda antes do duelo.","tem":["barreiras roxas"],"inimigos":["1 veterano","1 discípulo"]},
+{"id":"IW7","nome":"Duelo sobre a ponte","tipo":"chefe","x":11,"y":0,"w":2,"h":1,"funcao":"Ryūga, o Samurai Rival. Vencer ensina o passo da garça, para seguir sobre o mar.","tem":["ganha: passo da garça"],"inimigos":["Ryūga"]},
+{"id":"IW8","nome":"Torre alagada","tipo":"secreta","x":9,"y":1,"w":2,"h":1,"funcao":"Porão alagado: só se cruza andando sobre a água.","tem":["baú: amuleto Pente"],"inimigos":[]},
+{"id":"IW9","nome":"Píer selado","tipo":"secreta","x":0,"y":2,"w":2,"h":1,"funcao":"Barreira roxa embaixo do posto, para o corte do véu.","tem":["baú: aljava maior"],"inimigos":[]}],
+"portas":[
+{"de":"IW1","para":"ONOMICHI","x":0,"y":1,"lado":"v"},
+{"de":"IW1","para":"IW2","x":2,"y":1,"lado":"v"},
+{"de":"IW2","para":"IW3","x":4,"y":1,"lado":"v"},
+{"de":"IW2","para":"IW4","x":4,"y":2,"lado":"v"},
+{"de":"IW3","para":"IW4","x":5,"y":2,"lado":"h","nota":"queda"},
+{"de":"IW3","para":"IW5","x":8,"y":1,"lado":"v"},
+{"de":"IW4","para":"IW5","x":8,"y":2,"lado":"v"},
+{"de":"IW5","para":"IW6","x":9,"y":0,"lado":"v"},
+{"de":"IW6","para":"IW7","x":11,"y":0,"lado":"v"},
+{"de":"IW7","para":"MIYAJIMA","x":13,"y":0,"lado":"v","nota":"passo da garça"},
+{"de":"IW6","para":"IW8","x":9,"y":1,"lado":"h","nota":"passo da garça"},
+{"de":"IW2","para":"IW9","x":2,"y":2,"lado":"v","nota":"corte do véu"}]}

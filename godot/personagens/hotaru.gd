@@ -142,8 +142,18 @@ func _mostrar() -> void:
 
 
 ## golpe inimigo nela (hurtHotaru no HTML)
+var sino_ms := 0            # quando o sino pode tocar de novo
+
+
 func ferir() -> void:
 	if inv > 0.0 or fant >= 0.0:
+		return
+	# Sino do santuário: toca e o golpe passa por ela
+	if Progresso.amuletos.has("sino") and Time.get_ticks_msec() >= sino_ms:
+		sino_ms = Time.get_ticks_msec() + 20000
+		inv = 1.2
+		Efeitos.de(self).anel(global_position + Vector2(0, -90), Color("ffe19a"))
+		Sons.tocar("iBell1", 0.6, 20)
 		return
 	vida -= 1
 	inv = 1.2

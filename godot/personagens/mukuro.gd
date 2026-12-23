@@ -89,6 +89,7 @@ const PAREDE_QUEDA := 260.0 # escorregando na parede cai no máximo a isto
 const PAREDE_PULO := 1380.0
 const PAREDE_EMPURRA := 640.0
 const PAREDE_T := 0.36      # wallJT
+const PULO2_V := 1150.0     # Pulo do vaga-lume: 220 px de altura (docs/mapa/mecanicas_poderes.csv)
 const BM_ESPERA := 3.0      # golpe de chefe recarregando
 const KAGERO_T := 0.3
 const KAGERO_V := 1650.0
@@ -272,6 +273,7 @@ var parede := 0             # lado da parede em que está agarrado (0 = nenhuma)
 var parede_t := 0.0         # pulando da parede
 var ar_disp := true         # esquiva no ar disponível (uma por pulo)
 var dash_ar := false
+var pulo2 := true           # segundo pulo no ar disponível (um por pulo)
 var bm_t := 0.0             # Corte-sombra de Kagerō avançando
 var bm_hit: Array = []
 var bm_cd := 0.0
@@ -381,6 +383,7 @@ func _physics_process(delta: float) -> void:
 	var no_chao := is_on_floor()
 	if no_chao:
 		ar_disp = true
+		pulo2 = true
 	morto_t += dt
 	folego_t -= dt
 	if folego_t <= 0.0:
@@ -483,6 +486,8 @@ func _physics_process(delta: float) -> void:
 	# pulo da parede (garra do corvo)
 	if buf > 0.0 and parede != 0 and not no_chao and dash <= 0.0 and controla and _gastar(10.0):
 		_pular_parede()
+	elif buf > 0.0 and coy <= 0.0 and pulo2 and not no_chao and dash <= 0.0 and controla and not mergulho and Progresso.poderes.get("pulo_duplo", false):
+		_pular_de_novo()
 	# pulo (antecipado + atrasado na borda)
 	# perto de algo que interage, ↑ (W) é interagir, não pular (Espaço e A continuam pulando)
 	var interagindo := Input.is_action_pressed("cima") and _perto_de_interacao()
@@ -1199,6 +1204,7 @@ func _parede(mv: int) -> void:
 	parede = lado_parede
 	lado = lado_parede
 	ar_disp = true
+	pulo2 = true
 	if velocity.y > PAREDE_QUEDA:
 		velocity.y = PAREDE_QUEDA
 	if randf() < 0.25:
@@ -1216,6 +1222,23 @@ func _pular_parede() -> void:
 	Sons.tocar("kCloth3", 0.4, 60, 1.2)
 	Sons.tocar("swipeFast", 0.3, 60, 0.9)
 	Efeitos.de(self).desenho("poeira", global_position + Vector2(s * 40, -60), 0.4, 1, -s * PI / 2.0)
+
+
+## Pulo do vaga-lume. Quase tocando o chão ele não gasta: o aperto fica guardado para o pulo normal.
+func _pular_de_novo() -> void:
+	if velocity.y > 0.0 and _altura_do_chao() < 70.0:
+		return
+	if atk != null:
+		_parar_golpe(true)
+	pulo2 = false
+	buf = 0.0
+	velocity.y = -PULO2_V
+	jt = 0.07
+	Sons.tocar("jump", 0.35, 50)
+	Sons.tocar("iBell1", 0.12, 40)
+	var fx := Efeitos.de(self)
+	fx.faiscas(global_position + Vector2(0, -10), 16, Color("c8ff8a"), 220, 0.7, 6, 120)
+	fx.anel(global_position + Vector2(0, -6), Color("c8ff8a"))
 
 
 # ---------- golpes de chefe: ↓ + J (tryBM no HTML) ----------

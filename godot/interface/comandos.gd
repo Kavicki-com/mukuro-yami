@@ -32,6 +32,7 @@ Fio: cada acerto gasta; descansar na lanterna afia
 Yumi: com flecha, J atira; sem flecha, bate com o arco.
   Flechas caem de inimigos; a lanterna enche a aljava
 
+ESCOLHER ÁREA: F4 (controle: Start)
 INVOCAR INIMIGO: F2 (controle: botão −)
 Cor antes do golpe do inimigo:
 amarelo rápido, vermelho pesado, azul estocada,

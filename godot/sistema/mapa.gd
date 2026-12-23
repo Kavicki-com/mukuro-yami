@@ -2,7 +2,7 @@ extends CanvasLayer
 ## Troca de sala e o que fica guardado entre as salas (enquanto o jogo está aberto; salvar em arquivo vem depois):
 ## vida, fio, barra especial, prata, o que já foi aberto ou vencido e a última lanterna.
 
-const SALAS := ["ky1", "ky2", "ky3", "ky4", "ky5", "ky6", "ky7", "bb1", "bb2", "bb3", "bb4", "bb5", "bb6", "bb7", "vi1", "vi2", "vi3", "vi4", "vi5", "vi6", "vi7"]
+const SALAS := ["ky1", "ky2", "ky3", "ky4", "ky5", "ky6", "ky7", "bb1", "bb2", "bb3", "bb4", "bb5", "bb6", "bb7", "vi1", "vi2", "vi3", "vi4", "vi5", "vi6", "vi7", "ch1", "ch2", "ch3", "ch4", "ch5", "ch6", "ch7"]
 const ESCURECE := 0.18
 
 var feito := {}             # "ky3/Bau": true
@@ -20,18 +20,14 @@ func _ready() -> void:
 	_tela.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_tela.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_tela)
+	# só para testar: F4 abre o menu de áreas
+	var menu := preload("res://interface/menu_areas.gd").new()
+	menu.mapa = self
+	add_child(menu)
 
 
 func _process(delta: float) -> void:
 	chegou_t = maxf(0.0, chegou_t - delta)
-
-
-func _unhandled_input(e: InputEvent) -> void:
-	# só para testar: F4 pula para a próxima sala
-	if e is InputEventKey and e.pressed and not e.echo and e.physical_keycode == KEY_F4:
-		var i := SALAS.find(sala())
-		if i >= 0:
-			ir(SALAS[(i + 1) % SALAS.size()], "")
 
 
 func sala() -> String:
@@ -58,6 +54,18 @@ func ir(nome: String, entrada: String) -> void:
 		return
 	var leva := {"vida": mk.vida, "folego": mk.folego, "fio": mk.fio, "especial": mk.especial, "lado": mk.lado, "ho": ho.vida if ho != null else 3}
 	await _trocar(nome, entrada, Vector2.INF, leva)
+
+
+## menu de teste: vai para a sala; quem morrer lá volta para o começo dela
+func ir_teste(nome: String) -> void:
+	# no meio de um finalizador ou agarrão a troca espera acabar
+	for i in 240:
+		await ir(nome, "")
+		if sala() == nome and not trocando:
+			var mk := get_tree().get_first_node_in_group("mukuro")
+			descanso = {"sala": nome, "pos": mk.global_position}
+			return
+		await get_tree().process_frame
 
 
 ## morreu: volta para a última lanterna. Falso quando a sala não faz parte do mapa (sala de teste).

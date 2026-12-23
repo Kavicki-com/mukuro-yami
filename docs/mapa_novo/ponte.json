@@ -1,0 +1,18 @@
+{"regiao":"Ponte da névoa","tela":"1 célula = 1 tela (1536x864)","inicio":"PO1","ganha":{},"salas":[
+{"id":"PO1","nome":"Cabeceira da ponte","tipo":"luta","x":0,"y":0,"w":2,"h":1,"funcao":"Entrada na ponte. A névoa esconde o primeiro fantasma até ele estar perto.","tem":["névoa"],"inimigos":["1 lanceiro","1 fantasma"]},
+{"id":"PO2","nome":"Tabuleiro quebrado","tipo":"plataforma","x":2,"y":0,"w":3,"h":1,"funcao":"A ponte partida: tábuas que caem depois de pisadas. Quem cai vai parar no píer, sem morrer.","tem":["tábuas que caem","moedas"],"inimigos":["1 arqueiro"]},
+{"id":"PO3","nome":"Torre do meio","tipo":"central","x":5,"y":0,"w":2,"h":2,"funcao":"Descanso no pilar central da ponte, entre o tabuleiro e o rio. Aqui a Hotaru para e olha a água.","tem":["lanterna"],"inimigos":[]},
+{"id":"PO4","nome":"Névoa densa","tipo":"luta","x":7,"y":1,"w":3,"h":1,"funcao":"Trecho em que só se vê de perto. Os vaga-lumes da Hotaru denunciam quem vem.","tem":["névoa","Jizō"],"inimigos":["2 fantasmas","1 lanceiro"]},
+{"id":"PO5","nome":"Estrada para Osaka","tipo":"arena","x":10,"y":1,"w":2,"h":1,"funcao":"Luta que fecha a região, já em terra firme. Vencer abre o portão para Osaka.","tem":["portão"],"inimigos":["1 veterano","2 lanceiros"]},
+{"id":"PO6","nome":"Píer dos barcos","tipo":"atalho","x":2,"y":1,"w":3,"h":1,"funcao":"Caminho de baixo, pelos barcos encalhados em água funda. Traz de volta à torre quem caiu.","tem":["água funda","baú: prata"],"inimigos":["1 fantasma"]},
+{"id":"PO7","nome":"Torre de vigia","tipo":"secreta","x":7,"y":0,"w":2,"h":1,"funcao":"Segredo para voltar depois: a parede lisa pede a garra do corvo (Himeji).","tem":["baú: amuleto Ema"],"inimigos":[]}],
+"portas":[
+{"de":"PO1","para":"CASA DE CHÁ","x":0,"y":0,"lado":"v"},
+{"de":"PO1","para":"PO2","x":2,"y":0,"lado":"v"},
+{"de":"PO2","para":"PO3","x":5,"y":0,"lado":"v"},
+{"de":"PO2","para":"PO6","x":3,"y":1,"lado":"h","nota":"queda"},
+{"de":"PO6","para":"PO3","x":5,"y":1,"lado":"v"},
+{"de":"PO3","para":"PO4","x":7,"y":1,"lado":"v"},
+{"de":"PO3","para":"PO7","x":7,"y":0,"lado":"v","nota":"garra do corvo"},
+{"de":"PO4","para":"PO5","x":10,"y":1,"lado":"v"},
+{"de":"PO5","para":"OSAKA","x":12,"y":1,"lado":"v"}]}

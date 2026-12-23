@@ -1,0 +1,154 @@
+extends CanvasLayer
+## Menu de teste: escolher a área e a sala (F4 ou Start). O Mapa cria este menu; o jogo pausa enquanto ele está aberto.
+## Setas ou mouse escolhem, Enter ou clique vai, Esc ou F4 fecha.
+## Sala nova: pôr o id em Mapa.SALAS e o nome aqui em NOMES.
+
+const REGIOES := [
+	["Estrada de Kyoto", "ky"], ["Bambuzal", "bb"], ["Vila dos arrozais", "vi"], ["Casa de chá", "ch"],
+	["Ponte da névoa", "po"], ["Osaka", "os"], ["Himeji", "ko"], ["Onomichi", "on"],
+	["Iwakuni", "iw"], ["Miyajima", "mi"], ["Fukuoka", "fu"],
+]
+const NOMES := {
+	"ky1": "Torii da estrada", "ky2": "Estrada de pinheiros", "ky3": "Cemitério de raízes", "ky4": "Ponte do riacho",
+	"ky5": "Portão de Kyoto", "ky6": "Trilha das lápides", "ky7": "Santuário esquecido",
+	"bb1": "Entrada do bambuzal", "bb2": "Clareira da raposa", "bb3": "Poço de bambu", "bb4": "Riacho escondido",
+	"bb5": "Saída do bambuzal", "bb6": "Trilha das copas", "bb7": "Santuário da raposa",
+	"vi1": "Arrozal alagado", "vi2": "Praça dos aldeões", "vi3": "Celeiro", "vi4": "Roda d'água",
+	"vi5": "Saída para a casa de chá", "vi6": "Telhados da vila", "vi7": "Casa de fazenda",
+	"ch1": "Jardim da casa de chá", "ch2": "Salão de chá", "ch3": "Cozinha", "ch4": "Adega de chá",
+	"ch5": "Escada de serviço", "ch6": "Salão dos guardas", "ch7": "Fundos da casa",
+}
+const VERDE := Color(0.75, 1.0, 0.5)
+
+var mapa: Node
+var _regioes: VBoxContainer
+var _salas: GridContainer
+var _titulo: Label
+var _pulo: CheckButton
+
+
+func _ready() -> void:
+	layer = 80
+	visible = false
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	var fundo := ColorRect.new()
+	fundo.color = Color(0.02, 0.03, 0.05, 0.88)
+	fundo.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(fundo)
+	var margem := MarginContainer.new()
+	margem.set_anchors_preset(Control.PRESET_FULL_RECT)
+	for l in ["left", "right"]: margem.add_theme_constant_override("margin_" + l, 110)
+	for l in ["top", "bottom"]: margem.add_theme_constant_override("margin_" + l, 60)
+	add_child(margem)
+	var tudo := VBoxContainer.new()
+	tudo.add_theme_constant_override("separation", 22)
+	margem.add_child(tudo)
+	tudo.add_child(_texto("ESCOLHER ÁREA", 34, Color.WHITE))
+	var colunas := HBoxContainer.new()
+	colunas.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	colunas.add_theme_constant_override("separation", 60)
+	tudo.add_child(colunas)
+	_regioes = VBoxContainer.new()
+	_regioes.custom_minimum_size.x = 330
+	_regioes.add_theme_constant_override("separation", 6)
+	colunas.add_child(_regioes)
+	var direita := VBoxContainer.new()
+	direita.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	direita.add_theme_constant_override("separation", 14)
+	colunas.add_child(direita)
+	_titulo = _texto("", 26, VERDE)
+	direita.add_child(_titulo)
+	_salas = GridContainer.new()
+	_salas.columns = 2
+	_salas.add_theme_constant_override("h_separation", 14)
+	_salas.add_theme_constant_override("v_separation", 12)
+	direita.add_child(_salas)
+	_pulo = CheckButton.new()
+	_pulo.text = "Pulo duplo liberado (no jogo, a Hotaru ensina na CH6)"
+	_pulo.add_theme_font_size_override("font_size", 19)
+	_pulo.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	_pulo.toggled.connect(func(liga: bool): Progresso.poderes["pulo_duplo"] = liga)
+	tudo.add_child(_pulo)
+	tudo.add_child(_texto("Setas ou mouse: escolher     Enter ou clique: ir     Esc ou F4: fechar", 18, Color(0.7, 0.75, 0.8)))
+	for r in REGIOES:
+		if _da_regiao(r[1]).is_empty(): continue
+		var b := _botao(r[0], 330)
+		b.set_meta("regiao", r)
+		b.focus_entered.connect(_mostrar.bind(r))
+		b.pressed.connect(func(): (_salas.get_child(0) as Button).grab_focus())
+		_regioes.add_child(b)
+
+
+func _input(e: InputEvent) -> void:
+	var abre: bool = e is InputEventKey and e.pressed and not e.echo and e.physical_keycode == KEY_F4
+	abre = abre or (e is InputEventJoypadButton and e.pressed and e.button_index == JOY_BUTTON_START)
+	if visible and (abre or e.is_action_pressed("ui_cancel")):
+		fechar()
+		get_viewport().set_input_as_handled()
+	elif abre and not mapa.trocando and not get_tree().paused:
+		abrir()
+		get_viewport().set_input_as_handled()
+
+
+func abrir() -> void:
+	visible = true
+	get_tree().paused = true
+	_pulo.set_pressed_no_signal(Progresso.poderes.get("pulo_duplo", false))
+	var aqui: String = mapa.sala()
+	var alvo := _regioes.get_child(0) as Button
+	for b in _regioes.get_children():
+		if aqui.begins_with(b.get_meta("regiao")[1]): alvo = b
+	alvo.grab_focus()
+	for b in _salas.get_children():
+		if b.get_meta("sala") == aqui: (b as Button).grab_focus()
+
+
+func fechar() -> void:
+	visible = false
+	get_tree().paused = false
+
+
+func _da_regiao(prefixo: String) -> Array:
+	return mapa.SALAS.filter(func(s: String): return s.begins_with(prefixo))
+
+
+func _mostrar(r: Array) -> void:
+	if _titulo.text == r[0]: return
+	_titulo.text = r[0]
+	for b in _salas.get_children():
+		_salas.remove_child(b)
+		b.queue_free()
+	for s in _da_regiao(r[1]):
+		var b := _botao("%s   %s" % [s.to_upper(), NOMES.get(s, "")], 420)
+		b.set_meta("sala", s)
+		b.pressed.connect(_ir.bind(s))
+		_salas.add_child(b)
+	# esquerda volta para a área escolhida; direita entra na primeira sala
+	for a in _regioes.get_children():
+		if a.get_meta("regiao") == r:
+			for i in range(0, _salas.get_child_count(), _salas.columns):
+				var s := _salas.get_child(i) as Button
+				s.focus_neighbor_left = s.get_path_to(a)
+			(a as Button).focus_neighbor_right = a.get_path_to(_salas.get_child(0))
+
+
+func _ir(s: String) -> void:
+	fechar()
+	mapa.ir_teste(s)
+
+
+func _texto(t: String, tam: int, cor: Color) -> Label:
+	var l := Label.new()
+	l.text = t
+	l.add_theme_font_size_override("font_size", tam)
+	l.add_theme_color_override("font_color", cor)
+	return l
+
+
+func _botao(t: String, larg: int) -> Button:
+	var b := Button.new()
+	b.text = t
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.custom_minimum_size = Vector2(larg, 46)
+	b.add_theme_font_size_override("font_size", 21)
+	return b

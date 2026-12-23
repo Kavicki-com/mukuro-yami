@@ -25,7 +25,8 @@ const ARVORE := {
 var liberados: Array = ARVORE.keys()
 var equipados: Array = ["batto", "sobe"]
 var onigiri := ONIGIRI_MAX
-# poderes do mapa (HTML: air = esquiva aérea, wall = garra do corvo); liberados na sala de teste
+# poderes do mapa (HTML: air = esquiva aérea, wall = garra do corvo); liberados na sala de teste.
+# pulo_duplo: a Hotaru ensina depois dos guardas da Casa de chá (CH6)
 var poderes := {"ar": true, "parede": true}
 # arma equipada (G.wsel no HTML). Sala de teste: todas liberadas; F3 troca.
 const ARMAS := preload("res://personagens/armas.gd")
@@ -48,6 +49,7 @@ const AMULETOS := {
 	"magatama": {"nome": "Magatama de jade", "efeito": "+15% de dano com o fio acima de 50%"},
 	"onda": {"nome": "Onda de Hokusai", "efeito": "Esquiva 20% mais longa e com 25% menos fôlego"},
 	"kitsune": {"nome": "Máscara de kitsune", "efeito": "Inimigos demoram a notar você. Golpe em inimigo distraído: +50% de dano"},
+	"sino": {"nome": "Sino do santuário", "efeito": "O sino avisa a Hotaru: a cada 20 segundos, um golpe não a acerta"},
 }
 var amuletos: Array = []
 

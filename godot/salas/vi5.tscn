@@ -19,9 +19,6 @@
 [ext_resource type="Texture2D" path="res://assets/cenario/vi_fundo.webp" id="fundo"]
 [ext_resource type="Texture2D" path="res://assets/cenario/vi_meio.webp" id="meio"]
 
-[sub_resource type="RectangleShape2D" id="m0"]
-size = Vector2(64, 3840)
-
 [node name="VI5" type="Node2D"]
 script = ExtResource("sala")
 nome = "Saída para a casa de chá"
@@ -163,11 +160,8 @@ region_rect = Rect2(1415, 0, 256, 191)
 [node name="Oeste" type="Marker2D" parent="Entradas"]
 position = Vector2(128, 650)
 
-[node name="ParedeDireita" type="StaticBody2D" parent="."]
-position = Vector2(3104, -640)
-
-[node name="Forma" type="CollisionShape2D" parent="ParedeDireita"]
-shape = SubResource("m0")
+[node name="Leste" type="Marker2D" parent="Entradas"]
+position = Vector2(2963.2, 650)
 
 [node name="SaidaOeste" type="Node2D" parent="."]
 position = Vector2(12.8, 384)
@@ -177,9 +171,10 @@ entrada = "Leste"
 tamanho = Vector2(64, 2560)
 
 [node name="SaidaLeste" type="Node2D" parent="."]
-position = Vector2(3027.2, 384)
+position = Vector2(3059.2, 384)
 script = ExtResource("porta")
-aviso = "A Casa de chá ainda não existe. Aqui termina a Vila dos arrozais."
+destino = "ch1"
+entrada = "Oeste"
 tamanho = Vector2(64, 2560)
 
 [node name="PortaoDaCasaDeCha" type="StaticBody2D" parent="."]
