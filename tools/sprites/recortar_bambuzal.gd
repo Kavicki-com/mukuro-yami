@@ -1,6 +1,6 @@
 extends SceneTree
 ## Folhas do Bambuzal (docs/gemini/cenario/bb_*.jpeg) -> atlas do jogo.
-## Uso: Godot --headless --script tools/sprites/recortar_bambuzal.gd -- chao|plataformas|objetos|meio
+## Uso: Godot --headless --script tools/sprites/recortar_bambuzal.gd -- chao|plataformas|objetos|meio|agua
 ## chao: rodar antes o recortar_pecas.gd; aqui só sai a grama que o Gemini repetiu embaixo da terra.
 ## plataformas: vieram grossas demais; cada barra diminui por igual até caber em blocos inteiros de 64 px.
 
@@ -32,6 +32,7 @@ func _init() -> void:
 		"plataformas": _plataformas()
 		"objetos": _objetos()
 		"meio": _meio()
+		"agua": _agua()
 	quit()
 
 
@@ -100,6 +101,16 @@ func _plataformas() -> void:
 		o.blit_rect(p, Rect2i(0, u.position.y, l, p.get_height() - u.position.y), Vector2i(b[1].x * 64, b[1].y * 64))
 		print("barra ", b[1], " espessura ", u.size.y)
 	o.save_png("godot/assets/pecas/bb_plataformas.png")
+
+
+## água: a faixa e o espelho dela lado a lado, para repetir sem emenda
+func _agua() -> void:
+	var i := Image.load_from_file("docs/gemini/cenario/bb_agua.jpeg"); i.convert(Image.FORMAT_RGBA8)
+	i = i.get_region(Rect2i(0, 633, 2688, 372)); i.resize(1344, 186, Image.INTERPOLATE_LANCZOS)
+	var o := Image.create(2688, 186, false, Image.FORMAT_RGBA8)
+	o.blit_rect(i, Rect2i(0, 0, 1344, 186), Vector2i.ZERO)
+	i.flip_x(); o.blit_rect(i, Rect2i(0, 0, 1344, 186), Vector2i(1344, 0))
+	o.save_webp("godot/assets/cenario/bb_agua.webp", false)
 
 
 ## camada do meio do HTML: tira o roxo que sobrou nas folhas

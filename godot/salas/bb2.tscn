@@ -19,10 +19,10 @@
 [ext_resource type="Texture2D" path="res://assets/cenario/bb_meio.webp" id="meio"]
 
 [sub_resource type="RectangleShape2D" id="m0"]
-size = Vector2(64, 26560)
+size = Vector2(64, 384)
 
 [sub_resource type="RectangleShape2D" id="m1"]
-size = Vector2(64, 28160)
+size = Vector2(64, 320)
 
 [node name="BB2" type="Node2D"]
 script = ExtResource("sala")
@@ -232,14 +232,20 @@ position = Vector2(128, 1482)
 [node name="Leste" type="Marker2D" parent="Entradas"]
 position = Vector2(2944, 1482)
 
+[node name="Alto" type="Marker2D" parent="Entradas"]
+position = Vector2(2726.4, 650)
+
+[node name="Raposa" type="Marker2D" parent="Entradas"]
+position = Vector2(371.2, 522)
+
 [node name="ParedeEsquerda" type="StaticBody2D" parent="."]
-position = Vector2(-32, -12320)
+position = Vector2(-32, 768)
 
 [node name="Forma" type="CollisionShape2D" parent="ParedeEsquerda"]
 shape = SubResource("m0")
 
 [node name="ParedeDireita" type="StaticBody2D" parent="."]
-position = Vector2(3104, -11520)
+position = Vector2(3104, 864)
 
 [node name="Forma" type="CollisionShape2D" parent="ParedeDireita"]
 shape = SubResource("m1")
@@ -252,10 +258,25 @@ entrada = "Leste"
 tamanho = Vector2(64, 768)
 
 [node name="SaidaLeste" type="Node2D" parent="."]
-position = Vector2(2995.2, 1280)
+position = Vector2(3059.2, 1280)
 script = ExtResource("porta")
-aviso = "O Poço de bambu ainda não existe."
-tamanho = Vector2(64, 768)
+destino = "bb3"
+entrada = "Oeste"
+tamanho = Vector2(64, 512)
+
+[node name="SaidaAlto" type="Node2D" parent="."]
+position = Vector2(3059.2, -576)
+script = ExtResource("porta")
+destino = "bb6"
+entrada = "Oeste"
+tamanho = Vector2(64, 2688)
+
+[node name="SaidaRaposa" type="Node2D" parent="."]
+position = Vector2(12.8, -704)
+script = ExtResource("porta")
+destino = "bb7"
+entrada = "Leste"
+tamanho = Vector2(64, 2688)
 
 [node name="Lanterna" parent="." instance=ExtResource("lanterna")]
 position = Vector2(1523.2, 1418)

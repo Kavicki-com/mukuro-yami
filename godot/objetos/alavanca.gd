@@ -7,6 +7,7 @@ const PE := [234.0, 154.0, 172.0]     # meio da base de pedra em cada quadro
 
 @export var chave := ""
 @export var luta := ""
+@export var recado := "Um portão se abriu lá em cima, perto do cemitério."
 
 var t := 9.0
 var spr: Sprite2D
@@ -42,4 +43,4 @@ func _usar() -> void:
 	Sons.tocar("kLatch", 0.7, 20)
 	Sons.tocar("impWood", 0.6, 20, 0.7)
 	Impacto.tremer(6.0)
-	get_tree().call_group("hud", "mensagem", "Um portão se abriu lá em cima, perto do cemitério.", 3.5)
+	get_tree().call_group("hud", "mensagem", recado, 3.5)

@@ -18,6 +18,11 @@ func _process(_dt: float) -> void:
 	if _acabou:
 		return
 	for e in get_children():
+		if not "estado" in e:
+			continue   # flecha ou moeda que um inimigo deixou cair
+		if e.global_position.y > 1400.0:
+			e.queue_free()   # caiu num buraco: conta como vencido
+			continue
 		if e.estado != "morto":
 			return
 	_acabou = true

@@ -54,8 +54,12 @@ var garrou := false
 var mk: CharacterBody2D
 
 
-func _ready() -> void:
+## entra no grupo antes do _ready de todos: quem vem antes na sala (guardas da Luta) já o encontra
+func _enter_tree() -> void:
 	add_to_group("hotaru")
+
+
+func _ready() -> void:
 	add_to_group("reinicia")
 	mk = get_tree().get_first_node_in_group("mukuro")
 	if mk != null:

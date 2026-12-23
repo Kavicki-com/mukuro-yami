@@ -46,6 +46,7 @@ var flechas_max := 3
 const AMULETOS := {
 	"omamori": {"nome": "Omamori vermelho", "efeito": "+25 de vida máxima"},
 	"magatama": {"nome": "Magatama de jade", "efeito": "+15% de dano com o fio acima de 50%"},
+	"onda": {"nome": "Onda de Hokusai", "efeito": "Esquiva 20% mais longa e com 25% menos fôlego"},
 }
 var amuletos: Array = []
 

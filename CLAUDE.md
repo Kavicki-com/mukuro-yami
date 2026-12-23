@@ -6,6 +6,7 @@ O jogo está sendo refeito no Godot 4.8, na pasta `godot/`. O jogo em HTML (`gam
 
 - Nada de mapa ou sala gerada por script. Cada sala é montada à mão no TileMap, a partir das peças.
 - Uma etapa por vez. Só começar a próxima depois que o Jorge aprovar.
+- Mapas: a etapa é a região inteira. Depois que o desenho do mapa for aprovado, montar todas as salas e só então entregar para o Jorge revisar.
 - Nunca dizer que algo está pronto se depende de ver, ouvir ou jogar. Mostrar e esperar aprovação.
 - Se o material não serve (arte, som), avisar e parar, sem improvisar.
 - Antes de mostrar, rodar o projeto em modo headless e confirmar que não tem erro.

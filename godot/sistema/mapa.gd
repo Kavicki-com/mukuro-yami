@@ -2,7 +2,7 @@ extends CanvasLayer
 ## Troca de sala e o que fica guardado entre as salas (enquanto o jogo está aberto; salvar em arquivo vem depois):
 ## vida, fio, barra especial, prata, o que já foi aberto ou vencido e a última lanterna.
 
-const SALAS := ["ky1", "ky2", "ky3", "ky4", "ky5", "ky6", "ky7", "bb1", "bb2"]
+const SALAS := ["ky1", "ky2", "ky3", "ky4", "ky5", "ky6", "ky7", "bb1", "bb2", "bb3", "bb4", "bb5", "bb6", "bb7"]
 const ESCURECE := 0.18
 
 var feito := {}             # "ky3/Bau": true

@@ -290,8 +290,12 @@ var dcd := 0.0
 var inv := 0.0              # invulnerável (usado quando houver dano)
 
 
-func _ready() -> void:
+## entra no grupo antes do _ready de todos: quem vem antes na sala (guardas da Luta) já o encontra
+func _enter_tree() -> void:
 	add_to_group("mukuro")
+
+
+func _ready() -> void:
 	add_to_group("reinicia")
 	inicio = global_position
 	var tabela = JSON.parse_string(FileAccess.get_file_as_string(RECORTES))
@@ -441,7 +445,7 @@ func _physics_process(delta: float) -> void:
 		_kagero(dt)
 	elif dash > 0.0:
 		dash -= dt
-		velocity.x = lado * DASH_V * (1.0 if dash > 0.05 else 0.5)
+		velocity.x = lado * DASH_V * (1.2 if Progresso.amuletos.has("onda") else 1.0) * (1.0 if dash > 0.05 else 0.5)
 		velocity.y = 0.0
 		if randf() < 0.7:
 			var k := int(minf(4.0, floorf((1.0 - dash / DASH_T) * 5.0)))
@@ -493,7 +497,7 @@ func _physics_process(delta: float) -> void:
 
 	# esquiva: no chão, ou uma vez no ar com a esquiva aérea
 	var no_ar_ok: bool = not no_chao and ar_disp and Progresso.poderes.get("ar", false)
-	if _apertos.has("esquiva") and dash <= 0.0 and dcd <= 0.0 and (no_chao or no_ar_ok) and bm_t <= 0.0 and _gastar(18.0 if no_chao else 25.0):
+	if _apertos.has("esquiva") and dash <= 0.0 and dcd <= 0.0 and (no_chao or no_ar_ok) and bm_t <= 0.0 and _gastar((18.0 if no_chao else 25.0) * (0.75 if Progresso.amuletos.has("onda") else 1.0)):
 		if mv != 0:
 			lado = mv
 		dash_ar = not no_chao
