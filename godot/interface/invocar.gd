@@ -2,6 +2,7 @@ extends CanvasLayer
 ## Menu da sala de teste para chamar mobs, um por um (F2 ou o botão − / Select do controle).
 ## Só os mobs já feitos no Godot podem ser chamados; os outros entram aqui quando ficarem prontos.
 
+const BOTOES := preload("res://sistema/botoes.gd")
 const DOURADO := Color("ffd36b")
 const CINZA := Color(0.55, 0.55, 0.55)
 # ordem e nomes do HTML (TYPES)
@@ -124,4 +125,4 @@ func _desenhar() -> void:
 	var yb := r.end.y - 20
 	if aviso_t > 0.0:
 		tela.draw_string(f, Vector2(r.position.x + 30, yb - 30), aviso, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color("ff9b7a"))
-	tela.draw_string(f, Vector2(r.position.x + 30, yb), "↑ ↓ escolher   J/A chamar   K/B sair", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, CINZA)
+	tela.draw_string(f, Vector2(r.position.x + 30, yb), "↑ ↓ escolher   J/%s chamar   K/%s sair" % [BOTOES.nomes().baixo, BOTOES.nomes().direita], HORIZONTAL_ALIGNMENT_LEFT, -1, 16, CINZA)

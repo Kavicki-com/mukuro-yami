@@ -100,7 +100,7 @@ func _desenhar() -> void:
 	var eq := []
 	for k in Progresso.equipados:
 		eq.append(Progresso.ARVORE[k].nome)
-	painel.draw_string(f, Vector2(x, y + 15), "Golpes: " + (", ".join(eq) if eq.size() > 0 else "nenhum"), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("ffd36b"))
+	painel.draw_string(f, Vector2(x, y + 15), "Golpes: " + (", ".join(eq) if eq.size() > 0 else "nenhum (aprenda com o sensei)"), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("ffd36b"))
 	# arma e fio (Fio % no HTML: avermelha abaixo de 70%)
 	y += 24.0
 	var fio_c := Color("ff9b7a") if mk.fio < 0.7 else Color(0.85, 0.9, 0.95)

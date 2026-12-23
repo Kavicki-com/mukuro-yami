@@ -2,6 +2,7 @@ extends CanvasLayer
 ## Lista de comandos no canto da tela. F1 mostra/esconde.
 ## Só entra aqui o que já funciona no jogo; cada golpe novo é acrescentado quando for ligado.
 
+const BOTOES := preload("res://sistema/botoes.gd")
 const TEXTO := """COMANDOS  (F1 esconde)
 Andar: A / D  ou  ← →      Agachar: S ou ↓
 Pular: W, ↑ ou Espaço  (segure = mais alto)
@@ -13,7 +14,8 @@ Onigiri (cura): R ou O      Hotaru (barra cheia): L ou C
 Descansar: ↑ ou E perto da lanterna (troca os golpes)
 Finalizador: J no inimigo atordoado (Hotaru ou Racha-terra)
 
-GOLPES ESPECIAIS: só os 2 equipados funcionam
+GOLPES ESPECIAIS: aprenda com o sensei (sala VI8).
+  Só os 2 equipados funcionam; no controle, J = {esquerda}
 Tsubame-gaeshi: J de novo depois do 3º corte
 Senkō: J durante a esquiva
 Kabuto-wari: J no alto do pulo
@@ -23,8 +25,8 @@ Golpe de chefe (1 por vez): ↓ + J
 Kaeshi-waza (sempre): J logo depois de aparar,
   só com o inimigo a 40% da vida ou menos
 
-Controle: A pular  X corte  B/RB esquiva  LB aparar
-Y Hotaru  LT onigiri  ↑ descansar
+Controle: {baixo} pular  {esquerda} corte  {direita}/{r} esquiva  {l} aparar
+{cima} Hotaru  {zl} onigiri  ↑ descansar
 
 ARMA: F3 troca (a arma muda o combo e o corte no ar;
   técnicas e golpes de chefe seguem com a katana)
@@ -32,8 +34,8 @@ Fio: cada acerto gasta; descansar na lanterna afia
 Yumi: com flecha, J atira; sem flecha, bate com o arco.
   Flechas caem de inimigos; a lanterna enche a aljava
 
-ESCOLHER ÁREA: F4 (controle: Start)
-INVOCAR INIMIGO: F2 (controle: botão −)
+ESCOLHER ÁREA: F4 (controle: {start})
+INVOCAR INIMIGO: F2 (controle: {menos})
 Cor antes do golpe do inimigo:
 amarelo rápido, vermelho pesado, azul estocada,
 lilás alto (agache para passar por baixo)"""
@@ -42,7 +44,12 @@ lilás alto (agache para passar por baixo)"""
 
 
 func _ready() -> void:
-	($Painel/Texto as Label).text = TEXTO
+	_escrever()
+	Input.joy_connection_changed.connect(func(_j, _l): _escrever())
+
+
+func _escrever() -> void:
+	($Painel/Texto as Label).text = TEXTO.format(BOTOES.nomes())
 
 
 func _unhandled_input(e: InputEvent) -> void:

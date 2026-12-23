@@ -28,6 +28,6 @@ func _usar() -> void:
 			if str(c).begins_with("jizo/"):
 				n += 1
 		get_tree().call_group("hud", "mensagem", "Jizō %d de 12" % n, 2.5)
-		Efeitos.de(self).faiscas(global_position + Vector2(0, -120), 14, Color("c9ff8a"), 120, 1.4, 4, -120)
+		Efeitos.de(self).desenho("fx_vagalumes", global_position, 0.9)
 	Sons.tocar("iBell0", 0.45, 20)
 	dizer("“%s”" % escrito, 4.0)

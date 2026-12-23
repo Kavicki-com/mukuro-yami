@@ -1,5 +1,6 @@
 extends Interacao
-## Sensei do dojo: de braços cruzados, vira para o Mukuro. Quando falam com ele, ensina e mostra o corte.
+## Sensei do dojo: de braços cruzados, vira para o Mukuro. Ensina as técnicas por ouro e prata
+## (tela da árvore, abrir_loja) e, quando o Mukuro aprende uma, mostra o corte. Sem compra, dá um conselho.
 
 const TEX := preload("res://assets/cenario/vi_sensei.webp")
 # x, y, largura, altura, meio dos pés
@@ -22,7 +23,7 @@ var spr: Sprite2D
 
 
 func _pronto() -> void:
-	texto_aviso = "↑ · Falar"
+	texto_aviso = "↑ · Aprender"
 	altura_aviso = 290.0
 	z_index = -1
 	spr = Sprite2D.new()
@@ -35,7 +36,7 @@ func _pronto() -> void:
 func _viver(dt: float) -> void:
 	t += dt
 	mostra += dt
-	texto_aviso = "" if mostra < 4.8 else "↑ · Falar"
+	texto_aviso = "" if mostra < 2.2 else "↑ · Aprender"
 	var f: Array = PARADO[int(t * 2.2) % PARADO.size()]
 	for i in TEMPOS.size():
 		if mostra < TEMPOS[i]:
@@ -51,8 +52,20 @@ func _viver(dt: float) -> void:
 
 
 func _usar() -> void:
-	dizer(FALAS[n % FALAS.size()], 4.5)
-	n += 1
+	var tela := get_tree().get_first_node_in_group("arvore")
+	tela.fechou.connect(_depois, CONNECT_ONE_SHOT)
+	tela.abrir_loja()
+
+
+func _depois(aprendidas: Array) -> void:
+	for c in get_children():      # a fala anterior sai para não ficar uma em cima da outra
+		if c is Label and c != aviso:
+			c.queue_free()
+	if aprendidas.is_empty():
+		dizer(FALAS[n % FALAS.size()], 4.5)
+		n += 1
+		return
+	dizer("Assim. Agora repita até esquecer que aprendeu.", 4.5)
 	mostra = 0.0
 	_cortou = false
 	spr.scale.x = 0.75 if mk.global_position.x < global_position.x else -0.75   # corta para o lado livre

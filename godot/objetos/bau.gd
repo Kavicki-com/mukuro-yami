@@ -15,6 +15,7 @@ const Q := [[0, 113, 56.2], [115, 120, 62.2], [237, 139, 69.0], [378, 139, 67.1]
 
 var aberto := false
 var t := 9.0
+var espera := 0.0           # o Mukuro ainda está se abaixando
 var spr: Sprite2D
 
 
@@ -32,11 +33,15 @@ func _pronto() -> void:
 
 
 func _pode() -> bool:
-	return not aberto
+	return not aberto and espera <= 0.0
 
 
 func _viver(dt: float) -> void:
 	t += dt
+	if espera > 0.0:
+		espera -= dt
+		if espera <= 0.0:
+			_abrir()
 	var i := 0
 	if aberto:
 		i = 1 if t < 0.15 else (2 if t < 1.2 else 3)
@@ -44,7 +49,14 @@ func _viver(dt: float) -> void:
 	spr.offset = Vector2(-Q[i][2], -147)
 
 
+## a tampa sobe junto com as mãos (5º quadro do Mukuro)
 func _usar() -> void:
+	mk.abrir_bau(global_position.x)
+	espera = mk.BAU_T * 0.46
+	Sons.tocar("kCloth1", 0.4, 40, 0.9)
+
+
+func _abrir() -> void:
 	aberto = true
 	t = 0.0
 	Mapa.feito[Mapa.chave(self)] = true

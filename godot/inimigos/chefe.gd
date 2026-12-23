@@ -235,8 +235,7 @@ func _especial(dt: float) -> void:
 					ms = 1
 					mt = 0.0
 					Sons.tocar("swipeFast", 0.4, 40, 0.6)
-					for i in 3:
-						fx.faiscas(global_position + Vector2(randf_range(-80, 80), -randf() * 260.0), 12, Color(0.59, 0.59, 0.63, 0.45), 120, 1.2, 30, -20)
+					fx.desenho("fx_fumaca_sombra", global_position, altura * 1.15 / 480.0)
 					esconde = true
 			elif ms == 1:
 				esconde = true
@@ -592,8 +591,8 @@ func _sombras() -> void:
 	Impacto.pausar(0.15)
 	Impacto.clarao(Color("1a0626"), 0.55, 0.5)
 	var fx := Efeitos.de(self)
-	for i in 4:
-		fx.faiscas(global_position + Vector2(randf_range(-130, 130), -randf() * 420.0), 15, Color(0.12, 0.03, 0.17, 0.55), 160, 1.4, 26, -30)
+	for i in [-1, 0, 1]:
+		fx.desenho("fx_fumaca_sombra", global_position + Vector2(i * 120.0, 0), altura * (1.25 if i == 0 else 0.8) / 480.0, 1 if i < 1 else -1)
 	var txt := "Yomikage desperta as sombras!" if tipo == "feiticeiro" else "As sombras de Yomikage!"
 	fx.numero(global_position + Vector2(0, -altura - 140), txt, Color("c79bff"))
 	if tipo == "feiticeiro":

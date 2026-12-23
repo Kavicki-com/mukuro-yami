@@ -53,7 +53,7 @@ func _usar() -> void:
 	if jaula != null:
 		Mapa.feito[Mapa.chave(self)] = true
 		Sons.tocar("impDeep", 0.6, 30, 1.2)
-		Efeitos.de(self).faiscas(global_position + Vector2(40, -120), 24, Color("c9a26a"), 380, 0.7, 6, 700)
+		Efeitos.de(self).desenho("fx_lascas", global_position + Vector2(40, -120), 1.0)
 		var tw := create_tween()
 		tw.tween_property(jaula, "modulate:a", 0.0, 0.4)
 		tw.tween_callback(jaula.queue_free)
@@ -65,5 +65,5 @@ func _usar() -> void:
 		n += 1
 	mk.fio = 1.0
 	Sons.variacao("iMetH", 3, 0.6, 40)
-	Efeitos.de(self).faiscas(mk.global_position + Vector2(mk.lado * 60, -150), 18, Color("ffd36b"), 300, 0.6, 4, 300)
+	Efeitos.de(self).desenho("fx_luz_ouro", mk.global_position + Vector2(mk.lado * 60, -150), 0.6)
 	get_tree().call_group("hud", "mensagem", "O fio da espada está novo.", 2.5)

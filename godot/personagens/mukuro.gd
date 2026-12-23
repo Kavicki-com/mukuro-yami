@@ -80,6 +80,9 @@ const FOLEGO_VOLTA := 45.0
 const FOLEGO_ESPERA := 0.6
 const FERIDO_T := 0.3
 const MORTE_T := 2.6
+const BAU_T := 1.26           # abrindo o baú: 9 quadros
+const BAU_LONGE := 95.0       # distância do baú em que as mãos alcançam a tampa
+const VELHO_Q := 0.2          # tempo de cada quadro envelhecendo
 const FANTASMA_T := 2.6     # GH_T: duração do especial da Hotaru
 const VERMELHO := Color("d2452b")
 const LILAS := Color("d9c2ff")
@@ -150,6 +153,9 @@ const TEX := {
 	"NMcon": preload("res://assets/mukuro/at_NMcon.webp"),
 	"NMond": preload("res://assets/mukuro/at_NMond.webp"),
 	"NMrac": preload("res://assets/mukuro/at_NMrac.webp"),
+	"NMbau": preload("res://assets/mukuro/at_NMbau.webp"),
+	"NMvel": preload("res://assets/mukuro/at_NMvel.webp"),
+	"NMafu": preload("res://assets/mukuro/at_NMafu.webp"),
 }
 const ONDA := preload("res://objetos/onda.tscn")
 const ARMAS := preload("res://personagens/armas.gd")
@@ -213,6 +219,10 @@ const QUADROS := {
 	# descanso (at_NMk: em pé, ajoelhando, seiza, seiza, levantando, em pé). Sem META no HTML: recorte e âncora meus.
 	"NMk0": [3, 192, 387, 96.0], "NMk1": [203, 197, 387, 98.5], "NMk2": [408, 193, 387, 96.5],
 	"NMk3": [609, 193, 387, 96.5], "NMk4": [810, 192, 387, 96.0], "NMk5": [1010, 193, 387, 96.5],
+	# abre o baú, envelhece (a Hotaru morreu) e afunda na água: tools/sprites/recortar_transparente.gd
+	"NMbau0": [0, 200, 392, 126.2], "NMbau1": [204, 206, 392, 109.9], "NMbau2": [414, 211, 392, 105.9], "NMbau3": [629, 219, 392, 111.9], "NMbau4": [852, 220, 392, 111.3], "NMbau5": [1076, 236, 392, 107.5], "NMbau6": [1316, 238, 392, 115.9], "NMbau7": [1558, 190, 392, 101.0], "NMbau8": [1752, 199, 392, 126.2],
+	"NMvel0": [0, 186, 394, 100.6], "NMvel1": [190, 185, 394, 97.9], "NMvel2": [379, 186, 394, 99.7], "NMvel3": [569, 190, 394, 105.1], "NMvel4": [763, 197, 394, 107.4], "NMvel5": [964, 182, 394, 75.0], "NMvel6": [1150, 179, 394, 75.9], "NMvel7": [1333, 180, 394, 75.5], "NMvel8": [1517, 182, 394, 87.6],
+	"NMafu0": [0, 230, 406, 124.0], "NMafu1": [234, 240, 406, 126.1], "NMafu2": [478, 253, 406, 130.1], "NMafu3": [735, 261, 406, 136.0], "NMafu4": [1000, 264, 406, 124.7], "NMafu5": [1268, 275, 406, 126.5], "NMafu6": [1547, 288, 406, 135.1], "NMafu7": [1839, 302, 406, 143.9], "NMafu8": [2145, 311, 406, 153.5],
 }
 const IDLE_SEQ := [0, 1, 2, 3, 4, 5, 4, 3, 2, 1]
 
@@ -260,6 +270,10 @@ var rip_t := 0.0            # janela do Kaeshi-waza
 
 # vida e especial
 var vida := VIDA_MAX
+var afogo := 0.0            # quanto já afundou (0 a 1)
+var bau_t := 0.0            # abrindo o baú
+var bau_x := 0.0
+var velho := false          # a Hotaru morreu: ele envelhece em pé, não cai
 var afogando := false       # caiu na água: afunda na pose de ferido (objetos/agua.gd)
 var ferido := 0.0           # recuo de levar golpe (sem controle)
 var morto := false
@@ -406,6 +420,7 @@ func _physics_process(delta: float) -> void:
 			sentado = true
 			get_tree().call_group("arvore", "abrir")
 	levantar_t = maxf(0.0, levantar_t - dt)
+	bau_t = maxf(0.0, bau_t - dt) if ferido <= 0.0 and not morto else 0.0
 	if sentado:
 		_sentado()
 
@@ -430,7 +445,7 @@ func _physics_process(delta: float) -> void:
 	# sem controle: morto, levando golpe ou durante o especial da Hotaru
 	if bm_anim != null:
 		_bm_animar(dt)
-	var controla := not morto and ferido <= 0.0 and fantasma <= 0.0 and descanso_t <= 0.0 and not sentado and levantar_t <= 0.0 and bm_anim == null and ctr <= 0.0
+	var controla := not morto and ferido <= 0.0 and fantasma <= 0.0 and descanso_t <= 0.0 and not sentado and levantar_t <= 0.0 and bm_anim == null and ctr <= 0.0 and bau_t <= 0.0
 	if not controla:
 		_apertos.clear()
 		segurar = 0.0
@@ -460,6 +475,9 @@ func _physics_process(delta: float) -> void:
 		if randf() < 0.7:
 			var k := int(minf(4.0, floorf((1.0 - dash / DASH_T) * 5.0)))
 			_rastro("mk%d" % [8, 9, 10, 10, 11][k])
+	elif bau_t > 0.0:
+		# ajeita a distância enquanto se abaixa
+		velocity.x = clampf((bau_x - global_position.x) * 10.0, -420.0, 420.0) if bau_t > BAU_T * 0.66 else 0.0
 	elif ferido > 0.0 or morto or descanso_t > 0.0 or sentado or levantar_t > 0.0 or bm_anim != null or ctr > 0.0:
 		velocity.x *= pow(0.02, dt)   # arremessado pelo golpe, sem controle
 	else:
@@ -796,7 +814,7 @@ func aparar_golpe(quem: Node2D = null) -> bool:
 		global_position.x = quem.global_position.x - sd * 130.0
 		reset_physics_interpolation()
 		lado = sd
-		Efeitos.de(self).faiscas(global_position + Vector2(0, -150), 24, Color("3a1450"), 500, 0.5, 6, 0)
+		Efeitos.de(self).desenho("fx_fumaca_sombra", global_position, 0.65)
 		Efeitos.de(self).numero(global_position + Vector2(0, -360), "Contra-golpe!", Color("d8b4ff"))
 		Sons.tocar("swipeFast", 0.5, 60)
 		Sons.tocar("kLatch", 0.5, 40, 1.2)
@@ -927,7 +945,7 @@ func ferir(dano: float, dir: int) -> void:
 	Impacto.tremer(16.0)
 	Impacto.pausar(0.07)
 	Impacto.clarao(VERMELHO, 0.3, 0.3)
-	Efeitos.de(self).faiscas(global_position + Vector2(0, -150), 10, VERMELHO, 460, 0.4, 6, 800)
+	Efeitos.de(self).desenho("fx_sangue_sombra", global_position + Vector2(0, -150), 0.6, 1 if dir >= 0 else -1)
 	Sons.variacao("iSoftM", 3, 0.75, 50)
 	Sons.tocar("impMed", 0.7, 50, 0.85)
 	if vida <= 0.0:
@@ -952,10 +970,11 @@ func morrer(quem: String) -> void:
 		inv = 2.0
 		Impacto.clarao(DOURADO, 0.4, 0.6)
 		Sons.tocar("iBell1", 0.6, 20)
-		Efeitos.de(self).faiscas(global_position + Vector2(0, -150), 40, DOURADO, 380, 1.2, 6, -80)
+		Efeitos.de(self).desenho("fx_luz_ouro", global_position + Vector2(0, -150), 1.4)
 		get_tree().call_group("hud", "mensagem", "A carpa dourada brilha, e a Hotaru puxa você de volta.", 3.0)
 		return
 	morto = true
+	velho = quem == "hotaru"
 	morto_t = 0.0
 	vida = maxf(vida, 0.0)
 	fantasma = 0.0
@@ -979,6 +998,8 @@ func reiniciar() -> void:
 	fio = 1.0   # descansar afia a lâmina
 	Progresso.encher_aljava()   # descanso ou morte na lanterna: flechas até o máximo
 	morto = false
+	velho = false
+	bau_t = 0.0
 	ferido = 0.0
 	inv = 1.0
 	especial = 0
@@ -1282,8 +1303,7 @@ func _pular_de_novo() -> void:
 	Sons.tocar("jump", 0.35, 50)
 	Sons.tocar("iBell1", 0.12, 40)
 	var fx := Efeitos.de(self)
-	fx.faiscas(global_position + Vector2(0, -10), 16, Color("c8ff8a"), 220, 0.7, 6, 120)
-	fx.anel(global_position + Vector2(0, -6), Color("c8ff8a"))
+	fx.desenho("fx_pulo2", global_position + Vector2(0, -6), 0.65)
 
 
 # ---------- golpes de chefe: ↓ + J (tryBM no HTML) ----------
@@ -1335,7 +1355,7 @@ func _bm_efeito(k: String) -> void:
 			pcd = 0.9
 			Sons.tocar("kLatch", 0.55, 40, 0.9)
 			Sons.tocar("kCloth3", 0.3, 40, 1.1)
-			fx.faiscas(global_position + Vector2(0, -150), 14, Color("3a1450"), 300, 0.5, 6, 0)
+			fx.desenho("fx_fumaca_sombra", global_position, 0.45)
 		"ryuga":
 			var o := ONDA.instantiate()
 			o.lado = lado
@@ -1411,7 +1431,7 @@ func _finalizador(rdt: float) -> void:
 			Impacto.tremer(26.0)
 			Impacto.sequencia([[Color.WHITE, 1.0, 0.05, false], [null, 0.0, 0.04, false], [Color.WHITE, 1.0, 0.05, false],
 				[null, 0.0, 0.04, false], [VERMELHO, 0.55, 0.28, true]])
-			Efeitos.de(self).faiscas(e.global_position + Vector2(0, -150), 34, VERMELHO, 900, 0.8, 8, 900)
+			Efeitos.de(self).desenho("fx_sangue_sombra", e.global_position + Vector2(0, -150), 1.4, lado)
 			Sons.tocar("impMed", 0.9, 30, 0.7)
 			Sons.tocar("slamBig", 0.4, 30, 1.3)
 			e.finalizar(lado)
@@ -1424,7 +1444,28 @@ func _finalizador(rdt: float) -> void:
 # ---------- descanso na lanterna (rest no HTML) ----------
 
 func pode_descansar() -> bool:
-	return not morto and is_on_floor() and atk == null and dash <= 0.0 and ferido <= 0.0 and fantasma <= 0.0 and descanso_t <= 0.0 and not sentado and levantar_t <= 0.0 and fin == null
+	return not morto and is_on_floor() and atk == null and dash <= 0.0 and ferido <= 0.0 and fantasma <= 0.0 and descanso_t <= 0.0 and not sentado and levantar_t <= 0.0 and fin == null and bau_t <= 0.0
+
+
+## ajoelha de frente para o baú e levanta a tampa (objetos/bau.gd). Fica do lado em que já está,
+## a menos que ali falte chão ou espaço.
+func abrir_bau(x: float) -> void:
+	var s := lado if absf(x - global_position.x) < 12.0 else int(signf(x - global_position.x))
+	for d in [s, -s]:
+		var alvo: float = x - d * BAU_LONGE
+		var anda := Vector2(alvo - global_position.x, 0)
+		var de := Vector2(alvo, global_position.y - 20.0)
+		var q := PhysicsRayQueryParameters2D.create(de, de + Vector2(0, 45))
+		q.collision_mask = 1
+		q.exclude = [get_rid()]
+		if not test_move(global_transform.translated(Vector2(0, -4)), anda) and not get_world_2d().direct_space_state.intersect_ray(q).is_empty():
+			lado = d
+			bau_x = alvo
+			bau_t = BAU_T
+			return
+	lado = s
+	bau_x = global_position.x
+	bau_t = BAU_T
 
 
 func descansar(lanterna: Node2D) -> void:
@@ -1448,7 +1489,7 @@ func descansar(lanterna: Node2D) -> void:
 	get_tree().call_group("dormindo", "acordar")
 	Impacto.clarao(DOURADO, 0.3, 0.6)
 	Sons.tocar("iBell0", 0.5, 20)
-	Efeitos.de(self).faiscas(lanterna.global_position + Vector2(0, -120), 22, DOURADO, 160, 1.4, 4, -140)
+	Efeitos.de(self).desenho("fx_luz_ouro", lanterna.global_position + Vector2(0, -120), 0.9)
 
 
 func _perto_de_interacao() -> bool:
@@ -1502,6 +1543,9 @@ func _som_pouso(forte: bool) -> void:
 # ---------- visual ----------
 
 func _quadro() -> String:
+	if morto and velho:
+		var i := int(morto_t / VELHO_Q)
+		return "NMvel%d" % (i if i < 6 else [6, 7, 6, 8][int((morto_t - 6 * VELHO_Q) / 0.35) % 4])
 	if morto:
 		var t := morto_t
 		if t < 0.15: return "NMx0"
@@ -1521,7 +1565,9 @@ func _quadro() -> String:
 	if agarrado != null:
 		return "NMh%d" % (1 + int(tempo * 10.0) % 2)
 	if afogando:
-		return "NMh%d" % (1 + int(tempo * 6.0) % 2)
+		return "NMafu%d" % mini(7, int(afogo * 8.0))   # no 9º quadro da folha falta a espada
+	if bau_t > 0.0:
+		return "NMbau%d" % clampi(int((1.0 - bau_t / BAU_T) * 9.0), 0, 8)
 	if ferido > 0.0:
 		return "NMh%d" % clampi(int((FERIDO_T - ferido) / FERIDO_T * 4.0), 0, 3)
 	if bm_anim != null:

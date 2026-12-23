@@ -13,6 +13,8 @@ extends StaticBody2D
 ## altura do corpo para o golpe acertar (do chão para cima)
 @export var altura := 380.0
 @export var som := ""
+## o que voa a cada golpe: fx_pedras ou fx_lascas (vazio = nada)
+@export var voa := ""
 
 var vida := 1
 var _fila: Array = []
@@ -50,6 +52,12 @@ func levar_golpe(_dano: float, dir: int, pesado: bool, ponto: Vector2) -> void:
 	_treme = 0.2
 	Efeitos.de(self).desenho("corte_impacto", ponto, 0.52 if pesado else 0.38, dir)
 	Sons.acerto(pesado)
+	if voa != "":
+		var fx := Efeitos.de(self)
+		fx.desenho(voa, ponto, 1.0 if pesado else 0.75, dir)
+		if vida <= 0:   # desaba: pedaços para os dois lados, em duas alturas
+			fx.desenho(voa, global_position + Vector2(0, -altura * 0.7), 1.2, dir)
+			fx.desenho(voa, global_position + Vector2(0, -altura * 0.35), 1.3, -dir)
 	if vida > 0:
 		_fila = Array(golpes[golpes.size() - vida])
 	else:

@@ -40,8 +40,9 @@ func _physics_process(dt: float) -> void:
 		return
 	if mk.global_position.x > global_position.x - 40.0 and mk.global_position.x < global_position.x + largura + 40.0:
 		return
-	for i in 10:
-		Efeitos.de(self).faiscas(global_position + Vector2(randf() * largura, 10), 4, Color("7a5c3c"), 260, 0.7, 9, 1300)
+	# lascas viradas para baixo
+	for i in ceili(largura / 180.0):
+		Efeitos.de(self).desenho("fx_lascas", global_position + Vector2(minf(largura, 90.0 + i * 180.0), 10), 0.8, 1, -PI / 2.0)
 	Sons.tocar("impDeep", 0.5, 30)
 	Impacto.tremer(6.0)
 	queue_free()

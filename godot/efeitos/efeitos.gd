@@ -29,7 +29,7 @@ func faiscas(pos: Vector2, n: int, cor: Color, vel: float, vida: float, tam: flo
 
 ## efeito desenhado, toca uma vez e some. lado -1 espelha; giro em radianos.
 ## O corte e o aparar já começam no quadro grande, que é o que fica parado na pausa de impacto.
-const COMECO := {"corte_impacto": 1, "aparar": 2}
+const COMECO := {"corte_impacto": 1, "aparar": 2, "fx_palha": 1}
 
 
 func desenho(nome: String, pos: Vector2, escala: float, lado := 1, giro := 0.0) -> void:

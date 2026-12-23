@@ -19,6 +19,7 @@ const TEX := {
 	"NHscr": preload("res://assets/hotaru/at_NHscr.webp"),
 	"NHhit": preload("res://assets/hotaru/at_NHhit.webp"),
 	"NHhap": preload("res://assets/hotaru/at_NHhap.webp"),
+	"NHcho": preload("res://assets/hotaru/at_NHcho.webp"),
 }
 const TEX_FANTASMA := preload("res://assets/hotaru/at_NHg.webp")
 # [x, largura, altura, âncora x] (META no HTML)
@@ -35,6 +36,8 @@ const QUADROS := {
 	"NHhit3": [417, 107, 221, 55.7],
 	"NHhap0": [0, 75, 245, 37.6], "NHhap1": [77, 121, 245, 61.6], "NHhap2": [200, 117, 245, 50.9],
 	"NHhap3": [319, 107, 245, 52.6], "NHhap4": [428, 108, 245, 44.1], "NHhap5": [538, 80, 245, 38.8],
+	# chora quando o Mukuro morre: tools/sprites/recortar_transparente.gd
+	"NHcho0": [0, 74, 221, 39.9], "NHcho1": [78, 74, 221, 39.0], "NHcho2": [156, 102, 221, 42.6], "NHcho3": [262, 100, 221, 48.5], "NHcho4": [366, 100, 221, 48.2], "NHcho5": [470, 99, 221, 48.0], "NHcho6": [573, 99, 221, 48.0], "NHcho7": [676, 99, 221, 48.0], "NHcho8": [779, 99, 221, 47.9],
 }
 const IDLE_SEQ := [0, 0, 1, 2, 0, 3, 4, 5, 0]
 
@@ -51,6 +54,8 @@ var tempo := 0.0
 var aceno := -1.0          # tempo do aceno (hoWaveAt no HTML); < 0 = sem aceno
 var fant := -1.0           # tempo dentro do especial; < 0 = normal
 var garrou := false
+var chora := -1.0          # o Mukuro morreu: tempo de choro; < 0 = normal
+var sumiu := false         # ela morreu: virou vaga-lumes até a volta
 var mk: CharacterBody2D
 
 
@@ -78,7 +83,9 @@ func _process(delta: float) -> void:
 		aceno += dt
 		if aceno > 2.2:
 			aceno = -1.0
-	if not mk.afogando:   # o Mukuro caiu na água: ela espera na margem
+	if mk.morto and not mk.velho and fant < 0.0:
+		_chorar(dt)
+	elif not mk.afogando:   # o Mukuro caiu na água: ela espera na margem
 		_seguir(dt)
 	if fant >= 0.0:
 		_fantasma(dt)
@@ -106,6 +113,17 @@ func _seguir(dt: float) -> void:
 		lado = 1 if mk.global_position.x > global_position.x else -1
 
 
+## o Mukuro caiu: ela desce ao chão ao lado dele, ajoelha e chora até ele voltar
+func _chorar(dt: float) -> void:
+	if chora < 0.0:
+		chora = 0.0
+		inv = 0.0
+	chora += dt
+	vel = 0.0
+	lado = 1 if mk.global_position.x > global_position.x else -1
+	global_position.y += (mk.global_position.y - global_position.y) * (1.0 - exp(-dt * 8.0))
+
+
 func _assustada() -> bool:
 	for e in get_tree().get_nodes_in_group("inimigos"):
 		if e.mira_hotaru() and absf(e.global_position.x - global_position.x) < 420.0:
@@ -114,6 +132,9 @@ func _assustada() -> bool:
 
 
 func _quadro() -> String:
+	if chora >= 0.0:
+		var i := int(chora / 0.14)
+		return "NHcho%d" % (i if i < 5 else 5 + int((chora - 0.7) / 0.2) % 4)
 	if inv > 0.0:
 		return "NHhit%d" % mini(3, int((1.2 - inv) * 5.0))
 	if absf(global_position.x - mk.global_position.x) > 760.0:
@@ -129,7 +150,7 @@ func _quadro() -> String:
 
 
 func _mostrar() -> void:
-	sprite.visible = fant < 0.0
+	sprite.visible = fant < 0.0 and not sumiu
 	if not sprite.visible:
 		return
 	var nome := _quadro()
@@ -147,7 +168,7 @@ var sino_ms := 0            # quando o sino pode tocar de novo
 
 
 func ferir() -> void:
-	if inv > 0.0 or fant >= 0.0:
+	if inv > 0.0 or fant >= 0.0 or mk.morto:
 		return
 	# Sino do santuário: toca e o golpe passa por ela
 	if Progresso.amuletos.has("sino") and Time.get_ticks_msec() >= sino_ms:
@@ -163,6 +184,8 @@ func ferir() -> void:
 	fx.numero(global_position + Vector2(0, -160), "Hotaru!", VERDE)
 	Sons.tocar("impSoft", 0.45, 40, 1.6)
 	if vida <= 0:
+		sumiu = true
+		fx.desenho("fx_vagalumes", global_position, 1.0)
 		mk.morrer("hotaru")
 
 
@@ -172,6 +195,8 @@ func acenar() -> void:
 
 func reiniciar() -> void:
 	vida = VIDA_MAX
+	chora = -1.0
+	sumiu = false
 	inv = 0.0
 	fant = -1.0
 	fantasma_spr.visible = false

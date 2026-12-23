@@ -46,5 +46,5 @@ func _soltar() -> void:
 		return
 	f.visible = false
 	var r := f.region_rect.size
-	for i in 14:
-		Efeitos.de(self).faiscas(f.global_position + Vector2(randf() * r.x, randf() * r.y), 4, Color("6b563f"), 240, 0.6, 9, 1300)
+	for s in [-1, 1]:
+		Efeitos.de(self).desenho(_p.voa if _p.voa != "" else "fx_pedras", f.global_position + Vector2(r.x / 2.0, r.y / 2.0), 1.1, s)

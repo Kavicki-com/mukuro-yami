@@ -2,7 +2,7 @@ extends Node2D
 ## Boneco de treino da sala de teste: não morre, balança ao levar golpe e mostra o dano.
 ## Golpe leve: quadros 1-3. Golpe pesado: quadros 4-6.
 
-const ESCALA := 0.75
+const ESCALA := 1.0   # da altura do Mukuro com o chapéu (pedido do Jorge)
 const TEX := preload("res://assets/objetos/at_boneco.webp")
 # recortes (assets/mukuro/recortes_golpes.json): [x no atlas, largura, altura, âncora x]
 const QUADROS := [
@@ -13,7 +13,7 @@ const LEVE := [[1, 0.07], [2, 0.08], [3, 0.1]]
 const PESADO := [[4, 0.08], [5, 0.1], [6, 0.12]]
 
 ## altura do corpo para o golpe acertar (do chão para cima)
-var altura := 210.0
+var altura := 280.0
 
 @onready var sprite: Sprite2D = $Sprite
 

@@ -88,8 +88,7 @@ func _physics_process(dt: float) -> void:
 		_quebrar()
 		_forma.set_deferred("disabled", true)
 		Sons.tocar("impSoft", 0.6, 40, 0.8)
-		for i in 6:
-			Efeitos.de(self).faiscas(global_position + Vector2(randf() * LARG, 8), 3, Color("7a5c3c"), 220, 0.6, 8, 1300)
+		Efeitos.de(self).desenho("fx_lascas", global_position + Vector2(LARG / 2.0, 8), 0.6, 1, -PI / 2.0)
 
 
 ## as rachaduras aparecem uma depois da outra e descem

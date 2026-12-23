@@ -5,25 +5,27 @@ extends Node
 const MAX_EQUIPADOS := 2
 const ONIGIRI_MAX := 3
 
-# árvore de habilidades. pai: galho que precisa vir antes. preco em prata (dojos; HTML: 150, 250, 300, 400, 600).
-# Battōjutsu e Nobori-ryū não existem no HTML: lugar na árvore e preço são sugestão minha.
+# árvore de habilidades. pai: galho que precisa vir antes. preco em prata (100 = 1 ouro), igual ao HTML.
+# Battōjutsu e Nobori-ryū não existem no HTML: valem o preço do golpe que lá usava o mesmo comando
+# (Kaiten-giri, segurar e soltar: 600; Take-wari, ↑ + ataque: 200).
 # Kaeshi-waza fica na árvore mas não ocupa espaço (sempre ativo, só contra inimigo com 40% da vida ou menos).
 const ARVORE := {
-	"tsubame": {"nome": "Tsubame-gaeshi", "kj": "燕返し", "tipo": "dojo", "pai": "", "preco": 150, "como": "J depois do 3º corte"},
-	"sobe": {"nome": "Nobori-ryū", "kj": "登り龍", "tipo": "dojo", "pai": "tsubame", "preco": 200, "como": "↑ + J"},
-	"senko": {"nome": "Senkō", "kj": "閃光", "tipo": "dojo", "pai": "tsubame", "preco": 250, "como": "J durante a esquiva"},
-	"kabuto": {"nome": "Kabuto-wari", "kj": "兜割り", "tipo": "dojo", "pai": "sobe", "preco": 300, "como": "J no alto do pulo"},
-	"batto": {"nome": "Battōjutsu", "kj": "抜刀術", "tipo": "dojo", "pai": "senko", "preco": 350, "como": "segure J e solte"},
-	"kaeshi": {"nome": "Kaeshi-waza", "kj": "返し技", "tipo": "livre", "pai": "senko", "preco": 400, "como": "J logo depois de aparar (inimigo com 40% da vida ou menos)"},
+	"tsubame": {"nome": "Tsubame-gaeshi", "kj": "燕返し", "tipo": "dojo", "pai": "", "preco": 150, "como": "J depois do 3º corte", "desc": "Um quarto corte que sobe, como a andorinha que dá a volta no ar."},
+	"sobe": {"nome": "Nobori-ryū", "kj": "登り龍", "tipo": "dojo", "pai": "tsubame", "preco": 200, "como": "↑ + J", "desc": "Um corte que sobe com o corpo inteiro e leva o inimigo junto."},
+	"senko": {"nome": "Senkō", "kj": "閃光", "tipo": "dojo", "pai": "tsubame", "preco": 250, "como": "J durante a esquiva", "desc": "Um corte-relâmpago que atravessa o inimigo. Nada acerta você durante o golpe."},
+	"kabuto": {"nome": "Kabuto-wari", "kj": "兜割り", "tipo": "dojo", "pai": "sobe", "preco": 300, "como": "J no alto do pulo", "desc": "Cai do céu com a lâmina e racha o chão: acerta quem estiver perto."},
+	"batto": {"nome": "Battōjutsu", "kj": "抜刀術", "tipo": "dojo", "pai": "senko", "preco": 600, "como": "segure J e solte", "desc": "O saque: a lâmina dispara para a frente e corta tudo no caminho."},
+	"kaeshi": {"nome": "Kaeshi-waza", "kj": "返し技", "tipo": "livre", "pai": "senko", "preco": 400, "como": "J logo depois de aparar (inimigo com 40% da vida ou menos)", "desc": "O contra-ataque: pune quem acabou de ser aparado."},
 	"kagero": {"nome": "Corte-sombra de Kagerō", "kj": "陽炎", "tipo": "chefe", "pai": "", "preco": 0, "como": "↓ + J: avança cortando tudo"},
 	"mukade": {"nome": "Contra-golpe de Mukade", "kj": "百足", "tipo": "chefe", "pai": "", "preco": 0, "como": "↓ + J: espera o golpe e aparece atrás"},
 	"ryuga": {"nome": "Onda de Ryūga", "kj": "龍牙", "tipo": "chefe", "pai": "", "preco": 0, "como": "↓ + J: onda pelo chão"},
 	"oiwa": {"nome": "Racha-terra de Ōiwa", "kj": "大岩", "tipo": "chefe", "pai": "", "preco": 0, "como": "↓ + J: racha o chão em volta"},
 }
 
-# sala de teste: tudo liberado (dojos e chefes ainda não existem no Godot)
-var liberados: Array = ARVORE.keys()
-var equipados: Array = ["batto", "sobe"]
+# as técnicas de dojo são compradas do sensei (VI8). Os golpes de chefe ainda vêm liberados.
+# Na sala de teste vale tudo.
+var liberados: Array = ARVORE.keys().filter(func(k): return ARVORE[k].tipo == "chefe")
+var equipados: Array = []
 var onigiri := ONIGIRI_MAX
 # poderes do mapa (HTML: air = esquiva aérea, wall = garra do corvo); liberados na sala de teste.
 # pulo_duplo: a Hotaru ensina depois dos guardas da Casa de chá (CH6)
@@ -117,6 +119,50 @@ func tem(k: String) -> bool:
 	if k == "kaeshi":
 		return liberados.has(k)
 	return equipados.has(k)
+
+
+func _ready() -> void:
+	await get_tree().process_frame
+	if get_tree().current_scene != null and get_tree().current_scene.scene_file_path.ends_with("sala_teste.tscn"):
+		liberar_tudo(true)
+		equipados = ["batto", "sobe"]
+
+
+## só para testar (sala de teste e menu do F4)
+func liberar_tudo(liga: bool) -> void:
+	liberados = ARVORE.keys().filter(func(k): return liga or ARVORE[k].tipo == "chefe")
+	equipados = equipados.filter(func(k): return liberados.has(k))
+
+
+## por que não dá para aprender agora ("" = dá)
+func falta_para_aprender(k: String) -> String:
+	var a: Dictionary = ARVORE[k]
+	if liberados.has(k):
+		return "Você já sabe esta técnica"
+	if a.pai != "" and not liberados.has(a.pai):
+		return "Aprenda antes: " + ARVORE[a.pai].nome
+	if Mapa.prata < a.preco:
+		return "Faltam " + dinheiro(a.preco - Mapa.prata)
+	return ""
+
+
+## paga e aprende; se há lugar, já sai equipada
+func aprender(k: String) -> String:
+	var falta := falta_para_aprender(k)
+	if falta != "":
+		return falta
+	Mapa.prata -= int(ARVORE[k].preco)
+	liberados.append(k)
+	alternar(k)
+	return ""
+
+
+func dinheiro(v: int) -> String:
+	var o := v / 100
+	var p := v % 100
+	if o == 0:
+		return "%d prata" % p
+	return "%d ouro" % o + (" e %d prata" % p if p > 0 else "")
 
 
 func golpe_chefe() -> String:

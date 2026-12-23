@@ -43,6 +43,7 @@ var _regioes: VBoxContainer
 var _salas: GridContainer
 var _titulo: Label
 var _poderes := {}            # poder: CheckButton
+var _tecnicas: CheckButton
 
 
 func _ready() -> void:
@@ -59,7 +60,7 @@ func _ready() -> void:
 	for l in ["top", "bottom"]: margem.add_theme_constant_override("margin_" + l, 60)
 	add_child(margem)
 	var tudo := VBoxContainer.new()
-	tudo.add_theme_constant_override("separation", 22)
+	tudo.add_theme_constant_override("separation", 14)
 	margem.add_child(tudo)
 	tudo.add_child(_texto("ESCOLHER ÁREA", 34, Color.WHITE))
 	var colunas := HBoxContainer.new()
@@ -92,6 +93,22 @@ func _ready() -> void:
 		c.toggled.connect(func(liga: bool): Progresso.poderes[p[0]] = liga)
 		linha.add_child(c)
 		_poderes[p[0]] = c
+	var linha2 := HBoxContainer.new()
+	linha2.add_theme_constant_override("separation", 26)
+	tudo.add_child(linha2)
+	linha2.add_child(_texto("Dojo:", 19, Color.WHITE))
+	_tecnicas = CheckButton.new()
+	_tecnicas.text = "Todas as técnicas"
+	_tecnicas.add_theme_font_size_override("font_size", 19)
+	_tecnicas.toggled.connect(func(liga: bool): Progresso.liberar_tudo(liga))
+	linha2.add_child(_tecnicas)
+	var ouro := Button.new()
+	ouro.text = "+5 ouro"
+	ouro.add_theme_font_size_override("font_size", 19)
+	ouro.pressed.connect(func():
+		mapa.prata += 500
+		ouro.text = "+5 ouro (tem %d)" % (mapa.prata / 100))
+	linha2.add_child(ouro)
 	tudo.add_child(_texto("Setas ou mouse: escolher     Enter ou clique: ir     Esc ou F4: fechar", 18, Color(0.7, 0.75, 0.8)))
 	for r in REGIOES:
 		if _da_regiao(r[1]).is_empty(): continue
@@ -118,6 +135,7 @@ func abrir() -> void:
 	get_tree().paused = true
 	for p in _poderes:
 		_poderes[p].set_pressed_no_signal(Progresso.poderes.get(p, false))
+	_tecnicas.set_pressed_no_signal(Progresso.ARVORE.keys().all(func(k): return Progresso.liberados.has(k)))
 	var aqui: String = mapa.sala()
 	var alvo := _regioes.get_child(0) as Button
 	for b in _regioes.get_children():

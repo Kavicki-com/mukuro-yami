@@ -16,6 +16,7 @@ quebra = PackedInt32Array(3, 4, 5)
 escala = 0.8
 altura = 320.0
 som = "impDeep"
+voa = "fx_pedras"
 
 [node name="Corpo" type="CollisionShape2D" parent="."]
 position = Vector2(0, -170)

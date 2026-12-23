@@ -38,6 +38,6 @@ func _process(_dt: float) -> void:
 		var ho := get_tree().get_first_node_in_group("hotaru") as Node2D
 		if ho != null:
 			ho.acenar()
-			Efeitos.de(self).faiscas(ho.global_position + Vector2(0, -110), 40, Color("c8ff8a"), 320, 1.4, 6, 60)
+			Efeitos.de(self).desenho("fx_vagalumes", ho.global_position, 1.0)
 	if recado != "":
 		get_tree().call_group("hud", "mensagem", recado, 3.0 if ensina == "" else 6.0)

@@ -45,8 +45,7 @@ func _revelar(mk: Node2D) -> Node2D:
 	e.casa_id = _id()
 	e.lado = 1 if mk.global_position.x > global_position.x else -1
 	get_parent().add_child(e)
-	for i in 10:
-		Efeitos.de(self).faiscas(global_position + Vector2(randf_range(-70, 70), -randf_range(20, 240)), 4, Color("d9b868") if i % 3 else Color("3f4a68"), 380, 0.7, 8, 1100)
+	Efeitos.de(self).desenho("fx_palha", global_position, 0.72)
 	Efeitos.de(self).desenho("poeira", global_position, 0.6)
 	Sons.tocar("kCloth3", 0.7, 40, 0.8)
 	queue_free()
