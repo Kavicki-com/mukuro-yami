@@ -3,6 +3,7 @@ extends StaticBody2D
 
 @export var aguenta := 0.55
 @export var volta := 3.0
+@export var regiao := "po"      # de qual folha vem a tábua
 
 const LARG := 320.0
 
@@ -15,7 +16,7 @@ var _forma: CollisionShape2D
 
 func _ready() -> void:
 	_spr = Sprite2D.new()
-	_spr.texture = preload("res://assets/pecas/po_plataformas.png")
+	_spr.texture = load("res://assets/pecas/%s_plataformas.png" % regiao)
 	_spr.centered = false
 	_spr.region_enabled = true
 	_spr.region_rect = Rect2(704, 256, LARG, 64)

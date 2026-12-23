@@ -31,6 +31,8 @@ const NOMES := {
 	"iw1": "Margem do rio", "iw2": "Posto da ponte", "iw3": "Pontes Kintai", "iw4": "Pedras do rio",
 	"iw5": "Torre da margem", "iw6": "Acampamento", "iw7": "Duelo sobre a ponte", "iw8": "Torre alagada",
 	"iw9": "Píer selado",
+	"mi1": "Praia de Miyajima", "mi2": "Pátio do santuário", "mi3": "Corredores sobre palafitas", "mi4": "Poço da maré",
+	"mi5": "Torii no mar", "mi6": "Barco para Fukuoka", "mi7": "Bosque sagrado", "mi8": "Passarela de madeira",
 }
 const VERDE := Color(0.75, 1.0, 0.5)
 

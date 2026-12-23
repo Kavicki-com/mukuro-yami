@@ -1,0 +1,218 @@
+[gd_scene format=4]
+
+[ext_resource type="TileSet" path="res://salas/pecas_miyajima.tres" id="pecas"]
+[ext_resource type="PackedScene" path="res://personagens/mukuro.tscn" id="mukuro"]
+[ext_resource type="PackedScene" path="res://personagens/hotaru.tscn" id="hotaru"]
+[ext_resource type="PackedScene" path="res://interface/hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://interface/arvore.tscn" id="arvore"]
+[ext_resource type="PackedScene" path="res://interface/invocar.tscn" id="invocar"]
+[ext_resource type="PackedScene" path="res://interface/comandos.tscn" id="comandos"]
+[ext_resource type="Script" path="res://salas/sala.gd" id="sala"]
+[ext_resource type="Script" path="res://efeitos/efeitos.gd" id="efeitos"]
+[ext_resource type="Texture2D" path="res://assets/cenario/mi_objetos.webp" id="mi"]
+[ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
+[ext_resource type="Script" path="res://objetos/agua.gd" id="agua"]
+[ext_resource type="Script" path="res://objetos/moeda.gd" id="moeda"]
+[ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
+[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
+[ext_resource type="Texture2D" path="res://assets/cenario/mi_torii.webp" id="fundo"]
+[ext_resource type="Texture2D" path="res://assets/cenario/mi_torii.webp" id="f_mi_torii"]
+
+[node name="MI5" type="Node2D"]
+script = ExtResource("sala")
+nome = "Torii no mar"
+
+[node name="Ceu" type="Polygon2D" parent="."]
+z_index = -25
+color = Color(0.09, 0.12, 0.16, 1)
+polygon = PackedVector2Array(-1500, -1500, 6108, -1500, 6108, 896, -1500, 896)
+
+[node name="Fundo1" type="Parallax2D" parent="."]
+z_index = -20
+scroll_scale = Vector2(0.45, 1)
+
+[node name="Parte1" type="Sprite2D" parent="Fundo1"]
+position = Vector2(-1765, -26)
+scale = Vector2(1.15, 1.15)
+texture = ExtResource("f_mi_torii")
+centered = false
+flip_h = true
+
+[node name="Parte2" type="Sprite2D" parent="Fundo1"]
+position = Vector2(0, -26)
+scale = Vector2(1.15, 1.15)
+texture = ExtResource("f_mi_torii")
+centered = false
+
+[node name="Parte3" type="Sprite2D" parent="Fundo1"]
+position = Vector2(1765, -26)
+scale = Vector2(1.15, 1.15)
+texture = ExtResource("f_mi_torii")
+centered = false
+flip_h = true
+
+[node name="Pecas" type="TileMapLayer" parent="."]
+z_index = -2
+tile_map_data = PackedByteArray("AAAAAAkAAAAEAAAAAAAAAAoAAAAEAAEAAAAAAAsAAAAEAAIAAAAAAAwAAAAEAAMAAAAAAA0AAAAEAAQAAAABAAkAAAAFAAAAAAABAAoAAAAFAAEAAAABAAsAAAAFAAIAAAABAAwAAAAFAAMAAAABAA0AAAAFAAQAAAACAAkAAAAGAAAAAAACAAoAAAAGAAEAAAACAAsAAAAGAAIAAAACAAwAAAAGAAMAAAACAA0AAAAGAAQAAAADAAkAAAAHAAAAAAADAAoAAAAHAAEAAAADAAsAAAAHAAIAAAADAAwAAAAHAAMAAAADAA0AAAAHAAQAAAAEAAkAAAAIAAAAAAAEAAoAAAAIAAEAAAAEAAsAAAAIAAIAAAAEAAwAAAAIAAMAAAAEAA0AAAAIAAQAAAAFAAkAAAAKAAAAAAAFAAoAAAAKAAEAAAAFAAsAAAAGAAIAAAAFAAwAAAAGAAMAAAAFAA0AAAAGAAQAAAAGAAkAAAALAAAAAAAGAAoAAAALAAEAAAAGAAsAAAAHAAIAAAAGAAwAAAAHAAMAAAAGAA0AAAAHAAQAAAAHAAkAAAAMAAAAAAAHAAoAAAAMAAEAAAAHAAsAAAAMAAIAAAAHAAwAAAAQAAkAAAAHAA0AAAAQAAkAAAAfAAkAAAARAAAAAAAfAAoAAAARAAEAAAAfAAsAAAARAAIAAAAfAAwAAAAPAAkAAAAfAA0AAAAPAAkAAAAgAAkAAAASAAAAAAAgAAoAAAASAAEAAAAgAAsAAAABAAIAAAAgAAwAAAABAAMAAAAgAA0AAAABAAQAAAAhAAkAAAATAAAAAAAhAAoAAAATAAEAAAAhAAsAAAACAAIAAAAhAAwAAAACAAMAAAAhAA0AAAACAAQAAAAiAAkAAAAKAAAAAAAiAAoAAAAKAAEAAAAiAAsAAAADAAIAAAAiAAwAAAADAAMAAAAiAA0AAAADAAQAAAAjAAkAAAALAAAAAAAjAAoAAAALAAEAAAAjAAsAAAAEAAIAAAAjAAwAAAAEAAMAAAAjAA0AAAAEAAQAAAAkAAkAAAAMAAAAAAAkAAoAAAAMAAEAAAAkAAsAAAAMAAIAAAAkAAwAAAAQAAkAAAAkAA0AAAAQAAkAAAA8AAkAAAARAAAAAAA8AAoAAAARAAEAAAA8AAsAAAARAAIAAAA8AAwAAAAPAAkAAAA8AA0AAAAPAAkAAAA9AAkAAAASAAAAAAA9AAoAAAASAAEAAAA9AAsAAAAGAAIAAAA9AAwAAAAGAAMAAAA9AA0AAAAGAAQAAAA+AAkAAAATAAAAAAA+AAoAAAATAAEAAAA+AAsAAAAHAAIAAAA+AAwAAAAHAAMAAAA+AA0AAAAHAAQAAAA/AAkAAAAEAAAAAAA/AAoAAAAEAAEAAAA/AAsAAAAEAAIAAAA/AAwAAAAEAAMAAAA/AA0AAAAEAAQAAABAAAkAAAAFAAAAAABAAAoAAAAFAAEAAABAAAsAAAAFAAIAAABAAAwAAAAFAAMAAABAAA0AAAAFAAQAAABBAAkAAAAGAAAAAABBAAoAAAAGAAEAAABBAAsAAAAGAAIAAABBAAwAAAAGAAMAAABBAA0AAAAGAAQAAABCAAkAAAAHAAAAAABCAAoAAAAHAAEAAABCAAsAAAAHAAIAAABCAAwAAAAHAAMAAABCAA0AAAAHAAQAAABDAAkAAAAIAAAAAABDAAoAAAAIAAEAAABDAAsAAAAIAAIAAABDAAwAAAAIAAMAAABDAA0AAAAIAAQAAABEAAkAAAABAAAAAABEAAoAAAABAAEAAABEAAsAAAABAAIAAABEAAwAAAABAAMAAABEAA0AAAABAAQAAABFAAkAAAACAAAAAABFAAoAAAACAAEAAABFAAsAAAACAAIAAABFAAwAAAACAAMAAABFAA0AAAACAAQAAABGAAkAAAADAAAAAABGAAoAAAADAAEAAABGAAsAAAADAAIAAABGAAwAAAADAAMAAABGAA0AAAADAAQAAABHAAkAAAAEAAAAAABHAAoAAAAEAAEAAABHAAsAAAAEAAIAAABHAAwAAAAEAAMAAABHAA0AAAAEAAQAAAAAAAAAAQABAAIAAAA=")
+tile_set = ExtResource("pecas")
+
+[node name="Escuro" type="Polygon2D" parent="."]
+z_index = -2
+polygon = PackedVector2Array(-200, 795, 4808, 795, 4808, 900, -200, 900)
+vertex_colors = PackedColorArray(0.06, 0.05, 0.06, 0, 0.06, 0.05, 0.06, 0, 0.06, 0.05, 0.06, 0.85, 0.06, 0.05, 0.06, 0.85)
+
+[node name="Enfeites" type="Node2D" parent="."]
+
+[node name="Mitoro1" type="Sprite2D" parent="Enfeites"]
+z_index = -5
+position = Vector2(320, 650)
+scale = Vector2(1, 1)
+texture = ExtResource("mi")
+centered = false
+modulate = Color(0.8, 0.84, 0.94, 1)
+offset = Vector2(-57.5, -317)
+region_enabled = true
+region_rect = Rect2(721, 0, 115, 323)
+
+[node name="Mitorii1" type="Sprite2D" parent="Enfeites"]
+z_index = -7
+position = Vector2(1248, 842)
+scale = Vector2(1.7, 1.7)
+texture = ExtResource("mi")
+centered = false
+modulate = Color(0.8, 0.84, 0.94, 1)
+offset = Vector2(-221, -409)
+region_enabled = true
+region_rect = Rect2(0, 0, 442, 415)
+
+[node name="Mirocha1" type="Sprite2D" parent="Enfeites"]
+z_index = -5
+position = Vector2(2176, 650)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("mi")
+centered = false
+modulate = Color(0.8, 0.84, 0.94, 1)
+offset = Vector2(-88, -167)
+region_enabled = true
+region_rect = Rect2(1376, 0, 176, 173)
+
+[node name="Mitoro2" type="Sprite2D" parent="Enfeites"]
+z_index = -5
+position = Vector2(4064, 650)
+scale = Vector2(1, 1)
+texture = ExtResource("mi")
+centered = false
+modulate = Color(0.8, 0.84, 0.94, 1)
+offset = Vector2(-57.5, -317)
+region_enabled = true
+region_rect = Rect2(721, 0, 115, 323)
+
+[node name="Mirocha2" type="Sprite2D" parent="Enfeites"]
+z_index = -5
+position = Vector2(4352, 650)
+scale = Vector2(1, 1)
+texture = ExtResource("mi")
+centered = false
+modulate = Color(0.8, 0.84, 0.94, 1)
+offset = Vector2(-88, -167)
+region_enabled = true
+region_rect = Rect2(1376, 0, 176, 173)
+
+[node name="Entradas" type="Node2D" parent="."]
+
+[node name="Oeste" type="Marker2D" parent="Entradas"]
+position = Vector2(128, 650)
+
+[node name="Leste" type="Marker2D" parent="Entradas"]
+position = Vector2(4467.2, 650)
+
+[node name="SaidaOeste" type="Node2D" parent="."]
+position = Vector2(12.8, 384)
+script = ExtResource("porta")
+destino = "mi4"
+entrada = "Leste"
+tamanho = Vector2(64, 2560)
+
+[node name="SaidaLeste" type="Node2D" parent="."]
+position = Vector2(4595.2, 384)
+script = ExtResource("porta")
+destino = "mi6"
+entrada = "Oeste"
+tamanho = Vector2(64, 2560)
+
+[node name="Mar1" type="Sprite2D" parent="."]
+position = Vector2(512, 752.4)
+script = ExtResource("agua")
+largura = 1472.0
+esforco = 3.0
+
+[node name="Mar2" type="Sprite2D" parent="."]
+position = Vector2(2368, 752.4)
+script = ExtResource("agua")
+largura = 1472.0
+esforco = 3.0
+
+[node name="Moeda1" type="Node2D" parent="."]
+position = Vector2(832, 580)
+script = ExtResource("moeda")
+
+[node name="Moeda2" type="Node2D" parent="."]
+position = Vector2(1088, 580)
+script = ExtResource("moeda")
+
+[node name="Moeda3" type="Node2D" parent="."]
+position = Vector2(1344, 580)
+script = ExtResource("moeda")
+
+[node name="Moeda4" type="Node2D" parent="."]
+position = Vector2(1600, 580)
+script = ExtResource("moeda")
+
+[node name="Moeda5" type="Node2D" parent="."]
+position = Vector2(2688, 580)
+script = ExtResource("moeda")
+
+[node name="Moeda6" type="Node2D" parent="."]
+position = Vector2(2944, 580)
+script = ExtResource("moeda")
+
+[node name="Moeda7" type="Node2D" parent="."]
+position = Vector2(3200, 548)
+script = ExtResource("moeda")
+ouro = true
+
+[node name="Moeda8" type="Node2D" parent="."]
+position = Vector2(3456, 580)
+script = ExtResource("moeda")
+
+[node name="Mukuro" parent="." instance=ExtResource("mukuro")]
+position = Vector2(128, 650)
+
+[node name="Hotaru" parent="." instance=ExtResource("hotaru")]
+position = Vector2(18, 630)
+
+[node name="Fantasma1" parent="." instance=ExtResource("inimigo")]
+position = Vector2(2176, 650)
+tipo = "fantasma"
+
+[node name="Fantasma2" parent="." instance=ExtResource("inimigo")]
+position = Vector2(3200, 650)
+tipo = "fantasma"
+
+[node name="Fala1" type="Node2D" parent="."]
+position = Vector2(256, 400)
+script = ExtResource("fala")
+texto = "O mar aqui é bravo e cansa muito mais. Não para no meio!"
+tempo = 4
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
+
+[node name="Arvore" parent="." instance=ExtResource("arvore")]
+
+[node name="Invocar" parent="." instance=ExtResource("invocar")]
+
+[node name="Comandos" parent="." instance=ExtResource("comandos")]
+
+[node name="Efeitos" type="Node2D" parent="."]
+script = ExtResource("efeitos")
+

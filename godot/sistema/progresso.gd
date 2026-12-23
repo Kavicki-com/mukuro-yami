@@ -42,6 +42,7 @@ var arma := "katana"
 const FLECHAS_LIMITE := 5
 var flechas := 3
 var flechas_max := 3
+var vida_extra := 0            # vida máxima achada em baús
 
 
 # amuletos achados em baús (docs/mapa/itens_amuletos.csv). Escolher quais usar vem com a UI; por ora valem todos.

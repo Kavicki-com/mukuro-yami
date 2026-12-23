@@ -11,8 +11,8 @@ const BARRAS := [
 	[Rect2i(1840, 1000, 800, 330), Vector3i(15, 8, 5)],
 ]
 # cor do fundo da terra e escala dos objetos
-const TERRA := {"ch": Color(0.125, 0.112, 0.095), "po": Color(0.105, 0.13, 0.15), "os": Color(0.115, 0.115, 0.11), "ko": Color(0.12, 0.122, 0.13), "on": Color(0.135, 0.115, 0.09), "iw": Color(0.1, 0.115, 0.125)}
-const OBJ := {"ch": 0.5, "po": 0.55, "os": 0.55, "ko": 0.55, "on": 0.6, "iw": 0.58}
+const TERRA := {"ch": Color(0.125, 0.112, 0.095), "po": Color(0.105, 0.13, 0.15), "os": Color(0.115, 0.115, 0.11), "ko": Color(0.12, 0.122, 0.13), "on": Color(0.135, 0.115, 0.09), "iw": Color(0.1, 0.115, 0.125), "mi": Color(0.13, 0.115, 0.095)}
+const OBJ := {"ch": 0.5, "po": 0.55, "os": 0.55, "ko": 0.55, "on": 0.6, "iw": 0.58, "mi": 0.6}
 
 var p := ""
 
@@ -37,7 +37,7 @@ func _folha(nome: String, corrige := true) -> Image:
 				continue
 			var al := 1.0 - clampf((s - 0.22) / 0.2, 0.0, 1.0)
 			c.r -= s; c.b -= s; c.a = al
-			if corrige and c.r > c.g * 1.14 and c.b > c.g * 0.8:
+			if corrige and (p != "mi" or s > 0.1) and c.r > c.g * 1.14 and c.b > c.g * 0.8:
 				c.g = maxf(c.g, c.r * 0.86); c.b = minf(c.b, c.r * 0.72)
 			im.set_pixel(x, y, c if al > 0.35 else Color(0, 0, 0, 0))
 	return im
@@ -88,7 +88,7 @@ func _beirada_funda(i: Image, col: int, viz: int, alvo: int, direita: bool) -> v
 ## a pedra da beirada fica dentro dos blocos que se repetem (1, 8, 10 e 19): eles recebem a terra vizinha
 func _miolo(i: Image) -> void:
 	var o := i.duplicate() as Image
-	for y in 320:
+	for y in range(108 if p == "mi" else 0, 320):   # Miyajima: a calçada já emenda sozinha
 		for k in 128:
 			var c := o.get_pixel(511 - k, y).lerp(o.get_pixel(128 + 127 - k, y), smoothstep(0.42, 0.58, k / 127.0))
 			i.set_pixel(512 + k if k < 64 else k, y, c)
@@ -121,8 +121,11 @@ func _objetos() -> void:
 			ini = -1
 	if p == "on": faixas = [faixas[0], faixas[1], Vector2i(faixas[2].x, faixas[5].y)] + faixas.slice(6)   # varal: a corda é fina demais para contar
 	var ps := []; var larg := 0; var alt := 0
+	var soltos := _ilhas(im) if p == "mi" else []   # objetos que se cruzam na largura sem se tocar
+	if not soltos.is_empty(): faixas = range(soltos.size())
 	for f in faixas:
-		var q := im.get_region(Rect2i(f.x, 0, f.y - f.x, im.get_height())); q = _menor(q.get_region(q.get_used_rect()), OBJ[p])
+		var q: Image = soltos[f] if not soltos.is_empty() else im.get_region(Rect2i(f.x, 0, f.y - f.x, im.get_height()))
+		q = _menor(q.get_region(q.get_used_rect()), OBJ[p])
 		if p == "ch" and ps.size() in [1, 2, 3, 4]: _menos_verde(q)   # móveis de dentro: sem limo vivo
 		ps.append(q); larg += q.get_width() + 4; alt = maxi(alt, q.get_height())
 	var o := Image.create(larg, alt, false, Image.FORMAT_RGBA8); var x := 0
@@ -130,6 +133,34 @@ func _objetos() -> void:
 		o.blit_rect(q, Rect2i(Vector2i.ZERO, q.get_size()), Vector2i(x, 0))
 		print("objeto [", x, ",0,", q.get_width(), ",", q.get_height(), "]"); x += q.get_width() + 4
 	o.save_webp("godot/assets/cenario/%s_objetos.webp" % p, false)
+
+
+## cada desenho ligado vira uma imagem, da esquerda para a direita; pedacinhos soltos vão com o desenho que os cerca
+func _ilhas(im: Image) -> Array:
+	var w := im.get_width() / 2; var h := im.get_height() / 2; var dono := PackedInt32Array(); dono.resize(w * h); var ret := []; var tam := []
+	for y0 in h:
+		for x0 in w:
+			if dono[y0 * w + x0] != 0 or im.get_pixel(x0 * 2, y0 * 2).a < 0.35: continue
+			var id := ret.size() + 1; var pilha := PackedInt32Array([y0 * w + x0]); dono[y0 * w + x0] = id; var a := Vector2i(x0, y0); var b := a; var n := 0
+			while not pilha.is_empty():
+				var k := pilha[-1]; pilha.resize(pilha.size() - 1); var x := k % w; var y := k / w; n += 1
+				a = Vector2i(mini(a.x, x), mini(a.y, y)); b = Vector2i(maxi(b.x, x), maxi(b.y, y))
+				for d: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1), Vector2i(1, 1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(-1, -1)]:
+					var u := x + d.x; var v := y + d.y
+					if u < 0 or v < 0 or u >= w or v >= h or dono[v * w + u] != 0 or im.get_pixel(u * 2, v * 2).a < 0.35: continue
+					dono[v * w + u] = id; pilha.append(v * w + u)
+			ret.append(Rect2i(a, b - a + Vector2i.ONE)); tam.append(n)
+	var grandes := range(ret.size()).filter(func(i): return tam[i] > 4000)
+	grandes.sort_custom(func(i, j): return ret[i].position.x < ret[j].position.x)
+	var saida := []
+	for g in grandes:
+		var r: Rect2i = ret[g]; var o := Image.create(r.size.x * 2, r.size.y * 2, false, Image.FORMAT_RGBA8)
+		for y in o.get_height():
+			for x in o.get_width():
+				var d := dono[(r.position.y + y / 2) * w + r.position.x + x / 2]
+				if d == g + 1 or (d > 0 and tam[d - 1] <= 4000 and r.encloses(ret[d - 1])): o.set_pixel(x, y, im.get_pixel(r.position.x * 2 + x, r.position.y * 2 + y))
+		saida.append(o)
+	return saida
 
 
 func _menos_verde(q: Image) -> void:

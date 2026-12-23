@@ -5,6 +5,8 @@ extends Sprite2D
 @export var largura := 640.0
 @export var fundura := 230.0
 @export var dano := 15.0
+## mar agitado: o passo da garça gasta mais fôlego (1 = água calma)
+@export var esforco := 1.0
 
 const AFUNDA := 95.0       # quanto os pés passam da superfície até contar como queda
 const FORA := 0.45         # tempo embaixo d'água
@@ -86,7 +88,7 @@ func _garca(dt: float) -> void:
 	if _piso.disabled or firme or not _mk.is_on_floor() or p.x < global_position.x or p.x > global_position.x + largura:
 		return
 	var corre := absf(_mk.velocity.x) > 60.0
-	_mk.folego = maxf(0.0, _mk.folego - (GASTO_CORRE if corre else GASTO_PARADO) * dt)
+	_mk.folego = maxf(0.0, _mk.folego - (GASTO_CORRE if corre else GASTO_PARADO) * esforco * dt)
 	_mk.folego_t = maxf(_mk.folego_t, 0.3)
 	if _mk.folego <= 0.0:
 		_cansou = true

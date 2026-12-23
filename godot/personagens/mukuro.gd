@@ -935,7 +935,7 @@ func ferir(dano: float, dir: int) -> void:
 
 ## amuletos que mudam o corpo: Omamori +25 de vida máxima
 func aplicar_amuletos() -> void:
-	var m := 100.0 + (25.0 if Progresso.amuletos.has("omamori") else 0.0)
+	var m := 100.0 + Progresso.vida_extra + (25.0 if Progresso.amuletos.has("omamori") else 0.0)
 	vida += m - VIDA_MAX
 	VIDA_MAX = m
 

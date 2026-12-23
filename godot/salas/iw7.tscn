@@ -19,9 +19,6 @@
 [ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/iw_pontes.webp" id="fundo"]
 
-[sub_resource type="RectangleShape2D" id="m0"]
-size = Vector2(64, 3840)
-
 [node name="IW7" type="Node2D"]
 script = ExtResource("sala")
 nome = "Duelo sobre a ponte"
@@ -163,12 +160,6 @@ position = Vector2(320, 650)
 [node name="Leste" type="Marker2D" parent="Entradas"]
 position = Vector2(4448, 650)
 
-[node name="ParedeDireita" type="StaticBody2D" parent="."]
-position = Vector2(4640, -640)
-
-[node name="Forma" type="CollisionShape2D" parent="ParedeDireita"]
-shape = SubResource("m0")
-
 [node name="SaidaOeste" type="Node2D" parent="."]
 position = Vector2(12.8, 384)
 script = ExtResource("porta")
@@ -177,9 +168,10 @@ entrada = "Leste"
 tamanho = Vector2(64, 2560)
 
 [node name="SaidaLeste" type="Node2D" parent="."]
-position = Vector2(4563.2, 384)
+position = Vector2(4595.2, 384)
 script = ExtResource("porta")
-aviso = "Miyajima ainda não existe. Aqui termina Iwakuni."
+destino = "mi1"
+entrada = "Oeste"
 tamanho = Vector2(64, 2560)
 
 [node name="Chuva" type="Node2D" parent="."]

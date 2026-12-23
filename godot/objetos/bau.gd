@@ -10,6 +10,8 @@ const Q := [[0, 113, 56.2], [115, 120, 62.2], [237, 139, 69.0], [378, 139, 67.1]
 @export var chave := ""
 @export_multiline var recado := ""
 @export var aljava := false
+## vida máxima a mais, para sempre
+@export var vida := 0
 
 var aberto := false
 var t := 9.0
@@ -61,6 +63,10 @@ func _usar() -> void:
 		mk.aplicar_amuletos()
 	if chave != "":
 		Mapa.feito[chave] = true
+	if vida > 0:
+		Progresso.vida_extra += vida
+		mk.aplicar_amuletos()
+		mk.vida = mk.VIDA_MAX
 	if aljava:
 		Progresso.aumentar_aljava()
 	if recado != "":
