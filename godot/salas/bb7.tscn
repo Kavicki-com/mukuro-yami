@@ -13,6 +13,7 @@
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="Script" path="res://objetos/bau.gd" id="bau"]
 [ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
+[ext_resource type="Script" path="res://objetos/cena.gd" id="cena"]
 [ext_resource type="Texture2D" path="res://assets/cenario/bb_fundo.webp" id="fundo"]
 [ext_resource type="Texture2D" path="res://assets/cenario/bb_meio.webp" id="meio"]
 
@@ -90,7 +91,7 @@ vertex_colors = PackedColorArray(0.06, 0.05, 0.06, 0, 0.06, 0.05, 0.06, 0, 0.06,
 
 [node name="Bambuzao1" type="Sprite2D" parent="Enfeites"]
 z_index = 6
-position = Vector2(256, 656.0)
+position = Vector2(256, 674)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("bb")
 centered = false
@@ -164,17 +165,23 @@ position = Vector2(192, 650)
 script = ExtResource("bau")
 amuleto = "onda"
 
+[node name="BauYari" type="Node2D" parent="."]
+position = Vector2(640, 650)
+script = ExtResource("bau")
+arma = "yari"
+
 [node name="Mukuro" parent="." instance=ExtResource("mukuro")]
 position = Vector2(2880, 650)
 
 [node name="Hotaru" parent="." instance=ExtResource("hotaru")]
 position = Vector2(2770, 630)
 
-[node name="Fala1" type="Node2D" parent="."]
+[node name="CenaRaposa" type="Node2D" parent="."]
 position = Vector2(448, 400)
-script = ExtResource("fala")
-texto = "Vovó contava uma história de raposa… era aqui?"
-tempo = 4
+script = ExtResource("cena")
+id = "bb7_raposa"
+gatilho = "passar"
+falas = "Hotaru: Vovó contava uma história de raposa… era aqui?\nMukuro: Quando a gente voltar, ela conta de novo."
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

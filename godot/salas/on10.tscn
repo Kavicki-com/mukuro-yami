@@ -164,6 +164,11 @@ fragmento = "folego"
 position = Vector2(2176, 650)
 tipo = "fantasma"
 
+[node name="BauYumi" type="Node2D" parent="."]
+position = Vector2(1792, 522)
+script = ExtResource("bau")
+arma = "yumi"
+
 [node name="Mukuro" parent="." instance=ExtResource("mukuro")]
 position = Vector2(128, 650)
 

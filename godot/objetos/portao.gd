@@ -49,7 +49,13 @@ func _ready() -> void:
 func _livre() -> bool:
 	if poder != "":
 		return Progresso.poderes.get(poder, false)
-	return Mapa.feito.has(chave)
+	if not Mapa.feito.has(chave):
+		return false
+	# a luta acabou, mas a conversa de depois dela ainda não (objetos/cena.gd): o portão espera
+	for c in get_tree().get_nodes_in_group("cenas"):
+		if c.segura(chave):
+			return false
+	return true
 
 
 func _saida_a_esquerda() -> bool:
@@ -93,7 +99,7 @@ func _process(dt: float) -> void:
 	var mk := get_tree().get_first_node_in_group("mukuro") as Node2D
 	if mk != null and aviso != "" and _avisou <= 0.0 and (mk.global_position - global_position).length() < 190.0:
 		_avisou = 6.0
-		get_tree().call_group("hud", "mensagem", aviso, 2.8)
+		get_tree().call_group("hud", "aviso", aviso, 3.2)
 
 
 func _draw() -> void:   # sombra que assenta o portão no chão

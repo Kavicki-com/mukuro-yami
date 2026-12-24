@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" path="res://assets/cenario/fundo_ponte.webp" id="fundo"]
 [ext_resource type="Texture2D" path="res://assets/cenario/meio_ponte.webp" id="meio"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio"]
+[ext_resource type="PackedScene" path="res://inimigos/mini_chefe.tscn" id="mini_chefe"]
 
 [node name="PO1" type="Node2D"]
 script = ExtResource("sala")
@@ -285,6 +286,10 @@ position = Vector2(384, 400)
 script = ExtResource("fala")
 texto = "Que névoa… Só dá para ver de perto. Vai devagar, pode ter alguém ali."
 tempo = 4.5
+
+[node name="MiniChefe" parent="." instance=ExtResource("mini_chefe")]
+position = Vector2(1792, 586)
+tipo = "mini_ponte"
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

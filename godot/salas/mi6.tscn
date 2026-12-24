@@ -16,6 +16,7 @@
 [ext_resource type="Script" path="res://objetos/luta.gd" id="luta"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
 [ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
+[ext_resource type="Script" path="res://objetos/cena.gd" id="cena"]
 [ext_resource type="Texture2D" path="res://assets/cenario/mi_palco.webp" id="fundo"]
 
 [sub_resource type="RectangleShape2D" id="m0"]
@@ -183,6 +184,14 @@ position = Vector2(384, 400)
 script = ExtResource("fala")
 texto = "O barco! Mas eles não vão deixar a gente subir assim."
 tempo = 3.5
+
+[node name="CenaCansada" type="Node2D" parent="."]
+position = Vector2(2176, 400)
+script = ExtResource("cena")
+id = "mi6_cansada"
+gatilho = "passar"
+chave = "luta_mi6"
+falas = "Mukuro: Você está cansada?\nHotaru: Um pouquinho."
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

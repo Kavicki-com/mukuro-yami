@@ -1,0 +1,133 @@
+[gd_scene format=4]
+
+[ext_resource type="TileSet" path="res://salas/pecas_iwakuni.tres" id="pecas"]
+[ext_resource type="PackedScene" path="res://personagens/mukuro.tscn" id="mukuro"]
+[ext_resource type="PackedScene" path="res://personagens/hotaru.tscn" id="hotaru"]
+[ext_resource type="PackedScene" path="res://interface/hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://interface/arvore.tscn" id="arvore"]
+[ext_resource type="PackedScene" path="res://interface/invocar.tscn" id="invocar"]
+[ext_resource type="PackedScene" path="res://interface/comandos.tscn" id="comandos"]
+[ext_resource type="Script" path="res://salas/sala.gd" id="sala"]
+[ext_resource type="Script" path="res://efeitos/efeitos.gd" id="efeitos"]
+[ext_resource type="Texture2D" path="res://assets/cenario/iw_objetos.webp" id="iw"]
+[ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
+[ext_resource type="Script" path="res://objetos/chuva.gd" id="chuva"]
+[ext_resource type="Texture2D" path="res://assets/cenario/iw_pontes.webp" id="fundo"]
+[ext_resource type="PackedScene" path="res://objetos/buda.tscn" id="buda"]
+
+[node name="IW11" type="Node2D"]
+script = ExtResource("sala")
+nome = "Altar da ponte"
+
+[node name="Ceu" type="Polygon2D" parent="."]
+z_index = -25
+color = Color(0.09, 0.12, 0.16, 1)
+polygon = PackedVector2Array(-1500, -1500, 3804, -1500, 3804, 896, -1500, 896)
+
+[node name="Fundo" type="Parallax2D" parent="."]
+z_index = -20
+scroll_scale = Vector2(0.15, 1)
+
+[node name="Parte1" type="Sprite2D" parent="Fundo"]
+position = Vector2(-2395, -468)
+scale = Vector2(1.56, 1.56)
+texture = ExtResource("fundo")
+centered = false
+flip_h = true
+
+[node name="Parte2" type="Sprite2D" parent="Fundo"]
+position = Vector2(0, -468)
+scale = Vector2(1.56, 1.56)
+texture = ExtResource("fundo")
+centered = false
+
+[node name="Parte3" type="Sprite2D" parent="Fundo"]
+position = Vector2(2395, -468)
+scale = Vector2(1.56, 1.56)
+texture = ExtResource("fundo")
+centered = false
+flip_h = true
+
+[node name="Pecas" type="TileMapLayer" parent="."]
+z_index = -2
+tile_map_data = PackedByteArray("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")
+tile_set = ExtResource("pecas")
+
+[node name="Escuro" type="Polygon2D" parent="."]
+z_index = -2
+polygon = PackedVector2Array(-200, 795, 2504, 795, 2504, 900, -200, 900)
+vertex_colors = PackedColorArray(0.06, 0.05, 0.06, 0, 0.06, 0.05, 0.06, 0, 0.06, 0.05, 0.06, 0.85, 0.06, 0.05, 0.06, 0.85)
+
+[node name="Enfeites" type="Node2D" parent="."]
+
+[node name="Iwposte1" type="Sprite2D" parent="Enfeites"]
+z_index = -1
+position = Vector2(672, 638)
+scale = Vector2(1, 1)
+texture = ExtResource("iw")
+centered = false
+modulate = Color(0.84, 0.88, 0.95, 1)
+offset = Vector2(-72, -287)
+region_enabled = true
+region_rect = Rect2(769, 0, 144, 293)
+
+[node name="Iwposte2" type="Sprite2D" parent="Enfeites"]
+z_index = -1
+position = Vector2(1632, 638)
+scale = Vector2(1, 1)
+texture = ExtResource("iw")
+centered = false
+modulate = Color(0.84, 0.88, 0.95, 1)
+offset = Vector2(-72, -287)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(769, 0, 144, 293)
+
+[node name="Entradas" type="Node2D" parent="."]
+
+[node name="Oeste" type="Marker2D" parent="Entradas"]
+position = Vector2(160, 650)
+
+[node name="Leste" type="Marker2D" parent="Entradas"]
+position = Vector2(2144, 650)
+
+[node name="SaidaOeste" type="Node2D" parent="."]
+position = Vector2(12.8, 384)
+script = ExtResource("porta")
+destino = "iw7"
+entrada = "Leste"
+tamanho = Vector2(64, 2560)
+
+[node name="SaidaLeste" type="Node2D" parent="."]
+position = Vector2(2291.2, 384)
+script = ExtResource("porta")
+destino = "mi1"
+entrada = "Oeste"
+tamanho = Vector2(64, 2560)
+
+[node name="Chuva" type="Node2D" parent="."]
+position = Vector2(0, 10)
+script = ExtResource("chuva")
+forca = 0.7
+
+[node name="Buda" parent="." instance=ExtResource("buda")]
+position = Vector2(1152, 650)
+ensina = "garca"
+depois_de = "chefe_ryuga"
+
+[node name="Mukuro" parent="." instance=ExtResource("mukuro")]
+position = Vector2(160, 650)
+
+[node name="Hotaru" parent="." instance=ExtResource("hotaru")]
+position = Vector2(50, 630)
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
+
+[node name="Arvore" parent="." instance=ExtResource("arvore")]
+
+[node name="Invocar" parent="." instance=ExtResource("invocar")]
+
+[node name="Comandos" parent="." instance=ExtResource("comandos")]
+
+[node name="Efeitos" type="Node2D" parent="."]
+script = ExtResource("efeitos")

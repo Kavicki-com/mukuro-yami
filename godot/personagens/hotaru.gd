@@ -8,7 +8,7 @@ const VOZ := preload("res://sistema/vozes.gd")
 const ESCALA := 0.75
 const ESCALA_FANTASMA := 1.02
 var VIDA_MAX: int:
-	get: return 4 if Progresso.amuletos.has("vagalume") else 3
+	get: return 4 if Progresso.usa("vagalume") else 3
 const VERDE := Color("c9ff8a")
 const FANTASMA_T := 2.6      # GH_T
 const GARRA_T := 1.45        # momento da garrada
@@ -87,7 +87,7 @@ func _process(delta: float) -> void:
 	tempo += dt
 	inv = maxf(0.0, inv - dt)
 	# Pétala de sakura: 3 minutos sem levar golpe devolvem 1 de vida
-	if Progresso.amuletos.has("sakura") and vida < VIDA_MAX and fant < 0.0 and not mk.morto:
+	if Progresso.usa("sakura") and vida < VIDA_MAX and fant < 0.0 and not mk.morto:
 		sakura_t += dt
 		if sakura_t >= 180.0:
 			sakura_t = 0.0
@@ -193,7 +193,7 @@ func ferir() -> void:
 	if inv > 0.0 or fant >= 0.0 or mk.morto:
 		return
 	# Sino do santuário: toca e o golpe passa por ela
-	if Progresso.amuletos.has("sino") and Time.get_ticks_msec() >= sino_ms:
+	if Progresso.usa("sino") and Time.get_ticks_msec() >= sino_ms:
 		sino_ms = Time.get_ticks_msec() + 20000
 		inv = 1.2
 		Efeitos.de(self).anel(self, 80.0, Color("ffe19a"))

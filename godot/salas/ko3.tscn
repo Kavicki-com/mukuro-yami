@@ -200,7 +200,7 @@ tamanho = Vector2(64, 2560)
 [node name="Jizo" type="Node2D" parent="."]
 position = Vector2(704, 650)
 script = ExtResource("jizo")
-escrito = "Para os que caíram no fosso, dos dois lados do muro."
+escrito = "Para o irmão de alguém que esqueceu."
 
 [node name="Contorno1_2" type="Line2D" parent="."]
 z_index = -2

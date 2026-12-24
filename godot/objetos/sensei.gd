@@ -12,8 +12,10 @@ const FALAS := [
 	"Não corte sem parar. Quem perde o fôlego não esquiva.",
 	"Aparar vale mais que bater. Espere o golpe chegar e só então responda.",
 	"Cuide do fio da lâmina. Espada cega cansa o braço e não derruba ninguém.",
-	"A menina confia em você. Lute onde ela possa ficar atrás.",
 ]
+# roteiro, VI8: entra no lugar do conselho "A menina confia em você". É a primeira coisa que ele diz
+# quando o Mukuro fecha a loja sem aprender nada; depois vêm os conselhos.
+const ROTEIRO := "Sensei: Você luta deixando espaço para alguém atrás de você. Quem era?\nMukuro: Quem é."
 
 var n := 0
 var t := 0.0
@@ -62,6 +64,9 @@ func _depois(aprendidas: Array) -> void:
 		if c is Label and c != aviso:
 			c.queue_free()
 	if aprendidas.is_empty():
+		if not Dialogo.feita("vi8_sensei"):
+			Dialogo.cena("vi8_sensei", ROTEIRO, self)
+			return
 		dizer(FALAS[n % FALAS.size()], 4.5)
 		n += 1
 		return

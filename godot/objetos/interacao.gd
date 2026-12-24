@@ -3,6 +3,7 @@ extends Node2D
 ## Base do que se usa com ↑ ou E perto (baú, alavanca, Jizō, cartógrafo). Entra no grupo das lanternas,
 ## que é o que impede o ↑ de virar pulo quando há algo para usar.
 
+const FONTES := preload("res://sistema/fonte.gd")   # a letra do inventário
 @export var texto_aviso := "↑ · Usar"
 @export var perto := 110.0
 @export var altura_aviso := 200.0
@@ -33,10 +34,12 @@ func _process(delta: float) -> void:
 		if mk == null:
 			return
 	var d: Vector2 = mk.global_position - global_position
-	aviso.text = texto_aviso
+	aviso.text = preload("res://sistema/botoes.gd").aviso(texto_aviso)
 	aviso.visible = _pode() and absf(d.x) < perto and absf(d.y) < 100.0 and mk.pode_descansar() and not Mapa.trocando
 	_viver(delta)
-	if aviso.visible and (Input.is_action_just_pressed("usar") or Input.is_action_just_pressed("cima")):
+	if aviso.visible:
+		mk.usar_quadro = Engine.get_physics_frames()   # o A do controle aqui interage, não esquiva
+	if aviso.visible and (Input.is_action_just_pressed("usar") or Input.is_action_just_pressed("cima") or Input.is_action_just_pressed("confirmar")):
 		_usar()
 
 
@@ -46,7 +49,8 @@ func dizer(txt: String, tempo := 3.5, cor := Color("fff2d6")) -> void:
 	l.visible = true
 	l.text = txt
 	l.add_theme_color_override("font_color", cor)
-	l.add_theme_font_size_override("font_size", 24)
+	l.add_theme_font_override("font", FONTES.tela())
+	l.add_theme_font_size_override("font_size", 21)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	l.position.y -= 50.0

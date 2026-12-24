@@ -1,9 +1,10 @@
 extends Node2D
-## Fala da Hotaru: aparece em cima dela quando o Mukuro passa por este ponto, uma vez só.
-## Letra simples e provisória; o balão de verdade entra com a UI.
+## Dica da Hotaru: abre na caixa de diálogo quando o Mukuro passa por este ponto, uma vez só.
 
 @export_multiline var texto := ""
 @export var tempo := 4.0
+## chave de Mapa.feito que precisa existir antes (nas salas de chefe, a dica só vem depois da conversa)
+@export var depois_de := ""
 
 var _t := -1.0
 var _l: Label
@@ -20,21 +21,19 @@ func _process(delta: float) -> void:
 	if mk == null or ho == null:
 		return
 	if _t < 0.0:
-		if mk.global_position.x < global_position.x:
+		# com depois_de a posição não conta: em ko8 e fu8 ele entra pelo leste e a conversa só abre
+		# depois de passar deste ponto
+		if depois_de == "" and mk.global_position.x < global_position.x:
+			return
+		# espera a conversa do roteiro (interface/dialogo.gd) e a troca de sala acabarem
+		if Dialogo.ocupado() or Mapa.trocando or (depois_de != "" and not Mapa.feito.has(depois_de)):
 			return
 		_t = 0.0
 		Mapa.feito[Mapa.chave(self)] = true
-		get_tree().call_group("falas", "queue_free")
-		_l = Label.new()
-		_l.add_to_group("falas")
-		_l.text = texto
-		_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		_l.add_theme_font_size_override("font_size", 24)
-		_l.add_theme_color_override("font_color", Color("e9ffd0"))
-		_l.add_theme_color_override("font_outline_color", Color(0.04, 0.05, 0.08))
-		_l.add_theme_constant_override("outline_size", 10)
-		_l.z_index = 30
-		get_parent().add_child(_l)
+		# a dica entra na caixa de diálogo, com o nome dela (interface/dialogo.gd)
+		Dialogo.pedir([{"quem": "Hotaru", "texto": texto.replace("\n", " ")}])
+		queue_free()
+		return
 	_t += delta
 	if not is_instance_valid(_l) or _l.is_queued_for_deletion():
 		queue_free()

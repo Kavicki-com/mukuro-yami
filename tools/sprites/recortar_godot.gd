@@ -24,6 +24,10 @@ const ESC_AR_TESSEN := 0.767
 const ESC_AR_TANTO := 0.872
 const ESC_AR_YUMI := 0.907
 const ESC_AR_KEKKAI := 0.898
+# mini chefes de 24/12: escala que o andar de cada um recebeu (ataque e morte usam a mesma)
+const ESC_BRU := 0.929
+const ESC_VET := 0.715
+const ESC_FAN := 0.806
 
 # arquivo, nome do atlas, quadros por linha, quadro de referência da escala
 # opções no fim: "figuras" = cada figura ligada fica inteira no seu quadro (espada que invade o vizinho);
@@ -102,6 +106,29 @@ const FOLHAS := [
 	["chefe_yomikage_morte.png", "NYd", [9], 0, "limpo", {"escala": 0.766, "cortes": [338, 655, 987, 1335, 1674, 2003, 2323, 2668], "chao": 940, "meios": [162, 493, 829, 1165, 1496, 1833, 2157, 2488, 2819]}],
 	["chefe_yomikage_orbes_v2.png", "NYo", [9], 0, "limpo", {"escala": 0.766, "roxo": [[577, 605, 27], [910, 580, 34], [1161, 370, 34], [1656, 494, 34]], "trocas": [[1656, 494, 4]]}],   # versão com a bola visível; roxo = círculos da bola [x, y, raio], que o recorte normal apagaria
 	["chefe_yomikage_raios.png", "NYr", [9], 0, "limpo", {"escala": 0.766}],
+	# mini chefes (23/12), folhas de 5632x704 em docs/gemini/mini_chefes (pasta de entrada), achatadas em magenta.
+	# Camponês da kusarigama: ataque e morte foram gerados com a figura a 75% do andar (escala do andar / 0,75)
+	# e mais escuros (as _claro são as mesmas com ganho R 1,18 G 1,24 B 1,27 no ffmpeg).
+	["mini_vila/andar_mg.png", "Mkusw", [9], 0, "limpo", 400.0],
+	["mini_vila/ataque_mg_claro.png", "Mkusa", [9], 0, "limpo", {"escala": 0.823}],
+	["mini_vila/morte_mg_claro.png", "Mkusd", [9], 0, "limpo", {"escala": 0.823}],
+	# Sōhei da naginata: as três folhas na mesma escala
+	["mini_ponte/andar_mg.png", "Msohw", [9], 0, "limpo", 415.0],
+	["mini_ponte/ataque_mg.png", "Msoha", [9], 0, "limpo", {"escala": 0.823}],
+	["mini_ponte/morte_mg.png", "Msohd", [9], 0, "limpo", {"escala": 0.823}],
+	# mini chefes de Osaka, Iwakuni e Miyajima (24/12): folhas do app Gemini com fundo azul ou verde liso.
+	# Os *_mg.png são as mesmas folhas com o fundo trocado por magenta no ffmpeg (geq: k = quanto o azul/verde
+	# passa dos outros canais; tira k do canal do fundo e soma k de magenta), para entrar no recorte de sempre.
+	["mini_osaka/andar_mg.png", "Mbruw", [9], 0, "limpo", 520.0],
+	["mini_osaka/ataque_mg.png", "Mbrua", [9], 0, "limpo", {"escala": ESC_BRU}],
+	["mini_osaka/morte_mg.png", "Mbrud", [9], 0, "limpo", {"escala": ESC_BRU}],
+	# Iwakuni: o ataque veio a 0,66 do andar e a morte a 0,75
+	["mini_iwakuni/andar_mg.png", "Mvetw", [9], 0, "limpo", 455.0],
+	["mini_iwakuni/ataque_mg.png", "Mveta", [9], 0, "limpo", {"escala": ESC_VET * 1.52}],
+	["mini_iwakuni/morte_mg.png", "Mvetd", [9], 0, "limpo", {"escala": ESC_VET * 1.3}],
+	["mini_miyajima/andar_mg.png", "Mfanw", [9], 0, "limpo", 490.0],
+	["mini_miyajima/ataque_mg.png", "Mfana", [9], 0, "limpo", {"escala": ESC_FAN}],
+	["mini_miyajima/morte_mg.png", "Mfand", [9], 0, "limpo", {"escala": ESC_FAN}],
 	# armas do Mukuro (22/12): golpe1-3 e ar, 9 quadros. "corpo": escala pela altura do chapéu aos pés no quadro 8
 	# (volta à guarda), sem contar a arma; alvo = a mesma medida no NMid0. O ar usa a escala do golpe1 da mesma arma.
 	["arma_kanabo_golpe1.jpeg", "Wkanabo_a", [9], 8, "nucleos", "corpo", ALVO_CORPO],

@@ -24,6 +24,12 @@ func _ready() -> void:
 	if Mapa.descanso.is_empty():
 		# antes da primeira lanterna, morrer volta para onde o jogo começou
 		Mapa.descanso = {"sala": Mapa.sala(), "pos": ($Mukuro as Node2D).global_position}
+	# a prata que ficou aqui quando ele morreu
+	if not Mapa.alma.is_empty() and Mapa.alma.sala == Mapa.sala():
+		var alma := Node2D.new()
+		alma.set_script(preload("res://objetos/alma.gd"))
+		alma.position = Vector2(Mapa.alma.x, Mapa.alma.y)
+		add_child(alma)
 	var k := "visitou/" + str(name)
 	if not Mapa.feito.has(k):
 		Mapa.feito[k] = true

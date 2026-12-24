@@ -28,14 +28,17 @@ Kaeshi-waza (sempre): J logo depois de aparar,
 Controle: {baixo} pular  {esquerda} corte  {direita}/{r} esquiva  {l} aparar
 {cima} Hotaru  {zl} onigiri  ↑ descansar
 
-ARMA: F3 troca (a arma muda o combo e o corte no ar;
+ARMA: F3 ou o inventário troca (a arma muda o combo e o corte no ar;
   técnicas e golpes de chefe seguem com a katana)
 Fio: cada acerto gasta; descansar na lanterna afia
 Yumi: com flecha, J atira; sem flecha, bate com o arco.
   Flechas caem de inimigos; a lanterna enche a aljava
 
-ESCOLHER ÁREA: F4 (controle: {start})
-INVOCAR INIMIGO: F2 (controle: {menos})
+INVENTÁRIO (armas, amuletos, itens): I ou Tab (controle: {menos})
+  Os amuletos trocam só descansando numa lanterna
+MAPA: M (controle: R3, o clique do analógico direito)
+PAUSA: Esc (controle: {start})    ESCOLHER ÁREA: F4
+INVOCAR INIMIGO: F2 (ou pela pausa)
 Cor antes do golpe do inimigo:
 amarelo rápido, vermelho pesado, azul estocada,
 lilás alto (agache para passar por baixo)"""

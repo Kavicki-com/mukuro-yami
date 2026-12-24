@@ -248,6 +248,7 @@ var cmb_t := 0.0
 var pausa_golpe := 0.0      # fim do combo depois do Tsubame: não ataca
 var cmb_n := 0
 var recoil := 0.0           # recuo depois de acertar
+var usar_quadro := -10      # último quadro em que havia algo para usar por perto (objetos/interacao.gd)
 var _apertos := {}          # botões apertados guardados até o próximo quadro sem pausa
 var quadros := QUADROS.duplicate()
 var tex := TEX.duplicate()   # + atlas das armas, carregados no _ready
@@ -379,7 +380,16 @@ func _limitar_camera() -> void:
 			camera.limit_top = r.position.y * t.y + 140
 			camera.limit_right = r.end.x * t.x
 			camera.limit_bottom = r.end.y * t.y + 140
+			_sala_y = Vector2i(r.position.y * t.y, r.end.y * t.y)
 			return
+
+
+## perto de algo que se usa, o A do controle confirma (fala, abre, reza) em vez de esquivar
+func _a_interage() -> bool:
+	if Engine.get_physics_frames() - usar_quadro > 3 or not Input.is_action_pressed("confirmar"):
+		return false
+	_apertos.erase("esquiva")
+	return true
 
 
 func _physics_process(delta: float) -> void:
@@ -410,7 +420,7 @@ func _physics_process(delta: float) -> void:
 	morto_t += dt
 	folego_t -= dt
 	if folego_t <= 0.0:
-		folego = minf(FOLEGO_MAX, folego + FOLEGO_VOLTA * (1.4 if Progresso.amuletos.has("contas") else 1.0) * dt)
+		folego = minf(FOLEGO_MAX, folego + FOLEGO_VOLTA * (1.4 if Progresso.usa("contas") else 1.0) * dt)
 	sem_folego = maxf(0.0, sem_folego - dt)
 	parede_t = maxf(0.0, parede_t - dt)
 	bm_cd = maxf(0.0, bm_cd - dt)
@@ -472,7 +482,7 @@ func _physics_process(delta: float) -> void:
 		_kagero(dt)
 	elif dash > 0.0:
 		dash -= dt
-		velocity.x = lado * DASH_V * (1.2 if Progresso.amuletos.has("onda") else 1.0) * (1.0 if dash > 0.05 else 0.5)
+		velocity.x = lado * DASH_V * (1.2 if Progresso.usa("onda") else 1.0) * (1.0 if dash > 0.05 else 0.5)
 		velocity.y = 0.0
 		if randf() < 0.7:
 			var k := int(minf(4.0, floorf((1.0 - dash / DASH_T) * 5.0)))
@@ -518,6 +528,8 @@ func _physics_process(delta: float) -> void:
 	# pulo (antecipado + atrasado na borda)
 	# perto de algo que interage, ↑ (W) é interagir, não pular (Espaço e A continuam pulando)
 	var interagindo := Input.is_action_pressed("cima") and _perto_de_interacao()
+	if interagindo:
+		buf = 0.0   # senão o pulo guardado sai quando o ↑ é solto (toque curto) ou quando a conversa fecha
 	if buf > 0.0 and coy > 0.0 and dash <= 0.0 and controla and not interagindo:
 		if atk != null:
 			_parar_golpe(true)
@@ -529,7 +541,7 @@ func _physics_process(delta: float) -> void:
 
 	# esquiva: no chão, ou uma vez no ar com a esquiva aérea
 	var no_ar_ok: bool = not no_chao and ar_disp and Progresso.poderes.get("ar", false)
-	if _apertos.has("esquiva") and dash <= 0.0 and dcd <= 0.0 and (no_chao or no_ar_ok) and bm_t <= 0.0 and _gastar((18.0 if no_chao else 25.0) * (0.75 if Progresso.amuletos.has("onda") else 1.0)):
+	if _apertos.has("esquiva") and not _a_interage() and dash <= 0.0 and dcd <= 0.0 and (no_chao or no_ar_ok) and bm_t <= 0.0 and _gastar((18.0 if no_chao else 25.0) * (0.75 if Progresso.usa("onda") else 1.0)):
 		if mv != 0:
 			lado = mv
 		dash_ar = not no_chao
@@ -546,7 +558,7 @@ func _physics_process(delta: float) -> void:
 
 	# aparar
 	if _apertos.has("aparar") and dash <= 0.0 and pcd <= 0.0:
-		parry_t = APARAR_JANELA * Progresso.arma_stat().get("parry", 1.0) + (0.04 if Progresso.amuletos.has("lua") else 0.0)
+		parry_t = APARAR_JANELA * Progresso.arma_stat().get("parry", 1.0) + (0.04 if Progresso.usa("lua") else 0.0)
 		pcd = APARAR_ESPERA
 		par_p = APARAR_POSE
 		_parar_golpe(false)
@@ -773,13 +785,18 @@ func imune_projeteis() -> bool:
 
 
 func _unhandled_input(e: InputEvent) -> void:
-	# sala de teste: F3 troca a arma (no HTML a troca é no inventário)
+	# F3 troca a arma sem abrir o inventário
 	if e is InputEventKey and e.pressed and not e.echo and e.physical_keycode == KEY_F3:
 		var k := Progresso.proxima_arma()
 		Efeitos.de(self).numero(global_position + Vector2(0, -360), ARMAS.ARMAS[k].nome, DOURADO)
 		Sons.tocar("kCloth3", 0.35, 60, 0.9)
-		cmb_n = 0
-		cmb_t = 0.0
+		trocou_arma()
+
+
+## a arma mudou (F3 ou inventário): o combo recomeça
+func trocou_arma() -> void:
+	cmb_n = 0
+	cmb_t = 0.0
 
 
 ## aura do Kekkai-maru: chama roxa atrás do Mukuro (fx_aura_kekkai; o meio da folha é claro, na frente cobriria ele)
@@ -929,7 +946,7 @@ func cortando() -> bool:
 ## levar dano (hurtPlayer no HTML)
 func ferir(dano: float, dir: int) -> void:
 	if especial > 0:
-		especial = especial - 1 if Progresso.amuletos.has("tsuru") else 0   # Tsuru dourado: perde só uma parte
+		especial = especial - 1 if Progresso.usa("tsuru") else 0   # Tsuru dourado: perde só uma parte
 		Efeitos.de(self).numero(global_position + Vector2(0, -330), "Barra perdida", Color("b48cff"))
 	corrente = null
 	if cura_t > 0.0:
@@ -940,6 +957,7 @@ func ferir(dano: float, dir: int) -> void:
 	ctr = 0.0
 	bm_anim = null
 	vida -= dano
+	sentado = false
 	ferido = FERIDO_T
 	velocity = Vector2(dir * 520.0, -420.0)
 	inv = 0.7
@@ -962,7 +980,7 @@ func ferir(dano: float, dir: int) -> void:
 ## amuletos que mudam o corpo: Omamori +25 de vida máxima
 func aplicar_amuletos() -> void:
 	FOLEGO_MAX = 100.0 + 25.0 * (Progresso.fragmentos.folego / 4)
-	var m: float = 100.0 + Progresso.vida_extra + 25.0 * (Progresso.fragmentos.vida / 4) + (25.0 if Progresso.amuletos.has("omamori") else 0.0)
+	var m: float = 100.0 + Progresso.vida_extra + 25.0 * (Progresso.fragmentos.vida / 4) + (25.0 if Progresso.usa("omamori") else 0.0)
 	vida += m - VIDA_MAX
 	VIDA_MAX = m
 
@@ -971,7 +989,7 @@ func aplicar_amuletos() -> void:
 func morrer(quem: String) -> void:
 	if morto:
 		return
-	if quem == "mukuro" and carpa and Progresso.amuletos.has("carpa"):
+	if quem == "mukuro" and carpa and Progresso.usa("carpa"):
 		carpa = false
 		Mapa.carpa = false
 		vida = roundf(VIDA_MAX * 0.3)
@@ -983,12 +1001,21 @@ func morrer(quem: String) -> void:
 		return
 	morto = true
 	velho = quem == "hotaru"
+	if not velho:
+		Salvar.mortes += 1
+	# a prata fica no último chão firme da sala (ele pode ter morrido num buraco ou na água)
+	var sala_no := get_tree().current_scene
+	var firme: Vector2 = sala_no._firme if sala_no != null and "_firme" in sala_no and sala_no._firme != Vector2.INF else global_position
+	var tinha := Mapa.prata
+	Mapa.deixar_alma(firme)
 	VOZ.falar(self, "mukuro", "dor" if velho else "morte", 1.0, 1 if velho else -1)
 	morto_t = 0.0
 	vida = maxf(vida, 0.0)
 	fantasma = 0.0
 	atk = null
-	var txt := "Hotaru se desfez em vaga-lumes… e a maldição a trouxe de volta." if quem == "hotaru" else "A maldição não deixa você morrer."
+	var txt := "Hotaru se desfez em vaga-lumes… e a maldição a trouxe de volta." if quem == "hotaru" else "“Achei você, tio. Vem.”"
+	if tinha > 0 and not Mapa.alma.is_empty():
+		txt += "\nSua prata ficou onde você caiu. Passe pela alma para pegar de volta."
 	get_tree().call_group("hud", "mensagem", txt, MORTE_T)
 	await get_tree().create_timer(MORTE_T).timeout
 	if Mapa.voltar_ao_descanso():
@@ -1212,9 +1239,9 @@ func _acertar(c: Dictionary) -> void:
 				atk.hit.append(alvo)
 				var w: Dictionary = atk.w
 				Sons.golpe_de = atk.arma
-				alvo.levar_golpe(c.dmg * w.d * fio * Progresso.dano_amuletos(fio), lado, c.heavy, h)
+				alvo.levar_golpe(c.dmg * w.d * fio * Progresso.dano_amuletos(fio) * Progresso.dano_ferreiro(), lado, c.heavy, h)
 				Sons.golpe_de = ""
-				fio = maxf(FIO_MIN, fio - FIO_GASTO * w.f * (0.7 if Progresso.amuletos.has("pente") else 1.0))
+				fio = maxf(FIO_MIN, fio - FIO_GASTO * w.f * (0.7 if Progresso.usa("pente") else 1.0))
 				_efeito_arma(alvo, w, c.heavy)
 				Impacto.pausar(0.085 if c.heavy else 0.05)
 				Impacto.tremer(14.0 if c.heavy else 7.0)
@@ -1253,7 +1280,7 @@ func _comendo(dt: float) -> void:
 		Efeitos.de(self).faiscas(global_position + Vector2(randf_range(-40, 40), -60 - randf() * 180), 1, Color(0.79, 1, 0.54, 0.8), 40, 0.6, 6, -150)
 	if cura_t <= 0.0:
 		cura_t = 0.0
-		var h := roundf(VIDA_MAX * CURA * (1.5 if Progresso.amuletos.has("cabaca") else 1.0))
+		var h := roundf(VIDA_MAX * CURA * (1.5 if Progresso.usa("cabaca") else 1.0))
 		vida = minf(VIDA_MAX, vida + h)
 		var fx := Efeitos.de(self)
 		fx.numero(global_position + Vector2(0, -320), "+%d" % h, Color("c9ff8a"))
@@ -1494,8 +1521,9 @@ func descansar(lanterna: Node2D) -> void:
 	var ho := get_tree().get_first_node_in_group("hotaru")
 	if ho != null:
 		ho.vida = ho.VIDA_MAX
-	# os inimigos voltam; os onigiri não
+	Progresso.onigiri = Progresso.onigiri_max   # a lanterna enche os onigiri
 	Mapa.esquecer_vencidos()
+	Salvar.gravar()   # depois de encher: o save guarda os onigiri cheios
 	get_tree().call_group("inimigos", "reiniciar")
 	get_tree().call_group("dormindo", "acordar")
 	Impacto.clarao(DOURADO, 0.3, 0.6)
@@ -1512,7 +1540,7 @@ func _perto_de_interacao() -> bool:
 
 ## sentado no descanso: E reabre a árvore; andar, pular ou atacar levanta
 func _sentado() -> void:
-	if Input.is_action_just_pressed("usar") or Input.is_action_just_pressed("cima"):
+	if Input.is_action_just_pressed("usar") or Input.is_action_just_pressed("cima") or Input.is_action_just_pressed("confirmar"):
 		get_tree().call_group("arvore", "abrir")
 		return
 	var mexeu := absf(Input.get_axis("esquerda", "direita")) > 0.3
@@ -1636,6 +1664,12 @@ func _mostrar(nome: String) -> void:
 
 
 var _foco := Vector2(0, -140)
+## um objeto da sala pede a câmera enquanto o Mukuro está perto dele (objetos/buda.gd, a cada quadro):
+## deslocamento a partir do Mukuro e zoom. Zoom 0 = ninguém pede.
+var pede_foco := Vector2.ZERO
+var pede_zoom := 0.0
+var _sala_y := Vector2i.ZERO    # alto e fundo da sala, em pixels (_limitar_camera)
+var _pediram := false           # nesta sala alguém já pediu a câmera
 
 
 func _process(_dt: float) -> void:
@@ -1653,8 +1687,16 @@ func _process(_dt: float) -> void:
 		# câmera de cinema no especial: entre os dois, um pouco aberta (cineTarget no HTML)
 		foco = Vector2((ho.global_position.x - global_position.x) / 2.0 + lado * 160.0, -260)
 		zoom = 0.82
+	elif pede_zoom > 0.0:
+		foco = pede_foco
+		zoom = pede_zoom
+		_pediram = true
 	var k := 1.0 - exp(-_dt * 5.0)
 	_foco = _foco.lerp(foco, k)
+	if _pediram:
+		# os limites de cima e de baixo descontam o deslocamento (ver _limitar_camera): com o foco pedido ele muda
+		camera.limit_top = _sala_y.x - roundi(_foco.y)
+		camera.limit_bottom = _sala_y.y - roundi(_foco.y)
 	camera.zoom = camera.zoom.lerp(Vector2.ONE * zoom, k)
 	camera.offset = _foco + Impacto.deslocamento()
 

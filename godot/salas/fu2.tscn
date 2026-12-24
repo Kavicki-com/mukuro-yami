@@ -17,6 +17,8 @@
 [ext_resource type="Texture2D" path="res://assets/cenario/fu_castelo.webp" id="fundo"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio"]
 [ext_resource type="Script" path="res://objetos/casa.gd" id="casa"]
+[ext_resource type="Script" path="res://objetos/cartografo.gd" id="cartografo"]
+[ext_resource type="Script" path="res://objetos/jizo_quebrado.gd" id="jizo_quebrado"]
 
 [sub_resource type="RectangleShape2D" id="m0"]
 size = Vector2(64, 339.20000000000005)
@@ -199,6 +201,16 @@ tamanho = Vector2(64, 2560)
 
 [node name="Lanterna" parent="." instance=ExtResource("lanterna")]
 position = Vector2(1920, 1482)
+
+[node name="Cartografo" type="Node2D" parent="."]
+position = Vector2(1670, 1482)
+script = ExtResource("cartografo")
+
+[node name="Jizo" type="Node2D" parent="."]
+position = Vector2(1184, 1482)
+script = ExtResource("jizo_quebrado")
+escrito = "Para Hotaru. Pode soltar a mão dele."
+esconde = NodePath("../Enfeites/Jizoq1")
 
 [node name="PortaoGuardas" type="StaticBody2D" parent="."]
 position = Vector2(2790.4, 586)

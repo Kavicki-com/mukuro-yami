@@ -4,7 +4,9 @@ extends StaticBody2D
 
 const TEX := preload("res://assets/cenario/on_veu.webp")
 const QUADRO := Vector2(216, 378)
+const COLUNA := preload("res://objetos/coluna_roxa.gd")
 
+## só para o deitado; em pé ele mede sozinho, do chão até o teto da sala
 @export var comprimento := 384.0
 @export var deitado := false
 
@@ -13,7 +15,7 @@ var vida := 1
 var _t := 0.0
 var _rasgou := -1.0
 var _avisou := 0.0
-var _spr: Sprite2D
+var _spr: Node2D
 
 
 func _ready() -> void:
@@ -22,26 +24,36 @@ func _ready() -> void:
 		return
 	add_to_group("alvos")
 	add_to_group("veus")
-	altura = 40.0 if deitado else comprimento
+	var teto := [comprimento, false] if deitado else COLUNA.ate_o_teto(self, global_position)
+	altura = 40.0 if deitado else teto[0]
 	z_index = 1
-	_spr = Sprite2D.new()
-	_spr.texture = TEX
-	_spr.region_enabled = true
-	_spr.scale = Vector2(0.75 if deitado else 1.0, comprimento / QUADRO.y)
-	_spr.rotation = PI / 2 if deitado else 0.0
-	_spr.position = Vector2(0, 26) if deitado else Vector2(0, -comprimento / 2.0)
+	if deitado:
+		var s := Sprite2D.new()
+		s.texture = TEX
+		s.region_enabled = true
+		s.scale = Vector2(0.75, comprimento / QUADRO.y)
+		s.rotation = PI / 2
+		s.position = Vector2(0, 26)
+		_spr = s
+	else:
+		_spr = COLUNA.new()
+		_spr.montar(altura)
 	add_child(_spr)
 	var f := CollisionShape2D.new()
 	var r := RectangleShape2D.new()
-	r.size = Vector2(comprimento, 50) if deitado else Vector2(90, 1600)
+	var parede: float = altura if teto[1] else maxf(altura + 400.0, 1600.0)
+	r.size = Vector2(comprimento, 50) if deitado else Vector2(90, parede)
 	f.shape = r
-	f.position = Vector2(0, 15) if deitado else Vector2(0, -800)
+	f.position = Vector2(0, 15) if deitado else Vector2(0, -parede / 2.0)
 	add_child(f)
 	_quadro(0)
 
 
 func _quadro(i: int) -> void:
-	_spr.region_rect = Rect2(Vector2(i * QUADRO.x, 0), QUADRO)
+	if deitado:
+		(_spr as Sprite2D).region_rect = Rect2(Vector2(i * QUADRO.x, 0), QUADRO)
+	else:
+		_spr.quadro(i)
 
 
 func _process(dt: float) -> void:
@@ -61,7 +73,7 @@ func levar_golpe(_dano: float, _dir: int, _pesado: bool, ponto: Vector2) -> void
 	Efeitos.de(self).faiscas(ponto, 8, Color("b06bff"), 320, 0.4, 5, 0)
 	if _avisou <= 0.0 and _rasgou < 0.0:
 		_avisou = 5.0
-		get_tree().call_group("hud", "mensagem", "Uma maldição roxa. A espada passa sem cortar." if not Progresso.poderes.get("veu", false) else "Corte do véu: segure o ataque, segure ↑ e solte.", 2.8)
+		get_tree().call_group("hud", "aviso", "Uma maldição roxa. A espada passa sem cortar." if not Progresso.poderes.get("veu", false) else "Corte do véu: segure o ataque, segure ↑ e solte.", 2.8)
 
 
 ## o corte do véu chega até aqui? em pé: na frente do Mukuro; deitado: embaixo ou logo ao lado

@@ -15,6 +15,7 @@
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="PackedScene" path="res://objetos/bambu.tscn" id="bambu"]
 [ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
+[ext_resource type="Script" path="res://objetos/cena.gd" id="cena"]
 [ext_resource type="Texture2D" path="res://assets/cenario/ky_fundo.webp" id="fundo"]
 [ext_resource type="Texture2D" path="res://assets/cenario/ky_meio.webp" id="meio"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio"]
@@ -191,6 +192,14 @@ position = Vector2(256, 650)
 
 [node name="Hotaru" parent="." instance=ExtResource("hotaru")]
 position = Vector2(146, 630)
+
+[node name="CenaTorii" type="Node2D" parent="."]
+position = Vector2(256, 400)
+script = ExtResource("cena")
+id = "abertura_torii"
+gatilho = "entrar"
+chave = "cena/abertura"
+falas = "Mukuro: Você se machucou?\nHotaru: …Não. Estou bem, tio.\nMukuro: Ele vai voltar. Então a gente vai até ele primeiro."
 
 [node name="Fala1" type="Node2D" parent="."]
 position = Vector2(300.8, 400)

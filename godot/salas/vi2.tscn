@@ -15,11 +15,13 @@
 [ext_resource type="PackedScene" path="res://objetos/lanterna.tscn" id="lanterna"]
 [ext_resource type="Script" path="res://objetos/portao.gd" id="portao"]
 [ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
+[ext_resource type="Script" path="res://objetos/cena.gd" id="cena"]
 [ext_resource type="Script" path="res://objetos/entrada.gd" id="entrada"]
 [ext_resource type="Texture2D" path="res://assets/cenario/vi_fundo.webp" id="fundo"]
 [ext_resource type="Texture2D" path="res://assets/cenario/vi_meio.webp" id="meio"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio"]
 [ext_resource type="Script" path="res://objetos/casa.gd" id="casa"]
+[ext_resource type="Script" path="res://objetos/cartografo.gd" id="cartografo"]
 
 [sub_resource type="RectangleShape2D" id="m0"]
 size = Vector2(64, 320)
@@ -241,6 +243,10 @@ tamanho = Vector2(64, 2560)
 [node name="Lanterna" parent="." instance=ExtResource("lanterna")]
 position = Vector2(2400, 1482)
 
+[node name="Cartografo" type="Node2D" parent="."]
+position = Vector2(1700, 1482)
+script = ExtResource("cartografo")
+
 [node name="PortaoTelhados" type="StaticBody2D" parent="."]
 position = Vector2(2880, 586)
 script = ExtResource("portao")
@@ -276,6 +282,13 @@ position = Vector2(1920, 400)
 script = ExtResource("fala")
 texto = "Todo mundo se escondeu. Pelo menos deixaram a lanterna acesa."
 tempo = 4
+
+[node name="CenaVoz" type="Node2D" parent="."]
+position = Vector2(2600, 400)
+script = ExtResource("cena")
+id = "vi2_voz_porta"
+gatilho = "passar"
+falas = "Voz atrás da porta: É ele. O homem que fala sozinho."
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

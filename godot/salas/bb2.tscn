@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" path="res://assets/cenario/bb_fundo.webp" id="fundo"]
 [ext_resource type="Texture2D" path="res://assets/cenario/bb_meio.webp" id="meio"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio"]
+[ext_resource type="Script" path="res://objetos/cartografo.gd" id="cartografo"]
 
 [sub_resource type="RectangleShape2D" id="m0"]
 size = Vector2(64, 384)
@@ -153,7 +154,7 @@ altura = 336.0
 
 [node name="Bambuzao2" type="Sprite2D" parent="Enfeites"]
 z_index = 6
-position = Vector2(2720, 1488.0)
+position = Vector2(2720, 1506)
 scale = Vector2(1.2, 1.2)
 texture = ExtResource("bb")
 centered = false
@@ -240,6 +241,10 @@ tamanho = Vector2(64, 2688)
 
 [node name="Lanterna" parent="." instance=ExtResource("lanterna")]
 position = Vector2(1523.2, 1418)
+
+[node name="Cartografo" type="Node2D" parent="."]
+position = Vector2(600, 1482)
+script = ExtResource("cartografo")
 
 [node name="PortaoCopas" type="StaticBody2D" parent="."]
 position = Vector2(2880, 650)

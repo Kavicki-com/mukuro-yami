@@ -12,10 +12,10 @@
 [ext_resource type="Texture2D" path="res://assets/cenario/on_objetos.webp" id="on"]
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="Script" path="res://objetos/portao.gd" id="portao"]
-[ext_resource type="Script" path="res://objetos/veu.gd" id="veu"]
 [ext_resource type="Script" path="res://objetos/luta.gd" id="luta"]
 [ext_resource type="PackedScene" path="res://inimigos/chefe.tscn" id="chefe"]
 [ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
+[ext_resource type="Script" path="res://objetos/cena.gd" id="cena"]
 [ext_resource type="Texture2D" path="res://assets/cenario/on_becos.webp" id="fundo"]
 
 [node name="ON8" type="Node2D"]
@@ -103,7 +103,7 @@ tamanho = Vector2(64, 2560)
 [node name="SaidaLeste" type="Node2D" parent="."]
 position = Vector2(3059.2, 384)
 script = ExtResource("porta")
-destino = "iw1"
+destino = "on13"
 entrada = "Oeste"
 tamanho = Vector2(64, 2560)
 
@@ -112,9 +112,10 @@ position = Vector2(153.6, 650)
 script = ExtResource("portao")
 chave = "chefe_mukade"
 
-[node name="Veu" type="StaticBody2D" parent="."]
-position = Vector2(2784, 650)
-script = ExtResource("veu")
+[node name="PortaoSaida" type="StaticBody2D" parent="."]
+position = Vector2(2841.6, 650)
+script = ExtResource("portao")
+chave = "chefe_mukade"
 
 [node name="Luta" type="Node2D" parent="."]
 position = Vector2(0, 0)
@@ -122,6 +123,7 @@ script = ExtResource("luta")
 chave = "chefe_mukade"
 recado = "Corte do véu: segure o ataque, segure ↑ e solte. Rasga a maldição roxa."
 ensina = "veu"
+buda = true
 
 [node name="Mukuro" parent="." instance=ExtResource("mukuro")]
 position = Vector2(320, 650)
@@ -136,8 +138,25 @@ tipo = "assassino"
 [node name="Fala1" type="Node2D" parent="."]
 position = Vector2(384, 400)
 script = ExtResource("fala")
+depois_de = "cena/on8_mukade_antes"
 texto = "Mukade! Se agarrar você, aperta tudo até soltar!"
 tempo = 4
+
+[node name="CenaAntes" type="Node2D" parent="."]
+position = Vector2(0, 400)
+script = ExtResource("cena")
+id = "on8_mukade_antes"
+gatilho = "chefe_antes"
+chave = "chefe_mukade"
+falas = "Mukade: Deixe eu examinar a menina. Pulso, nenhum. Respiração, nenhuma. Há quanto tempo ela está assim?\nMukuro: Ela está com frio.\nMukade: Ela está morta, ronin."
+
+[node name="CenaSaida" type="Node2D" parent="."]
+position = Vector2(2880, 400)
+script = ExtResource("cena")
+id = "on8_mukade_saida"
+gatilho = "passar"
+chave = "chefe_mukade"
+falas = "Hotaru: Tio, aquilo que ele falou…\nMukuro: Médico ruim. Vamos."
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

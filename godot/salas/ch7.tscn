@@ -136,6 +136,11 @@ position = Vector2(384, 202)
 script = ExtResource("bau")
 amuleto = "sino"
 
+[node name="BauLeque" type="Node2D" parent="."]
+position = Vector2(1088, 650)
+script = ExtResource("bau")
+arma = "tessen"
+
 [node name="Mukuro" parent="." instance=ExtResource("mukuro")]
 position = Vector2(2880, 650)
 

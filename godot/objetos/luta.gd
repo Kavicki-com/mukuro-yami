@@ -6,9 +6,12 @@ extends Node2D
 @export var recado := ""
 ## poder que a Hotaru ensina quando a luta acaba (Progresso.poderes)
 @export var ensina := ""
+## ligado, quem dá o poder é o Buda da sala seguinte (objetos/buda.gd): a luta não dá o poder nem mostra o recado
+@export var buda := false
 
 var _acabou := false
 var _leva := 1
+var _heranca := ""     # aviso do golpe herdado (Progresso.herdar), mostrado depois do recado
 
 
 func _ready() -> void:
@@ -82,13 +85,43 @@ func _process(_dt: float) -> void:
 		_chamar(proxima)
 		return
 	_acabou = true
+	# o prêmio em si (chave, poder, golpe herdado) fica guardado na hora: vale mesmo se o jogo for salvo pela
+	# pausa ou o Mukuro cair antes da conversa
 	Mapa.feito[chave] = true
-	if ensina != "":
+	if ensina != "" and not buda:
 		Progresso.poderes[ensina] = true
+	_heranca = Progresso.herdar(chave)
+	# cena do roteiro para depois desta luta (objetos/cena.gd, gatilho chefe_depois): a conversa vem antes dos
+	# recados, e os portões esperam por ela (objetos/portao.gd, _livre)
+	for c in get_tree().get_nodes_in_group("cenas"):
+		if c.gatilho == "chefe_depois" and c.chave == chave and c.pendente():
+			c.depois(_premiar)
+			return
+	_premiar()
+
+
+## o que se vê e ouve do prêmio: a festa da Hotaru e os recados
+func _premiar() -> void:
+	# com o Buda, nem festa nem recado aqui: ficam para a estátua
+	var poder := "" if buda else ensina
+	var texto := "" if buda else recado
+	if poder != "":
 		Sons.tocar("iBell1", 0.6, 20)
 		var ho := get_tree().get_first_node_in_group("hotaru") as Node2D
 		if ho != null:
 			ho.comemorar()
 			Efeitos.de(self).desenho("fx_vagalumes", ho.global_position, 1.0)
-	if recado != "":
-		get_tree().call_group("hud", "mensagem", recado, 3.0 if ensina == "" else 6.0)
+	var tempo := 3.0 if poder == "" else 6.0
+	if texto != "":
+		get_tree().call_group("hud", "mensagem", texto, tempo)
+	# o golpe do chefe fica de herança (Progresso.herdar); o aviso entra depois do recado do poder
+	var heranca := _heranca
+	if heranca != "":
+		if texto == "":
+			_avisar(heranca)
+		else:
+			get_tree().create_timer(tempo + 0.3).timeout.connect(_avisar.bind(heranca))
+
+
+func _avisar(txt: String) -> void:
+	get_tree().call_group("hud", "mensagem", txt, 6.0)

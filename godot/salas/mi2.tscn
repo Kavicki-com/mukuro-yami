@@ -16,8 +16,10 @@
 [ext_resource type="Script" path="res://objetos/veu.gd" id="veu"]
 [ext_resource type="Script" path="res://objetos/portao.gd" id="portao"]
 [ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
+[ext_resource type="Script" path="res://objetos/cena.gd" id="cena"]
 [ext_resource type="Texture2D" path="res://assets/cenario/mi_torii.webp" id="fundo"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio"]
+[ext_resource type="Script" path="res://objetos/cartografo.gd" id="cartografo"]
 
 [sub_resource type="RectangleShape2D" id="m0"]
 size = Vector2(64, 339.20000000000005)
@@ -213,6 +215,10 @@ tamanho = Vector2(64, 2560)
 [node name="Lanterna" parent="." instance=ExtResource("lanterna")]
 position = Vector2(1920, 1482)
 
+[node name="Cartografo" type="Node2D" parent="."]
+position = Vector2(2780, 1482)
+script = ExtResource("cartografo")
+
 [node name="Jizo" type="Node2D" parent="."]
 position = Vector2(1184, 1482)
 script = ExtResource("jizo")
@@ -234,11 +240,12 @@ position = Vector2(128, 1482)
 [node name="Hotaru" parent="." instance=ExtResource("hotaru")]
 position = Vector2(18, 1462)
 
-[node name="Fala1" type="Node2D" parent="."]
+[node name="CenaJizo" type="Node2D" parent="."]
 position = Vector2(1344, 400)
-script = ExtResource("fala")
-texto = "Um Jizō! Vem, eu rezo junto com você."
-tempo = 3.5
+script = ExtResource("cena")
+id = "mi2_jizo"
+gatilho = "passar"
+falas = "Hotaru: Um Jizō! Vem, eu rezo junto com você.\nMukuro: Para quem são esses Jizōs?\nHotaru: Para as crianças que foram antes. Eles seguram a mão delas até alguém vir buscar."
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

@@ -139,7 +139,7 @@ tamanho = Vector2(64, 768)
 [node name="Jizo" type="Node2D" parent="."]
 position = Vector2(979.2, 1482)
 script = ExtResource("jizo")
-escrito = "Para os que carregaram o porto nas costas."
+escrito = "Para os que tinham fome e foram dormir."
 
 [node name="Capanga1" parent="." instance=ExtResource("inimigo")]
 position = Vector2(704, 1482)

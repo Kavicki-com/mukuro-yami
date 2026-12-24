@@ -1,5 +1,5 @@
 extends CanvasLayer
-## Menu de teste: escolher a área e a sala (F4 ou Start). O Mapa cria este menu; o jogo pausa enquanto ele está aberto.
+## Menu de teste: escolher a área e a sala (F4, ou pela pausa). O Mapa cria este menu; o jogo pausa enquanto ele está aberto.
 ## Setas ou mouse escolhem, Enter ou clique vai, Esc ou F4 fecha.
 ## Sala nova: pôr o id em Mapa.SALAS e o nome aqui em NOMES.
 
@@ -16,21 +16,21 @@ const NOMES := {
 	"vi1": "Arrozal alagado", "vi2": "Praça dos aldeões", "vi3": "Celeiro", "vi4": "Roda d'água",
 	"vi5": "Saída para a casa de chá", "vi6": "Telhados da vila", "vi7": "Casa de fazenda", "vi8": "Dojo", "vi9": "Várzea do arroz", "vi10": "Depósito de arroz",
 	"ch1": "Jardim da casa de chá", "ch2": "Salão de chá", "ch3": "Cozinha", "ch4": "Adega de chá",
-	"ch5": "Escada de serviço", "ch6": "Salão dos guardas", "ch7": "Fundos da casa", "ch9": "Telhado da casa de chá", "ch8": "Porão das lanternas",
+	"ch5": "Escada de serviço", "ch6": "Salão dos guardas", "ch7": "Fundos da casa", "ch9": "Telhado da casa de chá", "ch8": "Porão das lanternas", "ch10": "Pátio do Buda",
 	"po1": "Cabeceira da ponte", "po2": "Tabuleiro quebrado", "po3": "Torre do meio", "po4": "Névoa densa",
 	"po5": "Estrada para Osaka", "po6": "Píer dos barcos", "po7": "Torre de vigia", "po9": "Vau dos juncos", "po8": "Andaimes da ponte",
 	"os1": "Portão do porto", "os2": "Mercado do porto", "os3": "Beco dos barris", "os4": "Poço do cais",
 	"os5": "Margem do canal", "os6": "Docas", "os7": "Telhados dos armazéns", "os8": "Barco de carga",
-	"os9": "Arena do porto", "os10": "Armazém de arroz", "os11": "Rua dos armazéns",
+	"os9": "Arena do porto", "os10": "Armazém de arroz", "os11": "Rua dos armazéns", "os12": "Santuário do cais",
 	"ko1": "Colina de bambu", "ko2": "Vila do castelo", "ko3": "Fosso seco", "ko4": "Muralha externa",
 	"ko5": "Telhados do castelo", "ko6": "Pátio do castelo", "ko7": "Torre do castelo", "ko8": "Terraço do castelo",
-	"ko9": "Jardim de pedras", "ko10": "Poço da colina", "ko11": "Caminho das muralhas",
+	"ko9": "Jardim de pedras", "ko10": "Poço da colina", "ko11": "Caminho das muralhas", "ko12": "Altar do terraço",
 	"on1": "Ladeira dos templos", "on2": "Praça do templo", "on3": "Beco estreito", "on4": "Escadaria dos gatos",
 	"on5": "Mercado da ladeira", "on6": "Becos de baixo", "on7": "Cemitério da encosta", "on8": "Beco do assassino",
-	"on9": "Casas geminadas", "on10": "Capela selada", "on12": "Escadas do mercado", "on11": "Telhados da ladeira",
+	"on9": "Casas geminadas", "on10": "Capela selada", "on12": "Escadas do mercado", "on11": "Telhados da ladeira", "on13": "Jardim do templo",
 	"iw1": "Margem do rio", "iw2": "Posto da ponte", "iw3": "Pontes Kintai", "iw4": "Pedras do rio",
 	"iw5": "Torre da margem", "iw6": "Acampamento", "iw7": "Duelo sobre a ponte", "iw8": "Torre alagada",
-	"iw9": "Píer selado", "iw10": "Trilha do mirante",
+	"iw9": "Píer selado", "iw10": "Trilha do mirante", "iw11": "Altar da ponte",
 	"mi1": "Praia de Miyajima", "mi2": "Pátio do santuário", "mi3": "Corredores sobre palafitas", "mi4": "Poço da maré",
 	"mi5": "Torii no mar", "mi6": "Barco para Fukuoka", "mi7": "Bosque sagrado", "mi8": "Passarela de madeira", "mi10": "Praia dos lampiões", "mi9": "Altar do bosque",
 	"fu1": "Portão amaldiçoado", "fu2": "Pátio morto", "fu3": "Fosso de névoa", "fu4": "Celas", "fu5": "Cela do ferreiro",
@@ -121,7 +121,6 @@ func _ready() -> void:
 
 func _input(e: InputEvent) -> void:
 	var abre: bool = e is InputEventKey and e.pressed and not e.echo and e.physical_keycode == KEY_F4
-	abre = abre or (e is InputEventJoypadButton and e.pressed and e.button_index == JOY_BUTTON_START)
 	if visible and (abre or e.is_action_pressed("ui_cancel")):
 		fechar()
 		get_viewport().set_input_as_handled()

@@ -172,7 +172,7 @@ position = Vector2(5235.2, 650)
 [node name="SaidaOeste" type="Node2D" parent="."]
 position = Vector2(12.8, 384)
 script = ExtResource("porta")
-destino = "on8"
+destino = "on13"
 entrada = "Leste"
 tamanho = Vector2(64, 2560)
 

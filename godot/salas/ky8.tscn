@@ -183,6 +183,30 @@ flip_h = true
 region_enabled = true
 region_rect = Rect2(0, 128, 128, 320)
 
+[node name="Topo1" type="Sprite2D" parent="Esconderijo"]
+position = Vector2(0, -64)
+texture = ExtResource("barranco")
+centered = false
+flip_h = true
+region_enabled = true
+region_rect = Rect2(256, 210, 128, 64)
+
+[node name="Topo2" type="Sprite2D" parent="Esconderijo"]
+position = Vector2(128, -64)
+texture = ExtResource("barranco")
+centered = false
+flip_h = true
+region_enabled = true
+region_rect = Rect2(128, 210, 256, 64)
+
+[node name="Topo3" type="Sprite2D" parent="Esconderijo"]
+position = Vector2(384, -64)
+texture = ExtResource("barranco")
+centered = false
+flip_h = true
+region_enabled = true
+region_rect = Rect2(0, 210, 128, 64)
+
 [node name="Mukuro" parent="." instance=ExtResource("mukuro")]
 position = Vector2(2944, 650)
 

@@ -11,3 +11,31 @@ static func nomes() -> Dictionary:
 		var n := Input.get_joy_name(j).to_lower()
 		return NINTENDO if n.contains("nintendo") or n.contains("switch") or n.contains("joy-con") else XBOX
 	return XBOX
+
+
+## Nos menus o botão da direita (A da Nintendo) sempre confirma e o de baixo (B) sempre cancela.
+## O Godot vem com o contrário (ui_accept no de baixo), então a troca é feita aqui, ao abrir o jogo.
+static func menus() -> void:
+	for par in [["ui_accept", JOY_BUTTON_B], ["ui_cancel", JOY_BUTTON_A]]:
+		for ev in InputMap.action_get_events(par[0]):
+			if ev is InputEventJoypadButton:
+				InputMap.action_erase_event(par[0], ev)
+		var e := InputEventJoypadButton.new()
+		e.device = -1
+		e.button_index = par[1]
+		InputMap.action_add_event(par[0], e)
+	# os mesmos dois botões, só do controle, para quem está no jogo (falar, abrir, rezar): A confirma, B cancela
+	for par in [["confirmar", JOY_BUTTON_B], ["cancelar", JOY_BUTTON_A]]:
+		if not InputMap.has_action(par[0]):
+			InputMap.add_action(par[0])
+			var e := InputEventJoypadButton.new()
+			e.device = -1
+			e.button_index = par[1]
+			InputMap.action_add_event(par[0], e)
+
+
+## o aviso de interação mostra o botão do controle no lugar da seta, quando há controle ligado
+static func aviso(txt: String) -> String:
+	if Input.get_connected_joypads().is_empty():
+		return txt
+	return txt.replace("↑ ·", nomes().direita + " ·")

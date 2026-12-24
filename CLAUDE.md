@@ -14,6 +14,6 @@ O jogo está sendo refeito no Godot 4.8, na pasta `godot/`. O jogo em HTML (`gam
 ## Godot
 
 - Executável: `C:\Users\aluga.com\Documents\Godot_v4.8-stable_win64.exe\Godot_v4.8-stable_win64.exe` (o `_console.exe` na mesma pasta serve para rodar no terminal).
-- Checagem headless: `Godot_v4.8-stable_win64_console.exe --headless --path godot --quit-after 120` (não pode aparecer `ERROR` nem `SCRIPT ERROR`).
+- Checagem headless: `Godot_v4.8-stable_win64_console.exe --headless --path godot --quit-after 120` (não pode aparecer `ERROR` nem `SCRIPT ERROR`). O projeto agora abre na tela de título: para checar o jogo em si, rodar também uma sala, pondo `res://salas/ky1.tscn` antes do `--quit-after`.
 - Se o editor do Godot estiver aberto enquanto os arquivos mudam, ele não relê o `project.godot` (comandos, autoloads) e pode salvar versões antigas por cima. Ao entregar, lembrar o Jorge de usar Projeto → Recarregar Projeto Atual (sem salvar).
 - Responder sempre em português.

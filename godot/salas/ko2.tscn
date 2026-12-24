@@ -19,6 +19,7 @@
 [ext_resource type="Texture2D" path="res://assets/cenario/ko_fundo.webp" id="fundo"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio"]
 [ext_resource type="Script" path="res://objetos/casa.gd" id="casa"]
+[ext_resource type="Script" path="res://objetos/cartografo.gd" id="cartografo"]
 
 [sub_resource type="RectangleShape2D" id="m0"]
 size = Vector2(64, 339.20000000000005)
@@ -207,6 +208,10 @@ tamanho = Vector2(64, 2560)
 
 [node name="Lanterna" parent="." instance=ExtResource("lanterna")]
 position = Vector2(2483.2, 1482)
+
+[node name="Cartografo" type="Node2D" parent="."]
+position = Vector2(1500, 1482)
+script = ExtResource("cartografo")
 
 [node name="PortaoTelhados" type="StaticBody2D" parent="."]
 position = Vector2(2880, 586)

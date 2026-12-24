@@ -1,6 +1,6 @@
 extends Node2D
 ## Lanterna de descanso (NLant no HTML): perto dela, E descansa. Enche a vida do Mukuro
-## e da Hotaru, traz os inimigos de volta (os onigiri não voltam), vira o ponto de volta
+## e da Hotaru, traz os inimigos de volta e enche os onigiri, vira o ponto de volta
 ## depois de morrer e abre a árvore de habilidades para trocar os 2 golpes equipados.
 
 const QUADRO := [135, 254, 67.1]   # largura, altura, âncora x (todos os quadros iguais)
@@ -34,6 +34,8 @@ func _process(delta: float) -> void:
 	var perto: bool = absf(mk.global_position.x - global_position.x) < PERTO and absf(mk.global_position.y - global_position.y) < 120.0
 	aviso.visible = perto and mk.pode_descansar()
 	# ↑ (ou E) interage com a lanterna, como com portas (pedido do Jorge)
-	if aviso.visible and (Input.is_action_just_pressed("usar") or Input.is_action_just_pressed("cima")):
+	if aviso.visible:
+		mk.usar_quadro = Engine.get_physics_frames()
+	if aviso.visible and (Input.is_action_just_pressed("usar") or Input.is_action_just_pressed("cima") or Input.is_action_just_pressed("confirmar")):
 		acesa = true
 		mk.descansar(self)

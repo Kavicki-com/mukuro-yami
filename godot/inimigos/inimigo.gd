@@ -235,7 +235,7 @@ func _estados(dt: float, dP: float) -> void:
 		"parado":
 			_patrulhar(dt)
 			notou = notou + dt if dP < VE and not mk.morto else 0.0
-			if notou > (0.8 if Progresso.amuletos.has("kitsune") else 0.0):
+			if notou > (0.8 if Progresso.usa("kitsune") else 0.0):
 				estado = "persegue"
 				_escolher_alvo()
 				Sons.tocar("kCloth3", 0.35, 60, 0.9)
@@ -769,7 +769,7 @@ func _aparado() -> void:
 func levar_golpe(dano: float, dir: int, pesado: bool, ponto: Vector2) -> void:
 	if estado == "morto":
 		return
-	if estado == "parado" and Progresso.amuletos.has("kitsune"):
+	if estado == "parado" and Progresso.usa("kitsune"):
 		dano *= 1.5
 	vida -= dano
 	kb = dir * 420.0
@@ -986,7 +986,7 @@ func _quadro9(a: String, w: String, d: String) -> String:
 			return d + str(1 + int(tempo * 4.0) % 2)
 		"morto":
 			# leva o golpe, dobra e cai: antes ia direto de pé para de joelhos, e parecia encolher
-			return d + ["0", "2", "3", "4", "5", "6", "7", "8"][mini(7, int(morto_t * 10.0))]
+			return d + ["0", "2", "3", "4", "5", "6", "7", "8"][mini(int(T.get("cai", 7)), int(morto_t * 10.0))]   # cai: último quadro da queda (mini chefes cuja folha estraga no fim)
 		"mira":
 			return a + str(mini(3, int((1.0 - t / T.wind) * 4.0)))
 		"persegue", "investida":

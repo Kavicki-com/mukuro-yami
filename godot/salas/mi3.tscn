@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" path="res://assets/cenario/mi_corredores.webp" id="fundo"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio"]
 [ext_resource type="Script" path="res://objetos/espinho.gd" id="espinho"]
+[ext_resource type="PackedScene" path="res://inimigos/mini_chefe.tscn" id="mini_chefe"]
 
 [node name="MI3" type="Node2D"]
 script = ExtResource("sala")
@@ -313,6 +314,10 @@ position = Vector2(256, 400)
 script = ExtResource("fala")
 texto = "O assoalho está podre em alguns pedaços. Não para em cima deles!"
 tempo = 3.5
+
+[node name="MiniChefe" parent="." instance=ExtResource("mini_chefe")]
+position = Vector2(3776, 650)
+tipo = "mini_miyajima"
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

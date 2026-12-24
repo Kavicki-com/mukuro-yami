@@ -15,6 +15,7 @@
 [ext_resource type="Script" path="res://objetos/luta.gd" id="luta"]
 [ext_resource type="PackedScene" path="res://inimigos/chefe.tscn" id="chefe"]
 [ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
+[ext_resource type="Script" path="res://objetos/cena.gd" id="cena"]
 [ext_resource type="Script" path="res://objetos/fim.gd" id="fim"]
 [ext_resource type="Texture2D" path="res://assets/cenario/fu_trono.webp" id="fundo"]
 [ext_resource type="Texture2D" path="res://assets/cenario/fu_trono.webp" id="f_fu_trono"]
@@ -116,7 +117,6 @@ chave = "chefe_yomikage"
 position = Vector2(0, 0)
 script = ExtResource("luta")
 chave = "chefe_yomikage"
-recado = "O feiticeiro caiu."
 
 [node name="Mukuro" parent="." instance=ExtResource("mukuro")]
 position = Vector2(2752, 650)
@@ -131,8 +131,17 @@ tipo = "feiticeiro"
 [node name="Fala1" type="Node2D" parent="."]
 position = Vector2(2688, 400)
 script = ExtResource("fala")
+depois_de = "cena/fu8_yomikage_antes"
 texto = "É ele. Corta as caveiras e não fica embaixo dos raios!"
 tempo = 4
+
+[node name="CenaAntes" type="Node2D" parent="."]
+position = Vector2(0, 400)
+script = ExtResource("cena")
+id = "fu8_yomikage_antes"
+gatilho = "chefe_antes"
+chave = "chefe_yomikage"
+falas = "Yomikage: Você e eu somos o mesmo homem. Eu só fui mais honesto: sei que a minha morreu.\nMukuro: Você não vai encostar nela.\nYomikage: Ela se gasta um pouco a cada vez que busca você. Quantas vezes você já morreu, ronin?\n[mortes>0] {mortes}\n[mortes=0] Yomikage: Nenhuma, desde a primeira."
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 
@@ -145,7 +154,8 @@ tempo = 4
 [node name="Fim" type="CanvasLayer" parent="."]
 script = ExtResource("fim")
 chave = "chefe_yomikage"
-texto = "Yomikage caiu.\nObrigado por jogar."
+espera = 3.0
+texto = "Obrigado por jogar."
 
 [node name="Efeitos" type="Node2D" parent="."]
 script = ExtResource("efeitos")

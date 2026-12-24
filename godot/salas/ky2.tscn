@@ -15,6 +15,7 @@
 [ext_resource type="Script" path="res://objetos/bau.gd" id="bau"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
 [ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
+[ext_resource type="Script" path="res://objetos/cena.gd" id="cena"]
 [ext_resource type="Texture2D" path="res://assets/cenario/ky_fundo.webp" id="fundo"]
 [ext_resource type="Texture2D" path="res://assets/cenario/ky_meio.webp" id="meio"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio_gd"]
@@ -310,11 +311,12 @@ tipo = "capanga"
 position = Vector2(5216, 906)
 tipo = "capanga"
 
-[node name="Fala1" type="Node2D" parent="."]
+[node name="CenaMascarado" type="Node2D" parent="."]
 position = Vector2(640, 400)
-script = ExtResource("fala")
-texto = "Um mascarado! Ele consegue me ver…"
-tempo = 3.5
+script = ExtResource("cena")
+id = "ky2_mascarado"
+gatilho = "passar"
+falas = "Hotaru: Um mascarado! Ele consegue me ver…\nMukuro: Claro que consegue. Mal-educados são os outros."
 
 [node name="Fala2" type="Node2D" parent="."]
 position = Vector2(1408, 400)

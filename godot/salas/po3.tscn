@@ -14,8 +14,10 @@
 [ext_resource type="PackedScene" path="res://objetos/lanterna.tscn" id="lanterna"]
 [ext_resource type="Script" path="res://objetos/portao.gd" id="portao"]
 [ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
+[ext_resource type="Script" path="res://objetos/cena.gd" id="cena"]
 [ext_resource type="Texture2D" path="res://assets/cenario/po_fundo.webp" id="fundo"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio"]
+[ext_resource type="Script" path="res://objetos/cartografo.gd" id="cartografo"]
 
 [sub_resource type="RectangleShape2D" id="m0"]
 size = Vector2(64, 339.20000000000005)
@@ -223,6 +225,10 @@ tamanho = Vector2(64, 2560)
 [node name="Lanterna" parent="." instance=ExtResource("lanterna")]
 position = Vector2(1408, 1098)
 
+[node name="Cartografo" type="Node2D" parent="."]
+position = Vector2(1720, 1098)
+script = ExtResource("cartografo")
+
 [node name="PortaoDaVigia" type="StaticBody2D" parent="."]
 position = Vector2(2880, 586)
 script = ExtResource("portao")
@@ -240,6 +246,13 @@ position = Vector2(1280, 400)
 script = ExtResource("fala")
 texto = "Dá para ver o rio daqui… Fica um pouco. Eu gosto do barulho da água."
 tempo = 4.5
+
+[node name="CenaPonte" type="Node2D" parent="."]
+position = Vector2(640, 400)
+script = ExtResource("cena")
+id = "po3_lembra"
+gatilho = "passar"
+falas = "Hotaru: Tio… você lembra desta ponte?\nMukuro: Não."
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

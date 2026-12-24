@@ -213,7 +213,7 @@ largura = 1024.0
 [node name="Jizo" type="Node2D" parent="."]
 position = Vector2(128, 778)
 script = ExtResource("jizo")
-escrito = "Para quem carregou água a vida inteira e nunca reclamou do peso."
+escrito = "Para quem ainda é chamada para o jantar."
 
 [node name="Mukuro" parent="." instance=ExtResource("mukuro")]
 position = Vector2(128, 2378)

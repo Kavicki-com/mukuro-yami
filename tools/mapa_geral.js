@@ -8,7 +8,7 @@ const chefes={oiwa:'Ōiwa',kagero:'Kagerō',mukade:'Mukade',ryuga:'Ryūga',yomik
 const sala=id=>{const t=fs.readFileSync(S+id.toLowerCase()+'.tscn','utf8');const m=[];
  const c=(t.match(/^chave = "chefe_(\w+)"/m)||[])[1];if(c)m.push(['c','Chefe: '+(chefes[c]||c)]);
  const p=(t.match(/^ensina = "(\w+)"/m)||[])[1];if(p)m.push(['p',poder[p]]);
- if(t.includes('lanterna.tscn'))m.push(['l','Lanterna']);if(t.includes('jizo.gd'))m.push(['j','Jizō']);
+ if(t.includes('lanterna.tscn'))m.push(['l','Lanterna']);if(t.includes('jizo.gd')||t.includes('jizo_quebrado.gd'))m.push(['j','Jizō']);
  if(/bau\.gd/.test(t))m.push(['b','Baú']);return{dest:[...t.matchAll(/^destino = "(\w+)"/gm)].map(x=>x[1].toUpperCase()),m}};
 const cor={c:'#ff6a55',p:'#c8ff8a',l:'#ffd36b',j:'#d8d8d8',b:'#d99a5b'};
 let W=0,y0=150,svg='',ligs=0;const pos={},ext=[];const falta=[];

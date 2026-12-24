@@ -148,8 +148,8 @@ tamanho = Vector2(64, 2560)
 [node name="SaidaLeste" type="Node2D" parent="."]
 position = Vector2(4595.2, 384)
 script = ExtResource("porta")
-destino = "ch5"
-entrada = "Alto"
+destino = "ch10"
+entrada = "Oeste"
 tamanho = Vector2(64, 2560)
 
 [node name="PortaoSalao" type="StaticBody2D" parent="."]
@@ -164,6 +164,7 @@ script = ExtResource("luta")
 chave = "luta_ch6"
 recado = "Pulo do vaga-lume\nA Hotaru ensinou: aperte pular de novo no ar!"
 ensina = "pulo_duplo"
+buda = true
 
 [node name="Mukuro" parent="." instance=ExtResource("mukuro")]
 position = Vector2(4416, 650)

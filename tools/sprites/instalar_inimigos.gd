@@ -7,9 +7,9 @@ extends SceneTree
 ##   a conta usa a área do corpo e o comprimento dele deitado contra a altura em pé.
 ## Uso: Godot --headless --script tools/sprites/instalar_inimigos.gd -- <raiz do repo> [pasta com subpastas recortadas]
 
-const ANDAR := ["NKw", "Mcarw", "Mgenw", "Mkunw", "Mratw", "Mganw", "Mdisw", "Mnagw", "Mmonw", "Msomw", "NOw", "NNw", "NAw", "NRw", "NYw"]
+const ANDAR := ["NKw", "Mcarw", "Mgenw", "Mkunw", "Mratw", "Mganw", "Mdisw", "Mnagw", "Mmonw", "Msomw", "NOw", "NNw", "NAw", "NRw", "NYw", "Mkusw", "Msohw", "Mbruw", "Mvetw", "Mfanw"]
 # folha de morte: primeiro quadro que já é fumaça, cinza ou poça (dali em diante repete o aumento anterior)
-const MORTE := {"NKd": 9, "Mcard": 9, "Mgend": 4, "Mkund": 9, "Mratd": 9, "Mgand": 9, "Mdisd": 9, "Mnagd": 9, "Mmond": 9, "Msomd": 6, "NOd": 9, "NNd": 6, "NAd": 9}
+const MORTE := {"NKd": 9, "Mcard": 9, "Mgend": 4, "Mkund": 9, "Mratd": 9, "Mgand": 9, "Mdisd": 9, "Mnagd": 9, "Mmond": 9, "Msomd": 6, "NOd": 9, "NNd": 6, "NAd": 9, "Mkusd": 9, "Msohd": 9, "Mbrud": 9, "Mvetd": 9, "Mfand": 9}
 
 
 func _init() -> void:

@@ -11,8 +11,11 @@ const FALAS := [
 	"Sentem, sentem. O chá ainda está quente.",
 	"Tem gente armada na cozinha e lá em cima. Aqui no salão eles não entram.",
 	"O alçapão da cozinha desce para a adega. De lá uma escada sobe até o último andar.",
-	"A menina quer mais um bolinho? Come, que a estrada é longa.",
 ]
+# roteiro, CH2: a primeira conversa, e a de quando ele volta depois da luta de CH6 (ela fala só com a Hotaru).
+# A fala do bolinho saiu das FALAS para não aparecer duas vezes.
+const ROTEIRO := "Velhinha: A menina quer mais um bolinho?\nMukuro: Viu? Gente educada existe."
+const SEGREDO := "Velhinha: Ele não sabe, não é?\nHotaru: Não conta para ele, vovó. Ainda não."
 
 var n := 0
 var t := 0.0
@@ -40,7 +43,13 @@ func _viver(dt: float) -> void:
 
 
 func _usar() -> void:
-	dizer(FALAS[n % FALAS.size()], 4.0)
-	n += 1
 	reverencia = 2.5
 	Sons.tocar("kCloth1", 0.3, 40)
+	if not Dialogo.feita("ch2_velhinha"):
+		Dialogo.cena("ch2_velhinha", ROTEIRO, self)
+		return
+	if Mapa.feito.has("luta_ch6") and not Dialogo.feita("ch2_segredo"):
+		Dialogo.cena("ch2_segredo", SEGREDO, self)
+		return
+	dizer(FALAS[n % FALAS.size()], 4.0)
+	n += 1

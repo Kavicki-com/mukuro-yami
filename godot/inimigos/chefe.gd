@@ -51,6 +51,9 @@ func _ready() -> void:
 
 
 var _apresentou := false   # a fala de entrada, quando o Mukuro chega perto
+# a conversa de antes da luta ainda não aconteceu (objetos/cena.gd, gatilho chefe_antes): fica parado,
+# de frente para o Mukuro, sem atacar, sem apanhar e sem a voz de entrada. soltar_cena() começa a luta.
+var espera_cena := false
 
 
 func _voz() -> String:
@@ -65,6 +68,14 @@ func _process(delta: float) -> void:
 	# soltou o Mukuro se saiu do golpe de agarrar
 	if mk != null and mk.agarrado != null and mk.agarrado.e == self and estado != "sp":
 		mk.agarrado = null
+	if espera_cena:
+		estado = "parado"
+		if mk != null and absf(mk.global_position.x - global_position.x) > 8.0:
+			lado = 1 if mk.global_position.x > global_position.x else -1
+		tempo += delta
+		barra.visible = false
+		_mostrar()
+		return
 	if not _apresentou and mk != null and not mk.morto and mk.global_position.distance_to(global_position) < 1000.0:
 		_apresentou = true
 		VOZ.falar(self, tipo, "entrada")
@@ -73,6 +84,16 @@ func _process(delta: float) -> void:
 	super(delta)
 	if barra != null:
 		barra.get_child(0).queue_redraw()
+
+
+## acabou a conversa: a luta começa como se a sala tivesse acabado de abrir
+func soltar_cena() -> void:
+	if not espera_cena:
+		return
+	espera_cena = false
+	estado = "persegue"
+	cd = 1.2
+	barra.visible = true
 
 
 func _estados(dt: float, dP: float) -> void:
@@ -562,7 +583,7 @@ func _depois_recuperar() -> void:
 # ---------- dano ----------
 
 func levar_golpe(dano: float, dir: int, pesado: bool, ponto: Vector2) -> void:
-	if estado == "morto" or esconde:
+	if estado == "morto" or esconde or espera_cena:
 		return
 	vida -= dano
 	if estado != "sp":

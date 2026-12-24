@@ -13,6 +13,7 @@ var acertou: Array = []
 
 
 func _ready() -> void:
+	dano *= Progresso.dano_ferreiro()   # a têmpera do ferreiro vale para toda arma, o arco também
 	z_index = 4
 	var s := Sprite2D.new()
 	s.texture = TEX

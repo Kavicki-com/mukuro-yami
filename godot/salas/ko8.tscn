@@ -15,6 +15,7 @@
 [ext_resource type="Script" path="res://objetos/luta.gd" id="luta"]
 [ext_resource type="PackedScene" path="res://inimigos/chefe.tscn" id="chefe"]
 [ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
+[ext_resource type="Script" path="res://objetos/cena.gd" id="cena"]
 [ext_resource type="Texture2D" path="res://assets/cenario/ko_telhados.webp" id="fundo"]
 
 [sub_resource type="RectangleShape2D" id="m0"]
@@ -113,8 +114,8 @@ shape = SubResource("m0")
 [node name="SaidaLeste" type="Node2D" parent="."]
 position = Vector2(3059.2, 384)
 script = ExtResource("porta")
-destino = "ko7"
-entrada = "Terraco"
+destino = "ko12"
+entrada = "Oeste"
 tamanho = Vector2(64, 2560)
 
 [node name="PortaoEntrada" type="StaticBody2D" parent="."]
@@ -128,6 +129,7 @@ script = ExtResource("luta")
 chave = "chefe_kagero"
 recado = "Garra do corvo: no ar, segure para o lado da parede e pule para subir."
 ensina = "parede"
+buda = true
 
 [node name="Mukuro" parent="." instance=ExtResource("mukuro")]
 position = Vector2(2752, 650)
@@ -142,8 +144,25 @@ tipo = "ninja"
 [node name="Fala1" type="Node2D" parent="."]
 position = Vector2(2688, 400)
 script = ExtResource("fala")
+depois_de = "cena/ko8_kagero_antes"
 texto = "Kagerō! Quando sumir na fumaça, sai de baixo. O corte vem do alto!"
 tempo = 4
+
+[node name="CenaAntes" type="Node2D" parent="."]
+position = Vector2(0, 400)
+script = ExtResource("cena")
+id = "ko8_kagero_antes"
+gatilho = "chefe_antes"
+chave = "chefe_kagero"
+falas = "Kagerō: O mestre quer a luz da menina. Entregue, e ele tira a dor de você.\nMukuro: Que dor?\nKagerō: Então ele já tirou."
+
+[node name="CenaDepois" type="Node2D" parent="."]
+position = Vector2(0, 400)
+script = ExtResource("cena")
+id = "ko8_kagero_derrotada"
+gatilho = "chefe_depois"
+chave = "chefe_kagero"
+falas = "Kagerō: Ele tinha… uma pinta. Aqui. Eu lembro."
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

@@ -19,6 +19,7 @@
 [ext_resource type="Texture2D" path="res://assets/cenario/ch_andar.webp" id="f_ch_andar"]
 [ext_resource type="Texture2D" path="res://assets/cenario/ch_salao.webp" id="f_ch_salao"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio"]
+[ext_resource type="Script" path="res://objetos/cartografo.gd" id="cartografo"]
 
 [sub_resource type="RectangleShape2D" id="m0"]
 size = Vector2(64, 275.20000000000005)
@@ -264,6 +265,10 @@ tamanho = Vector2(64, 2560)
 
 [node name="Lanterna" parent="." instance=ExtResource("lanterna")]
 position = Vector2(1056, 1482)
+
+[node name="Cartografo" type="Node2D" parent="."]
+position = Vector2(640, 1482)
+script = ExtResource("cartografo")
 
 [node name="Velhinha" type="Node2D" parent="."]
 position = Vector2(1376, 1482)

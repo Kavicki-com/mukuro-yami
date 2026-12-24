@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Mukuro Yami"
-run/main_scene="res://salas/ky1.tscn"
+run/main_scene="res://interface/titulo.tscn"
 config/features=PackedStringArray("4.8")
 
 [autoload]
@@ -20,6 +20,9 @@ Sons="*res://sistema/sons.gd"
 Impacto="*res://sistema/impacto.gd"
 Progresso="*res://sistema/progresso.gd"
 Mapa="*res://sistema/mapa.gd"
+Salvar="*res://sistema/salvar.gd"
+Musica="*res://sistema/musica.gd"
+Dialogo="*res://interface/dialogo.gd"
 
 [display]
 
@@ -633,14 +636,6 @@ invocar={
 "unicode": 0,
 "location": 0,
 "echo": false,
-"script": null
-), Object(InputEventJoypadButton,
-"resource_local_to_scene": false,
-"resource_name": "",
-"device": -1,
-"button_index": 4,
-"pressure": 0.0,
-"pressed": false,
 "script": null
 )]
 }

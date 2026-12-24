@@ -1,0 +1,21 @@
+## O que ficou sem arte (feito com forma simples)
+1. **Papel do rolo**: cor lisa com fibras em código.
+2. **Suporte de armas**: dois montantes e apoios em retângulos. As armas aparecem como quadrinhos, não deitadas, porque os `w_*` são quadros fechados com fundo pintado.
+3. **Katana**: `w_katana` é de outro estilo (180x101, sem quadro); pus num quadro escuro de código e ela fica pequena e destoante.
+4. **Kekkai-maru**: usa `w_misterio.webp`; não existe `w_kekkai`.
+5. **Amuletos**: os `am_*` são quadrados opacos, por isso o recorte em círculo sobre a ema. A Carpa (`am_koi`) parece uma escama, não uma carpa.
+6. **Cordão, nós, selo e bandeja**: em código.
+7. **Chave e moeda**: a chave é o `ui_ic_chave` chapado; as moedas são os sprites pequenos do cenário, ampliados.
+8. **Flecha**: recorte fino de `at_obj2`, inclinado para caber.
+
+## Prompts para gerar
+Padrão para todos: fundo magenta #FF00FF liso, visão frontal, estilo anime sombrio pintado à mão, Japão do período Edo, sem texto, sem sombra projetada.
+- **Papel do rolo**: "Folha de papel washi envelhecido aberta, vista de frente, proporção 16:10, creme amarelado com fibras visíveis, manchas leves de umidade nas bordas, bordas levemente irregulares, sem nada escrito, iluminação uniforme."
+- **Suporte de armas**: "Suporte de parede japonês (katana-kake) de madeira escura laqueada, vazio, com 10 pares de ganchos na horizontal, um par por linha, dois montantes verticais com ponteiras de bronze, visto de frente."
+- **Armas soltas** (uma imagem por arma, mesma escala): "[katana amaldiçoada com amuleto de papel / kanabō / yari / kusarigama / nodachi / naginata / leque de ferro tessen / par de tantō / arco yumi com flecha / Kekkai-maru, espada enfaixada com ofuda] deitada na horizontal, cabo à esquerda, objeto inteiro, sem moldura."
+- **Amuletos recortados** (um por amuleto): "[omamori vermelho com flores douradas / magatama de jade no cordão / saquinho azul com ondas seigaiha / máscara branca de kitsune / sino de bronze com borla vermelha / ema com sakura e torii / contas de oração com borla roxa / cabaça com faixa / pente de casco de tartaruga / tsuru de origami dourado / lanterna verde com vaga-lume / pétala de sakura / medalha de prata da lua cheia / carpa dourada inteira] pendurado por um cordão vermelho com nó no alto, objeto solto, sem moldura e sem fundo."
+- **Cordão**: "Cordão vermelho trançado esticado na horizontal, com três nós decorativos (mizuhiki) igualmente espaçados e uma ponta solta pendendo de cada nó."
+- **Selo**: "Selo hanko quadrado vermelhão com o kanji 骸 em negativo, tinta falhada nas bordas."
+- **Bandeja ou pano**: "Bandeja retangular de laca preta com filete dourado, vazia, vista de cima" ou "Pano furoshiki índigo com padrão asanoha discreto, aberto e liso, visto de cima."
+- **Chave e moedas**: "Chave antiga de ferro japonesa com argola e borla vermelha"; "Moeda mon de prata com furo quadrado, de frente"; "Moeda koban oval de ouro, de frente."
+

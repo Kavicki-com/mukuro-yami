@@ -1,5 +1,6 @@
 extends Interacao
 ## Baú: abre uma vez. Só guarda item (regra do Jorge): amuleto, chave de portão, aljava maior, vida ou fragmento.
+## Nas salas secretas, quatro guardam uma arma (plano do Jorge, 23/12: uma arma por região).
 
 const TEX := preload("res://assets/cenario/at_NChest.webp")
 const Q := [[0, 113, 56.2], [115, 120, 62.2], [237, 139, 69.0], [378, 139, 67.1]]
@@ -13,6 +14,8 @@ const Q := [[0, 113, 56.2], [115, 120, 62.2], [237, 139, 69.0], [378, 139, 67.1]
 @export var vida := 0
 ## "vida" ou "folego": 4 iguais aumentam o máximo em 25
 @export var fragmento := ""
+## arma escondida (chave de personagens/armas.gd: yari, tessen, tanto, yumi...)
+@export var arma := ""
 
 var aberto := false
 var t := 9.0
@@ -67,7 +70,7 @@ func _abrir() -> void:
 	if amuleto != "":
 		Progresso.ganhar_amuleto(amuleto)
 		var a: Dictionary = Progresso.AMULETOS[amuleto]
-		get_tree().call_group("hud", "mensagem", "%s\n%s" % [a.nome, a.efeito], 4.0)
+		get_tree().call_group("hud", "mensagem", "%s\n%s%s" % [a.nome, a.efeito, "" if Progresso.usa(amuleto) else "\nVocê já leva 3 amuletos: troque na lanterna"], 5.0)
 		mk.aplicar_amuletos()
 	if chave != "":
 		Mapa.feito[chave] = true
@@ -80,5 +83,9 @@ func _abrir() -> void:
 		mk.aplicar_amuletos()
 	if aljava:
 		Progresso.aumentar_aljava()
+	if arma != "" and not Progresso.ganhar_arma(arma):   # anuncia e grava; não troca a arma em uso
+		# jogo salvo de quando as armas vinham liberadas: avisa, em vez de abrir sem mostrar nada
+		if Progresso.ARMAS.ARMAS.has(arma):
+			get_tree().call_group("hud", "mensagem", "%s: você já tem esta arma" % Progresso.ARMAS.ARMAS[arma].nome, 4.0)
 	if recado != "":
 		get_tree().call_group("hud", "mensagem", recado, 4.0)

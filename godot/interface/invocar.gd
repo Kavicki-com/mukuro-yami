@@ -1,5 +1,5 @@
 extends CanvasLayer
-## Menu da sala de teste para chamar mobs, um por um (F2 ou o botão − / Select do controle).
+## Menu da sala de teste para chamar mobs, um por um (F2, ou pelo menu de pausa).
 ## Só os mobs já feitos no Godot podem ser chamados; os outros entram aqui quando ficarem prontos.
 
 const BOTOES := preload("res://sistema/botoes.gd")
@@ -40,9 +40,11 @@ const CHEFE := preload("res://inimigos/chefe.tscn")
 var sel := 2
 var aviso := ""
 var aviso_t := 0.0
+var _acabou_de_abrir := false     # o botão que abriu a tela não pode valer dentro dela
 
 
 func _ready() -> void:
+	add_to_group("invocar")
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	visible = false
 	tela.draw.connect(_desenhar)
@@ -53,9 +55,11 @@ func _process(dt: float) -> void:
 	if not visible:
 		# não abre por cima da árvore de habilidades
 		if Input.is_action_just_pressed("invocar") and not get_tree().paused:
-			visible = true
-			get_tree().paused = true
-			Sons.tocar("kCloth1", 0.3, 40, 1.1)
+			abrir()
+		return
+	if _acabou_de_abrir:
+		_acabou_de_abrir = false
+		tela.queue_redraw()
 		return
 	if Input.is_action_just_pressed("ui_down") or Input.is_action_just_pressed("baixo"):
 		sel = (sel + 1) % MOBS.size()
@@ -68,8 +72,19 @@ func _process(dt: float) -> void:
 	tela.queue_redraw()
 
 
+## também chamado pelo menu de pausa, com o jogo já parado
+func abrir() -> void:
+	_acabou_de_abrir = true
+	visible = true
+	get_tree().paused = true
+	Sons.tocar("kCloth1", 0.3, 40, 1.1)
+
+
 func _fechar() -> void:
 	visible = false
+	# o botão que fechou a tela não pode virar esquiva, golpe ou pulo quando o jogo volta
+	for i in 2:
+		await get_tree().physics_frame
 	get_tree().paused = false
 
 
@@ -125,4 +140,4 @@ func _desenhar() -> void:
 	var yb := r.end.y - 20
 	if aviso_t > 0.0:
 		tela.draw_string(f, Vector2(r.position.x + 30, yb - 30), aviso, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color("ff9b7a"))
-	tela.draw_string(f, Vector2(r.position.x + 30, yb), "↑ ↓ escolher   J/%s chamar   K/%s sair" % [BOTOES.nomes().baixo, BOTOES.nomes().direita], HORIZONTAL_ALIGNMENT_LEFT, -1, 16, CINZA)
+	tela.draw_string(f, Vector2(r.position.x + 30, yb), "↑ ↓ escolher   J/%s chamar   K/%s sair" % [BOTOES.nomes().direita, BOTOES.nomes().baixo], HORIZONTAL_ALIGNMENT_LEFT, -1, 16, CINZA)

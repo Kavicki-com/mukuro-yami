@@ -20,5 +20,5 @@ func _physics_process(_dt: float) -> void:
 		if destino != "":
 			Mapa.ir(destino, entrada)
 		elif aviso != "":
-			get_tree().call_group("hud", "mensagem", aviso, 2.5)
+			get_tree().call_group("hud", "aviso", aviso, 3.0)
 	_dentro = d and destino == ""
