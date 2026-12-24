@@ -1,0 +1,10 @@
+// Escreve a planta de uma sala: relevo, blocos soltos, plataformas e objetos, em blocos de 64 px.
+// node tools/mapas/planta.js bb1 bb2 ...   (com BASE=1 lê o commit de partida)
+const fs=require('fs'),cp=require('child_process');const M=require('./motor.js');
+for(const id of process.argv.slice(2)){const t=process.env.BASE?null:fs.readFileSync('godot/salas/'+id+'.tscn','utf8');const b=t?t.replace(/\r/g,'').split(/\n(?=\[)/).map(x=>x.trimEnd()):M.le(id);
+ const P=M.cel(b.find(x=>M.cab(x).n=='Pecas'));const {w,h,t:tp}=M.larg(P);const so=(x,y)=>{const c=P.get(x+','+y);return c&&(c[0]==2||(c[0]==0&&(c[2]>0||false)&&!(topo(c))))};const topo=c=>c[0]==0&&(c[2]==0||(c[2]==6&&c[1]<=10)||(c[2]==8&&c[1]<4)&&false);
+ const faixa=[];let ant='';for(let x=0;x<w;x++){const r=[];let y=tp;while(y<h){if(so(x,y)){const i=y;while(y<h&&so(x,y))y++;r.push(y>=h?i+'':i+'-'+(y-1))}else y++}const k=r.join('/')||'vazio';if(k!=ant){faixa.push([x,k]);ant=k}}
+ const pl=[];const vis=new Set();for(const[k,c]of[...P].sort((a,b)=>{const[x,y]=a[0].split(',').map(Number),[u,v]=b[0].split(',').map(Number);return y-v||x-u})){const[x,y]=k.split(',').map(Number);if(c[0]!=1||![1,4,8].includes(c[2]%12)||(c[2]%12==1&&c[1]==1&&0)||vis.has(k))continue;let q=x;while(P.has(q+','+y)&&P.get(q+','+y)[0]==1&&P.get(q+','+y)[2]%12==c[2]%12){vis.add(q+','+y);q++}pl.push(`${x}-${q-1}@${y}`)}
+ console.log(`== ${id} ${w}x${h}${tp<0?' alto'+-tp:''} ${(b.find(x=>/^nome = /m.test(x))||'').match(/nome = "([^"]*)"/)?.[1]}\n chao: ${faixa.map(f=>f.join(':')).join(' ')}\n plat: ${pl.join(' ')}`);
+ const os=[];for(const x of b){const c=M.cab(x),p=M.pos(x);if(!c.n||!p||['Enfeites','Apoios'].includes(c.p)||/^(Parte|Mukuro|Hotaru|Forma|Resto|Frente)/.test(c.n))continue;const e=[...x.matchAll(/^(destino|entrada|chave|poder|tamanho|largura|amuleto|prata|aljava|vida|gatilho|luta|leva|fragmento) = (.*)$/gm)].map(m=>m[2].replace(/Vector2|"/g,'')).join(',');os.push(`${c.p=='.'?'':c.p[0]+'/'}${c.n}(${+(p[0]/64).toFixed(1)},${+((p[1]-10)/64).toFixed(1)}${e?' '+e:''})`)}
+ console.log(' obj: '+os.join(' '));}

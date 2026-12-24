@@ -1,0 +1,35 @@
+ESTRADA DE KYOTO - PECAS DO CENARIO (2 folhas)
+
+Uma conversa nova do Gemini para cada folha. Anexe as 2 imagens indicadas, NA ORDEM.
+Baixe em tamanho original e salve em Downloads com o nome da folha.
+
+==================================================
+FOLHA 1 - nome: ky_chao
+Anexar: 1) gabarito_chao.png   2) estilo_kyoto.webp
+==================================================
+Image 1 is a LAYOUT TEMPLATE. Image 2 is the ART STYLE reference.
+Paint over the template: turn every gray shape into solid terrain for a 2D side-scrolling action game, at night on an old road near Kyoto.
+KEEP THE LAYOUT EXACTLY: same canvas size and 16:9 proportion, same position, same size and same outline of every gray shape. Do not move, resize, merge, add or remove shapes. Edges stay straight, vertical and horizontal, with right-angle corners. No rounded cliffs, no slopes.
+The light gray strip is the walkable TOP: worn dirt road with a few flat paving stones and short moss and grass. The walking surface is one perfectly flat horizontal line. Grass may rise only a few pixels above it.
+The dark gray area is the INSIDE of the ground: dark packed earth with a few small stones and thin roots, calm, low contrast and evenly distributed, so any square piece can repeat beside another. No horizontal layers, no big unique stones, no gradient from top to bottom.
+Vertical sides: rough earth and stone wall with a dark edge. Undersides: dark earth with very short roots.
+Pure flat side view, no perspective, no visible top plane. Same even moonlight everywhere, no light pools.
+NO lantern, NO fence, NO tree, NO building, NO character, NO text, NO grid lines.
+Everything magenta in the template stays solid flat magenta (#FF00FF), with crisp edges, no glow and no shadow on it. No pink or purple in the terrain.
+Hand-painted dark-fantasy anime style, dark ink outline, same colors and drawing style as image 2.
+
+==================================================
+FOLHA 2 - nome: ky_plataformas
+Anexar: 1) gabarito_plataformas.png   2) estilo_kyoto.webp
+==================================================
+Image 1 is a LAYOUT TEMPLATE. Image 2 is the ART STYLE reference.
+Paint over the template: turn each of the 7 gray bars into a thin platform for a 2D side-scrolling action game, at night on an old road near Kyoto.
+KEEP THE LAYOUT EXACTLY: same canvas size and 16:9 proportion, same position, length and thickness of every bar. Do not move, resize, merge, add or remove bars. The top of every bar is one perfectly flat horizontal line.
+Top row, left: old wooden plank platform. Top row, right: long straight wooden bridge deck, planks over a beam, no railing.
+Middle row, left: mossy stone slab ledge. Middle row, right: broken wooden bridge deck, with splintered ends inside the bar area.
+Bottom row, left: dark tiled roof edge. Bottom row, center: thick twisted tree root with a flat top. Bottom row, right: wooden scaffold plank tied with rope.
+In every bar the middle part has an even repeating pattern, so it can be cut and repeated to make longer platforms. Only the two ends are different.
+Pure flat side view, no perspective, no visible top plane. Same even moonlight everywhere.
+NO posts, NO legs, NO lantern, NO railing, NO character, NO text, NO grid lines.
+Everything magenta in the template stays solid flat magenta (#FF00FF), with crisp edges, no glow and no shadow on it. No pink or purple in the platforms.
+Hand-painted dark-fantasy anime style, dark ink outline, same colors and drawing style as image 2.

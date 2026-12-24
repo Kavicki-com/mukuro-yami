@@ -1,0 +1,261 @@
+[gd_scene format=4]
+
+[ext_resource type="TileSet" path="res://salas/pecas_bambuzal.tres" id="pecas"]
+[ext_resource type="PackedScene" path="res://personagens/mukuro.tscn" id="mukuro"]
+[ext_resource type="PackedScene" path="res://personagens/hotaru.tscn" id="hotaru"]
+[ext_resource type="PackedScene" path="res://interface/hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://interface/arvore.tscn" id="arvore"]
+[ext_resource type="PackedScene" path="res://interface/invocar.tscn" id="invocar"]
+[ext_resource type="PackedScene" path="res://interface/comandos.tscn" id="comandos"]
+[ext_resource type="Script" path="res://salas/sala.gd" id="sala"]
+[ext_resource type="Script" path="res://efeitos/efeitos.gd" id="efeitos"]
+[ext_resource type="Texture2D" path="res://assets/cenario/bb_objetos.webp" id="bb"]
+[ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
+[ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
+[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
+[ext_resource type="Texture2D" path="res://assets/cenario/bb_fundo.webp" id="fundo"]
+[ext_resource type="Texture2D" path="res://assets/cenario/bb_meio.webp" id="meio"]
+[ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio_gd"]
+[ext_resource type="Script" path="res://objetos/espinho.gd" id="espinho"]
+
+[node name="BB9" type="Node2D"]
+script = ExtResource("sala")
+nome = "Passo dos bambus"
+sorteio = Vector2i(3, 5)
+
+[node name="Ceu" type="Polygon2D" parent="."]
+z_index = -25
+color = Color(0.09, 0.12, 0.16, 1)
+polygon = PackedVector2Array(-1500, -1500, 6108, -1500, 6108, 896, -1500, 896)
+
+[node name="Fundo" type="Parallax2D" parent="."]
+z_index = -20
+scroll_scale = Vector2(0.15, 1)
+
+[node name="Parte1" type="Sprite2D" parent="Fundo"]
+position = Vector2(-1553, -20)
+scale = Vector2(1.012, 1.012)
+texture = ExtResource("fundo")
+centered = false
+flip_h = true
+
+[node name="Parte2" type="Sprite2D" parent="Fundo"]
+position = Vector2(0, -20)
+scale = Vector2(1.012, 1.012)
+texture = ExtResource("fundo")
+centered = false
+
+[node name="Parte3" type="Sprite2D" parent="Fundo"]
+position = Vector2(1553, -20)
+scale = Vector2(1.012, 1.012)
+texture = ExtResource("fundo")
+centered = false
+flip_h = true
+
+[node name="Meio" type="Parallax2D" parent="."]
+z_index = -15
+scroll_scale = Vector2(0.45, 1)
+
+[node name="Parte1" type="Sprite2D" parent="Meio"]
+position = Vector2(-1698, -20)
+scale = Vector2(1.106, 1.106)
+texture = ExtResource("meio")
+centered = false
+flip_h = true
+
+[node name="Parte2" type="Sprite2D" parent="Meio"]
+position = Vector2(0, -20)
+scale = Vector2(1.106, 1.106)
+texture = ExtResource("meio")
+centered = false
+
+[node name="Parte3" type="Sprite2D" parent="Meio"]
+position = Vector2(1698, -20)
+scale = Vector2(1.106, 1.106)
+texture = ExtResource("meio")
+centered = false
+flip_h = true
+
+[node name="Parte4" type="Sprite2D" parent="Meio"]
+position = Vector2(3396, -20)
+scale = Vector2(1.106, 1.106)
+texture = ExtResource("meio")
+centered = false
+
+[node name="Pecas" type="TileMapLayer" parent="."]
+z_index = -2
+tile_map_data = PackedByteArray("AAAAAAkAAAADAAAAAAAAAAoAAAADAAEAAAAAAAsAAAADAAIAAAAAAAwAAAADAAMAAAAAAA0AAAADAAQAAAABAAkAAAAEAAAAAAABAAoAAAAEAAEAAAABAAsAAAAEAAIAAAABAAwAAAAEAAMAAAABAA0AAAAEAAQAAAACAAkAAAAFAAAAAAACAAoAAAAFAAEAAAACAAsAAAAFAAIAAAACAAwAAAAFAAMAAAACAA0AAAAFAAQAAAADAAkAAAAGAAAAAAADAAoAAAAGAAEAAAADAAsAAAAGAAIAAAADAAwAAAAGAAMAAAADAA0AAAAGAAQAAAAEAAkAAAAHAAAAAAAEAAoAAAAHAAEAAAAEAAsAAAAHAAIAAAAEAAwAAAAHAAMAAAAEAA0AAAAHAAQAAAAFAAkAAAAIAAAAAAAFAAoAAAAIAAEAAAAFAAsAAAAIAAIAAAAFAAwAAAAIAAMAAAAFAA0AAAAIAAQAAAAGAAkAAAABAAAAAAAGAAoAAAABAAEAAAAGAAsAAAABAAIAAAAGAAwAAAABAAMAAAAGAA0AAAABAAQAAAAHAAkAAAACAAAAAAAHAAoAAAACAAEAAAAHAAsAAAACAAIAAAAHAAwAAAACAAMAAAAHAA0AAAACAAQAAAAIAAkAAAADAAAAAAAIAAoAAAADAAEAAAAIAAsAAAADAAIAAAAIAAwAAAADAAMAAAAIAA0AAAADAAQAAAAJAAkAAAAEAAAAAAAJAAoAAAAEAAEAAAAJAAsAAAAEAAIAAAAJAAwAAAAEAAMAAAAJAA0AAAAEAAQAAAAKAAkAAAAFAAAAAAAKAAoAAAAFAAEAAAAKAAsAAAAFAAIAAAAKAAwAAAAFAAMAAAAKAA0AAAAFAAQAAAALAAkAAAAGAAAAAAALAAoAAAAGAAEAAAALAAsAAAAGAAIAAAALAAwAAAAGAAMAAAALAA0AAAAGAAQAAAAMAAkAAAAHAAAAAAAMAAoAAAAHAAEAAAAMAAsAAAAHAAIAAAAMAAwAAAAHAAMAAAAMAA0AAAAHAAQAAAANAAkAAAAIAAAAAAANAAoAAAAIAAEAAAANAAsAAAAIAAIAAAANAAwAAAAIAAMAAAANAA0AAAAIAAQAAAAOAAkAAAAKAAAAAAAOAAoAAAAKAAEAAAAOAAsAAAAKAAIAAAAOAAwAAAAKAAMAAAAOAA0AAAAKAAQAAAAPAAkAAAALAAAAAAAPAAoAAAALAAEAAAAPAAsAAAALAAIAAAAPAAwAAAALAAMAAAAPAA0AAAALAAQAAAAQAAkAAAAMAAAAAAAQAAoAAAAMAAEAAAAQAAsAAAAMAAIAAAAQAAwAAAAMAAMAAAAQAA0AAAAMAAQAAAARAAsAAAABAAAAAAARAAwAAAABAAEAAAARAA0AAAABAAIAAAASAAsAAAACAAAAAAASAAwAAAACAAEAAAASAA0AAAACAAIAAAATAAsAAAADAAAAAAATAAwAAAADAAEAAAATAA0AAAADAAIAAAAUAAsAAAAEAAAAAAAUAAwAAAAEAAEAAAAUAA0AAAAEAAIAAAAVAAsAAAAFAAAAAAAVAAwAAAAFAAEAAAAVAA0AAAAFAAIAAAAWAAsAAAAGAAAAAAAWAAwAAAAGAAEAAAAWAA0AAAAGAAIAAAAXAAsAAAAHAAAAAAAXAAwAAAAHAAEAAAAXAA0AAAAHAAIAAAAYAAsAAAAIAAAAAAAYAAwAAAAIAAEAAAAYAA0AAAAIAAIAAAAZAAsAAAABAAAAAAAZAAwAAAABAAEAAAAZAA0AAAABAAIAAAAaAAsAAAACAAAAAAAaAAwAAAACAAEAAAAaAA0AAAACAAIAAAAbAAsAAAADAAAAAAAbAAwAAAADAAEAAAAbAA0AAAADAAIAAAAcAAsAAAAEAAAAAAAcAAwAAAAEAAEAAAAcAA0AAAAEAAIAAAAdAAsAAAAFAAAAAAAdAAwAAAAFAAEAAAAdAA0AAAAFAAIAAAAeAAsAAAAGAAAAAAAeAAwAAAAGAAEAAAAeAA0AAAAGAAIAAAAfAAgAAAARAAAAAAAfAAkAAAARAAEAAAAfAAoAAAARAAIAAAAfAAsAAAARAAIAAAAfAAwAAAARAAMAAAAfAA0AAAARAAQAAAAgAAgAAAASAAAAAAAgAAkAAAASAAEAAAAgAAoAAAASAAIAAAAgAAsAAAASAAMAAAAgAAwAAAASAAQAAAAgAA0AAAASAAQAACAhAAgAAAATAAAAAAAhAAkAAAATAAEAAAAhAAoAAAATAAIAAAAhAAsAAAATAAMAAAAhAAwAAAATAAQAAAAhAA0AAAATAAQAACAiAAgAAAAEAAAAAAAiAAkAAAAEAAEAAAAiAAoAAAAEAAIAAAAiAAsAAAAEAAMAAAAiAAwAAAAEAAQAAAAiAA0AAAAEAAQAACAjAAgAAAAFAAAAAAAjAAkAAAAFAAEAAAAjAAoAAAAFAAIAAAAjAAsAAAAFAAMAAAAjAAwAAAAFAAQAAAAjAA0AAAAFAAQAACAkAAgAAAAGAAAAAAAkAAkAAAAGAAEAAAAkAAoAAAAGAAIAAAAkAAsAAAAGAAMAAAAkAAwAAAAGAAQAAAAkAA0AAAAGAAQAACAlAAgAAAAHAAAAAAAlAAkAAAAHAAEAAAAlAAoAAAAHAAIAAAAlAAsAAAAHAAMAAAAlAAwAAAAHAAQAAAAlAA0AAAAHAAQAACAmAAgAAAAIAAAAAAAmAAkAAAAIAAEAAAAmAAoAAAAIAAIAAAAmAAsAAAAIAAMAAAAmAAwAAAAIAAQAAAAmAA0AAAAIAAQAACAnAAgAAAABAAAAAAAnAAkAAAABAAEAAAAnAAoAAAABAAIAAAAnAAsAAAABAAMAAAAnAAwAAAABAAQAAAAnAA0AAAABAAQAACAoAAgAAAACAAAAAAAoAAkAAAACAAEAAAAoAAoAAAACAAIAAAAoAAsAAAACAAMAAAAoAAwAAAACAAQAAAAoAA0AAAACAAQAACApAAgAAAADAAAAAAApAAkAAAADAAEAAAApAAoAAAADAAIAAAApAAsAAAADAAMAAAApAAwAAAADAAQAAAApAA0AAAADAAQAACAqAAgAAAAKAAAAAAAqAAkAAAAKAAEAAAAqAAoAAAAKAAIAAAAqAAsAAAAKAAMAAAAqAAwAAAAKAAQAAAAqAA0AAAAKAAQAACArAAgAAAALAAAAAAArAAkAAAALAAEAAAArAAoAAAALAAIAAAArAAsAAAALAAMAAAArAAwAAAALAAQAAAArAA0AAAALAAQAACAsAAgAAAAMAAAAAAAsAAkAAAAMAAEAAAAsAAoAAAAMAAIAAAAsAAsAAAAMAAMAAAAsAAwAAAAMAAQAAAAsAA0AAAAMAAQAACAtAAoAAAABAAAAAAAtAAsAAAABAAEAAAAtAAwAAAABAAIAAAAtAA0AAAABAAMAAAAuAAoAAAACAAAAAAAuAAsAAAACAAEAAAAuAAwAAAACAAIAAAAuAA0AAAACAAMAAAAvAAoAAAADAAAAAAAvAAsAAAADAAEAAAAvAAwAAAADAAIAAAAvAA0AAAADAAMAAAAwAAoAAAAEAAAAAAAwAAsAAAAEAAEAAAAwAAwAAAAEAAIAAAAwAA0AAAAEAAMAAAAxAAoAAAAFAAAAAAAxAAsAAAAFAAEAAAAxAAwAAAAFAAIAAAAxAA0AAAAFAAMAAAAyAAoAAAAGAAAAAAAyAAsAAAAGAAEAAAAyAAwAAAAGAAIAAAAyAA0AAAAGAAMAAAAzAAoAAAAHAAAAAAAzAAsAAAAHAAEAAAAzAAwAAAAHAAIAAAAzAA0AAAAHAAMAAAA0AAoAAAAIAAAAAAA0AAsAAAAIAAEAAAA0AAwAAAAIAAIAAAA0AA0AAAAIAAMAAAA1AAoAAAABAAAAAAA1AAsAAAABAAEAAAA1AAwAAAABAAIAAAA1AA0AAAABAAMAAAA2AAoAAAACAAAAAAA2AAsAAAACAAEAAAA2AAwAAAACAAIAAAA2AA0AAAACAAMAAAA3AAoAAAADAAAAAAA3AAsAAAADAAEAAAA3AAwAAAADAAIAAAA3AA0AAAADAAMAAAA4AAoAAAAEAAAAAAA4AAsAAAAEAAEAAAA4AAwAAAAEAAIAAAA4AA0AAAAEAAMAAAA5AAgAAAARAAAAAAA5AAkAAAARAAEAAAA5AAoAAAARAAIAAAA5AAsAAAARAAMAAAA5AAwAAAARAAQAAAA5AA0AAAARAAQAACA6AAgAAAASAAAAAAA6AAkAAAASAAEAAAA6AAoAAAASAAIAAAA6AAsAAAASAAMAAAA6AAwAAAASAAQAAAA6AA0AAAASAAQAACA7AAgAAAATAAAAAAA7AAkAAAATAAEAAAA7AAoAAAATAAIAAAA7AAsAAAATAAMAAAA7AAwAAAATAAQAAAA7AA0AAAATAAQAACA8AAgAAAAEAAAAAAA8AAkAAAAEAAEAAAA8AAoAAAAEAAIAAAA8AAsAAAAEAAMAAAA8AAwAAAAEAAQAAAA8AA0AAAAEAAQAACA9AAgAAAAFAAAAAAA9AAkAAAAFAAEAAAA9AAoAAAAFAAIAAAA9AAsAAAAFAAMAAAA9AAwAAAAFAAQAAAA9AA0AAAAFAAQAACA+AAgAAAAGAAAAAAA+AAkAAAAGAAEAAAA+AAoAAAAGAAIAAAA+AAsAAAAGAAMAAAA+AAwAAAAGAAQAAAA+AA0AAAAGAAQAACA/AAgAAAAHAAAAAAA/AAkAAAAHAAEAAAA/AAoAAAAHAAIAAAA/AAsAAAAHAAMAAAA/AAwAAAAHAAQAAAA/AA0AAAAHAAQAACBAAAgAAAAIAAAAAABAAAkAAAAIAAEAAABAAAoAAAAIAAIAAABAAAsAAAAIAAMAAABAAAwAAAAIAAQAAABAAA0AAAAIAAQAACBBAAgAAAABAAAAAABBAAkAAAABAAEAAABBAAoAAAABAAIAAABBAAsAAAABAAMAAABBAAwAAAABAAQAAABBAA0AAAABAAQAACBCAAgAAAACAAAAAABCAAkAAAACAAEAAABCAAoAAAACAAIAAABCAAsAAAACAAMAAABCAAwAAAACAAQAAABCAA0AAAACAAQAACBDAAgAAAADAAAAAABDAAkAAAADAAEAAABDAAoAAAADAAIAAABDAAsAAAADAAMAAABDAAwAAAADAAQAAABDAA0AAAADAAQAACBEAAgAAAAEAAAAAABEAAkAAAAEAAEAAABEAAoAAAAEAAIAAABEAAsAAAAEAAMAAABEAAwAAAAEAAQAAABEAA0AAAAEAAQAACBFAAgAAAAFAAAAAABFAAkAAAAFAAEAAABFAAoAAAAFAAIAAABFAAsAAAAFAAMAAABFAAwAAAAFAAQAAABFAA0AAAAFAAQAACBGAAgAAAAGAAAAAABGAAkAAAAGAAEAAABGAAoAAAAGAAIAAABGAAsAAAAGAAMAAABGAAwAAAAGAAQAAABGAA0AAAAGAAQAACBHAAgAAAAHAAAAAABHAAkAAAAHAAEAAABHAAoAAAAHAAIAAABHAAsAAAAHAAMAAABHAAwAAAAHAAQAAABHAA0AAAAHAAQAACANAAYAAQABAAwAAAANAAcAAQABAA0AAAANAAgAAQABAA4AAAAOAAYAAQACAAAAAAAOAAcAAQACAAEAAAAOAAgAAQACAAIAAAAPAAYAAQADAAwAAAAPAAcAAQADAA0AAAAPAAgAAQADAA4AAAATAAQAAQAFAAwAAAATAAUAAQAFAA0AAAATAAYAAQAFAA4AAAAUAAQAAQAGAAAAAAAUAAUAAQAGAAEAAAAUAAYAAQAGAAIAAAAVAAQAAQAHAAAAAAAVAAUAAQAHAAEAAAAVAAYAAQAHAAIAAAAWAAQAAQAIAAAAAAAWAAUAAQAIAAEAAAAWAAYAAQAIAAIAAAAXAAQAAQAJAAAAAAAXAAUAAQAJAAEAAAAXAAYAAQAJAAIAAAAYAAQAAQAKAAwAAAAYAAUAAQAKAA0AAAAYAAYAAQAKAA4AAAAcAAQAAQABAA8AAAAcAAUAAQABABAAAAAcAAYAAQABABEAAAAdAAQAAQACAAMAAAAdAAUAAQACAAQAAAAdAAYAAQACAAUAAAAeAAQAAQADAAMAAAAeAAUAAQADAAQAAAAeAAYAAQADAAUAAAAfAAQAAQAEAAMAAAAfAAUAAQAEAAQAAAAfAAYAAQAEAAUAAAAgAAQAAQAFAA8AAAAgAAUAAQAFABAAAAAgAAYAAQAFABEAAAAtAAUAAQAFAAwAAAAtAAYAAQAFAA0AAAAtAAcAAQAFAA4AAAAuAAUAAQAGAAAAAAAuAAYAAQAGAAEAAAAuAAcAAQAGAAIAAAAvAAUAAQAHAAAAAAAvAAYAAQAHAAEAAAAvAAcAAQAHAAIAAAAwAAUAAQAIAAAAAAAwAAYAAQAIAAEAAAAwAAcAAQAIAAIAAAAxAAUAAQAJAAAAAAAxAAYAAQAJAAEAAAAxAAcAAQAJAAIAAAAyAAUAAQAKAAwAAAAyAAYAAQAKAA0AAAAyAAcAAQAKAA4AAAAAAAAAAQABAAIAAAD//w0AAQABAAIAAAA=")
+tile_set = ExtResource("pecas")
+
+[node name="Escuro" type="Polygon2D" parent="."]
+z_index = -2
+polygon = PackedVector2Array(-200, 795, 4808, 795, 4808, 900, -200, 900)
+vertex_colors = PackedColorArray(0.06, 0.05, 0.06, 0, 0.06, 0.05, 0.06, 0, 0.06, 0.05, 0.06, 0.85, 0.06, 0.05, 0.06, 0.85)
+
+[node name="Apoios" type="Node2D" parent="."]
+z_index = -3
+modulate = Color(0.72, 0.74, 0.8, 1)
+
+[node name="ApoioN1" type="Node2D" parent="Apoios"]
+position = Vector2(1260, 344)
+script = ExtResource("apoio_gd")
+tipo = "bambu"
+altura = 464.0
+
+[node name="ApoioN2" type="Node2D" parent="Apoios"]
+position = Vector2(1556, 344)
+script = ExtResource("apoio_gd")
+tipo = "bambu"
+altura = 464.0
+
+[node name="ApoioN3" type="Node2D" parent="Apoios"]
+position = Vector2(1836, 344)
+script = ExtResource("apoio_gd")
+tipo = "bambu"
+altura = 464.0
+
+[node name="ApoioN4" type="Node2D" parent="Apoios"]
+position = Vector2(2068, 344)
+script = ExtResource("apoio_gd")
+tipo = "bambu"
+altura = 272.0
+
+[node name="ApoioN5" type="Node2D" parent="Apoios"]
+position = Vector2(2924, 408)
+script = ExtResource("apoio_gd")
+tipo = "bambu"
+altura = 336.0
+
+[node name="ApoioN6" type="Node2D" parent="Apoios"]
+position = Vector2(3220, 408)
+script = ExtResource("apoio_gd")
+tipo = "bambu"
+altura = 336.0
+
+[node name="ApoioN7" type="Node2D" parent="Apoios"]
+position = Vector2(876, 472)
+script = ExtResource("apoio_gd")
+tipo = "bambu"
+altura = 208.0
+
+[node name="ApoioN8" type="Node2D" parent="Apoios"]
+position = Vector2(980, 472)
+script = ExtResource("apoio_gd")
+tipo = "bambu"
+altura = 208.0
+
+[node name="Enfeites" type="Node2D" parent="."]
+
+[node name="Bambuzao1" type="Sprite2D" parent="Enfeites"]
+z_index = 6
+position = Vector2(320, 638)
+scale = Vector2(1, 1)
+texture = ExtResource("bb")
+centered = false
+modulate = Color(0.62, 0.72, 0.78, 1)
+offset = Vector2(-184.5, -727)
+region_enabled = true
+region_rect = Rect2(0, 0, 369, 733)
+
+[node name="Samambaia1" type="Sprite2D" parent="Enfeites"]
+z_index = -1
+position = Vector2(2240, 574)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("bb")
+centered = false
+offset = Vector2(-124, -147)
+region_enabled = true
+region_rect = Rect2(1021, 0, 248, 153)
+
+[node name="Bambuzinho1" type="Sprite2D" parent="Enfeites"]
+z_index = -1
+position = Vector2(3904, 574)
+scale = Vector2(1, 1)
+texture = ExtResource("bb")
+centered = false
+modulate = Color(0.62, 0.72, 0.78, 1)
+offset = Vector2(-117, -403)
+region_enabled = true
+region_rect = Rect2(373, 0, 234, 409)
+
+[node name="Bambuzao2" type="Sprite2D" parent="Enfeites"]
+z_index = 6
+position = Vector2(4352, 574)
+scale = Vector2(1, 1)
+texture = ExtResource("bb")
+centered = false
+modulate = Color(0.62, 0.72, 0.78, 1)
+offset = Vector2(-184.5, -727)
+region_enabled = true
+region_rect = Rect2(0, 0, 369, 733)
+
+[node name="Entradas" type="Node2D" parent="."]
+
+[node name="Oeste" type="Marker2D" parent="Entradas"]
+position = Vector2(128, 650)
+
+[node name="Leste" type="Marker2D" parent="Entradas"]
+position = Vector2(4480, 586)
+
+[node name="SaidaOeste" type="Node2D" parent="."]
+position = Vector2(12.8, 384)
+script = ExtResource("porta")
+destino = "bb1"
+entrada = "Leste"
+tamanho = Vector2(64, 2560)
+
+[node name="SaidaLeste" type="Node2D" parent="."]
+position = Vector2(4595.2, 384)
+script = ExtResource("porta")
+destino = "bb2"
+entrada = "Oeste"
+tamanho = Vector2(64, 2560)
+
+[node name="Espinhos53" type="Node2D" parent="."]
+position = Vector2(3392, 714)
+script = ExtResource("espinho")
+largura = 192.0
+tipo = "bambu"
+
+[node name="Mukuro" parent="." instance=ExtResource("mukuro")]
+position = Vector2(128, 650)
+
+[node name="Hotaru" parent="." instance=ExtResource("hotaru")]
+position = Vector2(18, 630)
+
+[node name="Capanga1" parent="." instance=ExtResource("inimigo")]
+position = Vector2(1408, 778)
+tipo = "capanga"
+
+[node name="Capanga2" parent="." instance=ExtResource("inimigo")]
+position = Vector2(1728, 778)
+tipo = "capanga"
+
+[node name="Lanceiro3" parent="." instance=ExtResource("inimigo")]
+position = Vector2(2432, 586)
+tipo = "lanceiro"
+
+[node name="Capanga4" parent="." instance=ExtResource("inimigo")]
+position = Vector2(3200, 714)
+tipo = "capanga"
+
+[node name="Arqueiro5" parent="." instance=ExtResource("inimigo")]
+position = Vector2(1408, 330)
+tipo = "arqueiro"
+
+[node name="Fala1" type="Node2D" parent="."]
+position = Vector2(320, 400)
+script = ExtResource("fala")
+texto = "O caminho afunda aqui. Por cima parece mais seguro."
+tempo = 3.5
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
+
+[node name="Arvore" parent="." instance=ExtResource("arvore")]
+
+[node name="Invocar" parent="." instance=ExtResource("invocar")]
+
+[node name="Comandos" parent="." instance=ExtResource("comandos")]
+
+[node name="Efeitos" type="Node2D" parent="."]
+script = ExtResource("efeitos")

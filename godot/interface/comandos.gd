@@ -1,0 +1,58 @@
+extends CanvasLayer
+## Lista de comandos no canto da tela. Começa escondida; F1 mostra/esconde.
+## Só entra aqui o que já funciona no jogo; cada golpe novo é acrescentado quando for ligado.
+
+const BOTOES := preload("res://sistema/botoes.gd")
+const TEXTO := """COMANDOS  (F1 esconde)
+Andar: A / D  ou  ← →      Agachar: S ou ↓
+Pular: W, ↑ ou Espaço  (segure = mais alto)
+Corte: J ou X  (aperte de novo = combo de 3)
+Esquiva: K, Z ou Shift  (no ar, depois de Osaka)
+Parede (depois de Himeji): no ar, segure para o lado dela; pule para sair
+Aparar: Q, H ou U  (na hora do golpe do samurai)
+Onigiri (cura): R ou O      Hotaru (barra cheia): L ou C
+Descansar: ↑ ou E perto da lanterna (troca os golpes)
+Finalizador: J no inimigo atordoado (Hotaru ou Racha-terra)
+
+GOLPES ESPECIAIS: aprenda com o sensei (sala VI8).
+  Só os 2 equipados funcionam; no controle, J = {esquerda}
+Tsubame-gaeshi: J de novo depois do 3º corte
+Senkō: J durante a esquiva
+Kabuto-wari: J no alto do pulo
+Battōjutsu: segure J meio segundo e solte
+Nobori-ryū: ↑ + J
+Golpe de chefe (1 por vez): ↓ + J
+Kaeshi-waza (sempre): J logo depois de aparar,
+  só com o inimigo a 40% da vida ou menos
+
+Controle: {baixo} pular  {esquerda} corte  {direita}/{r} esquiva  {l} aparar
+{cima} Hotaru  {zl} onigiri  ↑ descansar
+
+ARMA: F3 troca (a arma muda o combo e o corte no ar;
+  técnicas e golpes de chefe seguem com a katana)
+Fio: cada acerto gasta; descansar na lanterna afia
+Yumi: com flecha, J atira; sem flecha, bate com o arco.
+  Flechas caem de inimigos; a lanterna enche a aljava
+
+ESCOLHER ÁREA: F4 (controle: {start})
+INVOCAR INIMIGO: F2 (controle: {menos})
+Cor antes do golpe do inimigo:
+amarelo rápido, vermelho pesado, azul estocada,
+lilás alto (agache para passar por baixo)"""
+
+@onready var painel: PanelContainer = $Painel
+
+
+func _ready() -> void:
+	painel.visible = false
+	_escrever()
+	Input.joy_connection_changed.connect(func(_j, _l): _escrever())
+
+
+func _escrever() -> void:
+	($Painel/Texto as Label).text = TEXTO.format(BOTOES.nomes())
+
+
+func _unhandled_input(e: InputEvent) -> void:
+	if e is InputEventKey and e.pressed and not e.echo and e.physical_keycode == KEY_F1:
+		painel.visible = not painel.visible

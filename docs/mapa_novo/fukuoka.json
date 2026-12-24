@@ -1,0 +1,23 @@
+{"regiao":"Fukuoka","tela":"1 célula = 1 tela (1536x864)","inicio":"FU1","ganha":{},"salas":[
+{"id":"FU1","nome":"Portão amaldiçoado","tipo":"luta","x":0,"y":3,"w":2,"h":1,"funcao":"Chegada ao castelo do feiticeiro, sob a lua vermelha.","tem":["barreiras roxas"],"inimigos":["1 brutamontes","1 sombra"]},
+{"id":"FU2","nome":"Pátio morto","tipo":"central","x":2,"y":2,"w":2,"h":2,"funcao":"Descanso no pátio. O Jizō daqui está quebrado.","tem":["lanterna","Jizō quebrado"],"inimigos":[]},
+{"id":"FU3","nome":"Fosso de névoa","tipo":"plataforma","x":4,"y":3,"w":3,"h":1,"funcao":"O fosso do castelo: andar sobre a água e romper barreiras no caminho.","tem":["andar na água","moedas"],"inimigos":["2 fantasmas"]},
+{"id":"FU4","nome":"Celas","tipo":"poço","x":7,"y":1,"w":1,"h":3,"funcao":"Subida pela masmorra, usando a garra e a esquiva no ar.","tem":["paredes lisas"],"inimigos":["1 monge","1 gancho"]},
+{"id":"FU5","nome":"Cela do ferreiro","tipo":"história","x":8,"y":2,"w":2,"h":1,"funcao":"O ferreiro prisioneiro. Libertado, ele refaz o fio da espada.","tem":["ferreiro"],"inimigos":[]},
+{"id":"FU6","nome":"Muralha roxa","tipo":"luta","x":8,"y":1,"w":2,"h":1,"funcao":"A guarda do feiticeiro, atrás da maior barreira do jogo.","tem":["barreira roxa"],"inimigos":["1 veterano","1 brutamontes","1 monge"]},
+{"id":"FU7","nome":"Salão dos orbes","tipo":"poço","x":10,"y":0,"w":1,"h":2,"funcao":"Última subida, com orbes de maldição no caminho e uma lanterna antes do trono.","tem":["lanterna","orbes"],"inimigos":["1 sombra"]},
+{"id":"FU8","nome":"Trono do feiticeiro","tipo":"chefe","x":8,"y":0,"w":2,"h":1,"funcao":"Yomikage, o Feiticeiro. Fim da estrada.","tem":["fim do jogo"],"inimigos":["Yomikage"]},
+{"id":"FU9","nome":"Passagem dos guardas","tipo":"atalho","x":4,"y":2,"w":3,"h":1,"funcao":"Volta das celas até a lanterna do pátio.","tem":["alavanca","baú: prata"],"inimigos":["1 samurai"]},
+{"id":"FU10","nome":"Jardim morto","tipo":"secreta","x":0,"y":2,"w":2,"h":1,"funcao":"Lago parado atrás do pátio: pede o passo da garça.","tem":["parede oculta","baú: vida máxima"],"inimigos":[]}],
+"portas":[
+{"de":"FU1","para":"MIYAJIMA","x":0,"y":3,"lado":"v"},
+{"de":"FU1","para":"FU2","x":2,"y":3,"lado":"v"},
+{"de":"FU2","para":"FU3","x":4,"y":3,"lado":"v"},
+{"de":"FU3","para":"FU4","x":7,"y":3,"lado":"v"},
+{"de":"FU4","para":"FU9","x":7,"y":2,"lado":"v"},
+{"de":"FU9","para":"FU2","x":4,"y":2,"lado":"v","nota":"abre com a alavanca"},
+{"de":"FU4","para":"FU6","x":8,"y":1,"lado":"v","nota":"corte do véu"},
+{"de":"FU6","para":"FU5","x":9,"y":2,"lado":"h"},
+{"de":"FU6","para":"FU7","x":10,"y":1,"lado":"v"},
+{"de":"FU7","para":"FU8","x":10,"y":0,"lado":"v"},
+{"de":"FU2","para":"FU10","x":2,"y":2,"lado":"v","nota":"passo da garça"}]}

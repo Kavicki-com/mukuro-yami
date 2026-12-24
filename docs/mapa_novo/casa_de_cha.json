@@ -1,0 +1,18 @@
+{"regiao":"Casa de chá","tela":"1 célula = 1 tela (1536x864)","inicio":"CH1","ganha":{"CH6":"pulo duplo"},"salas":[
+{"id":"CH1","nome":"Jardim da casa de chá","tipo":"plataforma","x":0,"y":1,"w":2,"h":1,"funcao":"Chegada pelo jardim: lagos fundos entre pedras e lanternas. Começa calma e mostra a casa ao fundo.","tem":["lagos fundos","moedas"],"inimigos":["1 samurai"]},
+{"id":"CH2","nome":"Salão de chá","tipo":"central","x":2,"y":0,"w":2,"h":2,"funcao":"Descanso e centro da casa, sem inimigos. A Dona Tsuru serve chá ao lado do fogo.","tem":["lanterna","Dona Tsuru"],"inimigos":[]},
+{"id":"CH3","nome":"Cozinha","tipo":"luta","x":4,"y":1,"w":2,"h":1,"funcao":"Luta apertada entre fornos e prateleiras. O alçapão no fim desce para a adega.","tem":["alçapão"],"inimigos":["1 samurai","1 naginata"]},
+{"id":"CH4","nome":"Adega de chá","tipo":"plataforma","x":5,"y":2,"w":2,"h":1,"funcao":"Porão com prateleiras e caixas. Uma parede igual às outras esconde o baú.","tem":["parede oculta","baú: prata"],"inimigos":["2 capangas"]},
+{"id":"CH5","nome":"Escada de serviço","tipo":"poço","x":7,"y":0,"w":1,"h":3,"funcao":"Subida da adega ao último andar. A saída da região fica alta demais e só abre com o pulo novo.","tem":["Jizō"],"inimigos":["1 arqueiro"]},
+{"id":"CH6","nome":"Salão dos guardas","tipo":"arena","x":4,"y":0,"w":3,"h":1,"funcao":"Mini-chefe: a guarda do feiticeiro. Vencer ensina o Pulo do vaga-lume e abre a volta para o salão.","tem":["ganha: pulo duplo"],"inimigos":["2 veteranos"]},
+{"id":"CH7","nome":"Fundos da casa","tipo":"secreta","x":0,"y":0,"w":2,"h":1,"funcao":"Primeiro uso do pulo duplo para um segredo, logo ao lado da lanterna.","tem":["baú: amuleto Sino"],"inimigos":[]}],
+"portas":[
+{"de":"CH1","para":"VILA","x":0,"y":1,"lado":"v"},
+{"de":"CH1","para":"CH2","x":2,"y":1,"lado":"v"},
+{"de":"CH2","para":"CH3","x":4,"y":1,"lado":"v"},
+{"de":"CH3","para":"CH4","x":5,"y":2,"lado":"h"},
+{"de":"CH4","para":"CH5","x":7,"y":2,"lado":"v"},
+{"de":"CH5","para":"CH6","x":7,"y":0,"lado":"v"},
+{"de":"CH6","para":"CH2","x":4,"y":0,"lado":"v","nota":"abre ao vencer"},
+{"de":"CH2","para":"CH7","x":2,"y":0,"lado":"v","nota":"pulo duplo"},
+{"de":"CH5","para":"PONTE","x":8,"y":0,"lado":"v","nota":"pulo duplo"}]}

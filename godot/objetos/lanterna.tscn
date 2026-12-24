@@ -1,0 +1,49 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://objetos/lanterna.gd" id="1_lant"]
+[ext_resource type="Texture2D" path="res://assets/objetos/at_NLant.webp" id="2_tex"]
+
+[sub_resource type="Gradient" id="Gradient_l"]
+colors = PackedColorArray(1, 0.75, 0.43, 0.9, 1, 0.75, 0.43, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_l"]
+gradient = SubResource("Gradient_l")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_l"]
+blend_mode = 1
+
+[node name="Lanterna" type="Node2D"]
+z_index = -1
+script = ExtResource("1_lant")
+
+[node name="Brilho" type="Sprite2D" parent="."]
+visible = false
+material = SubResource("CanvasItemMaterial_l")
+position = Vector2(0, -71)
+scale = Vector2(2.2, 2.2)
+texture = SubResource("GradientTexture2D_l")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("2_tex")
+centered = false
+offset = Vector2(-67.1, -254)
+region_enabled = true
+region_rect = Rect2(0, 0, 135, 254)
+
+[node name="Aviso" type="Label" parent="."]
+visible = false
+z_index = 30
+offset_left = -120.0
+offset_top = -300.0
+offset_right = 120.0
+offset_bottom = -262.0
+theme_override_colors/font_color = Color(1, 0.83, 0.42, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 26
+text = "↑ · Descansar"
+horizontal_alignment = 1

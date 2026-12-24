@@ -1,0 +1,32 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://objetos/onda.gd" id="1_onda"]
+[ext_resource type="Texture2D" path="res://assets/objetos/onda_energia.webp" id="2_obj"]
+
+[sub_resource type="Gradient" id="Gradient_b"]
+colors = PackedColorArray(0.43, 0.75, 1, 0.7, 0.43, 0.75, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_b"]
+gradient = SubResource("Gradient_b")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_s"]
+blend_mode = 1
+
+[node name="Onda" type="Node2D"]
+z_index = 5
+script = ExtResource("1_onda")
+
+[node name="Brilho" type="Sprite2D" parent="."]
+material = SubResource("CanvasItemMaterial_s")
+position = Vector2(0, -130)
+scale = Vector2(4.7, 4.7)
+texture = SubResource("GradientTexture2D_b")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_obj")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 490, 326)

@@ -1,0 +1,14 @@
+{"regiao":"Vila dos arrozais","tela":"1 célula = 1 tela (1536x864)","inicio":"VI1","salas":[
+{"id":"VI1","nome":"Arrozal alagado","tipo":"plataforma","x":0,"y":2,"w":3,"h":1,"funcao":"Chegada pelos arrozais: passar de um barranco a outro por cima dos canais fundos. Um dos espantalhos é um capanga à espera.","tem":["canais fundos","moedas"],"inimigos":["2 capangas"]},
+{"id":"VI2","nome":"Praça dos aldeões","tipo":"central","x":3,"y":1,"w":2,"h":2,"funcao":"Descanso e centro da vila, sem inimigos. O dojo fica aqui. Os telhados levam às duas portas do alto.","tem":["lanterna","dojo"],"inimigos":[]},
+{"id":"VI3","nome":"Celeiro","tipo":"luta","x":5,"y":2,"w":3,"h":1,"funcao":"Luta apertada entre sacas de arroz e jiraus. Primeiro samurai fora de Kyoto. Uma parede igual às outras esconde o baú.","tem":["parede oculta","baú: prata"],"inimigos":["1 samurai","1 capanga"]},
+{"id":"VI4","nome":"Roda d'água","tipo":"poço","x":8,"y":0,"w":1,"h":3,"funcao":"Subida ao lado da roda, com água funda embaixo e um arqueiro no alto. No meio da subida fica a entrada do atalho.","tem":["roda d'água","Jizō"],"inimigos":["1 arqueiro"]},
+{"id":"VI5","nome":"Saída para a casa de chá","tipo":"arena","x":9,"y":0,"w":2,"h":1,"funcao":"Luta que fecha a região, no alto do morro. Vencer abre o portão para a Casa de chá.","tem":["portão"],"inimigos":["2 samurais","1 lanceiro"]},
+{"id":"VI6","nome":"Telhados da vila","tipo":"atalho","x":5,"y":1,"w":3,"h":1,"funcao":"Volta por cima das casas até a lanterna, pulando os barris do carregador. A alavanca no fim abre o portão para sempre.","tem":["alavanca"],"inimigos":["1 carregador","1 capanga"]},
+{"id":"VI7","nome":"Casa de fazenda","tipo":"secreta","x":1,"y":1,"w":2,"h":1,"funcao":"Segredo para voltar depois: a entrada fica no alto da praça e pede o pulo duplo (Casa de chá).","tem":["baú: amuleto Kitsune"],"inimigos":[]},
+{"id":"VI8","nome":"Dojo","tipo":"dojo","x":3,"y":0,"w":1,"h":1,"funcao":"Treino: só o boneco. Entra pela porta do dojo, na praça.","tem":["boneco de treino"],"inimigos":[]}],
+"portas":[
+{"de":"VI1","para":"BAMBUZAL","x":0,"y":2,"lado":"v"},{"de":"VI1","para":"VI2","x":3,"y":2,"lado":"v"},{"de":"VI2","para":"VI3","x":5,"y":2,"lado":"v"},
+{"de":"VI3","para":"VI4","x":8,"y":2,"lado":"v"},{"de":"VI4","para":"VI5","x":9,"y":0,"lado":"v"},
+{"de":"VI4","para":"VI6","x":8,"y":1,"lado":"v"},{"de":"VI6","para":"VI2","x":5,"y":1,"lado":"v","nota":"abre com a alavanca"},
+{"de":"VI2","para":"VI8","x":3,"y":1,"lado":"h"},{"de":"VI2","para":"VI7","x":3,"y":1,"lado":"v","nota":"pulo duplo"},{"de":"VI5","para":"CASA DE CHÁ","x":11,"y":0,"lado":"v"}]}

@@ -1,0 +1,20 @@
+{"regiao":"Miyajima","tela":"1 célula = 1 tela (1536x864)","inicio":"MI1","ganha":{},"salas":[
+{"id":"MI1","nome":"Praia de Miyajima","tipo":"plataforma","x":0,"y":1,"w":2,"h":1,"funcao":"Chegada pelo mar: os primeiros passos sobre a água, com pedras para recuperar o fôlego.","tem":["andar na água","moedas"],"inimigos":["1 lanceiro"]},
+{"id":"MI2","nome":"Pátio do santuário","tipo":"central","x":2,"y":0,"w":2,"h":2,"funcao":"Descanso no santuário. A Hotaru reza no Jizō junto com o Mukuro.","tem":["lanterna","Jizō"],"inimigos":[]},
+{"id":"MI3","nome":"Corredores sobre palafitas","tipo":"luta","x":4,"y":1,"w":3,"h":1,"funcao":"Luta nos corredores vermelhos, com os monges atirando do fundo.","tem":["assoalho que cede"],"inimigos":["1 monge","2 naginatas"]},
+{"id":"MI4","nome":"Poço da maré","tipo":"poço","x":7,"y":1,"w":1,"h":2,"funcao":"Descida até o nível do mar. A água fica no fundo.","tem":["água funda"],"inimigos":["1 fantasma"]},
+{"id":"MI5","nome":"Torii no mar","tipo":"plataforma","x":8,"y":2,"w":3,"h":1,"funcao":"Travessia longa sobre a água, sob o torii. O fôlego dá justo de uma pedra à outra.","tem":["andar na água"],"inimigos":["2 fantasmas"]},
+{"id":"MI6","nome":"Barco para Fukuoka","tipo":"arena","x":11,"y":2,"w":2,"h":1,"funcao":"Luta que fecha a região, no píer do barco.","tem":["barco"],"inimigos":["1 sombra","1 monge","1 lanceiro"]},
+{"id":"MI7","nome":"Bosque sagrado","tipo":"atalho","x":4,"y":0,"w":4,"h":1,"funcao":"Volta por cima, entre as árvores, até o santuário.","tem":["alavanca","baú: prata"],"inimigos":["1 sombra"]},
+{"id":"MI8","nome":"Passarela de madeira","tipo":"secreta","x":0,"y":0,"w":2,"h":1,"funcao":"Barreira roxa e água logo depois: usa os dois poderes juntos.","tem":["baú: vida máxima"],"inimigos":[]}],
+"portas":[
+{"de":"MI1","para":"IWAKUNI","x":0,"y":1,"lado":"v"},
+{"de":"MI1","para":"MI2","x":2,"y":1,"lado":"v"},
+{"de":"MI2","para":"MI3","x":4,"y":1,"lado":"v"},
+{"de":"MI3","para":"MI4","x":7,"y":1,"lado":"v"},
+{"de":"MI4","para":"MI7","x":7,"y":1,"lado":"h"},
+{"de":"MI7","para":"MI2","x":4,"y":0,"lado":"v","nota":"abre com a alavanca"},
+{"de":"MI4","para":"MI5","x":8,"y":2,"lado":"v"},
+{"de":"MI5","para":"MI6","x":11,"y":2,"lado":"v"},
+{"de":"MI6","para":"FUKUOKA","x":13,"y":2,"lado":"v"},
+{"de":"MI2","para":"MI8","x":2,"y":0,"lado":"v","nota":"corte do véu"}]}

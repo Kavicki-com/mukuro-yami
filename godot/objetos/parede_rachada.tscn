@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://objetos/quebravel.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/cenario/ky_parede_rachada.webp" id="2"]
+
+[sub_resource type="RectangleShape2D" id="forma"]
+size = Vector2(100,340)
+
+[node name="ParedeRachada" type="StaticBody2D"]
+z_index = -3
+script = ExtResource("1")
+textura = ExtResource("2")
+quadros = Array[PackedFloat32Array]([PackedFloat32Array(0, 148, 421, 73, 419, 1), PackedFloat32Array(152, 166, 421, 74, 419, 1), PackedFloat32Array(322, 193, 421, 96, 419, 1), PackedFloat32Array(519, 252, 421, 118, 419, 1), PackedFloat32Array(775, 233, 293, 117, 270, 1), PackedFloat32Array(1012, 196, 74, 100, 57, 1)])
+golpes = Array[PackedInt32Array]([PackedInt32Array(1), PackedInt32Array(2)])
+quebra = PackedInt32Array(3, 4, 5)
+escala = 0.8
+altura = 320.0
+som = "impDeep"
+voa = "fx_pedras"
+
+[node name="Corpo" type="CollisionShape2D" parent="."]
+position = Vector2(0, -170)
+shape = SubResource("forma")

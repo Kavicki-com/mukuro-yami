@@ -1,0 +1,160 @@
+1. Contato da bola de energia (Yomikage e monge): no Mukuro, no chão e na parede. É O MAIS IMPORTANTE.
+SALVAR COMO: fx_bola_impacto
+ANEXAR: chefe_yomikage_orbe_efeito.png
+
+===== COLE ISTO =====
+2D game visual effect sprite sheet for a side-scrolling action game.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, evenly spaced, wide empty gap between frames, frames do not touch or overlap, nothing cropped.
+Solid flat magenta background (#FF00FF) everywhere, no text, no numbers, no frame borders, no grid.
+EFFECT ONLY: no character, no weapon, no scenery, no floor.
+NO glow, NO halo and NO soft light around the effect: every shape has a crisp edge that goes straight into the flat magenta. Smoke and dust are solid painted shapes, not transparent. No pink and no magenta inside the effect.
+Hand-painted dark-fantasy anime style, dark ink outline, sharp hand-drawn shapes with 3 or 4 flat tones, same drawing style as the attached reference.
+Smooth animation: each frame is a small step from the previous one.
+
+EFFECT, 9 frames: Every frame is centered on the same point, the point of contact. The purple skull energy orb of the reference EXPLODES on contact. Frame 1: small white-violet flash, the skull squashed and cracking. Frames 2-3: the orb bursts open, the skull breaks into pieces, jagged violet flame tongues shoot out in all directions; frame 3 is the biggest, about twice as wide as the orb. Frames 4-6: the flames curl into a broken ring, skull fragments and sharp energy shards fly outward, the center becomes empty. Frames 7-9: only thin dark purple smoke wisps and a few shards, shrinking until almost nothing in frame 9. Colors: dark indigo, purple, lilac and near-white.
+=====================
+
+Se o fundo vier com degradê, brilho ou chão desenhado, responda:
+same sprite sheet, completely flat solid magenta #FF00FF background, no glow, no floor, no shadow
+
+
+2. Bola de energia desfeita pela espada.
+SALVAR COMO: fx_bola_cortada
+ANEXAR: chefe_yomikage_orbe_efeito.png
+
+===== COLE ISTO =====
+2D game visual effect sprite sheet for a side-scrolling action game.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, evenly spaced, wide empty gap between frames, frames do not touch or overlap, nothing cropped.
+Solid flat magenta background (#FF00FF) everywhere, no text, no numbers, no frame borders, no grid.
+EFFECT ONLY: no character, no weapon, no scenery, no floor.
+NO glow, NO halo and NO soft light around the effect: every shape has a crisp edge that goes straight into the flat magenta. Smoke and dust are solid painted shapes, not transparent. No pink and no magenta inside the effect.
+Hand-painted dark-fantasy anime style, dark ink outline, sharp hand-drawn shapes with 3 or 4 flat tones, same drawing style as the attached reference.
+Smooth animation: each frame is a small step from the previous one.
+
+EFFECT, 9 frames: Every frame is centered on the same point, the point of contact. The purple skull energy orb of the reference is CUT IN HALF by an invisible sword. Frame 1: a thin white diagonal slash line crosses the orb. Frames 2-4: the two halves slide apart along the cut, the skull split cleanly in two, white-violet energy leaking from the cut. Frames 5-7: both halves break up into flame scraps and small shards. Frames 8-9: a few thin wisps, almost nothing in frame 9. Do not draw the sword. Colors: dark indigo, purple, lilac and near-white.
+=====================
+
+Se o fundo vier com degradê, brilho ou chão desenhado, responda:
+same sprite sheet, completely flat solid magenta #FF00FF background, no glow, no floor, no shadow
+
+
+3. Espada acertando inimigo.
+SALVAR COMO: fx_corte_impacto
+ANEXAR: chefe_yomikage_raio_efeito.png
+
+===== COLE ISTO =====
+2D game visual effect sprite sheet for a side-scrolling action game.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, evenly spaced, wide empty gap between frames, frames do not touch or overlap, nothing cropped.
+Solid flat magenta background (#FF00FF) everywhere, no text, no numbers, no frame borders, no grid.
+EFFECT ONLY: no character, no weapon, no scenery, no floor.
+NO glow, NO halo and NO soft light around the effect: every shape has a crisp edge that goes straight into the flat magenta. Smoke and dust are solid painted shapes, not transparent. No pink and no magenta inside the effect.
+Hand-painted dark-fantasy anime style, dark ink outline, sharp hand-drawn shapes with 3 or 4 flat tones, same drawing style as the attached reference.
+Smooth animation: each frame is a small step from the previous one.
+
+EFFECT, 9 frames: Every frame is centered on the same point, the point of contact. Sword hit impact on a body, attack coming from the LEFT going RIGHT. Frame 1: small sharp white-yellow flash. Frames 2-3: a long thin spiky star burst stretched to the right, warm orange and pale yellow, with dark ink splashes flying to the right; frame 3 is the biggest. Frames 4-6: the star breaks into thin sparks and dark red-black ink drops. Frames 7-9: last few sparks and drops falling, almost nothing in frame 9. Use only the drawing style of the reference, not its colors: here pale yellow, orange and very dark red.
+=====================
+
+Se o fundo vier com degradê, brilho ou chão desenhado, responda:
+same sprite sheet, completely flat solid magenta #FF00FF background, no glow, no floor, no shadow
+
+
+4. Espada aparando um golpe (e rebatendo flecha).
+SALVAR COMO: fx_aparar
+ANEXAR: chefe_yomikage_raio_efeito.png
+
+===== COLE ISTO =====
+2D game visual effect sprite sheet for a side-scrolling action game.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, evenly spaced, wide empty gap between frames, frames do not touch or overlap, nothing cropped.
+Solid flat magenta background (#FF00FF) everywhere, no text, no numbers, no frame borders, no grid.
+EFFECT ONLY: no character, no weapon, no scenery, no floor.
+NO glow, NO halo and NO soft light around the effect: every shape has a crisp edge that goes straight into the flat magenta. Smoke and dust are solid painted shapes, not transparent. No pink and no magenta inside the effect.
+Hand-painted dark-fantasy anime style, dark ink outline, sharp hand-drawn shapes with 3 or 4 flat tones, same drawing style as the attached reference.
+Smooth animation: each frame is a small step from the previous one.
+
+EFFECT, 9 frames: Every frame is centered on the same point, the point of contact. Perfect parry, two steel blades clashing. Frame 1: tiny white point. Frames 2-3: a big sharp four-pointed white star with a thin broken ring around it; frame 3 is the biggest. Frames 4-6: the star shrinks, the ring opens and breaks, long thin steel sparks fly in all directions. Frames 7-9: last sparks fading, almost nothing in frame 9. Do not draw the blades. Use only the drawing style of the reference, not its colors: here white, pale teal and dark teal.
+=====================
+
+Se o fundo vier com degradê, brilho ou chão desenhado, responda:
+same sprite sheet, completely flat solid magenta #FF00FF background, no glow, no floor, no shadow
+
+
+5. Poeira ao cair no chão, frear, correr e bater na parede.
+SALVAR COMO: fx_poeira
+ANEXAR: chefe_yomikage_raio_efeito.png
+
+===== COLE ISTO =====
+2D game visual effect sprite sheet for a side-scrolling action game.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, evenly spaced, wide empty gap between frames, frames do not touch or overlap, nothing cropped.
+Solid flat magenta background (#FF00FF) everywhere, no text, no numbers, no frame borders, no grid.
+EFFECT ONLY: no character, no weapon, no scenery, no floor.
+NO glow, NO halo and NO soft light around the effect: every shape has a crisp edge that goes straight into the flat magenta. Smoke and dust are solid painted shapes, not transparent. No pink and no magenta inside the effect.
+Hand-painted dark-fantasy anime style, dark ink outline, sharp hand-drawn shapes with 3 or 4 flat tones, same drawing style as the attached reference.
+Smooth animation: each frame is a small step from the previous one.
+
+EFFECT, 9 frames: All frames share the same ground line at the bottom. Dust kicked up when someone lands on dry earth, spreading to both sides. Frame 1: small low puff. Frames 2-4: two rounded dust clouds roll outward left and right, low and wide, with a few pebbles; frame 4 is the widest. Frames 5-7: the clouds rise a little, curl and break into smaller puffs. Frames 8-9: tiny last puffs, almost nothing in frame 9. Use only the drawing style of the reference, not its colors: here muted beige, sand and brown.
+=====================
+
+Se o fundo vier com degradê, brilho ou chão desenhado, responda:
+same sprite sheet, completely flat solid magenta #FF00FF background, no glow, no floor, no shadow
+
+
+6. Inimigo morrendo e chefe sumindo na sombra.
+SALVAR COMO: fx_morte_sombra
+ANEXAR: chefe_yomikage_raio_efeito.png
+
+===== COLE ISTO =====
+2D game visual effect sprite sheet for a side-scrolling action game.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, evenly spaced, wide empty gap between frames, frames do not touch or overlap, nothing cropped.
+Solid flat magenta background (#FF00FF) everywhere, no text, no numbers, no frame borders, no grid.
+EFFECT ONLY: no character, no weapon, no scenery, no floor.
+NO glow, NO halo and NO soft light around the effect: every shape has a crisp edge that goes straight into the flat magenta. Smoke and dust are solid painted shapes, not transparent. No pink and no magenta inside the effect.
+Hand-painted dark-fantasy anime style, dark ink outline, sharp hand-drawn shapes with 3 or 4 flat tones, same drawing style as the attached reference.
+Smooth animation: each frame is a small step from the previous one.
+
+EFFECT, 9 frames: All frames share the same ground line at the bottom. A dark curse leaving a dead body: black ink smoke. Frames 1-2: dark ink-like smoke seeps up from the ground. Frames 3-5: it rises and twists into curling hooks and tongues about as tall as a person; frame 5 is the biggest. Frames 6-7: the smoke tears apart into strips and ash flakes, a few red embers. Frames 8-9: last ash flakes going up, almost nothing in frame 9. Use only the drawing style of the reference. Colors: near-black, very dark indigo, a few small dark red embers.
+=====================
+
+Se o fundo vier com degradê, brilho ou chão desenhado, responda:
+same sprite sheet, completely flat solid magenta #FF00FF background, no glow, no floor, no shadow
+
+
+7. Hotaru aparecendo, especial dela e cura do onigiri.
+SALVAR COMO: fx_espirito_verde
+ANEXAR: chefe_yomikage_orbe_efeito.png
+
+===== COLE ISTO =====
+2D game visual effect sprite sheet for a side-scrolling action game.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, evenly spaced, wide empty gap between frames, frames do not touch or overlap, nothing cropped.
+Solid flat magenta background (#FF00FF) everywhere, no text, no numbers, no frame borders, no grid.
+EFFECT ONLY: no character, no weapon, no scenery, no floor.
+NO glow, NO halo and NO soft light around the effect: every shape has a crisp edge that goes straight into the flat magenta. Smoke and dust are solid painted shapes, not transparent. No pink and no magenta inside the effect.
+Hand-painted dark-fantasy anime style, dark ink outline, sharp hand-drawn shapes with 3 or 4 flat tones, same drawing style as the attached reference.
+Smooth animation: each frame is a small step from the previous one.
+
+EFFECT, 9 frames: All frames share the same ground line at the bottom. A burst of friendly firefly spirit energy. Frames 1-2: small green sparks gather near the ground. Frames 3-5: soft curling green spirit flames rise about as tall as a person, with firefly lights spinning around, hollow center; frame 5 is the biggest. Frames 6-7: the flames open and break into floating lights. Frames 8-9: a few firefly lights going up, almost nothing in frame 9. No skull. Use only the drawing style of the reference, not its colors: here pale yellow-green, green and dark green.
+=====================
+
+Se o fundo vier com degradê, brilho ou chão desenhado, responda:
+same sprite sheet, completely flat solid magenta #FF00FF background, no glow, no floor, no shadow
+
+
+8. Barril do carregador quebrando.
+SALVAR COMO: fx_barril_quebra
+ANEXAR: obj_barril.jpeg
+
+===== COLE ISTO =====
+2D game visual effect sprite sheet for a side-scrolling action game.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, evenly spaced, wide empty gap between frames, frames do not touch or overlap, nothing cropped.
+Solid flat magenta background (#FF00FF) everywhere, no text, no numbers, no frame borders, no grid.
+EFFECT ONLY: no character, no weapon, no scenery, no floor.
+NO glow, NO halo and NO soft light around the effect: every shape has a crisp edge that goes straight into the flat magenta. Smoke and dust are solid painted shapes, not transparent. No pink and no magenta inside the effect.
+Hand-painted dark-fantasy anime style, dark ink outline, sharp hand-drawn shapes with 3 or 4 flat tones, same drawing style as the attached reference.
+Smooth animation: each frame is a small step from the previous one.
+
+EFFECT, 9 frames: All frames share the same ground line at the bottom. The wooden barrel of the reference SMASHES. Frame 1: the barrel cracked and squashed. Frames 2-3: it bursts, curved wooden staves and the metal hoops fly outward, splinters and a little dust; frame 3 is the biggest. Frames 4-6: the pieces fly in arcs and start falling, spinning. Frames 7-9: the pieces hit the ground line, bounce and lie flat. Same wood color and same hoops as the reference.
+=====================
+
+Se o fundo vier com degradê, brilho ou chão desenhado, responda:
+same sprite sheet, completely flat solid magenta #FF00FF background, no glow, no floor, no shadow
+
+

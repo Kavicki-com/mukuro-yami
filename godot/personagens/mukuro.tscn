@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://personagens/mukuro.gd" id="1_mukuro"]
+[ext_resource type="Shader" path="res://personagens/brilho.gdshader" id="2_brilho"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_corpo"]
+size = Vector2(70, 240)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_brilho"]
+shader = ExtResource("2_brilho")
+
+[node name="Mukuro" type="CharacterBody2D"]
+script = ExtResource("1_mukuro")
+
+[node name="Colisao" type="CollisionShape2D" parent="."]
+position = Vector2(0, -120)
+shape = SubResource("RectangleShape2D_corpo")
+
+[node name="Rastros" type="Node2D" parent="."]
+top_level = true
+z_index = -1
+
+[node name="Sprite" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_brilho")
+centered = false
+region_enabled = true
+
+[node name="Camera" type="Camera2D" parent="."]
+process_callback = 0
+offset = Vector2(0, -140)
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0

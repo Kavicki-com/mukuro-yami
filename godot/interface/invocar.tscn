@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://interface/invocar.gd" id="1_inv"]
+
+[node name="Invocar" type="CanvasLayer"]
+layer = 21
+script = ExtResource("1_inv")
+
+[node name="Tela" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2

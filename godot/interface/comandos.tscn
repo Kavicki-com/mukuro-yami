@@ -1,0 +1,31 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://interface/comandos.gd" id="1_comandos"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fundo"]
+bg_color = Color(0, 0, 0, 0.55)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+
+[node name="Comandos" type="CanvasLayer"]
+script = ExtResource("1_comandos")
+
+[node name="Painel" type="PanelContainer" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -24.0
+offset_top = 24.0
+offset_right = -24.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_fundo")
+
+[node name="Texto" type="Label" parent="Painel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17

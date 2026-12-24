@@ -1,0 +1,188 @@
+ANIMAÇÕES QUE HOJE SÃO FEITAS POR CÓDIGO (13 folhas)
+
+Uma conversa nova para cada folha, com as imagens indicadas anexadas NA ORDEM. Proporção 21:9 ou a mais larga.
+Baixar em tamanho original e guardar em docs/gemini/animacoes com o nome da folha.
+
+==================================================
+FOLHA 1 - SALVAR COMO: fx_pedras
+ANEXAR: ref_pedra.png
+==================================================
+2D game visual effect sprite sheet for a side-scrolling action game.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, evenly spaced, wide empty gap between frames, frames do not touch or overlap, nothing cropped.
+Solid flat magenta background (#FF00FF) everywhere, no text, no numbers, no frame borders, no grid.
+EFFECT ONLY: no character, no weapon, no scenery, no floor.
+NO glow, NO halo and NO soft light around the effect: every shape has a crisp edge that goes straight into the flat magenta. Smoke, dust and water are solid painted shapes, not transparent. No pink and no magenta inside the effect.
+Hand-painted dark-fantasy anime style, dark ink outline, sharp hand-drawn shapes with 3 or 4 flat tones, same drawing style as the attached reference.
+Smooth animation: each frame is a small step from the previous one.
+
+EFFECT, 9 frames: Chunks of a gray castle stone wall burst out where a sword hits it. The blow comes from the LEFT, so pieces fly back to the LEFT and up, then fall. Every frame is centered on the same point, the point of contact. Frame 1: small burst of stone chips and a short crack flash. Frames 2-3: many SMALL angular stone chips, each one no bigger than one brick, spread in a fan with a puff of gray dust; frame 3 is the biggest. Frames 4-6: the chips spin and fall in an arc, dust opens and thins. Frames 7-9: last chips low, falling, almost nothing in frame 9. Colors: cool dark grays, a little pale dust.
+
+==================================================
+FOLHA 2 - SALVAR COMO: fx_lascas
+ANEXAR: ref_madeira.png
+==================================================
+2D game visual effect sprite sheet for a side-scrolling action game.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, evenly spaced, wide empty gap between frames, frames do not touch or overlap, nothing cropped.
+Solid flat magenta background (#FF00FF) everywhere, no text, no numbers, no frame borders, no grid.
+EFFECT ONLY: no character, no weapon, no scenery, no floor.
+NO glow, NO halo and NO soft light around the effect: every shape has a crisp edge that goes straight into the flat magenta. Smoke, dust and water are solid painted shapes, not transparent. No pink and no magenta inside the effect.
+Hand-painted dark-fantasy anime style, dark ink outline, sharp hand-drawn shapes with 3 or 4 flat tones, same drawing style as the attached reference.
+Smooth animation: each frame is a small step from the previous one.
+
+EFFECT, 9 frames: Splinters of an old dark brown wooden plank wall burst out where a sword hits it. The blow comes from the LEFT, so pieces fly back to the LEFT and up, then fall. Every frame is centered on the same point, the point of contact. Frame 1: small burst of thin splinters. Frames 2-3: many SMALL long sharp wood splinters and a few short broken plank ends spread in a fan, with a little brown dust; frame 3 is the biggest. Frames 4-6: the splinters spin and fall in an arc. Frames 7-9: last splinters low, falling, almost nothing in frame 9. Colors: dark brown wood, lighter raw wood on the broken edges.
+
+==================================================
+FOLHA 3 - SALVAR COMO: mk_bau
+ANEXAR: ref_mukuro_agachar.png   ref_bau.png
+==================================================
+2D game sprite sheet, side view, character facing RIGHT, full body, same character design as the attached reference image.
+EXACTLY 9 frames in ONE single horizontal row, same scale, same ground line, evenly spaced, wide empty gap between frames, no overlapping, nothing cropped.
+Solid flat magenta background (#FF00FF) everywhere, no floor, no shadows, no text, no numbers, no frame borders, NO glow around the character.
+Hand-painted anime style, clean dark outline, Edo-period Japan, dark fantasy, consistent with the reference.
+CHARACTER: Mukuro, a tall young ronin: long white hair, wide conical straw hat, teal scarf, dark blue kimono, dark grey hakama, straw sandals, sheathed katana at the waist. Same size and proportions as in the reference.
+Smooth animation: each frame is a small step from the previous one.
+
+ANIMATION, 9 frames: Mukuro kneels and opens a treasure chest that is on the ground in front of him, on his right side. DO NOT DRAW THE CHEST, only Mukuro (the second image only shows its size: it reaches his knee when he stands). Frame 1: standing relaxed. Frames 2-3: bends his knees and goes down on one knee. Frame 4: on one knee, both hands reaching forward and low, on the edge of the lid. Frames 5-6: pushes the lid up, hands rising to chest height. Frame 7: still on one knee, leans forward, one hand reaching inside. Frame 8: starts to stand, closed hand near his chest. Frame 9: standing relaxed, same as frame 1. The katana stays sheathed at the waist in all frames.
+
+==================================================
+FOLHA 4 - SALVAR COMO: mk_velho
+ANEXAR: ref_mukuro_parado.png
+==================================================
+2D game sprite sheet, side view, character facing RIGHT, full body, same character design as the attached reference image.
+EXACTLY 9 frames in ONE single horizontal row, same scale, same ground line, evenly spaced, wide empty gap between frames, no overlapping, nothing cropped.
+Solid flat magenta background (#FF00FF) everywhere, no floor, no shadows, no text, no numbers, no frame borders, NO glow around the character.
+Hand-painted anime style, clean dark outline, Edo-period Japan, dark fantasy, consistent with the reference.
+CHARACTER: Mukuro, a tall young ronin: long white hair, wide conical straw hat, teal scarf, dark blue kimono, dark grey hakama, straw sandals, sheathed katana at the waist. Same size and proportions as in the reference.
+Smooth animation: each frame is a small step from the previous one.
+
+ANIMATION, 9 frames: The curse makes Mukuro grow OLD in seconds, he does NOT fall and does NOT die. Frame 1: standing, looks at his own open hand. Frame 2: his shoulders drop, the hand gets thin. Frame 3: back starts to bend, face with first wrinkles. Frame 4: cheeks sink, a short white beard appears, hair gets thinner. Frame 5: back very bent, long white beard, bony hands, clothes loose on a thin body. Frame 6: takes the sheathed katana from the waist and sets it on the ground as a walking cane. Frame 7: leans on it with both hands, very old man, trembling. Frame 8: the same pose, head lower. Frame 9: the same pose, head slightly higher, scarf moving. Frames 7, 8 and 9 repeat as a breathing loop: same place, same size. He keeps the straw hat, teal scarf and dark blue kimono in all frames, now worn and faded.
+
+==================================================
+FOLHA 5 - SALVAR COMO: mk_afunda
+ANEXAR: ref_mukuro_queda.png
+==================================================
+2D game sprite sheet, side view, character facing RIGHT, full body, same character design as the attached reference image.
+EXACTLY 9 frames in ONE single horizontal row, same scale, same ground line, evenly spaced, wide empty gap between frames, no overlapping, nothing cropped.
+Solid flat magenta background (#FF00FF) everywhere, no floor, no shadows, no text, no numbers, no frame borders, NO glow around the character.
+Hand-painted anime style, clean dark outline, Edo-period Japan, dark fantasy, consistent with the reference.
+CHARACTER: Mukuro, a tall young ronin: long white hair, wide conical straw hat, teal scarf, dark blue kimono, dark grey hakama, straw sandals, sheathed katana at the waist. Same size and proportions as in the reference.
+Smooth animation: each frame is a small step from the previous one.
+
+ANIMATION, 9 frames: Mukuro sinks in deep water, seen from the side. DO NOT DRAW WATER, bubbles or splash, only him. All 9 frames have the same size and the same center. Frames 1-2: falling feet first, arms up, surprised, hair and scarf pulled up. Frames 3-5: body slows down and leans back, arms open, hair, scarf and hakama floating upward. Frames 6-7: body almost horizontal, face up, arms floating above him, one hand reaching up. Frames 8-9: limp, eyes closed, the hand still up. The straw hat stays on, tied with its cord. The katana stays at the waist.
+
+==================================================
+FOLHA 6 - SALVAR COMO: fx_agua_queda
+ANEXAR: ref_poeira.png
+==================================================
+2D game visual effect sprite sheet for a side-scrolling action game.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, evenly spaced, wide empty gap between frames, frames do not touch or overlap, nothing cropped.
+Solid flat magenta background (#FF00FF) everywhere, no text, no numbers, no frame borders, no grid.
+EFFECT ONLY: no character, no weapon, no scenery, no floor.
+NO glow, NO halo and NO soft light around the effect: every shape has a crisp edge that goes straight into the flat magenta. Smoke, dust and water are solid painted shapes, not transparent. No pink and no magenta inside the effect.
+Hand-painted dark-fantasy anime style, dark ink outline, sharp hand-drawn shapes with 3 or 4 flat tones, same drawing style as the attached reference.
+Smooth animation: each frame is a small step from the previous one.
+
+EFFECT, 9 frames: A heavy body falls into deep water: BIG SPLASH seen exactly from the side. The water surface is one flat horizontal line at the SAME height in all frames, near the bottom; draw only the splash above it, NOT the surface. Frame 1: low wide ring of water rising. Frames 2-3: tall crown of water, two curved walls opening left and right with sharp tips. Frame 4: the biggest, a tall central column between the two walls and big drops in the air. Frames 5-6: the column breaks into drops, the walls fall outward. Frames 7-8: drops falling, low foam. Frame 9: a thin line of foam. Colors: dark teal water, pale blue-white foam. Use only the drawing style of the reference, not its colors.
+
+==================================================
+FOLHA 7 - SALVAR COMO: fx_agua_passo
+ANEXAR: ref_poeira.png
+==================================================
+2D game visual effect sprite sheet for a side-scrolling action game.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, evenly spaced, wide empty gap between frames, frames do not touch or overlap, nothing cropped.
+Solid flat magenta background (#FF00FF) everywhere, no text, no numbers, no frame borders, no grid.
+EFFECT ONLY: no character, no weapon, no scenery, no floor.
+NO glow, NO halo and NO soft light around the effect: every shape has a crisp edge that goes straight into the flat magenta. Smoke, dust and water are solid painted shapes, not transparent. No pink and no magenta inside the effect.
+Hand-painted dark-fantasy anime style, dark ink outline, sharp hand-drawn shapes with 3 or 4 flat tones, same drawing style as the attached reference.
+Smooth animation: each frame is a small step from the previous one.
+
+EFFECT, 9 frames: A light foot touches the surface of still water: small ripple seen from the side, almost flat. All frames are centered on the same point. Frame 1: a dot of pale green light and two tiny drops. Frames 2-5: one thin flat ellipse ring opens, a second smaller ring is born inside it, three or four tiny drops jump. Frames 6-9: the rings get wider, thinner and break into short dashes, almost nothing in frame 9. Rings are very flat ellipses, 5 times wider than tall. Colors: pale green-white like firefly light, with a little teal. Use only the drawing style of the reference, not its colors.
+
+==================================================
+FOLHA 8 - SALVAR COMO: fx_pulo2
+ANEXAR: ref_espirito_verde.png
+==================================================
+2D game visual effect sprite sheet for a side-scrolling action game.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, evenly spaced, wide empty gap between frames, frames do not touch or overlap, nothing cropped.
+Solid flat magenta background (#FF00FF) everywhere, no text, no numbers, no frame borders, no grid.
+EFFECT ONLY: no character, no weapon, no scenery, no floor.
+NO glow, NO halo and NO soft light around the effect: every shape has a crisp edge that goes straight into the flat magenta. Smoke, dust and water are solid painted shapes, not transparent. No pink and no magenta inside the effect.
+Hand-painted dark-fantasy anime style, dark ink outline, sharp hand-drawn shapes with 3 or 4 flat tones, same drawing style as the attached reference.
+Smooth animation: each frame is a small step from the previous one.
+
+EFFECT, 9 frames: A magic push in the air under the feet of a character who jumps a second time in mid-air. All frames are centered on the same point, under the feet. Frame 1: small bright green-white spark. Frames 2-3: a flat ring of green firefly light opens to the sides, with four curved wind strokes going DOWN; frame 3 is the biggest. Frames 4-6: the ring breaks into small green flames and wisps that go down and out. Frames 7-9: seven or eight tiny fireflies spread and go out, almost nothing in frame 9. The ring is a flat ellipse, 3 times wider than tall. Colors: pale green, yellow-green, near-white, like the reference.
+
+==================================================
+FOLHA 9 - SALVAR COMO: fx_vagalumes
+ANEXAR: ref_espirito_verde.png
+==================================================
+2D game visual effect sprite sheet for a side-scrolling action game.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, evenly spaced, wide empty gap between frames, frames do not touch or overlap, nothing cropped.
+Solid flat magenta background (#FF00FF) everywhere, no text, no numbers, no frame borders, no grid.
+EFFECT ONLY: no character, no weapon, no scenery, no floor.
+NO glow, NO halo and NO soft light around the effect: every shape has a crisp edge that goes straight into the flat magenta. Smoke, dust and water are solid painted shapes, not transparent. No pink and no magenta inside the effect.
+Hand-painted dark-fantasy anime style, dark ink outline, sharp hand-drawn shapes with 3 or 4 flat tones, same drawing style as the attached reference.
+Smooth animation: each frame is a small step from the previous one.
+
+EFFECT, 9 frames: A small swarm of green fireflies rises gently from the ground and goes out, when a prayer is answered. The ground line is the same in all frames, at the bottom. Frame 1: three small lights near the ground. Frames 2-4: about fourteen small green lights rise in a loose spiral, each one a tiny insect of light with a short curved tail. Frames 5-6: the widest and tallest. Frames 7-9: they spread and go out one by one, almost nothing in frame 9. No spirit, no person, no face. Colors: yellow-green, pale green, near-white.
+
+==================================================
+FOLHA 10 - SALVAR COMO: fx_luz_ouro
+ANEXAR: ref_impacto.png
+==================================================
+2D game visual effect sprite sheet for a side-scrolling action game.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, evenly spaced, wide empty gap between frames, frames do not touch or overlap, nothing cropped.
+Solid flat magenta background (#FF00FF) everywhere, no text, no numbers, no frame borders, no grid.
+EFFECT ONLY: no character, no weapon, no scenery, no floor.
+NO glow, NO halo and NO soft light around the effect: every shape has a crisp edge that goes straight into the flat magenta. Smoke, dust and water are solid painted shapes, not transparent. No pink and no magenta inside the effect.
+Hand-painted dark-fantasy anime style, dark ink outline, sharp hand-drawn shapes with 3 or 4 flat tones, same drawing style as the attached reference.
+Smooth animation: each frame is a small step from the previous one.
+
+EFFECT, 9 frames: Warm golden sparks rise when a sword is sharpened or a stone lantern gives rest. All frames are centered on the same point. Frame 1: small pale yellow star. Frames 2-3: the star opens with six thin rays and about twelve small sparks; frame 3 is the biggest. Frames 4-6: rays disappear, the sparks rise slowly in curved lines. Frames 7-9: few tiny sparks high up, almost nothing in frame 9. Colors: gold, pale yellow, warm white. No red and no dark drops.
+
+==================================================
+FOLHA 11 - SALVAR COMO: fx_sangue_sombra
+ANEXAR: ref_impacto.png
+==================================================
+2D game visual effect sprite sheet for a side-scrolling action game.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, evenly spaced, wide empty gap between frames, frames do not touch or overlap, nothing cropped.
+Solid flat magenta background (#FF00FF) everywhere, no text, no numbers, no frame borders, no grid.
+EFFECT ONLY: no character, no weapon, no scenery, no floor.
+NO glow, NO halo and NO soft light around the effect: every shape has a crisp edge that goes straight into the flat magenta. Smoke, dust and water are solid painted shapes, not transparent. No pink and no magenta inside the effect.
+Hand-painted dark-fantasy anime style, dark ink outline, sharp hand-drawn shapes with 3 or 4 flat tones, same drawing style as the attached reference.
+Smooth animation: each frame is a small step from the previous one.
+
+EFFECT, 9 frames: A man is hit by a blade: short burst of very dark red ink, blow coming from the LEFT and going RIGHT. All frames are centered on the same point. Frame 1: one short dark red stroke. Frames 2-3: a fan of ink drops and two long curved ink strokes to the right; frame 3 is the biggest. Frames 4-6: the drops fall in an arc. Frames 7-9: last few drops low, almost nothing in frame 9. Like brush ink on paper, no gore, no body. Colors: very dark red and black.
+
+==================================================
+FOLHA 12 - SALVAR COMO: fx_fumaca_sombra
+ANEXAR: ref_sombra.png
+==================================================
+2D game visual effect sprite sheet for a side-scrolling action game.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, evenly spaced, wide empty gap between frames, frames do not touch or overlap, nothing cropped.
+Solid flat magenta background (#FF00FF) everywhere, no text, no numbers, no frame borders, no grid.
+EFFECT ONLY: no character, no weapon, no scenery, no floor.
+NO glow, NO halo and NO soft light around the effect: every shape has a crisp edge that goes straight into the flat magenta. Smoke, dust and water are solid painted shapes, not transparent. No pink and no magenta inside the effect.
+Hand-painted dark-fantasy anime style, dark ink outline, sharp hand-drawn shapes with 3 or 4 flat tones, same drawing style as the attached reference.
+Smooth animation: each frame is a small step from the previous one.
+
+EFFECT, 9 frames: A cloud of black-violet shadow smoke where a sorcerer or ninja disappears. The ground line is the same in all frames, at the bottom. The cloud is as tall as a standing man. Frame 1: small dark puff at the center. Frames 2-4: it swells into thick curled smoke with sharp flame-like tips; frame 4 is the biggest. Frames 5-7: it opens in the middle and breaks into separate curls. Frames 8-9: thin wisps, almost nothing in frame 9. Colors: near-black, dark indigo, dark violet. No person, no face, no skull.
+
+==================================================
+FOLHA 13 - SALVAR COMO: fx_palha
+ANEXAR: ref_madeira.png
+==================================================
+2D game visual effect sprite sheet for a side-scrolling action game.
+EXACTLY 9 frames in ONE single horizontal row, same scale in every frame, evenly spaced, wide empty gap between frames, frames do not touch or overlap, nothing cropped.
+Solid flat magenta background (#FF00FF) everywhere, no text, no numbers, no frame borders, no grid.
+EFFECT ONLY: no character, no weapon, no scenery, no floor.
+NO glow, NO halo and NO soft light around the effect: every shape has a crisp edge that goes straight into the flat magenta. Smoke, dust and water are solid painted shapes, not transparent. No pink and no magenta inside the effect.
+Hand-painted dark-fantasy anime style, dark ink outline, sharp hand-drawn shapes with 3 or 4 flat tones, same drawing style as the attached reference.
+Smooth animation: each frame is a small step from the previous one.
+
+EFFECT, 9 frames: A straw scarecrow bursts apart. The ground line is the same in all frames, at the bottom. The burst is as tall as a standing man. Frame 1: straw bundle swelling, straws sticking out. Frames 2-3: explosion of long golden straws, a few torn pieces of dark blue cloth and two bits of rope; frame 3 is the biggest. Frames 4-6: straw spins and falls in arcs. Frames 7-9: last straws near the ground, almost nothing in frame 9. Colors: dry gold straw, dark blue cloth. Use only the drawing style of the reference, not its colors.
+
+FOLHA 14 - SALVAR COMO: ho_chora
+ANEXAR: ref_hotaru.png
+==================================================
+2D game sprite sheet, side view, character facing RIGHT, full body, same character design as the attached reference image. EXACTLY 9 frames in ONE single horizontal row, same scale, same ground line, evenly spaced, wide empty gap between frames, no overlapping, nothing cropped. Transparent background, no floor, no shadows, no text, no numbers, no frame borders, no glow, no floating lights. Hand-painted anime style, clean dark outline, Edo-period Japan. CHARACTER: Hotaru, a little ghost girl: short black bob hair, lilac kimono, dark purple obi with a bow on the back, bare feet. Same size and proportions as in the reference. She is fully clothed and unhurt. Smooth animation: each frame is a small step from the previous one. ANIMATION, 9 frames: Hotaru sees her friend fall and cries for him. Frame 1: standing, shocked, hands near the chest. Frame 2: eyes fill with tears, shoulders rise. Frame 3: knees bend, going down. Frame 4: lands on her knees, sitting on her heels. Frame 5: kneeling, head down, both hands rise to the face, tears run. Frame 6: kneeling, crying, wiping her eyes with both hands. Frame 7: the same pose, sob, shoulders up. Frame 8: the same pose, head lower, a tear falls. Frame 9: the same pose, head slightly higher. Frames 6 to 9 repeat as a crying loop: same place, same size.
