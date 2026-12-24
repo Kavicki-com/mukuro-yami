@@ -1,0 +1,19 @@
+Modelo: Nano Banana 2.1 em todas (o Nano Banana 3 acusou limite de uso no primeiro envio). 16:9, x1, 0 crédito.
+Saída do 2.1: 1376x768 (não há opção 2K neste modelo).
+Os itens não listados usaram o prompt do PROMPTS.md.
+
+Anexos trocados (para gerar em lote):
+- ryuga_derrotado_03: R04 + ref_ryuga.
+- R05f: R04 + ref_ryuga ("same samurai as the second attached picture").
+- ryuga_derrotado_07: R04 + ref_hotaru.
+
+Correções:
+- R01i: a versão escolhida é um "zoom" sobre a 1ª geração (anexo: ela mesma), mantendo o parapeito horizontal atrás dele.
+- ryuga_derrotado_02: depois da 1ª geração, edição: ponta do cachecol atrás do ombro, sem cobrir o rosto da menina.
+- R08i: anexo só R04 (fita descrita no texto); depois, edição para tirar contas brancas da fita.
+- R06f: duas edições a mais só para fechar a boca.
+
+VÍDEOS (Omni 1.2 Flash, 720p, x1, uma tentativa cada, 108 créditos previstos): prompts da PARTE 2 do PROMPTS.md.
+abertura_08 (6 s, 18), ryuga_derrotado_01 (8 s, 24), 05 (6 s, 18), 06 (8 s, 24), 08 (8 s, 24).
+Mudanças: no 05 a mão começa fechada junto do peito, na borda do haori; no 08 o ronin dá um passo curto antes de pegar a fita.
+Parados com zoom no jogo: 02, 03, 04 (R04_limpo) e 07.

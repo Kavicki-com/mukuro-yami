@@ -120,6 +120,8 @@ func _ready() -> void:
 
 
 func _input(e: InputEvent) -> void:
+	if not OS.is_debug_build():
+		return     # só para testar: não existe no jogo exportado
 	var abre: bool = e is InputEventKey and e.pressed and not e.echo and e.physical_keycode == KEY_F4
 	if visible and (abre or e.is_action_pressed("ui_cancel")):
 		fechar()

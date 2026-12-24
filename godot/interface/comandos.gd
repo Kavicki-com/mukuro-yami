@@ -53,7 +53,10 @@ func _ready() -> void:
 
 
 func _escrever() -> void:
-	($Painel/Texto as Label).text = TEXTO.format(BOTOES.nomes())
+	var t := TEXTO
+	if not OS.is_debug_build():
+		t = t.replace("    ESCOLHER ÁREA: F4", "").replace("INVOCAR INIMIGO: F2 (ou pela pausa)\n", "")
+	($Painel/Texto as Label).text = t.format(BOTOES.nomes())
 
 
 func _unhandled_input(e: InputEvent) -> void:

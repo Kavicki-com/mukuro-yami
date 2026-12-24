@@ -14,7 +14,7 @@ Mukuro morreu procurando a sobrinha. No limbo, foi ela que o encontrou, pegou na
 
 1. **Antes.** Shirō Yamagata é um samurai de Kyoto, bom de espada e ruim de conversa. A sobrinha, Hotaru, de 7 anos, anda atrás dele por toda parte.
 2. **A noite da ponte.** Os dois são atacados na ponte da névoa. Ele fica para lutar e manda: "Corre e não olha para trás". Ela cai no escuro, entre as tábuas quebradas.
-3. **Ryūga vê e não ajuda.** Companheiro de clã de Shirō, sempre o segundo, sempre comparado a ele. Naquela noite está na ponte e ouve a menina chamar pelo tio. Pensa: "Que ele perca alguma coisa, uma vez". Espera só um instante. Quando corre, ela já caiu. Ele a enterra junto da ponte, põe um Jizō no lugar e não conta a ninguém.
+3. **Ryūga vê e não ajuda.** Companheiro de clã de Shirō, sempre o segundo, sempre comparado a ele. Antes disso, o clã foi atacado: Shirō tinha jurado guardar a casa do Ryūga e não apareceu, e o Ryūga viu a esposa morrer. Culpa o Shirō por isso. Naquela noite está na ponte e ouve a menina chamar pelo tio. Pensa: "Que ele perca alguém também". Espera só um instante. Quando corre, ela já caiu. Ele a enterra junto da ponte, põe um Jizō no lugar e não conta a ninguém.
 4. **Shirō morre.** Procura por dias, sem comer nem dormir, e cai na estrada de Kyoto.
 5. **O limbo.** Uma margem de rio sem lua. Ele não lembra o próprio nome. Um vaga-lume se aproxima: é ela. "Achei você, tio. Vem, é por aqui."
 6. **A volta.** Yomikage vê o que nunca tinha visto: uma alma capaz de trazer um morto de volta. Agarra a menina. Shirō corta a mão dele, e os dois caem no mundo dos vivos.
@@ -122,10 +122,10 @@ Médico que matou uma paciente por engano. Pediu para a mão nunca mais tremer. 
 > **Mukuro:** Médico ruim. Vamos.
 
 ## 9. Iwakuni: Ryūga, a inveja e o remorso
-Fez o pacto com o Yomikage para vencer o Shirō uma vez na vida. Em cinquenta anos, a inveja virou remorso, e ele não consegue largar nenhum dos dois. Recebe o Mukuro como rival, e a verdade só sai quando perde.
+Fez o pacto com o Yomikage para vencer o Shirō uma vez na vida, e por isso não envelheceu: continua com a cara de cinquenta anos atrás. Viu a esposa morrer e culpa o Shirō, que tinha jurado guardar a casa dele. À inveja e à culpa juntou-se o remorso pela menina, e ele não consegue largar nada disso. Recebe o Mukuro como rival, e a verdade só sai quando perde.
 
 **Antes da luta:**
-> **Ryūga:** Cinquenta anos, Shirō. E ainda é de você que todos falam.
+> **Ryūga:** Cinquenta anos, Shirō. E nem um fio branco em mim. Foi o preço do feiticeiro.
 > **Mukuro:** Sai da ponte, Ryūga. A menina está com frio.
 > **Ryūga:** …Você ainda fala dela assim.
 > **Hotaru:** Oi, tio Ryūga.
@@ -133,9 +133,9 @@ Fez o pacto com o Yomikage para vencer o Shirō uma vez na vida. Em cinquenta an
 Ele não consegue olhar para ela. Puxa a espada.
 
 **Derrotado:**
-> **Ryūga:** Eu estava lá. Na ponte. Ela chamou por você, e eu ouvi.
+> **Ryūga:** Minha mulher morreu na minha frente, Shirō. Você jurou guardar a minha porta, e não veio.
 > **Mukuro:** Cala a boca.
-> **Ryūga:** Eu quis que você perdesse uma vez. Uma só. Quando corri, já era tarde. Eu a enterrei com as minhas mãos.
+> **Ryūga:** Aí, na ponte, a menina chamou por você. E eu ouvi. Eu quis que você perdesse alguém também. Quando corri, já era tarde. Eu a enterrei com as minhas mãos.
 > **Mukuro:** Ela está do meu lado.
 > **Ryūga:** Eu sei. É por isso que ela não descansa.
 

@@ -54,7 +54,7 @@ func _process(dt: float) -> void:
 	aviso_t = maxf(0.0, aviso_t - dt)
 	if not visible:
 		# não abre por cima da árvore de habilidades
-		if Input.is_action_just_pressed("invocar") and not get_tree().paused:
+		if OS.is_debug_build() and Input.is_action_just_pressed("invocar") and not get_tree().paused:
 			abrir()
 		return
 	if _acabou_de_abrir:

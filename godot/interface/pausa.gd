@@ -34,8 +34,10 @@ func _ready() -> void:
 	nota.add_theme_color_override("font_color", Color(0.65, 0.63, 0.7))
 	caixa.add_child(nota)
 	_primeiro = MENU.botao(caixa, "Voltar ao jogo", fechar)
-	MENU.botao(caixa, "Escolher área (teste)", _areas)
-	MENU.botao(caixa, "Invocar inimigo (teste)", _invocar)
+	# os menus de teste não entram no jogo exportado
+	if OS.is_debug_build():
+		MENU.botao(caixa, "Escolher área (teste)", _areas)
+		MENU.botao(caixa, "Invocar inimigo (teste)", _invocar)
 	MENU.botao(caixa, "Sair para o título", _titulo)
 	MENU.botao(caixa, "Fechar o jogo", _sair)
 

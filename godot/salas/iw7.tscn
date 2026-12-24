@@ -182,7 +182,7 @@ script = ExtResource("cena")
 id = "iw7_ryuga_antes"
 gatilho = "chefe_antes"
 chave = "chefe_ryuga"
-falas = "Ryūga: Cinquenta anos, Shirō. E ainda é de você que todos falam.\nMukuro: Sai da ponte, Ryūga. A menina está com frio.\nRyūga: …Você ainda fala dela assim.\nHotaru: Oi, tio Ryūga."
+falas = "Ryūga: Cinquenta anos, Shirō. E nem um fio branco em mim. Foi o preço do feiticeiro.\nMukuro: Sai da ponte, Ryūga. A menina está com frio.\nRyūga: …Você ainda fala dela assim.\nHotaru: Oi, tio Ryūga."
 
 [node name="CenaDepois" type="Node2D" parent="."]
 position = Vector2(0, 400)
