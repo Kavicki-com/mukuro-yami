@@ -305,6 +305,6 @@ func alternar(k: String) -> String:
 	if equipados.size() >= MAX_EQUIPADOS:
 		return "Máximo de 2 golpes: tire um antes"
 	if a.tipo == "chefe" and golpe_chefe() != "":
-		return "Só 1 golpe de chefe por vez (↓ + J)"
+		return "Só 1 ōgi por vez (↓ + J)"
 	equipados.append(k)
 	return ""

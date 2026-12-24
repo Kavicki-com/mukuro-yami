@@ -198,19 +198,7 @@ texture_repeat = 2
 texture = ExtResource("madeira")
 centered = false
 region_enabled = true
-region_rect = Rect2(640, 256, 512, 640)
-
-[node name="Fundo" type="Sprite2D" parent="Esconderijo/Resto"]
-position = Vector2(512, 384)
-texture_repeat = 2
-texture = ExtResource("madeira")
-centered = false
-region_enabled = true
-region_rect = Rect2(128, 128, 64, 256)
-
-[node name="Escuro" type="Polygon2D" parent="Esconderijo/Resto"]
-polygon = PackedVector2Array(0, 539, 576, 539, 576, 644, 0, 644)
-vertex_colors = PackedColorArray(0.06, 0.05, 0.06, 0, 0.06, 0.05, 0.06, 0, 0.06, 0.05, 0.06, 0.85, 0.06, 0.05, 0.06, 0.85)
+region_rect = Rect2(640, 256, 512, 384)
 
 [node name="Frente" type="Sprite2D" parent="Esconderijo"]
 position = Vector2(0, 0)
@@ -218,16 +206,12 @@ texture_repeat = 2
 texture = ExtResource("madeira")
 centered = false
 region_enabled = true
-region_rect = Rect2(512, 256, 128, 640)
+region_rect = Rect2(512, 256, 128, 384)
 
 [node name="Beira" type="Line2D" parent="Esconderijo/Frente"]
-points = PackedVector2Array(0, 0, 0, 640)
+points = PackedVector2Array(0, 0, 0, 384)
 width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
-
-[node name="Escuro" type="Polygon2D" parent="Esconderijo/Frente"]
-polygon = PackedVector2Array(0, 539, 128, 539, 128, 644, 0, 644)
-vertex_colors = PackedColorArray(0.06, 0.05, 0.06, 0, 0.06, 0.05, 0.06, 0, 0.06, 0.05, 0.06, 0.85, 0.06, 0.05, 0.06, 0.85)
 
 [node name="Capanga1" parent="." instance=ExtResource("inimigo")]
 position = Vector2(2176, 650)

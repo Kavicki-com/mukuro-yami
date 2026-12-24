@@ -176,6 +176,8 @@ func _trocar(tema: String, fade: float) -> void:
 		v.dur = fade
 	if tema == "":
 		return
+	if tema == "abertura":
+		ponto = 0.0          # a música do vídeo original entra sempre do começo
 	# o tema ainda está saindo (luta que vai e volta): ele mesmo sobe de novo, sem tocar duas vezes
 	for v: Dictionary in _vozes:
 		if v.tema == tema:
@@ -208,7 +210,7 @@ func _player(tema: String) -> AudioStreamPlayer:
 ## sombria entra no final e em Fukuoka (2 s). No silêncio (abertura) desliga.
 func _zumbir(delta: float, geral: float) -> void:
 	var nivel: float = ZUMBIDO.resto
-	if _tema == "":
+	if _tema == "" or _tema == "abertura":
 		nivel = 0.0
 	elif _tema == "final":
 		nivel = ZUMBIDO.final

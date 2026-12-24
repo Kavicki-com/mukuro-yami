@@ -1348,7 +1348,7 @@ func _pular_de_novo() -> void:
 func _golpe_chefe(k: String) -> void:
 	var fx := Efeitos.de(self)
 	if bm_cd > 0.0:
-		fx.numero(global_position + Vector2(0, -330), "Golpe de chefe recarregando", Color("b48cff"))
+		fx.numero(global_position + Vector2(0, -330), "Ōgi recarregando", Color("b48cff"))
 		return
 	if not _gastar(25.0):
 		return

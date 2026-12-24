@@ -114,7 +114,7 @@ func itens() -> Array:
 			elif Progresso.tempera < n - 1:
 				trava = "Faça antes a têmpera nível %d" % (n - 1)
 			out.append({"id": "tempera_%d" % n, "fig": INV + "arma_katana.png", "fig_lista": DIR + "ui_ic_espadas.webp", "nome": "Têmpera nível %d" % n, "preco": TEMPERA_PRECO[i],
-				"desc": "O ferreiro refaz o aço. Aumenta o dano base de todas as armas, para sempre. Os golpes de chefe (↓ + J) não mudam.",
+				"desc": "O ferreiro refaz o aço. Aumenta o dano base de todas as armas, para sempre. Os ōgi (↓ + J) não mudam.",
 				"efeito": "Dano +%d%%%s. Corte da katana: 20 → %d." % [pct, "" if n == 1 else " no total", roundi(20.0 * (1.0 + float(Progresso.TEMPERA[n])))],
 				"marca": str(n), "comprado": Progresso.tempera >= n, "trava": trava})
 	return out

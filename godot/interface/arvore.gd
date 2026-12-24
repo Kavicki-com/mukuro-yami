@@ -369,11 +369,11 @@ func _desenhar() -> void:
 	tela.draw_texture_rect(_pintura("selo"), Rect2(1262, 60, 62, 62), false)
 	if not loja:
 		# a coluna dos golpes de chefe, à parte
-		var titulo := "Golpes de chefe"
-		var lt := _larg("鬼", 30) + 10.0 + _larg(titulo, 21)
+		var titulo := "Ōgi"          # 奥義: a técnica secreta de um mestre (nome escolhido pelo Jorge para os golpes de chefe)
+		var lt := _larg("奥義", 30) + 10.0 + _larg(titulo, 21)
 		var x0 := COLUNA_CHEFES - lt / 2.0
-		_txt(Vector2(x0, 118), "鬼", 30, ROXO)
-		_txt(Vector2(x0 + _larg("鬼", 30) + 10.0, 116), titulo, 21, SUMI)
+		_txt(Vector2(x0, 118), "奥義", 30, ROXO)
+		_txt(Vector2(x0 + _larg("奥義", 30) + 10.0, 116), titulo, 21, SUMI)
 		_txt(Vector2(COLUNA_CHEFES - 110, 140), "↓ + J, só 1 por vez", 16, SUMI_FRACO, 220, HORIZONTAL_ALIGNMENT_CENTER)
 		tela.draw_line(Vector2(712, 160), Vector2(712, 716), Color(SUMI, 0.22), 1.5)
 	# ramos: tinta cheia até a técnica aprendida, tinta fraca até a que falta

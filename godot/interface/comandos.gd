@@ -21,7 +21,7 @@ Senkō: J durante a esquiva
 Kabuto-wari: J no alto do pulo
 Battōjutsu: segure J meio segundo e solte
 Nobori-ryū: ↑ + J
-Golpe de chefe (1 por vez): ↓ + J
+Ōgi, o golpe herdado de um chefe (1 por vez): ↓ + J
 Kaeshi-waza (sempre): J logo depois de aparar,
   só com o inimigo a 40% da vida ou menos
 
@@ -29,7 +29,7 @@ Controle: {baixo} pular  {esquerda} corte  {direita}/{r} esquiva  {l} aparar
 {cima} Hotaru  {zl} onigiri  ↑ descansar
 
 ARMA: F3 ou o inventário troca (a arma muda o combo e o corte no ar;
-  técnicas e golpes de chefe seguem com a katana)
+  técnicas e ōgi seguem com a katana)
 Fio: cada acerto gasta; descansar na lanterna afia
 Yumi: com flecha, J atira; sem flecha, bate com o arco.
   Flechas caem de inimigos; a lanterna enche a aljava

@@ -31,11 +31,14 @@ func _process(dt: float) -> void:
 			if _t >= espera:
 				_pediu = true
 				_qual = final()
+				if _qual == "final_verdadeiro":
+					Musica.tocar("abertura", 2.0)   # a música do vídeo de abertura do HTML (pedido do Jorge)
 				Dialogo.cutscene(_qual, self, _mostrar)
 		return
 	if _pronto and (Input.is_action_just_pressed("ui_accept") or Input.is_action_just_pressed("golpe")):
 		_pronto = false
 		get_tree().paused = false
+		Musica.soltar()
 		var tw := create_tween()
 		tw.tween_property(_tela, "modulate:a", 0.0, 0.8)
 		tw.tween_callback(queue_free)

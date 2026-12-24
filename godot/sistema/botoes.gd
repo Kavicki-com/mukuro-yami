@@ -7,10 +7,15 @@ const NINTENDO := {"baixo": "B", "direita": "A", "esquerda": "Y", "cima": "X", "
 
 
 static func nomes() -> Dictionary:
+	# procura em todos: um aparelho sem mapa pode aparecer na frente do controle de verdade
+	var xbox := false
 	for j in Input.get_connected_joypads():
 		var n := Input.get_joy_name(j).to_lower()
-		return NINTENDO if n.contains("nintendo") or n.contains("switch") or n.contains("joy-con") else XBOX
-	return XBOX
+		if n.contains("nintendo") or n.contains("switch") or n.contains("joy-con"):
+			return NINTENDO
+		if n.contains("xbox") or n.contains("xinput"):
+			xbox = true
+	return XBOX if xbox else NINTENDO   # sem controle, vale a regra do jogo: A confirma, B cancela
 
 
 ## Nos menus o botão da direita (A da Nintendo) sempre confirma e o de baixo (B) sempre cancela.
