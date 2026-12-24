@@ -14,7 +14,7 @@ const QUEM := {
 	"Mukuro": "Mukuro: ronin de cabelo branco comprido, chapéu de palha cônico, cachecol verde-azulado, quimono azul escuro, katana na cintura (referência: godot/assets/mukuro/at_NMa.webp).",
 	"Hotaru": "Hotaru: menina de 7 anos de quimono lilás, que brilha como um vaga-lume (referência: godot/assets/hotaru/at_NHi.webp).",
 	"Yomikage": "Yomikage: feiticeiro alto de manto roxo-escuro esfarrapado, chapéu preto alto de sacerdote, máscara dourada, cabelo preto comprido, tiras de papel e chamas roxas em volta (referência: game/assets/art_sorc.webp).",
-	"Ryūga": "Ryūga: o samurai rival, velho, de armadura (referência: godot/assets/inimigos/at_NRa.webp).",
+	"Ryūga": "Ryūga: o samurai rival, jovem, uns 30 anos, cabelo preto em rabo de cavalo alto, haori branco com brasão, peito de armadura escuro e hakama cinza-escura (referência: godot/assets/inimigos/at_NRa.webp).",
 	"Velhinha": "Velhinha da casa de chá: quimono rosa, avental azul, bandeja com o bule (referência: godot/assets/cenario/ch_dona_bandeja.webp).",
 	"Limbo": "Limbo: margem de um rio largo e escuro, sem lua e sem estrelas, névoa baixa, pedras lisas, a outra margem quase não aparece.",
 }
@@ -62,7 +62,7 @@ const CUTSCENES := {
 			"prompt": "Na mesma ponte, plano fechado no Mukuro em pé, a katana ainda na mão. A Hotaru atrás dele, meio escondida."},
 		{"arquivo": "ryuga_derrotado_03", "dur": 8.0,
 			"falas": [{"quem": "Ryūga", "texto": "Eu quis que você perdesse uma vez. Uma só. Quando corri, já era tarde. Eu a enterrei com as minhas mãos.", "t": 0.8}],
-			"prompt": "Plano fechado no rosto velho do Ryūga, de joelhos. Ele olha para as próprias mãos abertas."},
+			"prompt": "Plano fechado no rosto do Ryūga, de joelhos. Ele olha para as próprias mãos abertas."},
 		{"arquivo": "ryuga_derrotado_04", "dur": 8.0,
 			"falas": [{"quem": "Mukuro", "texto": "Ela está do meu lado.", "t": 1.0}, {"quem": "Ryūga", "texto": "Eu sei. É por isso que ela não descansa."}],
 			"prompt": "Plano aberto de perfil na ponte: o Mukuro em pé à esquerda, a Hotaru ao lado dele, brilhando, o Ryūga de joelhos à direita. O Ryūga levanta os olhos para o Mukuro, não para a menina."},
