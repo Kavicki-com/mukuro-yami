@@ -22,3 +22,8 @@ Começou em 29/12/2026. O que ficou faltando em cada região (arte que não exis
 ## Casa de chá
 - **Só jogando:** CH1, se dá para notar as tábuas da varanda antes de cair no lago; CH8, se o clarão da Hotaru mostra as estacas a tempo; CH5, a altura da subida com guarda em cada patamar; CH6, quanto os biombos atrapalham a luta (rasgam com dois golpes).
 - **Arte:** os blocos de caixa da adega e as paredes usam o tijolo da casa, porque não existe caixa grande maciça.
+
+## Ponte da névoa
+- **Só jogando:** PO1, a luta com o mini chefe enquanto as tábuas caem (somem com 70% e 40% da vida dele); PO2, se a linha de cima dá tempo de correr; PO4, se os guizos na névoa ajudam a achar o inimigo; PO5, os andaimes cedendo com o brutamontes; PO6, a troca de barco no meio do rio; PO9, a emboscada nos juncos.
+- **Som:** o guizo usa um sino que já existia, mais agudo.
+- **Arte:** o alçapão da cabeceira usa a tampa de madeira que já existia.

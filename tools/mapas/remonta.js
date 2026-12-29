@@ -6,7 +6,7 @@ const fs=require('fs'),path=require('path'),cp=require('child_process'),crypto=r
 const BASE='antes-remontagem',DIR='godot/salas/';
 const NOVE=new Set(['Ceu','Tras','TerraDeTras','Pecas','Escuro','Mukuro','Hotaru','HUD','Arvore','Invocar','Comandos','Efeitos','Luta','Enfeites','Entradas','Apoios','Fundo','Meio']);
 const REFEITOS=['porta','espinho','fala','moeda','agua','tabua_cai','barco','orbe_ronda','nevoa'];     // descritos de novo em cada sala
-const NOTIPO={ponte_bambu:'StaticBody2D',biombo:'StaticBody2D',veu:'StaticBody2D',plataforma_corda:'AnimatableBody2D',barco:'AnimatableBody2D',tabua_cai:'StaticBody2D',roda:'Sprite2D'};
+const NOTIPO={tampa:'StaticBody2D',ponte_bambu:'StaticBody2D',biombo:'StaticBody2D',veu:'StaticBody2D',plataforma_corda:'AnimatableBody2D',barco:'AnimatableBody2D',tabua_cai:'StaticBody2D',roda:'Sprite2D'};
 const atual=id=>M.blocos(cp.execSync(`git show ${BASE}:${DIR}${id}.tscn`,{maxBuffer:1e8}).toString());
 const res=b=>new Map(b.filter(x=>x.startsWith('[ext_resource')).map(x=>[x.match(/ id="([^"]+)"/)[1],x]));
 const val=v=>typeof v=='string'&&!/^(Vector|NodePath|Rect|Color|Array|"|true|false)/.test(v)?`"${v}"`:v;
@@ -50,7 +50,10 @@ function grava(so){const MAN=path.join(__dirname,'remontadas.json'),man=fs.exist
   if(h!=man[k]&&h!=velha){console.log('PULEI',k,'(mexida à mão depois da montagem)');continue}
   const t=M.junta(b);fs.writeFileSync(f,t);man[k]=hs(t);ok.push(k)}
  fs.writeFileSync(MAN,JSON.stringify(man));console.log(ok.length,'salas gravadas:',ok.join(' '))}
-module.exports={...M,refaz,espinho:(x,r,w,tipo='madeira')=>['espinho','Espinhos'+String(x).replace('.','_')+'_'+r,x,r,[`largura = ${w*64}.0`,`tipo = "${tipo}"`]],
+const funda=(n,x,w,y,px)=>{const o=M.agua(n,x,w,y);return[...o.slice(0,4),[...o[4],`fundura = ${px}.0`]]};
+module.exports={...M,refaz,funda,
+ // tábua que cai apoiada em estacas até a linha 'ate'
+ estaca:(n,x,r,reg,ate,l=[])=>['tabua_cai',n,x,r,[`regiao = "${reg}"`,`pe = ${Math.round((ate-r)*64)}.0`,...l]],espinho:(x,r,w,tipo='madeira')=>['espinho','Espinhos'+String(x).replace('.','_')+'_'+r,x,r,[`largura = ${w*64}.0`,`tipo = "${tipo}"`]],
  E:(x,t=-10,b=40)=>['ParedeEsquerda',x??-.5,t,b],cai:(n,x,r,reg,l=[])=>['tabua_cai',n,x,r,[`regiao = "${reg}"`,...(PECA[reg]?[`peca = Vector2i(${PECA[reg]})`]:[]),...(l.includes('solta')?[]:[`pendura = ${(r+3)*64}.0`,...(['ky','bb'].includes(reg)?['pendura_tipo = "raiz"']:[])]),...l.filter(v=>v!='solta')]],
  corda:(n,x,r,ate,l=[])=>['plataforma_corda',n,x,r,[`ate = ${ate*64}.0`,...l]],barril:(n,x,r,lado,l=[])=>['solta_barris',n,x,r,[`lado = ${lado}`,...l]],
  vento:(n,x,y,w,h,f,l=[])=>['vento',n,x,y,[`tamanho = Vector2(${w*64}, ${h*64})`,`forca = ${f}.0`,...l]],mare:(n,x,w,baixa,sobe,l=[])=>['agua',n,x,baixa,[`largura = ${w*64}.0`,`sobe = ${Math.round(sobe*64)}.0`,...l]]};

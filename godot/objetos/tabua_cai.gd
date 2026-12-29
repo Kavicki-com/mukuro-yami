@@ -9,6 +9,14 @@ extends StaticBody2D
 ## em pixels, quanto sobe o que a segura (0 = nada); fica pendurado quando a tábua cai
 @export var pendura := 0.0
 @export var pendura_tipo := "corda"
+## em pixels, quanto descem as estacas que a seguram (0 = nada); ficam de pé quando a tábua cai
+@export var pe := 0.0
+@export var pe_tipo := "pier"
+## também cai quando um inimigo grande pisa
+@export var pesados := false
+## com chefe, não cai com o Mukuro: cai de vez quando a vida do chefe chega nesta fração
+@export var chefe: NodePath
+@export var fracao := 0.5
 
 const LARG := 320.0
 
@@ -38,6 +46,16 @@ func _ready() -> void:
 	_spr.position.y = -10
 	_spr.z_index = -1
 	add_child(_spr)
+	if pe > 0.0:
+		for x: float in [44.0, LARG - 44.0]:
+			var c := Node2D.new()
+			c.set_script(preload("res://objetos/apoio.gd"))
+			c.tipo = pe_tipo
+			c.altura = pe
+			c.position = Vector2(x, 14)
+			c.modulate = Color(0.72, 0.74, 0.8)
+			c.z_index = -3
+			add_child(c)
 	if pendura > 0.0:
 		for x: float in ([LARG / 2.0] if pendura_tipo == "raiz" else [44.0, LARG - 44.0]):
 			var c := Node2D.new()
@@ -77,9 +95,30 @@ func _ready() -> void:
 	add_child(_forma)
 
 
+## o Mukuro, um inimigo grande ou a vida do chefe fazem a tábua ceder
+func _cede() -> bool:
+	if not chefe.is_empty():
+		var c := get_node_or_null(chefe)
+		return c != null and c.vida > 0.0 and c.vida <= c.VIDA_MAX * fracao
+	var mk := get_tree().get_first_node_in_group("mukuro") as CharacterBody2D
+	if mk != null and mk.is_on_floor() and _em_cima(mk.global_position):
+		return true
+	if pesados:
+		for e in get_tree().get_nodes_in_group("inimigos"):
+			if e.T.get("big", false) and not e.no_ar and _em_cima(e.global_position):
+				return true
+	return false
+
+
+func _em_cima(p: Vector2) -> bool:
+	return absf(p.y - global_position.y) < 12.0 and p.x > global_position.x - 24.0 and p.x < global_position.x + LARG + 24.0
+
+
 func _physics_process(dt: float) -> void:
 	if _fora > 0.0:
 		_fora -= dt
+		if not chefe.is_empty() and get_node_or_null(chefe) != null and get_node(chefe).vida > 0.0:
+			_fora = maxf(_fora, 0.1)      # só volta depois da luta
 		for c in _cacos:
 			c[3] -= dt
 			if c[3] > 0.0:
@@ -92,9 +131,7 @@ func _physics_process(dt: float) -> void:
 			_voltar()
 		return
 	if _t < 0.0:
-		var mk := get_tree().get_first_node_in_group("mukuro") as CharacterBody2D
-		if mk != null and mk.is_on_floor() and absf(mk.global_position.y - global_position.y) < 12.0 \
-				and mk.global_position.x > global_position.x - 24.0 and mk.global_position.x < global_position.x + LARG + 24.0:
+		if _cede():
 			_t = 0.0
 			Sons.cena("tabua1")
 		return
