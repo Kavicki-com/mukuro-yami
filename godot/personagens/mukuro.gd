@@ -271,6 +271,7 @@ var carga: Sprite2D
 
 # aparar e agachar
 var agachado := false
+var vento := 0.0            # empurrão da rajada neste quadro (objetos/vento.gd)
 var agachar_t := 0.0
 var parry_t := 0.0          # janela de aparar aberta
 var pcd := 0.0              # espera para aparar de novo
@@ -626,7 +627,12 @@ func _physics_process(delta: float) -> void:
 		var v0 := velocity.y
 		v1 = minf(MAXF, velocity.y + g * dt)
 		velocity.y = (v0 + v1) * 0.5
+	# rajada (objetos/vento.gd): empurra sem entrar na velocidade dele
+	var sopro := vento if dash <= 0.0 and not morto else 0.0
+	vento = 0.0
+	velocity.x += sopro
 	move_and_slide()
+	velocity.x -= sopro if not is_on_wall() else 0.0
 	_parede(mv)
 	if is_on_floor():
 		if not no_chao:

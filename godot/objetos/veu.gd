@@ -1,5 +1,5 @@
 extends StaticBody2D
-## Maldição roxa: barra a passagem. Espada comum não corta; só o corte do véu (Onomichi) rasga, e aí não volta mais.
+## Maldição roxa: barra a passagem. Espada comum não corta; só o corte do véu (Onomichi) rasga. Não volta mais, a não ser com "volta".
 ## Em pé fecha um corredor (a posição é o pé dele); deitado cobre um buraco (a posição é o meio da borda).
 
 const TEX := preload("res://assets/cenario/on_veu.webp")
@@ -9,6 +9,8 @@ const COLUNA := preload("res://objetos/coluna_roxa.gd")
 ## só para o deitado; em pé ele mede sozinho, do chão até o teto da sala
 @export var comprimento := 384.0
 @export var deitado := false
+## segundos aberto até fechar de novo (0 = rasgou, acabou)
+@export var volta := 0.0
 
 var altura := 300.0
 var vida := 1
@@ -63,10 +65,35 @@ func _process(dt: float) -> void:
 		_rasgou += dt
 		_quadro(mini(5, 3 + int(_rasgou / 0.14)))
 		_spr.modulate.a = 1.0 - clampf((_rasgou - 0.4) / 0.35, 0.0, 1.0)
-		if _rasgou > 0.75:
+		if volta > 0.0:
+			_voltando()
+		elif _rasgou > 0.75:
 			queue_free()
 		return
 	_quadro([0, 1, 2, 1][int(_t * 5.0) % 4])
+
+
+## o véu que se refaz: avisa com um fio fraco, espera quem estiver no meio sair e fecha
+func _voltando() -> void:
+	var falta := volta - _rasgou
+	if falta > 1.2:
+		return
+	_quadro([0, 1, 2, 1][int(_t * 9.0) % 4])
+	_spr.modulate.a = 0.12 + 0.3 * absf(sin(_t * 11.0))
+	if falta > 0.0:
+		return
+	var mk := get_tree().get_first_node_in_group("mukuro") as Node2D
+	if mk != null:
+		var d := mk.global_position - global_position
+		if (absf(d.x) < comprimento / 2.0 + 40.0 and absf(d.y - 60.0) < 220.0) if deitado else (absf(d.x) < 95.0 and d.y < 60.0 and d.y > -altura - 60.0):
+			return
+	_rasgou = -1.0
+	_spr.modulate.a = 1.0
+	add_to_group("alvos")
+	for f in get_children():
+		if f is CollisionShape2D:
+			f.set_deferred("disabled", false)
+	Sons.cena("veu", 0.6)
 
 
 func levar_golpe(_dano: float, _dir: int, _pesado: bool, ponto: Vector2) -> void:
@@ -89,7 +116,8 @@ func rasgar() -> void:
 	if _rasgou >= 0.0:
 		return
 	_rasgou = 0.0
-	Mapa.feito[Mapa.chave(self)] = true
+	if volta <= 0.0:
+		Mapa.feito[Mapa.chave(self)] = true
 	remove_from_group("alvos")
 	for f in get_children():
 		if f is CollisionShape2D:

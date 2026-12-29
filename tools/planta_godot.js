@@ -61,6 +61,14 @@ const PLANTA = {
     fu4: [7, 1, 1, 3], fu12: [8, 1, 2, 1], fu6: [10, 1, 2, 1], fu5: [10, 2, 2, 1], fu8: [10, 0, 2, 1], fu7: [12, 0, 1, 2] },
 };
 
+// Regiões já remontadas (29/12/2026): a posição e o tamanho vêm da proposta aprovada (dados.js); as secretas continuam as mesmas
+const REMONTADAS = ['ky'];
+for (const g of require('../docs/mapa_novo/proposta_geral/dados.js').REGIOES) {
+  const r = g.id.toLowerCase(); if (!REMONTADAS.includes(r)) continue;
+  const topo = Math.min(...g.salas.split('\n').map(l => +l.match(/ (-?\d+),(-?\d+),/)[2]));
+  for (const l of g.salas.split('\n')) { const [, id, x, y, w, h] = l.match(/^(\w+) (-?\d+),(-?\d+),(\d+),(\d+)/); const k = id.toLowerCase(); PLANTA[r][k] = [+x, +y - topo, +w, +h, ...(PLANTA[r][k][4] ? ['s'] : [])]; }
+}
+
 // ---------- leitura dos .tscn ----------
 const ids = fs.readdirSync(DIR).filter(f => /^[a-z]{2}\d+\.tscn$/.test(f)).map(f => f.slice(0, -5));
 const S = {};

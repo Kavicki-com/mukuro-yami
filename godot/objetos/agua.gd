@@ -7,6 +7,17 @@ extends Sprite2D
 @export var dano := 15.0
 ## mar agitado: o passo da garça gasta mais fôlego (1 = água calma)
 @export var esforco := 1.0
+@export_group("Sobe e desce")
+## quantos pixels a água sobe a partir de onde o nó está (0 = parada)
+@export var sobe := 0.0
+## segundos para ir de um nível ao outro, e quanto espera em cada um
+@export var leva := 4.0
+@export var espera := 5.0
+## começa cheia
+@export var cheia := false
+## com chave, não vai e volta sozinha: muda de nível quando a chave (Mapa.feito) aparece
+@export var chave := ""
+@export_group("")
 
 const AFUNDA := 95.0       # quanto os pés passam da superfície até contar como queda
 const FORA := 1.2          # tempo afundando
@@ -23,6 +34,9 @@ var _cansou := false
 var _passo_t := 0.0
 var _bolha := 0.0
 var _z := 0
+var _baixa := 0.0        # altura do nó com a água baixa
+var _nivel := 0.0        # 0 = baixa, 1 = cheia
+var _mare := 0.0         # relógio do vai e volta
 
 
 func _ready() -> void:
@@ -32,6 +46,13 @@ func _ready() -> void:
 	region_enabled = true
 	region_rect = Rect2(0, 0, largura, fundura)
 	z_index = 3
+	_baixa = position.y
+	fundura += sobe           # cheia, ela ainda alcança o fundo
+	region_rect.size.y = fundura
+	_nivel = 1.0 if cheia != (chave != "" and Mapa.feito.has(chave)) else 0.0
+	_mare = 0.0 if _nivel == 0.0 else espera + leva
+	position.y = _baixa - sobe * _nivel
+	add_to_group("aguas")
 	var m := ShaderMaterial.new()
 	m.shader = preload("res://objetos/agua.gdshader")
 	m.set_shader_parameter("altura", fundura)
@@ -53,7 +74,35 @@ func _dentro(p: Vector2) -> bool:
 	return p.x > global_position.x and p.x < global_position.x + largura and p.y > global_position.y + AFUNDA
 
 
+## a maré: espera baixa, enche, espera cheia, esvazia. Com chave, vai para o nível pedido e fica.
+func _correr_mare(dt: float) -> void:
+	if sobe <= 0.0:
+		return
+	if chave != "":
+		_nivel = move_toward(_nivel, 1.0 if cheia != Mapa.feito.has(chave) else 0.0, dt / leva)
+	else:
+		_mare = fmod(_mare + dt, 2.0 * (espera + leva))
+		var m := _mare
+		if m < espera:
+			_nivel = 0.0
+		elif m < espera + leva:
+			_nivel = (m - espera) / leva
+		elif m < 2.0 * espera + leva:
+			_nivel = 1.0
+		else:
+			_nivel = 1.0 - (m - 2.0 * espera - leva) / leva
+	position.y = _baixa - sobe * smoothstep(0.0, 1.0, _nivel)
+
+
+## chão que a água nunca cobre: só ele serve de lugar para onde voltar
+func _seco(p: Vector2) -> bool:
+	if sobe <= 0.0 or p.x < global_position.x or p.x > global_position.x + largura:
+		return true
+	return p.y < global_position.y - position.y + _baixa - sobe + AFUNDA
+
+
 func _physics_process(dt: float) -> void:
+	_correr_mare(Impacto.dt(dt))
 	if _mk == null:
 		_mk = get_tree().get_first_node_in_group("mukuro")
 		if _mk == null:
@@ -69,7 +118,7 @@ func _physics_process(dt: float) -> void:
 		return
 	if _dentro(_mk.global_position):
 		_afundar()
-	elif _mk.is_on_floor() and _chao(-45.0) and _chao(45.0):
+	elif _mk.is_on_floor() and _seco(_mk.global_position) and _chao(-45.0) and _chao(45.0):
 		_firme = _mk.global_position
 	for e in get_tree().get_nodes_in_group("inimigos"):
 		if _dentro(e.global_position):

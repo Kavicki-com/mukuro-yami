@@ -1,0 +1,56 @@
+// Remontagem de 29/12/2026. Cada sala é descrita à mão em tools/mapas/novas/<regiao>.js (relevo, plataformas, objetos
+// e inimigos, bloco a bloco) e montada com as peças da região. O que já existia de único na sala (baús, alavancas,
+// lanterna, cenas, chefes, portões com aviso) vem da sala atual (tag antes-remontagem) e só muda de lugar: "onde".
+// Uso, na raiz do projeto: node tools/mapas/remonta.js ky [ky3 ky4 ...]
+const fs=require('fs'),path=require('path'),cp=require('child_process'),crypto=require('crypto');const M=require('./motor.js');const{cab,cel,T}=M;
+const BASE='antes-remontagem',DIR='godot/salas/';
+const NOVE=new Set(['Ceu','Tras','TerraDeTras','Pecas','Escuro','Mukuro','Hotaru','HUD','Arvore','Invocar','Comandos','Efeitos','Luta','Enfeites','Entradas','Apoios','Fundo','Meio']);
+const REFEITOS=['porta','espinho','fala','moeda','agua','tabua_cai','barco','orbe_ronda','nevoa'];     // descritos de novo em cada sala
+const NOTIPO={veu:'StaticBody2D',plataforma_corda:'AnimatableBody2D',barco:'AnimatableBody2D',tabua_cai:'StaticBody2D',roda:'Sprite2D'};
+const atual=id=>M.blocos(cp.execSync(`git show ${BASE}:${DIR}${id}.tscn`,{maxBuffer:1e8}).toString());
+const res=b=>new Map(b.filter(x=>x.startsWith('[ext_resource')).map(x=>[x.match(/ id="([^"]+)"/)[1],x]));
+const val=v=>typeof v=='string'&&!/^(Vector|NodePath|Rect|Color|Array|"|true|false)/.test(v)?`"${v}"`:v;
+const poe=(x,o)=>{for(const[k,v]of Object.entries(o)){const re=new RegExp('\\n'+k+' = .*');if(v===null)x=x.replace(re,'');else{const l=`\n${k} = ${val(v)}`;x=re.test(x)?x.replace(re,()=>l):x+l}}return x};
+const feitas=new Map();
+function refaz(id,s){id=id.toLowerCase();const A=atual(id),r=id.slice(0,2),RA=res(A);const av=(...a)=>console.log('AVISO',id,...a);
+ const nome=A.find(x=>/^nome = /m.test(x)).match(/nome = "([^"]*)"/)[1];const lutaA=A.find(x=>cab(x).n=='Luta'&&cab(x).p=='.');
+ const spec={aberta:1,enf:[],plats:[],...s,id:id.toUpperCase(),nome};if(lutaA&&!s.semLuta)spec.luta='x';spec.recado='';
+ for(const[k,v]of Object.entries(spec.objs||[])){}
+ let B=M.monta(r,spec);
+ // tipos de nó dos objetos novos
+ const RB=res(B);const cam=x=>{const i=(x.match(/^script = ExtResource\("([^"]+)"\)/m)||[])[1];return i&&(RB.get(i)||'').match(/objetos\/(\w+)\.gd/)?.[1]};
+ B=B.map(x=>{const t=NOTIPO[cam(x)];return t?x.replace('type="Node2D"',`type="${t}"`):x});
+ // sai a peça de cenário "sala": a raiz mantém nome e script
+ const ids=new Set(RB.keys()),porCaminho=new Map([...RB].map(([i,x])=>[x.match(/path="([^"]+)"/)[1],i]));
+ const traz=x=>x.replace(/ExtResource\("([^"]+)"\)/g,(_,i)=>{const l=RA.get(i),p=l.match(/path="([^"]+)"/)[1];if(porCaminho.has(p))return `ExtResource("${porCaminho.get(p)}")`;let j=i;while(ids.has(j))j+='_n';ids.add(j);porCaminho.set(p,j);const e=B.findLastIndex(y=>y.startsWith('[ext_resource'));B.splice(e+1,0,l.replace(` id="${i}"`,` id="${j}"`));return `ExtResource("${j}")`});
+ const camA=x=>{const i=(x.match(/^script = ExtResource\("([^"]+)"\)/m)||x.match(/instance=ExtResource\("([^"]+)"\)/)||[])[1];return i&&(RA.get(i)||'').match(/\/(\w+)\.(gd|tscn)/)?.[1]};
+ // sub-recursos das peças trazidas
+ const subs=new Map(A.filter(x=>x.startsWith('[sub_resource')).map(x=>[x.match(/ id="([^"]+)"/)[1],x]));let ns=0;
+ const trazSub=x=>x.replace(/SubResource\("([^"]+)"\)/g,(_,i)=>{const j='t'+(++ns)+'_'+i;B.splice(B.findIndex(y=>y.startsWith('[node')),0,traz(subs.get(i)).replace(` id="${i}"`,` id="${j}"`));return `SubResource("${j}")`});
+ const onde=s.onde||{},tira=new Set(s.tira||[]),usados=new Set();
+ // a luta da sala: mesma chave, recado e ensino
+ if(spec.luta){const i=B.findIndex(x=>cab(x).n=='Luta'&&cab(x).p=='.');B[i]=poe(traz(lutaA),s.luta||{})}
+ const fica=[];for(const x of A){const c=cab(x);if(!c.n||c.p===undefined)continue;const raiz=c.p=='.'?c.n:c.p.split('/')[0]=='Luta'?c.p+'/'+c.n:c.p.split('/')[0];
+  if(c.p=='.'){if(NOVE.has(c.n)||/^Parede(Esquerda|Direita|Cima|Topo)/.test(c.n)||camA(x)=='inimigo'||(REFEITOS.includes(camA(x))&&!onde[c.n]))continue;if(tira.has(c.n)){usados.add(c.n);continue}fica.push(x)}
+  else if(c.p=='Luta'){if(camA(x)=='inimigo'||tira.has(c.n))continue;if(lutaA&&!s.semLuta)fica.push(x)}
+  else if(fica.some(y=>cab(y).n==raiz&&cab(y).p=='.')||fica.some(y=>cab(y).p=='Luta'&&c.p.startsWith('Luta/'+cab(y).n)))fica.push(x)}
+ const nomesB=new Set(B.map(x=>cab(x).p+'/'+cab(x).n));
+ for(let x of fica){const c=cab(x);const o=(c.p=='.'||c.p=='Luta')?onde[c.n]:null;if((c.p=='.'||c.p=='Luta')){if(!o&&M.pos(x)&&camA(x)!='chuva')av('sem lugar novo:',c.n,'estava em',M.pos(x).map(v=>+(v/64).toFixed(1)).join(','));if(o){usados.add(c.n);const p=o.slice(0,2),pr=o.find((v,i)=>i>1&&typeof v=='object')||{},dy=typeof o[2]=='number'?o[2]:10;if(/^position = /m.test(x))x=x.replace(/^position = .*$/m,`position = Vector2(${+(p[0]*T).toFixed(1)}, ${+(p[1]*T+dy).toFixed(1)})`);else x+=`\nposition = Vector2(${p[0]*T}, ${p[1]*T+dy})`;x=poe(x,pr)}
+   if(nomesB.has(c.p+'/'+c.n))av('nome repetido',c.n)}
+  x=trazSub(traz(x));const pai=c.p=='Luta'?B.findLastIndex(y=>cab(y).p=='Luta'||cab(y).n=='Luta')+1:c.p=='.'?B.findIndex(y=>cab(y).n=='Mukuro'&&cab(y).p=='.'):B.findLastIndex(y=>cab(y).p==c.p||(c.p==(cab(y).p=='.'?cab(y).n:cab(y).p+'/'+cab(y).n)))+1;B.splice(pai,0,x)}
+ for(const k of[...Object.keys(onde),...tira])if(!usados.has(k))av('não existe na sala atual:',k);
+ if(s.escuroForca!==undefined);
+ feitas.set(id,B);return B}
+const hs=t=>crypto.createHash('md5').update(t.replace(/\r/g,'')).digest('hex');
+function grava(so){const MAN=path.join(__dirname,'remontadas.json'),man=fs.existsSync(MAN)?JSON.parse(fs.readFileSync(MAN)):{};const ok=[];
+ for(const[k,b0]of feitas){if(so.length&&!so.includes(k))continue;let b=M.tampaCanto(M.abreValas(M.assentaMeio(M.assentaMeio(b0,k),k,'Fundo'),k));
+  const soltos=b.filter(x=>/ExtResource\("inimigo"\)\]/.test(cab(x).l)&&cab(x).p=='.').length;const i=b.findIndex(x=>cab(x).n&&cab(x).p===undefined);b[i]=b[i].replace(/\nsorteio = .*/,'');if(soltos>3)b[i]+=`\nsorteio = Vector2i(${Math.ceil(soltos*.75)}, ${soltos})`;
+  const f=DIR+k+'.tscn',h=hs(fs.readFileSync(f,'utf8')),velha=hs(cp.execSync(`git show ${BASE}:${f}`,{maxBuffer:1e8}).toString());
+  if(h!=man[k]&&h!=velha){console.log('PULEI',k,'(mexida à mão depois da montagem)');continue}
+  const t=M.junta(b);fs.writeFileSync(f,t);man[k]=hs(t);ok.push(k)}
+ fs.writeFileSync(MAN,JSON.stringify(man));console.log(ok.length,'salas gravadas:',ok.join(' '))}
+module.exports={...M,refaz,espinho:(x,r,w,tipo='madeira')=>['espinho','Espinhos'+String(x).replace('.','_')+'_'+r,x,r,[`largura = ${w*64}.0`,`tipo = "${tipo}"`]],
+ E:(x,t=-10,b=40)=>['ParedeEsquerda',x??-.5,t,b],cai:(n,x,r,reg,l=[])=>['tabua_cai',n,x,r,[`regiao = "${reg}"`,...l]],
+ corda:(n,x,r,ate,l=[])=>['plataforma_corda',n,x,r,[`ate = ${ate*64}.0`,...l]],barril:(n,x,r,lado,l=[])=>['solta_barris',n,x,r,[`lado = ${lado}`,...l]],
+ vento:(n,x,y,w,h,f,l=[])=>['vento',n,x,y,[`tamanho = Vector2(${w*64}, ${h*64})`,`forca = ${f}.0`,...l]],mare:(n,x,w,baixa,sobe,l=[])=>['agua',n,x,baixa,[`largura = ${w*64}.0`,`sobe = ${sobe*64}.0`,...l]]};
+if(require.main===module){const a=process.argv.slice(2);const rs=[...new Set(a.map(x=>x.slice(0,2)))];require.cache[require.resolve('./remonta.js')]=module;for(const r of rs)require('./novas/'+r+'.js');grava(a.filter(x=>x.length>2))}

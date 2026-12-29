@@ -13,6 +13,7 @@ const GRAV := 3400.0
 const VEL := 640.0
 
 var lado := 1
+var dura := 5.0            # segundos rolando até sumir
 var dano := 22.0
 var t := 0.0
 var vy := 0.0
@@ -73,7 +74,7 @@ func _process(delta: float) -> void:
 	if randf() < 0.3 and vy == 0.0:
 		Efeitos.de(self).faiscas(p - Vector2(lado * 40, 0), 1, Color("b9a58a"), 120, 0.3, 4, 200)
 	_contra_mukuro()
-	if t > 5.0 or p.y > 2500.0:
+	if t > dura or p.y > 2500.0:
 		queue_free()
 
 

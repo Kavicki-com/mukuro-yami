@@ -9,6 +9,8 @@ extends AnimatableBody2D
 @export var espera := 1.1
 ## começa na outra ponta
 @export var invertido := false
+## água em que ele boia (só quando ela sobe e desce)
+@export var agua: NodePath
 
 const LARG := 320.0
 
@@ -17,6 +19,8 @@ var _y := 0.0
 var _t := 0.0
 var _ida := 1
 var _parado := 0.0
+var _agua: Node2D
+var _borda := 0.0      # altura do convés em relação à água
 
 
 func _ready() -> void:
@@ -27,6 +31,9 @@ func _ready() -> void:
 	z_index = -1
 	_de = position.x
 	_y = position.y
+	if not agua.is_empty():
+		_agua = get_node(agua)
+		_borda = _y - (_agua._baixa if _agua.is_node_ready() else _agua.position.y)
 	if invertido:
 		position.x = ate
 		_ida = -1
@@ -67,4 +74,6 @@ func _physics_process(delta: float) -> void:
 		if is_equal_approx(x, fim):
 			_ida = -_ida
 			_parado = espera
+	if _agua != null:
+		_y = _agua.position.y + _borda
 	position = Vector2(x, _y + sin(_t * 1.7) * 2.5)
