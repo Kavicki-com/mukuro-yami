@@ -55,3 +55,19 @@ Só dá para validar jogando:
 Arte que falta:
 - A jangada usa a peça de balsa de bambu; não há tronco à deriva.
 - O arco da ponte é feito em degraus; não há tábua curva.
+
+## Miyajima
+
+Só dá para validar jogando:
+- MI1: se dá para entender a maré na primeira areia, que só molha os pés, antes da segunda, que cobre.
+- MI3: as tábuas que caem com o mar bravo embaixo e a luta com o mini chefe.
+- MI4: subir com a maré usando a garça. No teste ela leva do fundo até o corredor e sobram 44 de fôlego de 100.
+- MI5: a travessia inteira, com garça, torii e pulo duplo com esquiva no ar.
+- MI6: a luta no convés que inclina. No teste ninguém afunda no piso; falta sentir se o balanço incomoda.
+- MI7: subir os pilares com a garra com os arqueiros atirando.
+- MI8: corrida contra a maré. No teste chega ao baú com 32 de fôlego.
+- MI10: os lampiões apagam 1,3 segundo antes de a água vir; ver se dá tempo.
+
+Arte e som que faltam:
+- O casco do barco usa a parede de madeira das casas; não há peça de casco.
+- O apagar do lampião usa o som de passo na água.

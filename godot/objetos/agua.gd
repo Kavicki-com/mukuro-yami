@@ -98,8 +98,20 @@ func _correr_mare(dt: float) -> void:
 			_nivel = 1.0
 		else:
 			_nivel = 1.0 - (m - 2.0 * espera - leva) / leva
+	var antes := position.y
 	position.y = _baixa - sobe * smoothstep(0.0, 1.0, _nivel)
 	_cortar()
+	if position.y < antes:
+		_erguer(antes - position.y)
+
+
+## enchendo, quem corre por cima com a garça sobe junto com a água
+func _erguer(dy: float) -> void:
+	if _mk == null or _piso.disabled or not _mk.is_on_floor():
+		return
+	var p := _mk.global_position
+	if p.x > global_position.x and p.x < global_position.x + largura and absf(p.y - (global_position.y + dy + 12.0)) < 18.0:
+		_mk.move_and_collide(Vector2(0, -dy))
 
 
 func _cortar() -> void:
