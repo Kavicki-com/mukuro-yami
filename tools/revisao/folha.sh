@@ -1,0 +1,2 @@
+# folha.sh saida a b c ... : empilha as fotos com 1500 px de largura
+S="C:/Users/aluga.com/Documents/mukuro-yami/build/revisao"; cd $S/fs; o=$1; shift; I="";F="";L="";i=0; for r in $@; do I="$I -i $r.png"; F="$F[$i]scale=w='min(1500,iw*620/ih)':h=-2,pad=1504:ih+6:2:2:red[v$i];"; L="$L[v$i]"; i=$((i+1)); done; if [ $i -eq 1 ]; then ffmpeg -v error -y $I -frames:v 1 ../$o; else ffmpeg -v error -y $I -filter_complex "$F${L}vstack=$i" -frames:v 1 ../$o; fi

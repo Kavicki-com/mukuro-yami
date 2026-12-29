@@ -29,7 +29,7 @@ Começou em 29/12/2026. O que ficou faltando em cada região (arte que não exis
 - **Arte:** o alçapão da cabeceira usa a tampa de madeira que já existia.
 
 ## Osaka
-- **Só jogando:** OS1 e OS3, se dá para ler o barril a tempo (agora ele também derruba inimigo comum que estiver no caminho); OS4, a troca de um elevador para o outro; OS5, o tempo até o casco furado afundar (1,2 a 1,5 segundo); OS6, a luta com o mini chefe com barris dos dois lados; OS9, a carga que despenca quando o Ōiwa treme o chão (machuca ele também, 30 por carga); OS7, o ritmo da corrida pelos telhados.
+- **Só jogando:** OS1 e OS3, se dá para ler o barril a tempo (agora ele também derruba inimigo comum que estiver no caminho); OS4, a troca de um elevador para o outro; OS5, o tempo até o casco furado afundar (1,2 a 1,5 segundo); OS6, a luta com o mini chefe com um carregador jogando barris da direita; OS9, a carga que despenca quando o Ōiwa treme o chão (machuca ele também, 30 por carga); OS7, o ritmo da corrida pelos telhados.
 - **Arte:** as pilhas do armazém de arroz e o casco do barco usam a parede de madeira da região, porque não há peça de saco empilhado nem de casco.
 
 ## Himeji

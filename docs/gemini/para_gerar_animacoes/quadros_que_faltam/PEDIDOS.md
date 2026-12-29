@@ -43,3 +43,6 @@ As 29 folhas estão em docs/gemini/animacoes (<nome>_passagem.jpeg). Linha 1 = p
 Avisos: Hotaru, o desenho 3 do parado abre os braços (usar 1, 2 e 4). Oiwa e Ryūga: os sprites antigos têm pés, barra e tatuagens comidos pelo recorte; corrigir na rodada 2.
 Monge refeito (a primeira versão virou caveira) e Mukuro parado refeito em 2x4 com o fogo azul. Recortes prontos em docs/gemini/animacoes/recortes.
 Vídeo do lote 1: docs/previews/revisao/59_lote1_todos_os_personagens.mp4 (tools/sprites2d/lote1.py). Enviado em 29/12, esperando o Jorge aprovar. Nada disso está no jogo ainda.
+
+## Rodada 2
+O lote 1 foi aprovado e está no jogo, junto com o que já saiu do lote 2. O que falta está em docs/continuar-daqui.md.

@@ -1,0 +1,4 @@
+const fs=require('fs');const D='godot/salas/';const g={};
+for(const f of fs.readdirSync(D).filter(f=>/^[a-z]{2}\d+\.tscn$/.test(f))){const t=fs.readFileSync(D+f,'utf8').replace(/\r/g,'');const tex={};for(const m of t.matchAll(/\[ext_resource type="Texture2D"[^\]]*path="([^"]+)" id="([^"]+)"/g))tex[m[2]]=m[1].split('/').pop();
+ for(const b of t.split('\n\n')){const n=(b.match(/^\[node name="([^"]+)" type="(\w+)"/)||[]);const te=(b.match(/texture = ExtResource\("([^"]+)"\)/)||[])[1];const sc=(b.match(/^scale = Vector2\(([-\d.]+), ([-\d.]+)\)/m)||[]);if(!te||!/fundo|_(arrozal|celeiro|jardim|torii|corredores|palco|bosque|castelo|trono|interior|passo|pontes|telhados|torre|becos|arena)/.test(tex[te]||''))continue;if(!sc[1])continue;const x=Math.abs(+sc[1]),y=Math.abs(+sc[2]);const k=tex[te]+' '+x.toFixed(2)+'x'+y.toFixed(2);(g[k]=g[k]||new Set()).add(f.replace('.tscn',''))}}
+for(const k of Object.keys(g).sort())console.log(k,[...g[k]].join(' '));
