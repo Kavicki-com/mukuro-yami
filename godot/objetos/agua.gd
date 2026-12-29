@@ -19,6 +19,8 @@ extends Sprite2D
 @export var chave := ""
 ## valeta com chão: a água só é desenhada até ele. O nó fica 29 px abaixo do chão, que assim aparece seco na baixa
 @export var raso := false
+## vão sem água: não se vê nada, mas quem cai também perde vida e volta para o último lugar firme
+@export var abismo := false
 @export_group("")
 
 const AFUNDA := 95.0       # quanto os pés passam da superfície até contar como queda
@@ -55,6 +57,8 @@ func _ready() -> void:
 	_mare = 0.0 if _nivel == 0.0 else espera + leva
 	position.y = _baixa - sobe * _nivel
 	_cortar()
+	if abismo:
+		visible = false
 	add_to_group("aguas")
 	var m := ShaderMaterial.new()
 	m.shader = preload("res://objetos/agua.gdshader")
@@ -142,7 +146,7 @@ func _garca(dt: float) -> void:
 	if firme:
 		_cansou = false
 	var pode: bool = Progresso.poderes.get("garca", false) and _t <= 0.0 and not _mk.morto
-	_piso.disabled = not pode or _cansou or Input.is_action_pressed("baixo") or p.y > global_position.y + 20.0
+	_piso.disabled = abismo or not pode or _cansou or Input.is_action_pressed("baixo") or p.y > global_position.y + 20.0
 	if _piso.disabled or firme or not _mk.is_on_floor() or p.y < global_position.y or p.x < global_position.x or p.x > global_position.x + largura:
 		return
 	var corre := absf(_mk.velocity.x) > 60.0
@@ -167,6 +171,8 @@ func _chao(dx: float) -> bool:
 
 
 func _espirrar(x: float) -> void:
+	if abismo:
+		return
 	var p := Vector2(x, global_position.y + 10.0)
 	Efeitos.de(self).desenho("fx_agua_queda", p, 0.9)
 	Sons.cena("ag_cai")
@@ -183,7 +189,8 @@ func _afundar() -> void:
 	_z = _mk.z_index
 	_mk.z_index = z_index + 1   # na frente da água, senão ela esconde o corpo
 	_mk.bau_t = 0.0
-	get_tree().create_timer(0.25).timeout.connect(func() -> void: Sons.cena("ag_af"))
+	if not abismo:
+		get_tree().create_timer(0.25).timeout.connect(func() -> void: Sons.cena("ag_af"))
 	_mk.velocity = Vector2.ZERO
 	_mk.set_physics_process(false)
 
@@ -191,13 +198,13 @@ func _afundar() -> void:
 ## o corpo desce inclinando para trás, escurece e solta bolhas
 func _afundando(dt: float) -> void:
 	var q := 1.0 - _t / FORA
-	_mk.global_position.y += lerpf(300.0, 90.0, q) * dt
+	_mk.global_position.y += (900.0 if abismo else lerpf(300.0, 90.0, q)) * dt
 	_mk.tempo += dt
 	_mk.afogo = q
 	_mk._mostrar(_mk._quadro())
 	_mk.modulate = Color(0.55, 0.8, 0.95, 1.0 - smoothstep(0.65, 1.0, q))
 	_bolha -= dt
-	if _bolha <= 0.0:
+	if _bolha <= 0.0 and not abismo:
 		_bolha = 0.07
 		var x := _mk.global_position.x + randf_range(-45, 45)
 		Efeitos.de(self).faiscas(Vector2(x, global_position.y + randf_range(20, 90)), 2, Color(0.85, 0.97, 1.0, 0.8), 40, 0.6, 5, -260)

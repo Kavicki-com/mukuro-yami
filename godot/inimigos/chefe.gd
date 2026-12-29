@@ -119,8 +119,17 @@ func _pular() -> bool:
 	return false
 
 
-func _pular_obstaculo(_sd: float) -> bool:
-	return false
+## só a Kagerō salta de um telhado para outro
+func _pular_obstaculo(sd: float) -> bool:
+	return super(sd) if tipo == "ninja" else false
+
+
+## o recuo de um golpe não derruba o chefe da beirada
+func _andar(dx: float, empurrado := false) -> bool:
+	var andou := super(dx, false)
+	if empurrado and not andou:
+		kb = 0.0
+	return andou
 
 
 func _sortear() -> String:

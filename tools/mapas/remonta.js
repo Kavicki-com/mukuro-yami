@@ -30,7 +30,7 @@ function refaz(id,s){id=id.toLowerCase();const A=atual(id),r=id.slice(0,2),RA=re
  const trazSub=x=>x.replace(/SubResource\("([^"]+)"\)/g,(_,i)=>{const j='t'+(++ns)+'_'+i;B.splice(B.findIndex(y=>y.startsWith('[node')),0,traz(subs.get(i)).replace(` id="${i}"`,` id="${j}"`));return `SubResource("${j}")`});
  const onde=s.onde||{},tira=new Set(s.tira||[]),usados=new Set();
  // a luta da sala: mesma chave, recado e ensino
- if(spec.luta){const i=B.findIndex(x=>cab(x).n=='Luta'&&cab(x).p=='.');B[i]=poe(traz(lutaA),s.luta||{})}
+ if(spec.luta){const novo=poe(traz(lutaA),s.luta||{});B[B.findIndex(x=>cab(x).n=='Luta'&&cab(x).p=='.')]=novo}
  const fica=[];for(const x of A){const c=cab(x);if(!c.n||c.p===undefined)continue;const raiz=c.p=='.'?c.n:c.p.split('/')[0]=='Luta'?c.p+'/'+c.n:c.p.split('/')[0];
   if(c.p=='.'){if(NOVE.has(c.n)||/^Parede(Esquerda|Direita|Cima|Topo)|^(Contorno|Fundo|Meio)\d|^Borda/.test(c.n)||camA(x)=='inimigo'||(REFEITOS.includes(camA(x))&&!onde[c.n]))continue;if(tira.has(c.n)){usados.add(c.n);continue}fica.push(x)}
   else if(c.p=='Luta'){if(camA(x)=='inimigo'||tira.has(c.n))continue;if(lutaA&&!s.semLuta)fica.push(x)}
@@ -52,7 +52,13 @@ function grava(so){const MAN=path.join(__dirname,'remontadas.json'),man=fs.exist
  fs.writeFileSync(MAN,JSON.stringify(man));console.log(ok.length,'salas gravadas:',ok.join(' '))}
 const funda=(n,x,w,y,px)=>{const o=M.agua(n,x,w,y);return[...o.slice(0,4),[...o[4],`fundura = ${px}.0`]]};
 const forro=(x,r,w)=>Object.assign([x+.05,r+.8,x+w-.05,r+.8],{larg:30});
-module.exports={...M,forro,refaz,funda,
+const abismo=(n,x,w,y)=>{const o=M.agua(n,x,w,y);return[...o.slice(0,4),[...o[4],'abismo = true']]};
+// ajudantes de toda região: junta pedaços de sala, bloco de madeira/pedra com contorno, piso com a peça de pisar em cima, casa com telhado
+const junta=(...a)=>a.reduce((o,p)=>{for(const k in p)o[k]=[...(o[k]||[]),...p[k]];return o},{});
+const maciço=l=>({madeira:l,linhas:l.flatMap(([x,y,w,h])=>[[x,y,x+w,y],[x,y+h,x+w,y+h],[x,y,x,y+h],[x+w,y,x+w,y+h]])});
+const pisos=peca=>(x,r,w,h=2,p=peca)=>({madeira:[[x,r+1,w,h]],plats:[[p,x,r,w]],linhas:[forro(x,r,w),[x,r+1,x,r+1+h,x+w,r+1+h,x+w,r+1]]});
+const cumes=peca=>(x,r,w,b)=>({madeira:[[x,r+1,w,b-r-1]],plats:[[peca,x,r,w]],linhas:[forro(x,r,w),[x,r+1,x,b],[x+w,r+1,x+w,b]]});
+module.exports={...M,forro,abismo,junta,macico:maciço,pisos,cumes,refaz,funda,
  // tábua que cai apoiada em estacas até a linha 'ate'
  estaca:(n,x,r,reg,ate,l=[])=>['tabua_cai',n,x,r,[`regiao = "${reg}"`,`pe = ${Math.round((ate-r)*64)}.0`,...l]],espinho:(x,r,w,tipo='madeira')=>['espinho','Espinhos'+String(x).replace('.','_')+'_'+r,x,r,[`largura = ${w*64}.0`,`tipo = "${tipo}"`]],
  E:(x,t=-10,b=40)=>['ParedeEsquerda',x??-.5,t,b],cai:(n,x,r,reg,l=[])=>['tabua_cai',n,x,r,[`regiao = "${reg}"`,...(PECA[reg]?[`peca = Vector2i(${PECA[reg]})`]:[]),...(l.includes('solta')?[]:[`pendura = ${(r+3)*64}.0`,...(['ky','bb'].includes(reg)?['pendura_tipo = "raiz"']:[])]),...l.filter(v=>v!='solta')]],
