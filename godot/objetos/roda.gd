@@ -4,18 +4,42 @@ extends Sprite2D
 @export var giro := 0.22       # radianos por segundo
 ## distância do eixo até a água (0 = sem respingo)
 @export var agua := 0.0
+## quantas pás servem de plataforma (0 = nenhuma): sobem e descem com a roda, sempre deitadas
+@export var pas := 0
+
+const RAIO := 440.0
 
 var _t := 0.0
+var _pas: Array[AnimatableBody2D] = []
 
 
 func _ready() -> void:
 	texture = preload("res://assets/cenario/vi_roda.webp")
 	z_index = -6
+	for i in pas:
+		_criar_pa.call_deferred()
+
+
+func _criar_pa() -> void:
+	var c := AnimatableBody2D.new()
+	c.set_script(preload("res://objetos/pa_roda.gd"))
+	c.position = _lugar(_pas.size())
+	_pas.append(c)
+	get_parent().add_child(c)
+
+
+func _lugar(i: int) -> Vector2:
+	return position + Vector2.from_angle(rotation + TAU * i / pas) * RAIO
+
+
+func _physics_process(delta: float) -> void:
+	rotation += giro * Impacto.dt(delta)
+	for i in _pas.size():
+		_pas[i].position = _lugar(i)
 
 
 func _process(delta: float) -> void:
 	var dt := Impacto.dt(delta)
-	rotation += giro * dt
 	_t -= dt
 	if agua > 0.0 and _t <= 0.0:
 		_t = 0.3

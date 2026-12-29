@@ -17,6 +17,8 @@ extends Sprite2D
 @export var cheia := false
 ## com chave, não vai e volta sozinha: muda de nível quando a chave (Mapa.feito) aparece
 @export var chave := ""
+## valeta com chão: a água só é desenhada até ele. O nó fica 29 px abaixo do chão, que assim aparece seco na baixa
+@export var raso := false
 @export_group("")
 
 const AFUNDA := 95.0       # quanto os pés passam da superfície até contar como queda
@@ -52,6 +54,7 @@ func _ready() -> void:
 	_nivel = 1.0 if cheia != (chave != "" and Mapa.feito.has(chave)) else 0.0
 	_mare = 0.0 if _nivel == 0.0 else espera + leva
 	position.y = _baixa - sobe * _nivel
+	_cortar()
 	add_to_group("aguas")
 	var m := ShaderMaterial.new()
 	m.shader = preload("res://objetos/agua.gdshader")
@@ -92,6 +95,13 @@ func _correr_mare(dt: float) -> void:
 		else:
 			_nivel = 1.0 - (m - 2.0 * espera - leva) / leva
 	position.y = _baixa - sobe * smoothstep(0.0, 1.0, _nivel)
+	_cortar()
+
+
+func _cortar() -> void:
+	if raso:
+		region_rect.size.y = maxf(0.0, _baixa - 24.0 - position.y)
+		visible = region_rect.size.y > 6.0
 
 
 ## chão que a água nunca cobre: só ele serve de lugar para onde voltar

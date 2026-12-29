@@ -6,6 +6,7 @@ func _rodar() -> void:
 	var a := Array(OS.get_cmdline_user_args())
 	var pasta: String = a.pop_front()
 	for id in a:
+		for k in 9: root.get_node("Mapa").feito["%s/Fala%d" % [id, k]] = true
 		change_scene_to_file("res://salas/%s.tscn" % id)
 		await process_frame
 		await process_frame

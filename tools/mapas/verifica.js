@@ -25,11 +25,12 @@ const S={};for(const f of fs.readdirSync(D)){const id=f.slice(0,-5);if(!/^[a-z]{
   else if(tp=='portao')s.trava.push({n,chave:pr('chave'),poder:pr('poder'),x0:X-45,x1:X+45,y0:Y-1600,y1:Y});
   else if(tp=='tampa')s.trava.push({n,chave:pr('chave'),x0:X,x1:X+ +(pr('largura')||256),y0:Y,y1:Y+40,piso:1});
   else if(tp=='veu'){const d=pr('deitado')=='true',c=+(pr('comprimento')||384);s.trava.push(d?{n,poder:'veu',x0:X-c/2,x1:X+c/2,y0:Y-10,y1:Y+40,piso:1}:{n,poder:'veu',x0:X-45,x1:X+45,y0:Y-1600,y1:Y,veu:1})}
-  else if(tp=='agua'){const sb=+(pr('sobe')||0);s.agua.push({x0:X,x1:X+ +(pr('largura')||640),y:Y,sobe:sb,chave:pr('chave')||''})}
+  else if(tp=='agua'){const sb=+(pr('sobe')||0);s.agua.push({n,x0:X,x1:X+ +(pr('largura')||640),y:Y,sobe:sb,chave:pr('chave')||'',cheia:pr('cheia')=='true'})}
   else if(tp=='espinho')s.esp.push({x0:X-30,x1:X+ +(pr('largura')||128)+30,y:Y});
   else if(tp=='ponte_bambu')s.um.push({x0:X,x1:X+ +(pr('largura')||896),y:Y,k:n});
   else if(tp=='tabua_cai')s.um.push({x0:X,x1:X+320,y:Y,k:n});
-  else if(tp=='barco'){const a=+(pr('ate')||X);for(let q=Math.min(X,a);q<=Math.max(X,a)+1;q+=64)s.um.push({x0:q,x1:q+320,y:Y,k:n,mov:1})}
+  else if(tp=='barco'){const a=+(pr('ate')||X);if(/^agua = /m.test(x))s.boia=[...(s.boia||[]),{x0:Math.min(X,a),x1:Math.max(X,a)+320,y:Y,k:n,de:(x.match(/^agua = NodePath\("\.\.\/([^"]+)/m)||[])[1]}];else for(let q=Math.min(X,a);q<=Math.max(X,a)+1;q+=64)s.um.push({x0:q,x1:q+320,y:Y,k:n,mov:1})}
+  else if(tp=='roda'&&+pr('pas'))for(let q=0;q<24;q++){const a=q*Math.PI/12;s.um.push({x0:X+Math.cos(a)*440-160,x1:X+Math.cos(a)*440+160,y:Y+Math.sin(a)*440,k:n,mov:1})}
   else if(tp=='plataforma_corda'){const a=+(pr('ate')||-384);for(let q=0;q<=Math.abs(a);q+=64)s.um.push({x0:X,x1:X+320,y:Y+Math.sign(a)*q,k:n,mov:1})}
   else if(['bau','alavanca','lanterna','buda','jizo','ferreiro','cartografo','jizo_quebrado','sensei','velhinha'].includes(tp))s.obj.push({n,tp,x:X,y:Y,chave:pr('chave'),luta:pr('luta'),ensina:pr('ensina'),dep:pr('depois_de')});
   if(n=='Luta')s.luta={chave:pr('chave'),ensina:pr('buda')=='true'?'':pr('ensina')};
@@ -37,8 +38,8 @@ const S={};for(const f of fs.readdirSync(D)){const id=f.slice(0,-5);if(!/^[a-z]{
 // ---------- física ----------
 const VAZ=[];const RUN=560,JV=1500,GUP=3000,GDN=4700,MAXF=1850,DV=1380,DT=.2,P2=1150,PP=1380,PE=640,PQ=260,dt=1/60,MX=34,ALT=238;
 function mundo(s,K,P){const tr=s.trava.filter(t=>!(t.poder?P.has(t.poder):K.has(t.chave)));const parede=[...tr];
- const ag=s.agua.map(a=>({...a,baixa:a.y,alta:a.y-a.sobe}));
- const um=[...s.um];if(P.has('garca'))for(const a of ag)for(const y of a.sobe?[a.baixa,a.alta]:[a.baixa])um.push({x0:a.x0,x1:a.x1,y:y+12,k:'agua'+a.x0+y,ag:1,mov:a.sobe?1:0});
+ const ag=s.agua.map(a=>a.chave?{...a,y:a.y-(a.cheia!=K.has(a.chave)?a.sobe:0),sobe:0}:a).map(a=>({...a,baixa:a.y,alta:a.y-a.sobe}));
+ const um=[...s.um];for(const b of s.boia||[]){const a0=s.agua.find(a=>a.n==b.de),a1=ag.find(a=>a.n==b.de);um.push({x0:b.x0,x1:b.x1,y:b.y+a1.y-a0.y,k:b.k,mov:1})}if(P.has('garca'))for(const a of ag)for(const y of a.sobe?[a.baixa,a.alta]:[a.baixa])um.push({x0:a.x0,x1:a.x1,y:y+12,k:'agua'+a.x0+y,ag:1,mov:a.sobe?1:0});
  const por=new Map();for(const u of um)for(let c=Math.floor(u.x0/T);c<=Math.floor((u.x1-1)/T);c++)(por.get(c)||por.set(c,[]).get(c)).push(u);
  if(!s.G){const W=s.w+8,H=s.h-s.t+30;s.G=new Float32Array(W*H).fill(-1);s.GW=W;s.GH=H;for(const[k,v]of s.sol){const[a,b]=k.split(',').map(Number);if(a+4>=0&&a+4<W)s.G[(b-s.t+4)*W+a+4]=v}}
  const G=s.G,GW=s.GW,GH=s.GH,st=s.t-4;const porA=[];for(const[c,l]of por)if(c>=0)porA[c]=l;const esp=s.esp,ne=esp.length,np=parede.length;
@@ -89,7 +90,7 @@ function busca(id,K,P,inicio){const s=S[id],w=mundo(s,K,P),tr=trechos(w);const v
   else{const[,x,y,l]=f;for(const o of[{d:l},{d:-l},{d:-l,tt:.3,d2:l},{d:0,tt:.25,d2:l},{d:0},{d:-l,tt:.5,d2:l}])for(const[p2,a]of combos)arco(x,y,{...o,vx:-l*PE,vy:-PP,trava:.18,p2,ar:a,da:o.d||-l,livre:1})}}
  const perto=[];for(const o of s.obj){let ok=false;for(const i of vis.keys())for(const c of tr.L[i])if(Math.abs(c.x-o.x)<100&&Math.abs(c.y-o.y)<90){ok=true;break}if(ok)perto.push(o)}
  return{portas,perto,vis,tr}}
-function detalhe(){for(const id of process.env.DET.split(',')){const s=S[id];for(const e of Object.keys(s.E))for(const[nome,pp]of(process.env.PODER||'nada').split(',').map(q=>[q,new Set(q=='nada'?[]:q.split('+'))])){const b=busca(id,new Set(s.trava.map(t=>t.chave)),pp,s.E[e]);console.log(id,e,nome,'portas:',[...b.portas].map(p=>p.n).join(' ')||'-','| pega:',b.perto.map(o=>o.n).join(' ')||'-');const fora=b.tr.L.map((l,i)=>[i,l]).filter(([i])=>!b.vis.has(i)).map(([i,l])=>`${Math.floor(l[0].x/T)}-${Math.floor(l.at(-1).x/T)}@${((l[0].y-10)/T).toFixed(0)}`);console.log('   não pisa:',fora.join(' ')||'-')}}}
+function detalhe(){for(const id of process.env.DET.split(',')){const s=S[id];for(const e of Object.keys(s.E))for(const[nome,pp]of(process.env.PODER||'nada').split(',').map(q=>[q,new Set(q=='nada'?[]:q.split('+'))])){const b=busca(id,new Set(process.env.SEMCHAVE?[]:[...s.trava,...s.agua].map(t=>t.chave)),pp,s.E[e]);console.log(id,e,nome,'portas:',[...b.portas].map(p=>p.n).join(' ')||'-','| pega:',b.perto.map(o=>o.n).join(' ')||'-');const fora=b.tr.L.map((l,i)=>[i,l]).filter(([i])=>!b.vis.has(i)).map(([i,l])=>`${Math.floor(l[0].x/T)}-${Math.floor(l.at(-1).x/T)}@${((l[0].y-10)/T).toFixed(0)}`);console.log('   não pisa:',fora.join(' ')||'-')}}}
 
 // ---------- 1. ligações ----------
 const quer=new Map();const liga=(a,b,x)=>quer.set(a.toLowerCase()+'>'+b.toLowerCase(),x||'');
@@ -102,7 +103,7 @@ if(process.env.DET){detalhe();process.exit(0)}
 const cr=require('crypto'),os=require('os');const CF=path.join(os.tmpdir(),'mukuro_verifica');fs.mkdirSync(CF,{recursive:true});const EU=fs.readFileSync(__filename,'utf8').split('// ---------- 1.')[0];const hsala={};const hs=id=>hsala[id]??=cr.createHash('md5').update(EU+fs.readFileSync(D+id+'.tscn')).digest('hex');
 function guardada(id,K,P,e){const k=cr.createHash('md5').update(hs(id)+e+relK[id].filter(x=>K.has(x))+[...P].sort()).digest('hex'),f=path.join(CF,k);const s=S[id];if(fs.existsSync(f)){const j=JSON.parse(fs.readFileSync(f));return{portas:new Set(j.p.map(n=>s.portas.find(q=>q.n==n))),perto:j.o.map(n=>s.obj.find(q=>q.n==n))}}
  const b=busca(id,K,P,s.E[e]);fs.writeFileSync(f,JSON.stringify({p:[...b.portas].map(p=>p.n),o:b.perto.map(o=>o.n)}));return b}
-const cache=new Map();const relK={};for(const s of Object.values(S))relK[s.id]=[...new Set(s.trava.map(t=>t.chave).filter(Boolean))];
+const cache=new Map();const relK={};for(const s of Object.values(S))relK[s.id]=[...new Set([...s.trava,...s.agua].map(t=>t.chave).filter(Boolean))];
 // quem já alcança tudo com menos continua alcançando com mais
 const cheias=new Map();const roda=(id,e,K,P)=>{if(process.env.PASSO)console.error(Date.now()%1e6,id,e,[...P].join("+"),K.size);const ch=cheias.get(id+'/'+e);if(ch)return ch;const k=id+'/'+e+'|'+relK[id].filter(x=>K.has(x))+'|'+[...P].sort();if(!cache.has(k))cache.set(k,guardada(id,K,P,e));const b=cache.get(k);if(b.portas.size>=S[id].portas.length&&b.perto.length>=S[id].obj.length)cheias.set(id+'/'+e,b);return b};
 const K=new Set(),P=new Set();const ini=[Object.keys(S.ky1.E).find(e=>/Inicio|Oeste/.test(e))||Object.keys(S.ky1.E)[0]];const visto=new Set(['ky1/'+ini[0]]);const pegos=new Set();const log=[];

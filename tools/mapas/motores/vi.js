@@ -20,7 +20,7 @@ function bloco(M,x0,r,w,h,e,d,erros,id){let L=w-(e?3:0)-(d?3:0);const seg=[];if(
      else if(borda){v=k==0?[0,c,1,0]:y<lim?[0,c,2,0]:y==lim?[0,c,3,0]:[0,c,4,(y-lim)%2?0:F];}
      else v=k<4?[0,c,ay+k,0]:[0,c,ay+3,k%2==0?F:0];
      M.set(x+i,y,v);}}x+=sw;}}
-function plat(M,t,x,y,q){const[a,b,w0]=PL[t],w=q||w0;for(let i=0;i<w;i++)for(const k of[-1,0,1])if(!M.has(x+i,y+k)||k==0)M.set(x+i,y+k,[1,a+i,b+k,0]);}
+function plat(M,t,x,y,q){const[a,b,w0]=PL[t],w=q||w0;for(let i=0;i<w;i++)for(const k of[-1,0,1])if(!M.has(x+i,y+k)||k==0)M.set(x+i,y+k,[1,a+i%w0,b+k,0]);}
 function solido(M,x,y){const v=M.m.get(x+','+y);return v&&v[0]==0&&has(S,v[1],v[2]);}
 // parede de terra escura atrás de valas e buracos: tudo que fica abaixo das duas bordas
 function tras(M,w,h){const R=mapa();const topo=[];for(let x=0;x<w;x++){let y=0;while(y<h&&!solido(M,x,y))y++;topo.push(y)}
@@ -41,7 +41,7 @@ function sala(s){const erros=[];const M=mapa();
  for(const[x,y,w,h,e,d,pedras=w]of s.blocos||[]){bloco(M,x,y,w,h,e?y+h:0,d?y+h:0,erros,s.id);for(let i=(e?1:0);i<pedras;i++)M.set(x+i,y+h-1,[0,4+i%4,8,0]);}
  for(const[x,y,w,h]of s.madeira||[])for(let i=0;i<w;i++)for(let k=0;k<h;k++)M.set(x+i,y+k,[2,(x+i)%16,(y+k+16)%8,0]);
  for(const[t,x,y,q]of s.plats||[])plat(M,t,x,y,q);
- const R=s.aberta?mapa():tras(M,s.w,s.h);for(const[x,y,w,h]of s.tabuas||[])for(let i=0;i<w;i++)for(let k=0;k<h;k++)R.set(x+i,y+k,[2,(x+i)%16,(y+k+16)%8,0]);M.set(0,-(s.alto||0),[1,1,2,0]);if(!M.has(s.w-1,s.h-1))M.set(s.w-1,s.h-1,[1,1,2,0]);
+ const R=s.aberta?mapa():tras(M,s.w,s.h);for(const[x,y,w,h]of s.gruta||[])for(let i=0;i<w;i++)for(let k=0;k<h;k++)R.set(x+i,y+k,[0,1+(x+i)%8,4,k%2?F:0]);for(const[x,y,w,h]of s.tabuas||[])for(let i=0;i<w;i++)for(let k=0;k<h;k++)R.set(x+i,y+k,[2,(x+i)%16,(y+k+16)%8,0]);M.set(0,-(s.alto||0),[1,1,2,0]);if(!M.has(s.w-1,s.h-1))M.set(s.w-1,s.h-1,[1,1,2,0]);
  const W=s.w*T,H=s.h*T,duas=H>1000;const used=new Set(['mukuro','hotaru','hud','arvore','invocar','comandos','sala','efeitos']);
  let b='';const no=(n,t,p,l)=>{b+=`[node name="${n}" type="${t}" parent="${p}"]\n${l.filter(Boolean).join('\n')}\n\n`};const inst=(n,r,p,l=[])=>{used.add(r);b+=`[node name="${n}" parent="${p}" instance=ExtResource("${r}")]\n${l.join('\n')}\n\n`};
  const scr=(n,r,x,y,l=[],p='.',t='Node2D')=>{used.add(r);no(n,t,p,[`position = Vector2(${x}, ${y})`,`script = ExtResource("${r}")`,...l])};
@@ -50,7 +50,7 @@ function sala(s){const erros=[];const M=mapa();
  // fundo e meio andam mais devagar que a sala; nas salas de duas telas também na vertical
  const cam=(n,t,sx,sy,z,esc,y)=>{no(n,'Parallax2D','.',[`z_index = ${z}`,`scroll_scale = Vector2(${sx}, ${sy})`]);const larg=1536*esc-1,q=Math.ceil(((W-1536)*sx+1536+300)/larg);for(let i=-1;i<q;i++)no('Parte'+(i+2),'Sprite2D',n,[`position = Vector2(${Math.round(i*larg)}, ${y})`,`scale = Vector2(${esc}, ${esc})`,`texture = ExtResource("${t}")`,'centered = false',(i+2)%2?'flip_h = true':''].map((l,k)=>l))};
  const altas=Math.max(0,H-864),e1=(884+altas*.25)/864,base=me&&my!=null?662-my:0;
- if(s.fundo=='celeiro')cam('Fundo','fundo',.45,1,-20,1.02,s.alto?-200:-190);
+ if(s.fundo=='celeiro')cam('Fundo','fundo',.45,1,-20,1.02,duas?s.base*T-834:s.alto?-200:-190);
  else if(duas){cam('Fundo','fundo',.15,.25,-20,+e1.toFixed(3),-10);if(base)cam('Meio','meio',.45,.6,-15,1.6,Math.round(s.base*T+22-altas*.4-base*1.6));}
  else if(s.alto){cam('Fundo','fundo',.15,0,-20,1.02,-10);const e=s.fundo=='cemiterio'||s.fundo=='bambuzal'?1.25:1;if(my!=null)cam('Meio','meio',.45,1,-15,e,Math.round(662-(662-my)*e));}
  else{cam('Fundo','fundo',.15,1,-20,1.03,-10);if(base)cam('Meio','meio',.45,1,-15,1,my);}

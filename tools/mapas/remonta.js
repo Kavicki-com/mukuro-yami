@@ -32,7 +32,7 @@ function refaz(id,s){id=id.toLowerCase();const A=atual(id),r=id.slice(0,2),RA=re
  // a luta da sala: mesma chave, recado e ensino
  if(spec.luta){const i=B.findIndex(x=>cab(x).n=='Luta'&&cab(x).p=='.');B[i]=poe(traz(lutaA),s.luta||{})}
  const fica=[];for(const x of A){const c=cab(x);if(!c.n||c.p===undefined)continue;const raiz=c.p=='.'?c.n:c.p.split('/')[0]=='Luta'?c.p+'/'+c.n:c.p.split('/')[0];
-  if(c.p=='.'){if(NOVE.has(c.n)||/^Parede(Esquerda|Direita|Cima|Topo)/.test(c.n)||camA(x)=='inimigo'||(REFEITOS.includes(camA(x))&&!onde[c.n]))continue;if(tira.has(c.n)){usados.add(c.n);continue}fica.push(x)}
+  if(c.p=='.'){if(NOVE.has(c.n)||/^Parede(Esquerda|Direita|Cima|Topo)|^Contorno\d/.test(c.n)||camA(x)=='inimigo'||(REFEITOS.includes(camA(x))&&!onde[c.n]))continue;if(tira.has(c.n)){usados.add(c.n);continue}fica.push(x)}
   else if(c.p=='Luta'){if(camA(x)=='inimigo'||tira.has(c.n))continue;if(lutaA&&!s.semLuta)fica.push(x)}
   else if(fica.some(y=>cab(y).n==raiz&&cab(y).p=='.')||fica.some(y=>cab(y).p=='Luta'&&c.p.startsWith('Luta/'+cab(y).n)))fica.push(x)}
  const nomesB=new Set(B.map(x=>cab(x).p+'/'+cab(x).n));
@@ -51,7 +51,7 @@ function grava(so){const MAN=path.join(__dirname,'remontadas.json'),man=fs.exist
   const t=M.junta(b);fs.writeFileSync(f,t);man[k]=hs(t);ok.push(k)}
  fs.writeFileSync(MAN,JSON.stringify(man));console.log(ok.length,'salas gravadas:',ok.join(' '))}
 module.exports={...M,refaz,espinho:(x,r,w,tipo='madeira')=>['espinho','Espinhos'+String(x).replace('.','_')+'_'+r,x,r,[`largura = ${w*64}.0`,`tipo = "${tipo}"`]],
- E:(x,t=-10,b=40)=>['ParedeEsquerda',x??-.5,t,b],cai:(n,x,r,reg,l=[])=>['tabua_cai',n,x,r,[`regiao = "${reg}"`,...(PECA[reg]?[`peca = Vector2i(${PECA[reg]})`]:[]),`pendura = ${(r+3)*64}.0`,...(['ky','bb'].includes(reg)?['pendura_tipo = "raiz"']:[]),...l]],
+ E:(x,t=-10,b=40)=>['ParedeEsquerda',x??-.5,t,b],cai:(n,x,r,reg,l=[])=>['tabua_cai',n,x,r,[`regiao = "${reg}"`,...(PECA[reg]?[`peca = Vector2i(${PECA[reg]})`]:[]),...(l.includes('solta')?[]:[`pendura = ${(r+3)*64}.0`,...(['ky','bb'].includes(reg)?['pendura_tipo = "raiz"']:[])]),...l.filter(v=>v!='solta')]],
  corda:(n,x,r,ate,l=[])=>['plataforma_corda',n,x,r,[`ate = ${ate*64}.0`,...l]],barril:(n,x,r,lado,l=[])=>['solta_barris',n,x,r,[`lado = ${lado}`,...l]],
- vento:(n,x,y,w,h,f,l=[])=>['vento',n,x,y,[`tamanho = Vector2(${w*64}, ${h*64})`,`forca = ${f}.0`,...l]],mare:(n,x,w,baixa,sobe,l=[])=>['agua',n,x,baixa,[`largura = ${w*64}.0`,`sobe = ${sobe*64}.0`,...l]]};
+ vento:(n,x,y,w,h,f,l=[])=>['vento',n,x,y,[`tamanho = Vector2(${w*64}, ${h*64})`,`forca = ${f}.0`,...l]],mare:(n,x,w,baixa,sobe,l=[])=>['agua',n,x,baixa,[`largura = ${w*64}.0`,`sobe = ${Math.round(sobe*64)}.0`,...l]]};
 if(require.main===module){const a=process.argv.slice(2);const rs=[...new Set(a.map(x=>x.slice(0,2)))];require.cache[require.resolve('./remonta.js')]=module;for(const r of rs)require('./novas/'+r+'.js');grava(a.filter(x=>x.length>2))}

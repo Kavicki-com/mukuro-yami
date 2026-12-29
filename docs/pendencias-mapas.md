@@ -13,3 +13,8 @@ Começou em 29/12/2026. O que ficou faltando em cada região (arte que não exis
 ## Bambuzal
 - **Só jogando:** BB6, a travessia dos galhos (caiu, volta para o poço); BB8, as cinco folhas em sequência até o fragmento; BB3, se dá para ver as estacas antes de cair.
 - **Arte:** não existe queda d'água. Na BB4 o Jizō fica atrás de uma cortina de bambu. A ponte que cai na BB1 é a passarela de bambu tombando, sem desenho próprio do bambu caindo.
+
+## Vila dos arrozais
+- **Só jogando:** VI4, entrar na pá da roda pela margem e sair no topo (testado sem tela, falta sentir o tempo); VI10, se os 15 segundos da água subindo apertam sem ser injustos; VI9, se o recado da Hotaru deixa clara a ordem das comportas; VI5, se o arqueiro do telhado incomoda na medida.
+- **Arte:** a comporta usa o desenho da alavanca de pedra, porque não existe um portão de água. Os telhados que cedem na VI6 usam a tábua da vila.
+- **Som:** a água enchendo e esvaziando é muda.

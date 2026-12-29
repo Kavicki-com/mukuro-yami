@@ -41,7 +41,7 @@ function sala(s){const erros=[];const M=mapa();
  for(const[x,y,w,h,e,d,pedras=w]of s.blocos||[]){bloco(M,x,y,w,h,e?y+h:0,d?y+h:0,erros,s.id);for(let i=(e?1:0);i<pedras;i++)M.set(x+i,y+h-1,[0,4+i%4,8,0]);}
  for(const[x,y,w,h]of s.madeira||[])for(let i=0;i<w;i++)for(let k=0;k<h;k++)M.set(x+i,y+k,[2,(x+i)%16,(y+k+16)%8,0]);
  for(const[t,x,y,q]of s.plats||[])plat(M,t,x,y,q);
- const R=s.aberta?mapa():tras(M,s.w,s.h);for(const[x,y,w,h]of s.tabuas||[])for(let i=0;i<w;i++)for(let k=0;k<h;k++)R.set(x+i,y+k,[2,(x+i)%16,(y+k+16)%8,0]);M.set(0,-(s.alto||0),[1,1,2,0]);if(!M.has(s.w-1,s.h-1))M.set(s.w-1,s.h-1,[1,1,2,0]);
+ const R=s.aberta?mapa():tras(M,s.w,s.h);for(const[x,y,w,h]of s.gruta||[])for(let i=0;i<w;i++)for(let k=0;k<h;k++)R.set(x+i,y+k,[0,1+(x+i)%8,4,k%2?F:0]);for(const[x,y,w,h]of s.tabuas||[])for(let i=0;i<w;i++)for(let k=0;k<h;k++)R.set(x+i,y+k,[2,(x+i)%16,(y+k+16)%8,0]);M.set(0,-(s.alto||0),[1,1,2,0]);if(!M.has(s.w-1,s.h-1))M.set(s.w-1,s.h-1,[1,1,2,0]);
  const W=s.w*T,H=s.h*T,duas=H>1000;const used=new Set(['mukuro','hotaru','hud','arvore','invocar','comandos','sala','efeitos']);
  let b='';const no=(n,t,p,l)=>{b+=`[node name="${n}" type="${t}" parent="${p}"]\n${l.filter(Boolean).join('\n')}\n\n`};const inst=(n,r,p,l=[])=>{used.add(r);b+=`[node name="${n}" parent="${p}" instance=ExtResource("${r}")]\n${l.join('\n')}\n\n`};
  const scr=(n,r,x,y,l=[],p='.',t='Node2D')=>{used.add(r);no(n,t,p,[`position = Vector2(${x}, ${y})`,`script = ExtResource("${r}")`,...l])};

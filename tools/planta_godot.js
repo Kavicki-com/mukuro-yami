@@ -62,7 +62,7 @@ const PLANTA = {
 };
 
 // Regiões já remontadas (29/12/2026): a posição e o tamanho vêm da proposta aprovada (dados.js); as secretas continuam as mesmas
-const REMONTADAS = ['ky', 'bb'];
+const REMONTADAS = ['ky', 'bb', 'vi'];
 for (const g of require('../docs/mapa_novo/proposta_geral/dados.js').REGIOES) {
   const r = g.id.toLowerCase(); if (!REMONTADAS.includes(r)) continue;
   const topo = Math.min(...g.salas.split('\n').map(l => +l.match(/ (-?\d+),(-?\d+),/)[2]));
