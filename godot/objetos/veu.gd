@@ -11,6 +11,9 @@ const COLUNA := preload("res://objetos/coluna_roxa.gd")
 @export var deitado := false
 ## segundos aberto até fechar de novo (0 = rasgou, acabou)
 @export var volta := 0.0
+## com chefe, o véu só surge quando a vida dele chega nesta fração, e some quando ele cai (use com "volta")
+@export var chefe: NodePath
+@export var fracao := 0.6
 
 var altura := 300.0
 var vida := 1
@@ -18,6 +21,7 @@ var _t := 0.0
 var _rasgou := -1.0
 var _avisou := 0.0
 var _spr: Node2D
+var _dorme := false
 
 
 func _ready() -> void:
@@ -49,6 +53,11 @@ func _ready() -> void:
 	f.position = Vector2(0, 15) if deitado else Vector2(0, -parede / 2.0)
 	add_child(f)
 	_quadro(0)
+	if not chefe.is_empty():
+		_dorme = true
+		_spr.visible = false
+		f.disabled = true
+		remove_from_group("alvos")
 
 
 func _quadro(i: int) -> void:
@@ -60,6 +69,8 @@ func _quadro(i: int) -> void:
 
 func _process(dt: float) -> void:
 	_t += dt
+	if not chefe.is_empty() and _espera_chefe():
+		return
 	_avisou = maxf(0.0, _avisou - dt)
 	if _rasgou >= 0.0:
 		_rasgou += dt
@@ -71,6 +82,23 @@ func _process(dt: float) -> void:
 			queue_free()
 		return
 	_quadro([0, 1, 2, 1][int(_t * 5.0) % 4])
+
+
+## true enquanto o véu do chefe ainda não surgiu
+func _espera_chefe() -> bool:
+	var c := get_node_or_null(chefe)
+	var vivo: bool = c != null and c.vida > 0.0
+	if _dorme:
+		if vivo and c.vida <= c.VIDA_MAX * fracao:
+			_dorme = false
+			_spr.visible = true
+			_rasgou = maxf(0.0, volta - 1.2)
+		return _dorme
+	if not vivo:
+		chefe = NodePath("")
+		volta = 0.0
+		rasgar()
+	return false
 
 
 ## o véu que se refaz: avisa com um fio fraco, espera quem estiver no meio sair e fecha
@@ -113,7 +141,7 @@ func alcanca(de: Vector2, lado: int) -> bool:
 
 ## chamado pelo corte do véu
 func rasgar() -> void:
-	if _rasgou >= 0.0:
+	if _rasgou >= 0.0 or _dorme:
 		return
 	_rasgou = 0.0
 	if volta <= 0.0:

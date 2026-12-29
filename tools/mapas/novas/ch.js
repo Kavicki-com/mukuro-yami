@@ -42,7 +42,6 @@ refaz('CH8',{w:72,h:27,base:23,fundo:'ch',fundos:[['ch_porao',25,1.3,.865],['ch_
  enf:[['toro',4.5,23,1],['armario',24.5,23,1],['toro',38.5,21,1],['caixotes',33,23,.8],['armario',60,23,1],['toro',68,23,1]],
  objs:[espinho(14,25,5),espinho(28,23,3),espinho(43.5,25,6),espinho(63,23,2),['escuro','Breu',0,0,['tamanho = Vector2(4608, 1728)','luzes = Array[Vector3]([Vector3(288, 1330, 170), Vector3(2464, 1200, 170), Vector3(4352, 1330, 170)])']]],
  inimigos:[['capanga',26,23],['naginata',37,21],['lanceiro',58,23],['capanga',66,23],['rato',19,16]],
- falas:[[4,'Não apaga nada, que já não tem luz. Fica perto de mim.',3.5]],
  entradas:[['Oeste',2,23],['Leste',70,23]],portas:[C('SaidaOeste',.2,'ch4','Leste'),C('SaidaLeste',71.8,'ch5','Oeste')]});
 // seis telas de subida, com um guarda em cada patamar; o Jizō fica no fundo, fora do caminho
 refaz('CH5',{w:24,h:81,base:73,fundo:'ch',fundos:[['ch_porao',78,1.2,.865],['ch_porao',63,1.03,.865],['ch_andar',50,1.03,.865],['ch_andar',38,1.03,.865],['ch_andar',26,1.03,.865],['ch_andar',13,1.03,.865]],chao:[[16,73],[8,78]],inicio:[2,73],

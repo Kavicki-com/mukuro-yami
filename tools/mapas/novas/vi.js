@@ -11,7 +11,6 @@ refaz('VI1',{w:96,h:27,base:19,gruta:[[14,20,24,5]],fundo:'arrozal',chao:[[14,19
   mare('AguaDique',14,24,25.45,6,['raso = true','cheia = true','chave = "vi1_comporta"','leva = 3.0']),funda('Agua1',49,5,19.45,500),funda('Agua2',64,8,19.45,500)],
  onde:{Espantalho:[60,17]},
  inimigos:[['capanga',42,19],['lanceiro',57,17],['arqueiro',76,13],['capanga',78,18],['lanceiro',87,19]],
- falas:[[6,'O dique fechou a estrada. Aquela alavanca mexe na água.',3.5]],
  entradas:[['Oeste',2,19],['Leste',94,19]],portas:[C('SaidaOeste',.2,'bb5','Leste'),C('SaidaLeste',95.8,'vi2','Oeste')]});
 // casas em três alturas em volta da lanterna; a fazenda e os telhados à vista, um de cada lado
 refaz('VI2',{w:48,h:41,base:37,fundo:'aldeia',chao:[[48,37]],inicio:[2,37],
@@ -68,7 +67,6 @@ refaz('VI9',{w:72,h:27,base:19,gruta:[[16,21,18,4],[42,15,6,12]],fundo:'arrozal'
   ['portao','CancelaDaEstrada',52,15,['chave = "vi9_baixo"','aviso = "Trancada. A comporta de baixo abre."']],
   ['acorda','FantasmasDaComporta',18,16,['quando = "vi9_baixo"','sem = "vi9_cima"','lugares = PackedVector2Array(-560, -90, 60, -230, 330, -60)']],espinho(60,19,3)],
  inimigos:[['capanga',37,12],['lanceiro',55,15],['arqueiro',63.5,15],['capanga',66,19],['carregador',68,19]],
- falas:[[3.5,'Está escrito na cerca: primeiro a comporta de cima. Senão, eles acordam.',4]],
  entradas:[['Oeste',2,19],['Leste',70,19],['Porao',37,12]],
  portas:[C('SaidaOeste',.2,'vi3','Leste'),C('SaidaLeste',71.8,'vi4','Oeste'),{n:'Queda',x:45,y:29.3,w:6,h:3,d:'vi10',e:'Buraco'}]});
 // porão que alaga: pegar o vaga-lume solta a água, e a saída é por cima dos sacos
@@ -79,6 +77,5 @@ refaz('VI10',{w:48,h:14,base:12,fundo:'aldeia',gruta:[[0,1,48,12]],chao:[[48,12]
  objs:[mare('Enchente',0,48,12.45,5.5,['raso = true','chave = "vi10_solta"','leva = 15.0'])],
  tira:['ParedeTabuas','Esconderijo'],onde:{BauDeposito:[5,12,{chave:'vi10_solta'}]},
  inimigos:[['lanceiro',24,12],['capanga',16,12]],
- falas:[[30,'Que cheiro de água parada. As paredes estão estufadas.',3.5]],
  entradas:[['Buraco',41,5]],muros:[['ParedeEsquerda',-.5,-10,16],['ParedeDireita',48.5,-10,16]],
  portas:[sobe('SaidaAlto',41.5,5,'vi9','Porao',6)]});

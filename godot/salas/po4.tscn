@@ -16,7 +16,6 @@
 [ext_resource type="Script" path="res://objetos/espinho.gd" id="espinho"]
 [ext_resource type="Script" path="res://objetos/nevoa.gd" id="nevoa"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/po_fundo.webp" id="fundo"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio_gd"]
 [ext_resource type="Script" path="res://objetos/jizo.gd" id="jizo"]
@@ -277,12 +276,6 @@ tipo = "fantasma"
 [node name="LanceiroT6" parent="." instance=ExtResource("inimigo")]
 position = Vector2(5024, 1162)
 tipo = "lanceiroT"
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(512, 400)
-script = ExtResource("fala")
-texto = "Escuta os guizos. Quem está escondido faz barulho."
-tempo = 3.5
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

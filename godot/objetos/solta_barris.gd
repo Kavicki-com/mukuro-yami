@@ -1,6 +1,7 @@
 extends Node2D
-## De tempos em tempos solta um barril que rola (objetos/barril.gd). A posição do nó é o chão onde ele aparece.
-## Um barril de pé treme antes de tombar: é o aviso.
+## Posto de um carregador: de tempos em tempos ele joga um barril que desce rolando (objetos/barril.gd).
+## Enquanto o Mukuro está longe, ele fica no posto; de perto, luta como qualquer carregador. Morreu, acabaram os barris.
+## A posição do nó é o chão onde ele fica.
 
 @export_enum("Direita:1", "Esquerda:-1") var lado := 1
 @export var intervalo := 3.4
@@ -8,49 +9,53 @@ extends Node2D
 @export var dano := 22.0
 ## segundos que cada barril rola antes de sumir
 @export var dura := 9.0
-## só solta com o Mukuro a esta distância (em pixels)
+## só joga com o Mukuro a esta distância (em pixels)
 @export var alcance := 2200.0
 
-const BARRIL := preload("res://objetos/barril.gd")
+const INIMIGO := preload("res://inimigos/inimigo.tscn")
+const PERTO := 950.0       # daí para dentro ele joga e bate por conta própria
 
 var _t := 0.0
-var _spr: Sprite2D
+var _quem: Node2D
 var _mk: Node2D
 
 
 func _ready() -> void:
-	z_index = -1
 	_t = comeco
-	_spr = Sprite2D.new()
-	_spr.texture = BARRIL.TEX
-	_spr.centered = false
-	_spr.region_enabled = true
-	_spr.region_rect = Rect2(0, 0, 156, BARRIL.ALTURA)
-	_spr.offset = Vector2(-78, -BARRIL.CHAO)
-	_spr.scale = Vector2(BARRIL.ESCALA * lado, BARRIL.ESCALA)
-	add_child(_spr)
+	_por.call_deferred()
+
+
+func _por() -> void:
+	_quem = INIMIGO.instantiate()
+	_quem.tipo = "carregador"
+	_quem.position = position
+	get_parent().add_child(_quem)
+	_quem.lado = lado
+	_quem.barril_dura = dura
+	_quem.barril_dano = dano
 
 
 func _process(delta: float) -> void:
-	var dt := Impacto.dt(delta)
+	if _quem == null:
+		return
+	if not is_instance_valid(_quem) or _quem.estado == "morto":
+		set_process(false)
+		return
 	if _mk == null:
 		_mk = get_tree().get_first_node_in_group("mukuro")
 		return
-	_t += dt
-	var falta := intervalo - _t
-	_spr.position.x = sin(_t * 60.0) * 3.0 if falta < 0.6 else 0.0
-	_spr.modulate.a = minf(1.0, _t / 0.5)      # o próximo aparece aos poucos
-	if falta > 0.0:
+	_t += Impacto.dt(delta)
+	if _quem.estado not in ["parado", "persegue"]:
 		return
-	if _mk.global_position.distance_to(global_position) > alcance:
-		_t = minf(_t, intervalo)
+	var d := _mk.global_position.distance_to(global_position)
+	if d < PERTO:
 		return
-	_t = 0.0
-	var b := Node2D.new()
-	b.set_script(BARRIL)
-	b.lado = lado
-	b.dano = dano
-	b.dura = dura
-	b.position = position
-	get_parent().add_child(b)
-	Sons.tocar("iWoodM0", 0.4, 60, 0.8)
+	# longe: no posto, virado para a descida
+	_quem.estado = "parado"
+	_quem.patrulha = 0.5
+	_quem.notou = 0.0
+	if absf(_quem.global_position.x - global_position.x) < 140.0:
+		_quem.lado = lado
+	if _t >= intervalo and d < alcance:
+		_t = 0.0
+		_quem._preparar("arremesso", _quem.T.wind)

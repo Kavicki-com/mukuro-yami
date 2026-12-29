@@ -209,13 +209,6 @@ destino = "os9"
 entrada = "Oeste"
 tamanho = Vector2(64, 2560)
 
-[node name="BarrisEsquerda" type="Node2D" parent="."]
-position = Vector2(2688, 1226)
-script = ExtResource("solta_barris")
-lado = 1
-intervalo = 6.0
-alcance = 1500.0
-
 [node name="BarrisDireita" type="Node2D" parent="."]
 position = Vector2(4160, 1482)
 script = ExtResource("solta_barris")

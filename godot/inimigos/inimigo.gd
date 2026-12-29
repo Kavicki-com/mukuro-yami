@@ -127,6 +127,8 @@ var scd := 0.0              # espera do pisão
 var cd := -1.0              # espera do tiro (arqueiros)
 var jcd := 1.0              # espera do pulo
 var tcd := 0.8              # espera do barril (carregador)
+var barril_dura := 0.0      # quanto o barril dele rola, e o dano (objetos/solta_barris.gd); 0 = o normal
+var barril_dano := 0.0
 var mexeu := 0.0            # > 0: andou há pouco (parado de pé não fica na pose de corrida)
 var x_antes := 0.0
 var mexia := false          # estava andando no quadro anterior
@@ -678,7 +680,9 @@ func _soltar_barril() -> void:
 	var b := Node2D.new()
 	b.set_script(BARRIL)
 	b.lado = lado
-	b.dano = roundf(T.dmg)
+	b.dano = barril_dano if barril_dano > 0.0 else roundf(T.dmg)
+	if barril_dura > 0.0:
+		b.dura = barril_dura
 	get_parent().add_child(b)
 	b.global_position = global_position + Vector2(lado * 90.0, -1.0)
 	b.reset_physics_interpolation()

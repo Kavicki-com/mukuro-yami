@@ -16,7 +16,6 @@
 [ext_resource type="Script" path="res://objetos/alavanca.gd" id="alavanca"]
 [ext_resource type="Script" path="res://objetos/nevoa.gd" id="nevoa"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/po_fundo.webp" id="fundo"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio_gd"]
 [ext_resource type="Script" path="res://objetos/bau.gd" id="bau"]
@@ -247,12 +246,6 @@ tipo = "fantasma"
 [node name="Lanceiro3" parent="." instance=ExtResource("inimigo")]
 position = Vector2(2624, 1482)
 tipo = "lanceiro"
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(2816, 400)
-script = ExtResource("fala")
-texto = "Tábua podre. Não para em cima de nenhuma."
-tempo = 2.5
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

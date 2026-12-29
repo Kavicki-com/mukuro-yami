@@ -60,11 +60,57 @@ func _physics_process(_dt: float) -> void:
 			mk.velocity = Vector2.ZERO
 
 
+## a pintura do fundo tem o tamanho da tela: em sala alta ela não é esticada, fica no tamanho natural
+## e acompanha a câmera, andando só a sobra. (o zoom é o mesmo do personagens/mukuro.gd)
+func _fundo_natural() -> void:
+	var ve := Vector2(1536, 864) / clampf(1536.0 / _area.size.x, 0.86, 1.0)
+	var anda := _area.size.y - ve.y
+	if anda < 200.0:
+		return
+	for n in get_children():
+		if not n is Parallax2D:
+			continue
+		if str(n.name).begins_with("Meio"):
+			_meio_natural(n, ve.y)
+			continue
+		if not str(n.name).begins_with("Fundo"):
+			continue
+		for s in n.get_children():
+			if not s is Sprite2D or s.texture == null or s.centered:
+				continue
+			var e: float = ve.y / s.texture.get_height() * 1.1
+			if s.scale.y <= e * 1.03:
+				continue
+			var sobra: float = s.texture.get_height() * e - ve.y - 50.0
+			n.scroll_scale.y = sobra / anda
+			n.set_meta("natural", true)
+			s.position = Vector2(s.position.x * e / s.scale.x, _area.position.y * n.scroll_scale.y - 40.0)
+			s.scale = Vector2(e, e)
+
+
+## casas e árvores do meio: mesmo tamanho natural, com o pé onde estava; quem sobe deixa elas para baixo,
+## e o alto do desenho some aos poucos em vez de acabar num corte
+func _meio_natural(n: Node, alto: float) -> void:
+	for s in n.get_children():
+		if not s is Sprite2D or s.texture == null or s.centered:
+			continue
+		var e: float = alto / s.texture.get_height() * 1.07
+		if s.scale.y <= e * 1.03:
+			continue
+		var corte: float = CORTE.get(s.texture.resource_path.get_file().get_basename(), 864.0)
+		s.position = Vector2(s.position.x * e / s.scale.x, s.position.y + corte * (s.scale.y - e))
+		s.scale = Vector2(e, e)
+		if s.material is ShaderMaterial:
+			s.material.set_shader_parameter("some", 0.22)
+		n.set_meta("natural", true)
+
+
 ## a câmera vê mais do que a altura das salas baixas: o fundo cresce a partir do pé até cobrir
 ## o que aparece, e ganha mais uma parte à direita se faltar
 func _completar_fundo() -> void:
 	var visao := Vector2(1536, 864) / 0.78
-	var alto := minf(_area.position.y, _area.end.y - visao.y) - 20.0
+	_fundo_natural()
+	var alto := minf(_area.position.y, _area.end.y - visao.y) - 60.0
 	for n in get_children():
 		if not n is Parallax2D or not (str(n.name).begins_with("Fundo") or str(n.name).begins_with("Meio")):
 			continue
@@ -76,7 +122,7 @@ func _completar_fundo() -> void:
 		for s: Sprite2D in partes:
 			topo = minf(topo, s.position.y)
 			pe = maxf(pe, s.position.y + s.get_rect().size.y * s.scale.y)
-		if topo > alto and pe > topo:
+		if topo > alto and pe > topo and not n.has_meta("natural"):
 			var f := (pe - alto) / (pe - topo)
 			for s: Sprite2D in partes:
 				s.position = Vector2(s.position.x * f, pe - (pe - s.position.y) * f)

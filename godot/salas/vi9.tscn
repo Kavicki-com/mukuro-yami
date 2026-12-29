@@ -18,7 +18,6 @@
 [ext_resource type="Script" path="res://objetos/acorda.gd" id="acorda"]
 [ext_resource type="Script" path="res://objetos/espinho.gd" id="espinho"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/vi_arrozal.webp" id="fundo"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio_gd"]
 
@@ -265,12 +264,6 @@ tipo = "capanga"
 [node name="Carregador5" parent="." instance=ExtResource("inimigo")]
 position = Vector2(4352, 1226)
 tipo = "carregador"
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(224, 400)
-script = ExtResource("fala")
-texto = "Está escrito na cerca: primeiro a comporta de cima. Senão, eles acordam."
-tempo = 4
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

@@ -57,7 +57,7 @@ refaz('OS5',{w:96,h:27,base:23,fundo:'os',chao:[[14,23],[26,99],[12,22],[28,99],
 refaz('OS6',{w:72,h:27,base:23,fundo:'os',chao:[[37,23],[7,19],[28,23]],inicio:[2,23],
  ...junta(M([[18,17,11,1],[28,18,1,5]]),{tabuas:[[18,17,10,6]],plats:[['telhado',18,16],['caixa',12,19],['bambu',30,11]]}),
  enf:[['barraca',7,23,1],['barris',32,23,1],['guindaste',50,23,1],['pilha',39.5,19,.9]],
- objs:[barril('BarrisEsquerda',42,19,1,['intervalo = 6.0','alcance = 1500.0']),barril('BarrisDireita',65,23,-1,['intervalo = 6.0','comeco = 3.0','alcance = 1500.0'])],
+ objs:[barril('BarrisDireita',65,23,-1,['intervalo = 6.0','comeco = 3.0','alcance = 1500.0'])],
  onde:{ParedeTabuas:[19,23],BauDocas:[25,23],Esconderijo:[18,17,0],PortaoDaArena:[68.4,23],MiniChefe:[57,23]},
  inimigos:[['capanga',9,23],['arqueiro',25,16],['brutamontes',34,23]],
  entradas:[['Oeste',2,23],['Leste',66.4,23],['Cima',32.5,11]],portas:[C('SaidaOeste',.2,'os4','Leste'),C('SaidaLeste',71.8,'os9','Oeste')]});

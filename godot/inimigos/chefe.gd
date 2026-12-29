@@ -567,6 +567,9 @@ func _livre_ate(x: float) -> bool:
 	var q := PhysicsRayQueryParameters2D.create(de, Vector2(x + signf(x - de.x) * 70.0, de.y))
 	q.collision_mask = 1
 	q.exclude = [mk.get_rid()]
+	if tipo == "feiticeiro":   # os véus do trono são dele: atravessa sumindo
+		for v: CollisionObject2D in get_tree().get_nodes_in_group("veus"):
+			q.exclude += [v.get_rid()]
 	return get_world_2d().direct_space_state.intersect_ray(q).is_empty()
 
 

@@ -13,7 +13,6 @@
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="Script" path="res://objetos/areia.gd" id="areia"]
 [ext_resource type="Script" path="res://objetos/lampiao_areia.gd" id="lampiao_areia"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/ko_fundo.webp" id="fundo"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio_gd"]
 [ext_resource type="Script" path="res://objetos/bau.gd" id="bau"]
@@ -184,12 +183,6 @@ position = Vector2(864, 458)
 
 [node name="Hotaru" parent="." instance=ExtResource("hotaru")]
 position = Vector2(754, 438)
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(1280, 400)
-script = ExtResource("fala")
-texto = "Alguém riscou a areia… As linhas desviam das pedras. De quase todas."
-tempo = 4
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

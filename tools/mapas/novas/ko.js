@@ -82,7 +82,6 @@ refaz('KO9',{w:72,h:27,base:23,fundo:'ko',chao:[[72,23]],inicio:[13.5,7],
  enf:[['pinheiro',21,23,.9],['pinheiro',38.5,23,1],['pinheiro',67,23,1.1]],
  objs:[['areia','Areia',18,23,['largura = 3456.0',`pedras = PackedFloat32Array(${L.map(x=>(x-18)*64).join(', ')})`,`certa = ${certa}`]],...L.map((x,i)=>['lampiao_areia','Lanterna'+(i+1),x,23,i==certa?['certa = true','tesouro = NodePath("../BauCabaca")']:[]])],
  onde:{BauCabaca:[L[certa],23]},
- falas:[[20,'Alguém riscou a areia… As linhas desviam das pedras. De quase todas.',4]],
  entradas:[['Cima',13.5,7]],muros:[['ParedeEsquerda',-.5,-40,28],['ParedeDireita',72.5,-40,28]],portas:[sobe('SaidaCima',13.5,7,'ko6','Baixo',7)]});
 // quatro telas só de parede: a aljava no meio, a tantō no alto, depois das estacas
 refaz('KO10',{w:24,h:54,base:49,fundo:'bambuzal',chao:[[24,49]],inicio:[21.8,49],

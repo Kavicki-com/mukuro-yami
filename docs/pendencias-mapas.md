@@ -71,3 +71,23 @@ Só dá para validar jogando:
 Arte e som que faltam:
 - O casco do barco usa a parede de madeira das casas; não há peça de casco.
 - O apagar do lampião usa o som de passo na água.
+
+## Fukuoka
+
+Só dá para validar jogando:
+- FU1 e FU3: cortar o véu e passar antes de ele fechar (2,8 a 4 segundos), na FU3 no meio do salto.
+- FU4: subir os dois poços com a garra desviando dos orbes.
+- FU5: se a alavanca da cela, no vão da parede, é difícil demais de achar.
+- FU6: a luta com o véu dividindo o salão.
+- FU7: os cinco poderes em sequência. No teste o tanque sobra com 47 de fôlego de 100.
+- FU8: o Yomikage com os véus que sobem com 60% e 35% da vida dele. No teste sobem, somem quando ele cai, e ele continua atacando; falta lutar.
+- FU9: descer às costas dos lanceiros pelo corredor de cima.
+- FU10: a travessia do lago. No teste sobram 24 de fôlego.
+- FU11: passar no escuro sem lutar.
+- FU12: os vãos de 14 e 15 blocos, que pedem pulo duplo com esquiva no ar.
+
+## Mudanças que valem para todas as regiões
+
+- As falas de dica da Hotaru criadas na remontagem saíram (VI1, VI9, VI10, CH8, PO4, PO8, PO9, KO9). Na VI9 e na KO9 o enigma ficou sem pista falada.
+- Os barris agora são jogados por um carregador. Matando ele, param.
+- O fundo não é mais ampliado nas salas altas: fica no tamanho natural e acompanha a câmera.

@@ -17,7 +17,6 @@
 [ext_resource type="Script" path="res://objetos/acorda.gd" id="acorda"]
 [ext_resource type="Script" path="res://objetos/nevoa.gd" id="nevoa"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/po_fundo.webp" id="fundo"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio_gd"]
 [ext_resource type="Script" path="res://objetos/bau.gd" id="bau"]
@@ -275,12 +274,6 @@ tipo = "samurai"
 [node name="Fantasma3" parent="." instance=ExtResource("inimigo")]
 position = Vector2(3008, 1290)
 tipo = "fantasma"
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(320, 400)
-script = ExtResource("fala")
-texto = "Fica pertinho de mim. Não dá para ver a outra margem."
-tempo = 3.5
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

@@ -38,7 +38,6 @@ refaz('PO4',{w:96,h:27,base:23,fundo:'po',chao:[[12,23],[24,99],[10,22],[26,99],
  objs:[funda('Rio1',12,24,23.6,300),funda('Rio2',46,26,23.6,300),barco('Barco1',13,30,23.1),barco('Barco2',47,51.5,23.1,['velocidade = 70.0']),barco('Barco3',66.5,62.5,23.1,['velocidade = 60.0','espera = 1.6']),espinho(80,22+0,2),nev(96,27,.82,['sinos = true'])],
  onde:{Jizo:[43.5,22]},
  inimigos:[['fantasma',26,20],['lanceiro',40,22],['fantasma',59.5,20],['lanceiro',77,22],['fantasma',88,23],['lanceiroT',78.5,18]],
- falas:[[8,'Escuta os guizos. Quem está escondido faz barulho.',3.5]],
  entradas:[['Oeste',2,23],['Leste',94,23]],portas:[C('SaidaOeste',.2,'po3','Leste'),C('SaidaLeste',95.8,'po9','Oeste')]});
 // andaimes de três alturas, que cedem com o Mukuro e com inimigo grande
 const P=['pesados = true','aguenta = 0.7','volta = 5.0'];
@@ -71,7 +70,6 @@ refaz('PO8',{w:48,h:27,base:23,fundo:'po',chao:[[34,99],[14,23]],inicio:[46,23],
   ['alavanca','AlavancaDoAlcapao',37.6,5,['chave = "atalho_po8"','recado = "O alçapão da cabeceira se abriu."']],nev(48,27,.4)],
  onde:{BauAndaime:[30.5,5]},
  inimigos:[['lanceiroT',15.5,13],['fantasma',24,18],['lanceiro',41,23]],
- falas:[[44,'Tábua podre. Não para em cima de nenhuma.',2.5]],
  entradas:[['Leste',46,23],['Cima',35.5,5]],muros:[['ParedeEsquerda',-.5,-40,28]],
  portas:[C('SaidaLeste',47.8,'po6','Oeste'),sobe('SaidaAlto',34,5,'po1','Andaime',5)]});
 // juncos escondem estacas e emboscadas; a pedra da Sakura pede um salto a partir do barco
@@ -82,5 +80,4 @@ refaz('PO9',{w:72,h:27,base:23,fundo:'po',chao:[[12,23],[18,99],[10,22],[14,99],
   ['acorda','Emboscada1',35,22,['perto = 230.0','tipo = "lanceiro"','lugares = PackedVector2Array(-190, 0, 190, 0)']],['acorda','Emboscada2',57,23,['perto = 240.0','tipo = "capanga"','lugares = PackedVector2Array(-90, 0)']],nev(72,27,.45)],
  onde:{BauPedra:[26.5,15]},
  inimigos:[['fantasma',22,21],['samurai',66,23],['fantasma',47,20]],
- falas:[[5,'Fica pertinho de mim. Não dá para ver a outra margem.',3.5]],
  entradas:[['Oeste',2,23],['Leste',70,23]],portas:[C('SaidaOeste',.2,'po4','Leste'),C('SaidaLeste',71.8,'po5','Oeste')]});
