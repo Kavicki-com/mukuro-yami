@@ -400,11 +400,11 @@ func _no_ar(dt: float) -> void:
 				t = 0.4 if cai_ataque else 0.12   # pulo só para se mexer: volta logo a andar
 			cai_ataque = false
 			atira_no_ar = false
-		elif global_position.y > 2500.0:
+		elif global_position.y > Mapa.fundo():
 			# caiu no buraco
 			caiu = true
 			no_ar = false
-			Efeitos.de(self).numero(Vector2(global_position.x, 900), "Caiu!", Color("e9dfc8"))
+			Efeitos.de(self).numero(Vector2(global_position.x, Mapa.fundo() - 1600.0 if Mapa.fundo() <= 2500.0 else Mapa.fundo() - 700.0), "Caiu!", Color("e9dfc8"))
 			_morrer()
 
 

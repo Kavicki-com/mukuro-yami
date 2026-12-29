@@ -18,3 +18,7 @@ Começou em 29/12/2026. O que ficou faltando em cada região (arte que não exis
 - **Só jogando:** VI4, entrar na pá da roda pela margem e sair no topo (testado sem tela, falta sentir o tempo); VI10, se os 15 segundos da água subindo apertam sem ser injustos; VI9, se o recado da Hotaru deixa clara a ordem das comportas; VI5, se o arqueiro do telhado incomoda na medida.
 - **Arte:** a comporta usa o desenho da alavanca de pedra, porque não existe um portão de água. Os telhados que cedem na VI6 usam a tábua da vila.
 - **Som:** a água enchendo e esvaziando é muda.
+
+## Casa de chá
+- **Só jogando:** CH1, se dá para notar as tábuas da varanda antes de cair no lago; CH8, se o clarão da Hotaru mostra as estacas a tempo; CH5, a altura da subida com guarda em cada patamar; CH6, quanto os biombos atrapalham a luta (rasgam com dois golpes).
+- **Arte:** os blocos de caixa da adega e as paredes usam o tijolo da casa, porque não existe caixa grande maciça.

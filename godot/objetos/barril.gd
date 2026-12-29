@@ -74,7 +74,7 @@ func _process(delta: float) -> void:
 	if randf() < 0.3 and vy == 0.0:
 		Efeitos.de(self).faiscas(p - Vector2(lado * 40, 0), 1, Color("b9a58a"), 120, 0.3, 4, 200)
 	_contra_mukuro()
-	if t > dura or p.y > 2500.0:
+	if t > dura or p.y > Mapa.fundo():
 		queue_free()
 
 

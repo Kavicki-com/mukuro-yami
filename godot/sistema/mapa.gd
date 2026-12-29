@@ -54,6 +54,12 @@ func sala() -> String:
 
 
 ## nome de um objeto desta sala, para lembrar que já foi usado
+## altura em que quem caiu num buraco já saiu da sala (as salas têm alturas diferentes)
+func fundo() -> float:
+	var a = get_tree().current_scene.get("_area") if get_tree().current_scene != null else null
+	return maxf(2500.0, a.end.y + 500.0) if a is Rect2 else 2500.0
+
+
 func chave(no: Node) -> String:
 	return sala() + "/" + str(no.name)
 

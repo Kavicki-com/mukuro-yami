@@ -6,7 +6,7 @@ const fs=require('fs'),path=require('path'),cp=require('child_process'),crypto=r
 const BASE='antes-remontagem',DIR='godot/salas/';
 const NOVE=new Set(['Ceu','Tras','TerraDeTras','Pecas','Escuro','Mukuro','Hotaru','HUD','Arvore','Invocar','Comandos','Efeitos','Luta','Enfeites','Entradas','Apoios','Fundo','Meio']);
 const REFEITOS=['porta','espinho','fala','moeda','agua','tabua_cai','barco','orbe_ronda','nevoa'];     // descritos de novo em cada sala
-const NOTIPO={ponte_bambu:'StaticBody2D',veu:'StaticBody2D',plataforma_corda:'AnimatableBody2D',barco:'AnimatableBody2D',tabua_cai:'StaticBody2D',roda:'Sprite2D'};
+const NOTIPO={ponte_bambu:'StaticBody2D',biombo:'StaticBody2D',veu:'StaticBody2D',plataforma_corda:'AnimatableBody2D',barco:'AnimatableBody2D',tabua_cai:'StaticBody2D',roda:'Sprite2D'};
 const atual=id=>M.blocos(cp.execSync(`git show ${BASE}:${DIR}${id}.tscn`,{maxBuffer:1e8}).toString());
 const res=b=>new Map(b.filter(x=>x.startsWith('[ext_resource')).map(x=>[x.match(/ id="([^"]+)"/)[1],x]));
 const val=v=>typeof v=='string'&&!/^(Vector|NodePath|Rect|Color|Array|"|true|false)/.test(v)?`"${v}"`:v;
@@ -32,7 +32,7 @@ function refaz(id,s){id=id.toLowerCase();const A=atual(id),r=id.slice(0,2),RA=re
  // a luta da sala: mesma chave, recado e ensino
  if(spec.luta){const i=B.findIndex(x=>cab(x).n=='Luta'&&cab(x).p=='.');B[i]=poe(traz(lutaA),s.luta||{})}
  const fica=[];for(const x of A){const c=cab(x);if(!c.n||c.p===undefined)continue;const raiz=c.p=='.'?c.n:c.p.split('/')[0]=='Luta'?c.p+'/'+c.n:c.p.split('/')[0];
-  if(c.p=='.'){if(NOVE.has(c.n)||/^Parede(Esquerda|Direita|Cima|Topo)|^Contorno\d/.test(c.n)||camA(x)=='inimigo'||(REFEITOS.includes(camA(x))&&!onde[c.n]))continue;if(tira.has(c.n)){usados.add(c.n);continue}fica.push(x)}
+  if(c.p=='.'){if(NOVE.has(c.n)||/^Parede(Esquerda|Direita|Cima|Topo)|^(Contorno|Fundo|Meio)\d|^Borda/.test(c.n)||camA(x)=='inimigo'||(REFEITOS.includes(camA(x))&&!onde[c.n]))continue;if(tira.has(c.n)){usados.add(c.n);continue}fica.push(x)}
   else if(c.p=='Luta'){if(camA(x)=='inimigo'||tira.has(c.n))continue;if(lutaA&&!s.semLuta)fica.push(x)}
   else if(fica.some(y=>cab(y).n==raiz&&cab(y).p=='.')||fica.some(y=>cab(y).p=='Luta'&&c.p.startsWith('Luta/'+cab(y).n)))fica.push(x)}
  const nomesB=new Set(B.map(x=>cab(x).p+'/'+cab(x).n));

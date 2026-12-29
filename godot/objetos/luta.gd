@@ -74,7 +74,7 @@ func _process(_dt: float) -> void:
 		if e.leva > _leva:
 			proxima = e.leva if proxima == 0 else mini(proxima, e.leva)
 			continue
-		if e.global_position.y > 2800.0:
+		if e.global_position.y > Mapa.fundo() + 300.0:
 			if e.estado != "morto":
 				e.afogar()   # caiu num buraco: conta como vencido
 			continue
