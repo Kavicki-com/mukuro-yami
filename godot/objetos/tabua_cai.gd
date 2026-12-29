@@ -4,6 +4,11 @@ extends StaticBody2D
 @export var aguenta := 0.55
 @export var volta := 3.0
 @export var regiao := "po"      # de qual folha vem a tábua
+## peça de 5 colunas a usar (coluna e linha da folha, já com as pontas prontas); zero = a tábua comum
+@export var peca := Vector2i.ZERO
+## em pixels, quanto sobe o que a segura (0 = nada); fica pendurado quando a tábua cai
+@export var pendura := 0.0
+@export var pendura_tipo := "corda"
 
 const LARG := 320.0
 
@@ -24,7 +29,7 @@ func _ready() -> void:
 	folha.convert(Image.FORMAT_RGBA8)
 	var inteira := Image.create(int(LARG), 64, false, Image.FORMAT_RGBA8)
 	for i in 5:
-		inteira.blit_rect(folha, Rect2i([1, 2, 3, 4, 6][i] * 64, 13 * 64, 64, 64), Vector2i(i * 64, 0))
+		inteira.blit_rect(folha, Rect2i((peca.x + i if peca != Vector2i.ZERO else [1, 2, 3, 4, 6][i]) * 64, (peca.y if peca != Vector2i.ZERO else 13) * 64, 64, 64), Vector2i(i * 64, 0))
 	_spr = Sprite2D.new()
 	_spr.texture = ImageTexture.create_from_image(inteira)
 	_spr.centered = false
@@ -33,6 +38,16 @@ func _ready() -> void:
 	_spr.position.y = -10
 	_spr.z_index = -1
 	add_child(_spr)
+	if pendura > 0.0:
+		for x: float in ([LARG / 2.0] if pendura_tipo == "raiz" else [44.0, LARG - 44.0]):
+			var c := Node2D.new()
+			c.set_script(preload("res://objetos/apoio.gd"))
+			c.tipo = pendura_tipo
+			c.altura = pendura
+			c.position = Vector2(x, 14)
+			c.modulate = Color(0.72, 0.74, 0.8)
+			c.z_index = -3
+			add_child(c)
 	# seis pedaços de larguras diferentes, com o corte torto
 	var cortes := [0.0, 46.0, 104.0, 150.0, 214.0, 262.0, LARG]
 	for i in 6:

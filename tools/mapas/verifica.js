@@ -27,6 +27,7 @@ const S={};for(const f of fs.readdirSync(D)){const id=f.slice(0,-5);if(!/^[a-z]{
   else if(tp=='veu'){const d=pr('deitado')=='true',c=+(pr('comprimento')||384);s.trava.push(d?{n,poder:'veu',x0:X-c/2,x1:X+c/2,y0:Y-10,y1:Y+40,piso:1}:{n,poder:'veu',x0:X-45,x1:X+45,y0:Y-1600,y1:Y,veu:1})}
   else if(tp=='agua'){const sb=+(pr('sobe')||0);s.agua.push({x0:X,x1:X+ +(pr('largura')||640),y:Y,sobe:sb,chave:pr('chave')||''})}
   else if(tp=='espinho')s.esp.push({x0:X-30,x1:X+ +(pr('largura')||128)+30,y:Y});
+  else if(tp=='ponte_bambu')s.um.push({x0:X,x1:X+ +(pr('largura')||896),y:Y,k:n});
   else if(tp=='tabua_cai')s.um.push({x0:X,x1:X+320,y:Y,k:n});
   else if(tp=='barco'){const a=+(pr('ate')||X);for(let q=Math.min(X,a);q<=Math.max(X,a)+1;q+=64)s.um.push({x0:q,x1:q+320,y:Y,k:n,mov:1})}
   else if(tp=='plataforma_corda'){const a=+(pr('ate')||-384);for(let q=0;q<=Math.abs(a);q+=64)s.um.push({x0:X,x1:X+320,y:Y+Math.sign(a)*q,k:n,mov:1})}

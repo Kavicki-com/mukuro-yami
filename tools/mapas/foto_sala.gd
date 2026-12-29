@@ -18,7 +18,7 @@ func _rodar() -> void:
 			if n is CanvasLayer or n.name in ["Mukuro", "Hotaru"] or (n.get_script() != null and n.get_script().resource_path.get_file() in ["escuro.gd", "nevoa.gd", "vento.gd", "chuva.gd"]): n.visible = false
 		root.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
 		for i in 12: await process_frame
-		var tela := Vector2(root.get_texture().get_size())
+		var tela := root.get_visible_rect().size
 		var k := minf(tela.x / r.size.x, tela.y / r.size.y)
 		var c := Camera2D.new()
 		s.add_child(c)
@@ -31,7 +31,9 @@ func _rodar() -> void:
 		await process_frame
 		var img := root.get_texture().get_image()
 		var t2 := Vector2i(r.size * k)
-		img = img.get_region(Rect2i((Vector2i(tela) - t2) / 2, t2))
+		var ct := root.get_canvas_transform()
+		var esc := Vector2(img.get_size()) / tela
+		img = img.get_region(Rect2i(Vector2i(ct * r.position * esc), Vector2i(Vector2(t2) * esc)))
 		img.save_png("%s/%s.png" % [pasta, id])
 		paused = false
 	quit()

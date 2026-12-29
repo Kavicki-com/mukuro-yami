@@ -264,11 +264,15 @@ tamanho = Vector2(64, 512)
 position = Vector2(1536, 586)
 script = ExtResource("tabua_cai")
 regiao = "ky"
+pendura = 768.0
+pendura_tipo = "raiz"
 
 [node name="Tabua2" type="StaticBody2D" parent="."]
 position = Vector2(2880, 586)
 script = ExtResource("tabua_cai")
 regiao = "ky"
+pendura = 768.0
+pendura_tipo = "raiz"
 
 [node name="Riacho" type="Sprite2D" parent="."]
 position = Vector2(1536, 1514)
