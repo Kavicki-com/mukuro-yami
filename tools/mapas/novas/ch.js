@@ -1,10 +1,10 @@
 // Casa de chá: uma casa inteira empilhada, da adega ao telhado.
-const {refaz,espinho,C,sobe,cai,agua}=require('../remonta.js');
+const {forro,refaz,espinho,C,sobe,cai,agua}=require('../remonta.js');
 // bloco de madeira com contorno; piso = madeira com o assoalho em cima; cumeeira = o mesmo com telha
 const M=l=>({madeira:l,linhas:l.flatMap(([x,y,w,h])=>[[x,y,x+w,y],[x,y+h,x+w,y+h],[x,y,x,y+h],[x+w,y,x+w,y+h]])});
 const junta=(...a)=>a.reduce((o,p)=>{for(const k in p)o[k]=[...(o[k]||[]),...p[k]];return o},{});
-const piso=(x,r,w,h=2)=>({madeira:[[x,r+1,w,h]],plats:[['galeria',x,r,w]],linhas:[[x,r+1,x,r+1+h,x+w,r+1+h,x+w,r+1]]});
-const cume=(x,r,w,b)=>({madeira:[[x,r+1,w,b-r-1]],plats:[['telha',x,r,w]],linhas:[[x,r+1,x,b],[x+w,r+1,x+w,b]]});
+const piso=(x,r,w,h=2)=>({madeira:[[x,r+1,w,h]],plats:[['galeria',x,r,w]],linhas:[forro(x,r,w),[x,r+1,x,r+1+h,x+w,r+1+h,x+w,r+1]]});
+const cume=(x,r,w,b)=>({madeira:[[x,r+1,w,b-r-1]],plats:[['telha',x,r,w]],linhas:[forro(x,r,w),[x,r+1,x,b],[x+w,r+1,x+w,b]]});
 // lago com pedras embaixo; em cima a varanda evita a luta, mas tem tábuas que cedem
 refaz('CH1',{w:72,h:27,base:23,fundo:'ch',chao:[[12,23],[22,99],[8,23],[6,22],[24,23]],inicio:[2,23],
  plats:[['pedra',15,23],['pedra',23,22],['sotao',6,19],['galeria',12,16],['galeria',23,16],['galeria',34,15],['galeria',45,15]],

@@ -138,11 +138,23 @@ default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno9" type="Line2D" parent="."]
 z_index = -2
+points = PackedVector2Array(3.2, 691.2, 764.8, 691.2)
+width = 30.0
+default_color = Color(0.07, 0.055, 0.05, 1)
+
+[node name="Contorno10" type="Line2D" parent="."]
+z_index = -2
 points = PackedVector2Array(0, 704, 0, 832, 768, 832, 768, 704)
 width = 7.0
 default_color = Color(0.07, 0.055, 0.05, 1)
 
-[node name="Contorno10" type="Line2D" parent="."]
+[node name="Contorno11" type="Line2D" parent="."]
+z_index = -2
+points = PackedVector2Array(2307.2, 691.2, 3068.8, 691.2)
+width = 30.0
+default_color = Color(0.07, 0.055, 0.05, 1)
+
+[node name="Contorno12" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(2304, 704, 2304, 832, 3072, 832, 3072, 704)
 width = 7.0

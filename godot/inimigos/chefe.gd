@@ -236,6 +236,7 @@ func _especial(dt: float) -> void:
 					ms = 2
 					mt = 0.0
 					Impacto.tremer(24.0)
+					get_tree().call_group("cargas", "cair")
 					Sons.cena("ch_onda")
 					fx.faiscas(global_position + Vector2(lado * 120, -150), 30, Color("d8c8a8"), 600, 0.6, 7, 500)
 					fx.numero(global_position + Vector2(0, -altura - 70), "Atordoado!", Color("ffd36b"))
@@ -480,6 +481,7 @@ func _tremor() -> void:
 	Sons.cena("ch_onda", 1.15, 0.9)
 	var fx := Efeitos.de(self)
 	fx.onda_terra(global_position + Vector2(lado * 110, 0), 960.0, 0.8)
+	get_tree().call_group("cargas", "cair")
 	if mk.morto:
 		return
 	var dir := int(signf(mk.global_position.x - global_position.x))

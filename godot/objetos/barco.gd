@@ -11,6 +11,8 @@ extends AnimatableBody2D
 @export var invertido := false
 ## água em que ele boia (só quando ela sobe e desce)
 @export var agua: NodePath
+## casco furado: segundos com o Mukuro em cima até ir para o fundo (0 = não afunda). Volta a boiar quando ele sai
+@export var afunda := 0.0
 
 const LARG := 320.0
 
@@ -20,6 +22,8 @@ var _t := 0.0
 var _ida := 1
 var _parado := 0.0
 var _agua: Node2D
+var _peso := 0.0
+var _fundo := 0.0
 var _borda := 0.0      # altura do convés em relação à água
 
 
@@ -76,4 +80,15 @@ func _physics_process(delta: float) -> void:
 			_parado = espera
 	if _agua != null:
 		_y = _agua.position.y + _borda
-	position = Vector2(x, _y + sin(_t * 1.7) * 2.5)
+	if afunda > 0.0:
+		_afundar(dt)
+	position = Vector2(x, _y + _fundo + sin(_t * 1.7) * 2.5)
+
+
+func _afundar(dt: float) -> void:
+	var mk := get_tree().get_first_node_in_group("mukuro") as CharacterBody2D
+	if mk != null and mk.is_on_floor() and leva(mk):
+		_peso = minf(afunda, _peso + dt)
+	else:
+		_peso = maxf(0.0, _peso - dt * 0.6)
+	_fundo = 170.0 * pow(_peso / afunda, 2.2)

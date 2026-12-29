@@ -27,3 +27,7 @@ Começou em 29/12/2026. O que ficou faltando em cada região (arte que não exis
 - **Só jogando:** PO1, a luta com o mini chefe enquanto as tábuas caem (somem com 70% e 40% da vida dele); PO2, se a linha de cima dá tempo de correr; PO4, se os guizos na névoa ajudam a achar o inimigo; PO5, os andaimes cedendo com o brutamontes; PO6, a troca de barco no meio do rio; PO9, a emboscada nos juncos.
 - **Som:** o guizo usa um sino que já existia, mais agudo.
 - **Arte:** o alçapão da cabeceira usa a tampa de madeira que já existia.
+
+## Osaka
+- **Só jogando:** OS1 e OS3, se dá para ler o barril a tempo (agora ele também derruba inimigo comum que estiver no caminho); OS4, a troca de um elevador para o outro; OS5, o tempo até o casco furado afundar (1,2 a 1,5 segundo); OS6, a luta com o mini chefe com barris dos dois lados; OS9, a carga que despenca quando o Ōiwa treme o chão (machuca ele também, 30 por carga); OS7, o ritmo da corrida pelos telhados.
+- **Arte:** as pilhas do armazém de arroz e o casco do barco usam a parede de madeira da região, porque não há peça de saco empilhado nem de casco.

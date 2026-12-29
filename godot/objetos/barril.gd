@@ -20,6 +20,7 @@ var vy := 0.0
 var rodou := 0.0
 var mk: CharacterBody2D
 var sprite: Sprite2D
+var _bateu := []
 
 
 func _ready() -> void:
@@ -74,6 +75,7 @@ func _process(delta: float) -> void:
 	if randf() < 0.3 and vy == 0.0:
 		Efeitos.de(self).faiscas(p - Vector2(lado * 40, 0), 1, Color("b9a58a"), 120, 0.3, 4, 200)
 	_contra_mukuro()
+	_contra_inimigos()
 	if t > dura or p.y > Mapa.fundo():
 		queue_free()
 
@@ -99,6 +101,19 @@ func _contra_mukuro() -> void:
 		mk.ferir(dano, lado)
 		Impacto.tremer(12.0)
 	_quebrar()
+
+
+## também atropela inimigo comum que estiver no caminho (só com o Mukuro por perto, para ninguém cair sozinho longe dele)
+func _contra_inimigos() -> void:
+	if t < 0.5 or mk == null or absf(mk.global_position.x - global_position.x) > 1100.0:
+		return
+	for e: Node2D in get_tree().get_nodes_in_group("inimigos"):
+		if e in _bateu or e.estado == "morto" or e.VIDA_MAX > 160.0 or e.tipo == "carregador" or e.T.get("float", false):
+			continue
+		var d := global_position - e.global_position
+		if absf(d.x) < 60.0 and d.y > -200.0 and d.y < 40.0:
+			_bateu.append(e)
+			e.levar_golpe(35.0, lado, true, global_position + Vector2(0, -60))
 
 
 func _quebrar() -> void:

@@ -51,7 +51,8 @@ function grava(so){const MAN=path.join(__dirname,'remontadas.json'),man=fs.exist
   const t=M.junta(b);fs.writeFileSync(f,t);man[k]=hs(t);ok.push(k)}
  fs.writeFileSync(MAN,JSON.stringify(man));console.log(ok.length,'salas gravadas:',ok.join(' '))}
 const funda=(n,x,w,y,px)=>{const o=M.agua(n,x,w,y);return[...o.slice(0,4),[...o[4],`fundura = ${px}.0`]]};
-module.exports={...M,refaz,funda,
+const forro=(x,r,w)=>Object.assign([x+.05,r+.8,x+w-.05,r+.8],{larg:30});
+module.exports={...M,forro,refaz,funda,
  // tábua que cai apoiada em estacas até a linha 'ate'
  estaca:(n,x,r,reg,ate,l=[])=>['tabua_cai',n,x,r,[`regiao = "${reg}"`,`pe = ${Math.round((ate-r)*64)}.0`,...l]],espinho:(x,r,w,tipo='madeira')=>['espinho','Espinhos'+String(x).replace('.','_')+'_'+r,x,r,[`largura = ${w*64}.0`,`tipo = "${tipo}"`]],
  E:(x,t=-10,b=40)=>['ParedeEsquerda',x??-.5,t,b],cai:(n,x,r,reg,l=[])=>['tabua_cai',n,x,r,[`regiao = "${reg}"`,...(PECA[reg]?[`peca = Vector2i(${PECA[reg]})`]:[]),...(l.includes('solta')?[]:[`pendura = ${(r+3)*64}.0`,...(['ky','bb'].includes(reg)?['pendura_tipo = "raiz"']:[])]),...l.filter(v=>v!='solta')]],
