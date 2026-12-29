@@ -13,7 +13,6 @@
 [ext_resource type="Texture2D" path="res://assets/cenario/at_obj1.webp" id="obj"]
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="Script" path="res://objetos/bau.gd" id="bau"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/fundo_santuario.webp" id="fundo"]
 [ext_resource type="Texture2D" path="res://assets/cenario/meio_santuario.webp" id="meio"]
 
@@ -157,12 +156,6 @@ position = Vector2(128, 650)
 
 [node name="Hotaru" parent="." instance=ExtResource("hotaru")]
 position = Vector2(18, 630)
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(448, 400)
-script = ExtResource("fala")
-texto = "Ninguém reza aqui faz tempo…"
-tempo = 3.5
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

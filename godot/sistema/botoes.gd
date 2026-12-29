@@ -39,8 +39,52 @@ static func menus() -> void:
 			InputMap.action_add_event(par[0], e)
 
 
-## o aviso de interação mostra o botão do controle no lugar da seta, quando há controle ligado
+## As dicas mostram sempre os dois, a tecla e o botão do controle, com ou sem controle ligado (pedido do Jorge).
+
+## aviso de interação: "↑ · Rezar" vira "↑ / A · Rezar"
 static func aviso(txt: String) -> String:
-	if Input.get_connected_joypads().is_empty():
-		return txt
-	return txt.replace("↑ ·", nomes().direita + " ·")
+	return txt.replace("↑ ·", "↑ / %s ·" % nomes().direita)
+
+
+## o que passa a fala nas conversas
+static func continuar() -> String:
+	return "J ou clique  ·  controle: %s" % nomes().direita
+
+
+## frase escrita com o J do corte: "J (controle: Y) no alto do pulo"
+static func frase(txt: String) -> String:
+	var r := RegEx.create_from_string("\\bJ\\b")
+	return r.sub(txt, "J (controle: %s)" % botao("golpe"))
+
+
+## "J / Y"
+static func tecla(acao: String) -> String:
+	var b := botao(acao)
+	return so_tecla(acao) if b == "" else "%s / %s" % [so_tecla(acao), b]
+
+
+static func so_tecla(acao: String) -> String:
+	const SETAS := {KEY_UP: "↑", KEY_DOWN: "↓", KEY_LEFT: "←", KEY_RIGHT: "→", KEY_SPACE: "Espaço"}
+	var letra := ""
+	for e in InputMap.action_get_events(acao):
+		if e is InputEventKey:
+			var k: int = e.physical_keycode
+			# o pulo tem W, seta e Espaço: na tela vai o Espaço, que não se confunde com o ↑
+			if letra == "" or k == KEY_SPACE:
+				letra = SETAS.get(k, OS.get_keycode_string(k))
+	return letra
+
+
+## nome do botão do controle ligado a um comando ("" se não houver)
+static func botao(acao: String) -> String:
+	const DIRECIONAL := {JOY_BUTTON_DPAD_UP: "↑", JOY_BUTTON_DPAD_DOWN: "↓", JOY_BUTTON_DPAD_LEFT: "←", JOY_BUTTON_DPAD_RIGHT: "→"}
+	var n := nomes()
+	var botoes := {JOY_BUTTON_A: n.baixo, JOY_BUTTON_B: n.direita, JOY_BUTTON_X: n.esquerda, JOY_BUTTON_Y: n.cima,
+		JOY_BUTTON_LEFT_SHOULDER: n.l, JOY_BUTTON_RIGHT_SHOULDER: n.r}
+	botoes.merge(DIRECIONAL)
+	for e in InputMap.action_get_events(acao):
+		if e is InputEventJoypadButton and botoes.has(e.button_index):
+			return botoes[e.button_index]
+		if e is InputEventJoypadMotion and e.axis == JOY_AXIS_TRIGGER_LEFT:
+			return n.zl
+	return ""

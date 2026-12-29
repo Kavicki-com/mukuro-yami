@@ -108,18 +108,6 @@ func regiao_vista(r: int) -> bool:
 	return false
 
 
-## [visitadas, total] da região
-func contagem(r: int) -> Array:
-	var n := 0
-	var total := 0
-	for s in PLANTA.SALAS:
-		if PLANTA.SALAS[s].r == r:
-			total += 1
-			if visitou(s):
-				n += 1
-	return [n, total]
-
-
 func _regiao_de(s: String) -> int:
 	return PLANTA.SALAS[s].r if PLANTA.SALAS.has(s) else -1
 
@@ -156,7 +144,7 @@ func abrir(por_cima := false) -> void:
 			_hud_escondida.append(h)
 	_pausou = not get_tree().paused
 	get_tree().paused = true
-	Sons.tocar("kCloth1", 0.35, 40, 1.1)
+	Sons.cena("ui_abre")
 	_tela.queue_redraw()
 
 
@@ -169,7 +157,7 @@ func fechar() -> void:
 		if is_instance_valid(h):
 			h.visible = true
 	_hud_escondida.clear()
-	Sons.tocar("kCloth3", 0.3, 40, 1.0)
+	Sons.cena("ui_fecha")
 	# o botão que fechou a tela não pode virar esquiva ou golpe quando o jogo volta
 	for i in 2:
 		await get_tree().physics_frame
@@ -254,7 +242,7 @@ func _input(e: InputEvent) -> void:
 
 func trocar_visao() -> void:
 	visao = 1 - visao
-	Sons.tocar("kFlip", 0.4, 40)
+	Sons.cena("ui_vira")
 
 
 ## passa para a região visitada seguinte (d = 1) ou anterior (d = -1); falso se não há outra
@@ -265,7 +253,7 @@ func trocar_regiao(d: int) -> bool:
 		if regiao_vista(r):
 			regiao = r
 			cursor = _sala_de_entrada(r, d)
-			Sons.tocar("kCloth1", 0.2, 60, 1.4)
+			Sons.cena("ui_vira")
 			return true
 	return false
 
@@ -314,7 +302,7 @@ func _mover(c: String) -> void:
 		if melhor_r >= 0:
 			regiao = melhor_r
 			cursor = _sala_de_entrada(melhor_r, 1)
-			Sons.tocar("kCloth1", 0.2, 60, 1.4)
+			Sons.cena("ui_move")
 		return
 	if not PLANTA.SALAS.has(cursor) or PLANTA.SALAS[cursor].r != regiao:
 		cursor = _sala_de_entrada(regiao, 1)
@@ -336,7 +324,7 @@ func _mover(c: String) -> void:
 			melhor = s
 	if melhor != "":
 		cursor = melhor
-		Sons.tocar("kCloth1", 0.2, 60, 1.4)
+		Sons.cena("ui_move")
 	elif dir.x != 0.0:
 		# acabou a região para esse lado: só passa adiante se a sala do cursor tem saída para lá,
 		# e para a região que essa saída nomeia, se já foi visitada (a volta completa fica no Q / E)
@@ -347,7 +335,7 @@ func _mover(c: String) -> void:
 				if PLANTA.REGIOES[r].id == sd[2] and regiao_vista(r):
 					regiao = r
 					cursor = _sala_de_entrada(r, int(dir.x))
-					Sons.tocar("kCloth1", 0.2, 60, 1.4)
+					Sons.cena("ui_move")
 					return
 
 
@@ -566,17 +554,16 @@ func _desenhar_japao() -> void:
 	if alma_r >= 0:
 		var p: Vector2 = o + PLANTA.REGIOES[alma_r].ponto * e
 		_chama(p + Vector2(-18, -6), 36.0)
-	var c := contagem(regiao)
-	_desenhar_linha("%s · salas visitadas %d de %d" % [PLANTA.REGIOES[regiao].nome, c[0], c[1]])
+	_desenhar_linha(PLANTA.REGIOES[regiao].nome)
 
 
 # ---------- 現地 as salas da região ----------
 
 func _desenhar_local() -> void:
 	var reg: Dictionary = PLANTA.REGIOES[regiao]
-	var c := contagem(regiao)
 	_txt(Vector2(GRADE.position.x, 134), reg.nome, 40, SUMI)
-	_txt(Vector2(GRADE.position.x, 134), "salas visitadas %d de %d" % [c[0], c[1]] + (" · mapa comprado" if tem_mapa(regiao) else ""), 22, SUMI, GRADE.size.x, HORIZONTAL_ALIGNMENT_RIGHT)
+	if tem_mapa(regiao):
+		_txt(Vector2(GRADE.position.x, 134), "mapa comprado", 22, SUMI, GRADE.size.x, HORIZONTAL_ALIGNMENT_RIGHT)
 	_pincel(Vector2(GRADE.position.x - 4, 152), Vector2(GRADE.end.x, 152), 8.0, SUMI)
 	# tamanho da casa: a região inteira cabe sempre, visitada ou não, para o desenho não mudar de lugar
 	var gw := 1.0
@@ -696,13 +683,24 @@ func _ret(s: String, o: Vector2, casa: Vector2) -> Rect2:
 	return Rect2(o + Vector2(q.x, q.y) * casa, Vector2(q.w, q.h) * casa)
 
 
-## lugar da sala (em pixels do jogo) levado para o retângulo dela no mapa
+## lugar da sala (em pixels do jogo) levado para o retângulo dela no mapa. As casas da grade não têm a proporção
+## exata das salas: o ponto é corrigido pelas portas, para o marcador estar na bolinha quando ele está na porta.
 func _ponto(s: String, lugar: Vector2, o: Vector2, casa: Vector2) -> Vector2:
 	var q: Dictionary = PLANTA.SALAS[s]
 	var px: Rect2 = q.px
 	var f := (lugar - px.position) / px.size
-	var r := _ret(s, o, casa).grow(-12)
-	return r.position + Vector2(clampf(f.x, 0.0, 1.0), clampf(f.y, 0.0, 1.0)) * r.size
+	var g := Vector2(q.x, q.y) + f.clamp(Vector2.ZERO, Vector2.ONE) * Vector2(q.w, q.h)
+	var soma := Vector2.ZERO
+	var peso := 0.0
+	for a in PLANTA.PORTAS.get(s, []):
+		var fa: Vector2 = ((a[0] - px.position) / px.size).clamp(Vector2.ZERO, Vector2.ONE)
+		var w := 1.0 / maxf(lugar.distance_squared_to(a[0]), 1.0)
+		soma += (a[1] - Vector2(q.x, q.y) - fa * Vector2(q.w, q.h)) * w
+		peso += w
+	if peso > 0.0:
+		g += soma / peso
+	var r := _ret(s, o, casa).grow(-4)
+	return (o + g * casa).clamp(r.position, r.end)
 
 
 func _icones(s: String, r: Rect2, alto: float, so_lojas := false) -> void:

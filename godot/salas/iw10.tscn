@@ -13,7 +13,6 @@
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="Script" path="res://objetos/chuva.gd" id="chuva"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/iw_fundo.webp" id="fundo"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio_gd"]
 [ext_resource type="Script" path="res://objetos/espinho.gd" id="espinho"]
@@ -217,12 +216,6 @@ tipo = "arqueiro"
 [node name="LanceiroT6" parent="." instance=ExtResource("inimigo")]
 position = Vector2(3200, 394)
 tipo = "lanceiroT"
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(256, 400)
-script = ExtResource("fala")
-texto = "Dá para ver a ponte inteira daqui."
-tempo = 3
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

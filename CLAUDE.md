@@ -11,6 +11,10 @@ O jogo está sendo refeito no Godot 4.8, na pasta `godot/`. O jogo em HTML (`gam
 - Se o material não serve (arte, som), avisar e parar, sem improvisar.
 - Antes de mostrar, rodar o projeto em modo headless e confirmar que não tem erro.
 
+### Exceção da remontagem dos mapas (aprovada pelo Jorge em 29/12/2026)
+
+Só nesta rodada, descrita em `docs/fila-mapas.md`, as 11 regiões são montadas de uma vez, sem parar entre elas para aprovação, e falta de arte não para o trabalho: usar as peças que existem, não improvisar arte nova e anotar em `docs/pendencias-mapas.md`. As outras regras continuam valendo, inclusive montar cada sala à mão. A exceção acaba quando a rodada for entregue.
+
 ## Godot
 
 - Executável: `C:\Users\aluga.com\Documents\Godot_v4.8-stable_win64.exe\Godot_v4.8-stable_win64.exe` (o `_console.exe` na mesma pasta serve para rodar no terminal).

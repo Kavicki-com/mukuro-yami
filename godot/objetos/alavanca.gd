@@ -40,7 +40,6 @@ func _viver(dt: float) -> void:
 func _usar() -> void:
 	t = 0.0
 	Mapa.feito[chave] = true
-	Sons.tocar("kLatch", 0.7, 20)
-	Sons.tocar("impWood", 0.6, 20, 0.7)
+	Sons.cena("alav")
 	Impacto.tremer(6.0)
 	get_tree().call_group("hud", "mensagem", recado, 3.5)

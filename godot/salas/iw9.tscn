@@ -14,7 +14,6 @@
 [ext_resource type="Script" path="res://objetos/chuva.gd" id="chuva"]
 [ext_resource type="Script" path="res://objetos/agua.gd" id="agua"]
 [ext_resource type="Script" path="res://objetos/bau.gd" id="bau"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/iw_pontes.webp" id="fundo"]
 
 [sub_resource type="RectangleShape2D" id="m0"]
@@ -141,12 +140,6 @@ position = Vector2(2931.2, 650)
 
 [node name="Hotaru" parent="." instance=ExtResource("hotaru")]
 position = Vector2(2821.2, 630)
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(2688, 400)
-script = ExtResource("fala")
-texto = "Um píer escondido embaixo do posto. Quem será que selou isto?"
-tempo = 3.5
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

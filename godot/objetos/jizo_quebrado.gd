@@ -75,7 +75,7 @@ func _pode() -> bool:
 func _usar() -> void:
 	_contar()
 	if inteiro:
-		Sons.tocar("iBell0", 0.45, 20)
+		Sons.cena("rezar")
 		dizer("“%s”" % escrito, 4.0)
 		return
 	if _outros < OUTROS:
@@ -145,7 +145,7 @@ func _passar(i: int) -> void:
 			_contar()
 			get_tree().call_group("hud", "mensagem", "Jizō %d de 11" % (_outros + 1), 2.5)
 			fx.desenho("fx_vagalumes", global_position, 0.9)
-			Sons.tocar("iBell0", 0.45, 20)
+			Sons.cena("rezar")
 			dizer("“%s”" % escrito, 4.0)
 
 

@@ -12,7 +12,6 @@
 [ext_resource type="Texture2D" path="res://assets/cenario/vi_objetos.webp" id="vi"]
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="Script" path="res://objetos/bau.gd" id="bau"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/vi_celeiro.webp" id="fundo"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio"]
 [ext_resource type="Texture2D" path="res://assets/pecas/vi_madeira.png" id="madeira"]
@@ -162,12 +161,6 @@ position = Vector2(2880, 650)
 
 [node name="Hotaru" parent="." instance=ExtResource("hotaru")]
 position = Vector2(2770, 630)
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(2560, 400)
-script = ExtResource("fala")
-texto = "Uma máscara de raposa? Dizem que quem usa passa sem ser visto."
-tempo = 4
 
 [node name="MiniChefe" parent="." instance=ExtResource("mini_chefe")]
 position = Vector2(1728, 650)

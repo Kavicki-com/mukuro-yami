@@ -229,7 +229,7 @@ position = Vector2(8636, 714)
 [node name="BauGruta" type="Node2D" parent="."]
 position = Vector2(8825.6, 714)
 script = ExtResource("bau")
-fragmento = "folego"
+amuleto = "pente"
 
 [node name="Esconderijo" type="Node2D" parent="."]
 position = Vector2(8576, 256)

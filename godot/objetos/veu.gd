@@ -73,7 +73,7 @@ func levar_golpe(_dano: float, _dir: int, _pesado: bool, ponto: Vector2) -> void
 	Efeitos.de(self).faiscas(ponto, 8, Color("b06bff"), 320, 0.4, 5, 0)
 	if _avisou <= 0.0 and _rasgou < 0.0:
 		_avisou = 5.0
-		get_tree().call_group("hud", "aviso", "Uma maldição roxa. A espada passa sem cortar." if not Progresso.poderes.get("veu", false) else "Corte do véu: segure o ataque, segure ↑ e solte.", 2.8)
+		get_tree().call_group("hud", "aviso", "Uma maldição roxa. A espada passa sem cortar." if not Progresso.poderes.get("veu", false) else "Corte do véu: segure o ataque (%s), segure ↑ e solte." % preload("res://sistema/botoes.gd").tecla("golpe"), 2.8)
 
 
 ## o corte do véu chega até aqui? em pé: na frente do Mukuro; deitado: embaixo ou logo ao lado
@@ -94,5 +94,5 @@ func rasgar() -> void:
 	for f in get_children():
 		if f is CollisionShape2D:
 			f.set_deferred("disabled", true)
-	Sons.tocar("kSlice", 0.7, 30, 1.2)
+	Sons.cena("veu")
 	Impacto.tremer(8.0)

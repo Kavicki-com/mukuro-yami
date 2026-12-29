@@ -77,7 +77,7 @@ func abrir() -> void:
 	_acabou_de_abrir = true
 	visible = true
 	get_tree().paused = true
-	Sons.tocar("kCloth1", 0.3, 40, 1.1)
+	Sons.cena("ui_move")
 
 
 func _fechar() -> void:

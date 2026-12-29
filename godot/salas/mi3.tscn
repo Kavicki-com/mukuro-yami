@@ -14,7 +14,6 @@
 [ext_resource type="Script" path="res://objetos/agua.gd" id="agua"]
 [ext_resource type="Script" path="res://objetos/tabua_cai.gd" id="cai"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/mi_corredores.webp" id="fundo"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio"]
 [ext_resource type="Script" path="res://objetos/espinho.gd" id="espinho"]
@@ -308,12 +307,6 @@ tipo = "naginata"
 [node name="Monge3" parent="." instance=ExtResource("inimigo")]
 position = Vector2(4192, 650)
 tipo = "monge"
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(256, 400)
-script = ExtResource("fala")
-texto = "O assoalho está podre em alguns pedaços. Não para em cima deles!"
-tempo = 3.5
 
 [node name="MiniChefe" parent="." instance=ExtResource("mini_chefe")]
 position = Vector2(3776, 650)

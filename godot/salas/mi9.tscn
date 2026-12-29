@@ -16,7 +16,6 @@
 [ext_resource type="Texture2D" path="res://assets/pecas/vi_madeira.png" id="madeira"]
 [ext_resource type="Script" path="res://objetos/esconderijo.gd" id="esconderijo"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/mi_bosque.webp" id="fundo"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio_gd"]
 
@@ -227,12 +226,6 @@ tipo = "sombra"
 [node name="Monge2" parent="." instance=ExtResource("inimigo")]
 position = Vector2(2304, 458)
 tipo = "monge"
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(896, 400)
-script = ExtResource("fala")
-texto = "Um altar no alto do bosque. Os veados não chegam aqui."
-tempo = 3
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

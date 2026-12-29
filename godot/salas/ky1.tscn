@@ -14,7 +14,6 @@
 [ext_resource type="Texture2D" path="res://assets/cenario/at_obj1.webp" id="obj"]
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="PackedScene" path="res://objetos/bambu.tscn" id="bambu"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Script" path="res://objetos/cena.gd" id="cena"]
 [ext_resource type="Texture2D" path="res://assets/cenario/ky_fundo.webp" id="fundo"]
 [ext_resource type="Texture2D" path="res://assets/cenario/ky_meio.webp" id="meio"]
@@ -200,24 +199,6 @@ id = "abertura_torii"
 gatilho = "entrar"
 chave = "cena/abertura"
 falas = "Mukuro: Você se machucou?\nHotaru: …Não. Estou bem, tio.\nMukuro: Ele vai voltar. Então a gente vai até ele primeiro."
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(300.8, 400)
-script = ExtResource("fala")
-texto = "Os vaga-lumes estão inquietos hoje."
-tempo = 4
-
-[node name="Fala2" type="Node2D" parent="."]
-position = Vector2(979.2, 400)
-script = ExtResource("fala")
-texto = "Cuidado com a vala!"
-tempo = 2.5
-
-[node name="Fala3" type="Node2D" parent="."]
-position = Vector2(3417.6, 400)
-script = ExtResource("fala")
-texto = "O bambu fechou a estrada. Corta com a espada!"
-tempo = 4
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

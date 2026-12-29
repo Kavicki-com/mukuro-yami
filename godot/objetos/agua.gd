@@ -84,7 +84,7 @@ func _garca(dt: float) -> void:
 		_cansou = false
 	var pode: bool = Progresso.poderes.get("garca", false) and _t <= 0.0 and not _mk.morto
 	_piso.disabled = not pode or _cansou or Input.is_action_pressed("baixo") or p.y > global_position.y + 20.0
-	if _piso.disabled or firme or not _mk.is_on_floor() or p.x < global_position.x or p.x > global_position.x + largura:
+	if _piso.disabled or firme or not _mk.is_on_floor() or p.y < global_position.y or p.x < global_position.x or p.x > global_position.x + largura:
 		return
 	var corre := absf(_mk.velocity.x) > 60.0
 	_mk.folego = maxf(0.0, _mk.folego - (GASTO_CORRE if corre else GASTO_PARADO) * esforco * dt)
@@ -96,7 +96,7 @@ func _garca(dt: float) -> void:
 	if _passo_t <= 0.0:
 		_passo_t = PASSO if corre else PASSO * 3.0
 		Efeitos.de(self).desenho("fx_agua_passo", Vector2(p.x, global_position.y + 13.0), 0.55)
-		Sons.efeito("agua_passo", 0.25 if corre else 0.15, 90)
+		Sons.cena("ag_passo", 0.83 if corre else 0.5)
 
 
 func _chao(dx: float) -> bool:
@@ -110,7 +110,7 @@ func _chao(dx: float) -> bool:
 func _espirrar(x: float) -> void:
 	var p := Vector2(x, global_position.y + 10.0)
 	Efeitos.de(self).desenho("fx_agua_queda", p, 0.9)
-	Sons.efeito("agua_cai", 0.6)
+	Sons.cena("ag_cai")
 
 
 func _afundar() -> void:
@@ -124,7 +124,7 @@ func _afundar() -> void:
 	_z = _mk.z_index
 	_mk.z_index = z_index + 1   # na frente da água, senão ela esconde o corpo
 	_mk.bau_t = 0.0
-	get_tree().create_timer(0.25).timeout.connect(func() -> void: Sons.efeito("agua_afunda", 0.5))
+	get_tree().create_timer(0.25).timeout.connect(func() -> void: Sons.cena("ag_af"))
 	_mk.velocity = Vector2.ZERO
 	_mk.set_physics_process(false)
 

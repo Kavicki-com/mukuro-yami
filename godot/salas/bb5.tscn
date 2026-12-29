@@ -15,7 +15,6 @@
 [ext_resource type="Script" path="res://objetos/portao.gd" id="portao"]
 [ext_resource type="Script" path="res://objetos/luta.gd" id="luta"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/bb_fundo.webp" id="fundo"]
 [ext_resource type="Texture2D" path="res://assets/cenario/bb_meio.webp" id="meio"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio"]
@@ -253,12 +252,6 @@ leva = 2
 position = Vector2(1792, 650)
 tipo = "lanceiro"
 leva = 2
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(1920, 400)
-script = ExtResource("fala")
-texto = "São três! Fica perto de mim."
-tempo = 3
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

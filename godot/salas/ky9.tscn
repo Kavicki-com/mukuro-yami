@@ -12,7 +12,6 @@
 [ext_resource type="Texture2D" path="res://assets/cenario/at_estruturas.webp" id="estr"]
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/fundo_vila.webp" id="fundo"]
 [ext_resource type="Texture2D" path="res://assets/cenario/meio_vila.webp" id="meio"]
 [ext_resource type="Script" path="res://objetos/casa.gd" id="casa_gd"]
@@ -188,12 +187,6 @@ tipo = "capanga"
 [node name="Capanga5" parent="." instance=ExtResource("inimigo")]
 position = Vector2(2080, 202)
 tipo = "capanga"
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(256, 400)
-script = ExtResource("fala")
-texto = "As casas estão fechadas. Tem gente nos telhados…"
-tempo = 3.5
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

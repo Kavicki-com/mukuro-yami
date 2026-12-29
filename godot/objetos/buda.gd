@@ -209,14 +209,12 @@ func _rezar(dt: float) -> void:
 		Impacto.tremer(1.2 + 2.6 * (_t - T_DESPERTA) / (T_DAR - T_DESPERTA))
 	if _passo == 0 and _t >= T_DESPERTA:
 		_passo = 1
-		Sons.tocar("impDeep", 0.8, 0.0, 0.6)
+		Sons.cena("buda")
 		Sons.tocar("fStone2", 0.45, 30, 0.8)
 		Efeitos.de(self).faiscas(global_position + Vector2(0, -420), 14, OURO, 150.0, 0.9, 4.0, -220.0)
 	if _passo == 1 and _t >= T_BENCAO:
 		_passo = 2
 		_passar(2, 0.7)
-		Sons.tocar("iBell1", 0.65, 0.0, 0.8)
-		Sons.tocar("impDeep", 0.6, 0.0, 0.5)
 		Impacto.tremer(7.0)
 		Impacto.clarao(Color("ffe9a0"), 0.3, 0.7)
 		Efeitos.de(self).faiscas(global_position + NIMBO, 26, OURO, 260.0, 1.1, 4.0, -160.0)
@@ -273,7 +271,7 @@ func _camera() -> void:
 		return
 	_pedi_camera = true
 	mk.pede_foco = Vector2(0, -140).lerp(Vector2(-d.x, -CAM_MEIO - d.y), w)
-	mk.pede_zoom = lerpf(1.0, CAM_ZOOM, w)
+	mk.pede_zoom = lerpf(mk._zoom_sala, minf(CAM_ZOOM, mk._zoom_sala), w)
 
 
 func _desenhar_lumes() -> void:

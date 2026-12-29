@@ -195,7 +195,7 @@ func abrir(vendedor: String, ate_nivel := 3) -> bool:
 			h.visible = false
 			_hud_escondida.append(h)
 	get_tree().paused = true
-	Sons.tocar("kCloth1", 0.35, 40, 1.1)
+	Sons.cena("ui_abre")
 	_tela.queue_redraw()
 	return true
 
@@ -209,7 +209,7 @@ func fechar() -> void:
 		if is_instance_valid(h):
 			h.visible = true
 	_hud_escondida.clear()
-	Sons.tocar("kCloth3", 0.3, 40, 1.0)
+	Sons.cena("ui_fecha")
 	# o botão que fechou a tela não pode virar esquiva ou golpe quando o jogo volta
 	for i in 2:
 		await get_tree().physics_frame
@@ -275,7 +275,7 @@ func _input(e: InputEvent) -> void:
 			if _itens.size() > 1:
 				sel = posmod(sel + (1 if c == "baixo" else -1), _itens.size())
 				aviso_t = 0.0
-				Sons.tocar("kCloth1", 0.2, 60, 1.4)
+				Sons.cena("ui_move")
 		_:
 			return
 	_tela.queue_redraw()
@@ -288,11 +288,11 @@ func _confirmar() -> void:
 	var recusa := comprar(it)
 	if recusa != "":
 		_avisar(recusa, false)
-		Sons.tocar("impSoft", 0.45, 40, 1.2)
+		Sons.cena("ui_nao")
 		return
-	Sons.tocar("kCoins", 0.5, 40)
+	Sons.cena("ui_compra")
 	if quem == "ferreiro":
-		Sons.variacao("iMetH", 3, 0.6, 40)
+		Sons.cena("ferreiro")
 	else:
 		Sons.tocar("iBell1", 0.45, 20)
 	_avisar(_aviso_de_compra(it), true)

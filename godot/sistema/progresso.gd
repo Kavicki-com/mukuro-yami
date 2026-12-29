@@ -74,7 +74,7 @@ const AMULETOS := {
 	"contas": {"nome": "Contas de oração", "efeito": "O fôlego volta 40% mais rápido"},
 	"cabaca": {"nome": "Cabaça do monge", "efeito": "O onigiri cura 50% a mais"},
 	"pente": {"nome": "Pente de tartaruga", "efeito": "O fio da espada desgasta 30% mais devagar"},
-	"tsuru": {"nome": "Tsuru dourado", "efeito": "Levar dano tira só 1 parte da barra especial, em vez de zerar"},
+	"tsuru": {"nome": "Tsuru dourado", "efeito": "Levar dano não apaga as chamas do especial"},
 	"vagalume": {"nome": "Lanterna de vaga-lume", "efeito": "A Hotaru aguenta 1 golpe a mais"},
 	"sakura": {"nome": "Pétala de sakura", "efeito": "A Hotaru recupera 1 de vida a cada 3 minutos sem levar golpe"},
 	"lua": {"nome": "Lua cheia de prata", "efeito": "Mais tempo para aparar"},
@@ -152,8 +152,7 @@ func ganhar_arma(k: String) -> bool:
 ## anúncio de arma nova: faixa no meio da tela (interface/hud.gd), sino, clarão dourado e faíscas no Mukuro
 func _anunciar_arma(k: String) -> void:
 	var a: Dictionary = ARMAS.ARMAS[k]
-	Sons.tocar("iBell1", 0.6, 20)
-	Sons.tocar("kLatch", 0.45, 40, 0.9)
+	Sons.cena("amuleto")
 	Impacto.clarao(Color("ffd36b"), 0.22, 0.5)
 	var mk := get_tree().get_first_node_in_group("mukuro") as Node2D
 	if mk != null:

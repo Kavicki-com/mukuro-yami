@@ -13,7 +13,6 @@
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="Script" path="res://objetos/agua.gd" id="agua"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/mi_torii.webp" id="fundo"]
 [ext_resource type="Texture2D" path="res://assets/cenario/mi_torii.webp" id="f_mi_torii"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio_gd"]
@@ -202,12 +201,6 @@ tipo = "fantasma"
 [node name="Fantasma2" parent="." instance=ExtResource("inimigo")]
 position = Vector2(3200, 650)
 tipo = "fantasma"
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(256, 400)
-script = ExtResource("fala")
-texto = "O mar aqui é bravo e cansa muito mais. Não para no meio!"
-tempo = 4
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

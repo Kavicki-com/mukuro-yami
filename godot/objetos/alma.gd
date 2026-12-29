@@ -35,7 +35,7 @@ func _process(dt: float) -> void:
 		Mapa.alma = {}
 		Efeitos.de(self).faiscas(global_position + Vector2(0, -90), 26, Color("9fd0ff"), 340, 0.8, 5, -120)
 		Efeitos.de(self).numero(mk.global_position + Vector2(0, -320), Progresso.dinheiro(n) + " de volta", Color("ffd36b"))
-		Sons.tocar("kCoins", 0.6, 40)
+		Sons.cena("moeda", 1.3)
 		Sons.tocar("iBell1", 0.4, 20)
 		Salvar.gravar()
 		queue_free()

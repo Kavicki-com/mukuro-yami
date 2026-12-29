@@ -6,10 +6,14 @@ const MENU := preload("res://interface/menu.gd")
 
 var mapa: Node
 var _primeiro: Button
+var _b_ajustes: Button
+var _tela_ajustes: CanvasLayer
 
 
 func _ready() -> void:
 	layer = 85
+	_tela_ajustes = preload("res://interface/ajustes_tela.gd").new()
+	add_child(_tela_ajustes)
 	visible = false
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	var fundo := ColorRect.new()
@@ -34,6 +38,7 @@ func _ready() -> void:
 	nota.add_theme_color_override("font_color", Color(0.65, 0.63, 0.7))
 	caixa.add_child(nota)
 	_primeiro = MENU.botao(caixa, "Voltar ao jogo", fechar)
+	_b_ajustes = MENU.botao(caixa, "Configurações", _ajustes)
 	# os menus de teste não entram no jogo exportado
 	if OS.is_debug_build():
 		MENU.botao(caixa, "Escolher área (teste)", _areas)
@@ -43,6 +48,8 @@ func _ready() -> void:
 
 
 func _input(e: InputEvent) -> void:
+	if _tela_ajustes.visible:
+		return
 	if visible and MENU.confirma(self, e):
 		return
 	var tecla: bool = e is InputEventKey and e.pressed and not e.echo and e.physical_keycode == KEY_ESCAPE
@@ -58,7 +65,7 @@ func _input(e: InputEvent) -> void:
 		visible = true
 		get_tree().paused = true
 		_primeiro.grab_focus()
-		Sons.tocar("kCloth1", 0.35, 40, 1.1)
+		Sons.cena("ui_abre")
 		get_viewport().set_input_as_handled()
 
 
@@ -68,6 +75,10 @@ func fechar() -> void:
 	for i in 2:
 		await get_tree().physics_frame
 	get_tree().paused = false
+
+
+func _ajustes() -> void:
+	_tela_ajustes.abrir(_b_ajustes)
 
 
 func _areas() -> void:

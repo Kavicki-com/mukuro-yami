@@ -12,7 +12,6 @@
 [ext_resource type="Texture2D" path="res://assets/cenario/ko_objetos.webp" id="ko"]
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/ko_fundo.webp" id="fundo"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio"]
 
@@ -166,12 +165,6 @@ tipo = "arqueiro"
 [node name="Arqueiro2" parent="." instance=ExtResource("inimigo")]
 position = Vector2(672, 842)
 tipo = "arqueiro"
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(256, 400)
-script = ExtResource("fala")
-texto = "Arqueiros lá em cima! Sobe rápido, eles demoram para mirar."
-tempo = 3.5
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

@@ -6,6 +6,8 @@ const MENU := preload("res://interface/menu.gd")
 var _b_novo: Button
 var _avisou := false
 var _abrindo := false
+var _b_ajustes: Button
+var _tela_ajustes: CanvasLayer
 
 
 func _ready() -> void:
@@ -23,21 +25,25 @@ func _ready() -> void:
 	logo.texture = load("res://assets/interface/logo.webp")
 	logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	logo.custom_minimum_size = Vector2(0, 400)
+	logo.custom_minimum_size = Vector2(0, 340)
 	caixa.add_child(logo)
 	var primeiro: Button = null
 	if Salvar.existe():
 		primeiro = MENU.botao(caixa, "Continuar", _continuar)
 	var novo := MENU.botao(caixa, "Novo jogo", _novo)
 	_b_novo = novo
+	_b_ajustes = MENU.botao(caixa, "Configurações", func(): _tela_ajustes.abrir(_b_ajustes))
 	MENU.botao(caixa, "Sair", get_tree().quit)
+	_tela_ajustes = preload("res://interface/ajustes_tela.gd").new()
+	add_child(_tela_ajustes)
 	(primeiro if primeiro != null else novo).grab_focus()
 	modulate.a = 0.0
 	create_tween().tween_property(self, "modulate:a", 1.0, 0.8)
 
 
 func _input(e: InputEvent) -> void:
-	MENU.confirma(self, e)
+	if not _tela_ajustes.visible:
+		MENU.confirma(self, e)
 
 
 func _continuar() -> void:

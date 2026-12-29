@@ -17,6 +17,7 @@ const GARRA_RAIO := 520.0
 
 const TEX := {
 	"NHi": preload("res://assets/hotaru/at_NHi.webp"),
+	"NHps": preload("res://assets/hotaru/at_NHps.webp"),   # sai correndo, para, leva um susto, respira aliviada
 	"NHf": preload("res://assets/hotaru/at_NHf.webp"),
 	"NHvan": preload("res://assets/hotaru/at_NHvan.webp"),
 	"NHscr": preload("res://assets/hotaru/at_NHscr.webp"),
@@ -27,8 +28,8 @@ const TEX := {
 const TEX_FANTASMA := preload("res://assets/hotaru/at_NHg.webp")
 # [x, largura, altura, âncora x] (META no HTML)
 const QUADROS := {
-	"NHi0": [0, 79, 220, 39.8], "NHi1": [81, 85, 220, 41.2], "NHi2": [168, 79, 220, 40.3],
-	"NHi3": [249, 92, 220, 46.7], "NHi4": [343, 79, 220, 39.1], "NHi5": [424, 79, 220, 39.9],
+	"NHi0": [0, 73, 220, 37.3], "NHi1": [75, 73, 220, 36.9], "NHi2": [150, 73, 220, 37.1],
+	"NHps0": [0, 138, 220, 72.0], "NHps1": [140, 148, 220, 75.2], "NHps2": [290, 98, 220, 51.1], "NHps3": [390, 88, 220, 44.8],
 	"NHf0": [0, 120, 209, 65.8], "NHf1": [122, 121, 209, 61.0], "NHf2": [245, 133, 209, 66.7],
 	"NHf3": [380, 115, 209, 61.7], "NHf4": [497, 121, 209, 55.7], "NHf5": [620, 120, 209, 65.8],
 	"NHvan0": [0, 91, 220, 43.3], "NHvan1": [93, 83, 220, 41.7], "NHvan2": [178, 127, 220, 41.7],
@@ -42,7 +43,7 @@ const QUADROS := {
 	# chora quando o Mukuro morre: tools/sprites/recortar_transparente.gd
 	"NHcho0": [0, 74, 221, 39.9], "NHcho1": [78, 74, 221, 39.0], "NHcho2": [156, 102, 221, 42.6], "NHcho3": [262, 100, 221, 48.5], "NHcho4": [366, 100, 221, 48.2], "NHcho5": [470, 99, 221, 48.0], "NHcho6": [573, 99, 221, 48.0], "NHcho7": [676, 99, 221, 48.0], "NHcho8": [779, 99, 221, 47.9],
 }
-const IDLE_SEQ := [0, 0, 1, 2, 0, 3, 4, 5, 0]
+const IDLE_SEQ := [0, 1, 1, 2, 0]
 
 @onready var sprite: Sprite2D = $Sprite
 @onready var fantasma_spr: Sprite2D = $Fantasma
@@ -54,6 +55,12 @@ var inv := 0.0
 var lado := 1
 var vel := 0.0
 var dist := 0.0
+var corria := false
+var corre_ini := -9.0
+var para_ini := -9.0
+var com_medo := false
+var medo_ini := -9.0
+var alivio_ini := -9.0
 var tempo := 0.0
 var aceno := -1.0          # tempo do aceno (hoWaveAt no HTML); < 0 = sem aceno
 var fant := -1.0           # tempo dentro do especial; < 0 = normal
@@ -161,14 +168,32 @@ func _quadro() -> String:
 		return "NHhit%d" % mini(3, int((1.2 - inv) * 5.0))
 	if absf(global_position.x - mk.global_position.x) > 760.0:
 		return "NHvan%d" % (int(tempo * 4.0) % 6)
-	if _assustada():
+	var medo := _assustada()
+	if medo and not com_medo:
+		medo_ini = tempo
+	elif com_medo and not medo:
+		alivio_ini = tempo
+	com_medo = medo
+	if medo:
+		if tempo - medo_ini < 0.18:
+			return "NHps2"
 		return "NHscr%d" % [0, 1, 2, 3, 2, 1][int(tempo * 3.0) % 6]
 	var mexendo := absf(vel) > 40.0
 	if aceno >= 0.0 and not mexendo:
 		return "NHhap%d" % [0, 1, 2, 3, 4, 5, 4, 3][int(aceno * 5.0) % 8]
+	if mexendo != corria:
+		corria = mexendo
+		if mexendo:
+			corre_ini = tempo
+		else:
+			para_ini = tempo
 	if mexendo:
-		return "NHf%d" % (int(dist / 60.0) % 6)
-	return "NHi%d" % IDLE_SEQ[int(tempo * 1.3) % 9]
+		return "NHps0" if tempo - corre_ini < 0.12 else "NHf%d" % (int(dist / 60.0) % 6)
+	if tempo - para_ini < 0.22:
+		return "NHps1"
+	if tempo - alivio_ini < 0.5:
+		return "NHps3"
+	return "NHi%d" % IDLE_SEQ[int(tempo * 2.6) % 5]
 
 
 func _mostrar() -> void:
@@ -197,7 +222,7 @@ func ferir() -> void:
 		sino_ms = Time.get_ticks_msec() + 20000
 		inv = 1.2
 		Efeitos.de(self).anel(self, 80.0, Color("ffe19a"))
-		Sons.tocar("iBell1", 0.6, 20)
+		Sons.cena("ho_prot")
 		return
 	vida -= 1
 	sakura_t = 0.0
@@ -205,7 +230,7 @@ func ferir() -> void:
 	var fx := Efeitos.de(self)
 	fx.desenho("espirito_verde", global_position, 0.24)
 	fx.numero(global_position + Vector2(0, -160), "Hotaru!", VERDE)
-	Sons.tocar("impSoft", 0.45, 40, 1.6)
+	Sons.cena("ho_dor")
 	VOZ.falar(self, "hotaru", "susto")
 	if vida <= 0:
 		sumiu = true
@@ -250,8 +275,7 @@ func transformar() -> void:
 	garrou = false
 	var fx := Efeitos.de(self)
 	fx.numero(global_position + Vector2(0, -260), "Hotaru!", VERDE)
-	Sons.tocar("impSoft", 0.8, 20, 0.5)
-	Sons.tocar("kCloth1", 0.5, 20, 0.6)
+	Sons.cena("transf")
 	VOZ.falar(self, "hotaru", "mukuro")
 
 
@@ -311,7 +335,7 @@ func _garrada() -> void:
 	Impacto.sequencia([[Color.WHITE, 1.0, 0.06, false], [Color.BLACK, 1.0, 0.05, false],
 		[Color("9fe3ff"), 1.0, 0.07, false], [null, 0.0, 0.04, false], [Color.WHITE, 0.9, 0.35, true]])
 	Efeitos.de(self).desenho("espirito_verde", Vector2(sx, chao), 0.95)
-	Sons.tocar("slamBig", 0.75, 30)
+	Sons.cena("garra")
 	for alvo in get_tree().get_nodes_in_group("alvos"):
 		if absf(alvo.global_position.x - sx) < GARRA_RAIO:
 			var dir := int(signf(alvo.global_position.x - mk.global_position.x))

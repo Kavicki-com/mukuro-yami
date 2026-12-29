@@ -17,6 +17,8 @@ extends Node2D
 @export var cutscene := ""
 ## passar: 0 = só ao cruzar o x. chefe_antes: distância até o chefe.
 @export var raio := 0.0
+## passar: nome de um nó da sala que precisa estar visível na tela (a fala sobre alguém só sai com ele à vista)
+@export var alvo := ""
 ## outra chave gravada em Mapa.feito junto com a cena (a fita de cabelo)
 @export var marca := ""
 
@@ -95,6 +97,17 @@ func depois(volta: Callable) -> void:
 	_depois_t = CORPO_CAI
 
 
+## o alvo está inteiro dentro da câmera? Se ele já caiu ou não veio no sorteio, vale qualquer inimigo de pé à vista.
+func _na_tela() -> bool:
+	var tela := get_viewport().get_visible_rect().grow(-90.0)
+	var um := get_parent().get_node_or_null(alvo)
+	var quem: Array = [um] if um != null and um.is_in_group("alvos") else get_tree().get_nodes_in_group("inimigos")
+	for n: Node2D in quem:
+		if n.is_visible_in_tree() and n.is_in_group("alvos") and tela.has_point(n.get_global_transform_with_canvas() * Vector2(0, -120)):
+			return true
+	return false
+
+
 func _process(delta: float) -> void:
 	var mk := get_tree().get_first_node_in_group("mukuro") as Node2D
 	if mk == null:
@@ -120,6 +133,10 @@ func _process(delta: float) -> void:
 		"passar":
 			if chave != "" and not Mapa.feito.has(chave):
 				_lado = 0
+				return
+			if alvo != "":
+				if global_position.x < mk.global_position.x and _na_tela():
+					_pedir()
 				return
 			var d := mk.global_position.x - global_position.x
 			var lado := 1 if d >= 0.0 else -1

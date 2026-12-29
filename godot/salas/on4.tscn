@@ -13,7 +13,6 @@
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="Script" path="res://objetos/jizo.gd" id="jizo"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/on_becos.webp" id="fundo"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio"]
 
@@ -200,12 +199,6 @@ tipo = "fantasma"
 [node name="Rato2" parent="." instance=ExtResource("inimigo")]
 position = Vector2(960, 2378)
 tipo = "rato"
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(224, 400)
-script = ExtResource("fala")
-texto = "Quantos gatos de pedra! Parece que estão olhando para a gente."
-tempo = 3.5
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

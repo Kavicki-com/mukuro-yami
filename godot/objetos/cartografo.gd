@@ -50,7 +50,7 @@ func _viver(dt: float) -> void:
 
 
 func _usar() -> void:
-	Sons.tocar("kFlip", 0.4, 40)
+	Sons.cena("ui_vira")
 	var em_kyoto := Mapa.sala() == "ky3"
 	if em_kyoto and not Dialogo.feita("ky3_cartografo"):
 		Dialogo.cena("ky3_cartografo", ROTEIRO, self)

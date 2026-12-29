@@ -13,7 +13,6 @@
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="Script" path="res://objetos/veu.gd" id="veu"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/fu_interior.webp" id="fundo"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio"]
 [ext_resource type="Texture2D" path="res://assets/pecas/fu_parede.png" id="madeira"]
@@ -213,12 +212,6 @@ tipo = "gancho"
 [node name="Monge2" parent="." instance=ExtResource("inimigo")]
 position = Vector2(1248, 1674)
 tipo = "monge"
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(256, 400)
-script = ExtResource("fala")
-texto = "Quanta gente ele prendeu aqui… As paredes são lisas. Usa a garra!"
-tempo = 4
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

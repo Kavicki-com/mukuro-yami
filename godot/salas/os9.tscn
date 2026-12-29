@@ -13,7 +13,6 @@
 [ext_resource type="Script" path="res://objetos/portao.gd" id="portao"]
 [ext_resource type="Script" path="res://objetos/luta.gd" id="luta"]
 [ext_resource type="PackedScene" path="res://inimigos/chefe.tscn" id="chefe"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Script" path="res://objetos/cena.gd" id="cena"]
 [ext_resource type="Texture2D" path="res://assets/cenario/os_arena.webp" id="fundo"]
 
@@ -111,13 +110,6 @@ position = Vector2(210, 630)
 [node name="Oiwa" parent="Luta" instance=ExtResource("chefe")]
 position = Vector2(2112, 650)
 tipo = "sumo"
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(256, 400)
-script = ExtResource("fala")
-depois_de = "cena/os9_oiwa_antes"
-texto = "É ele! Quando pisar no chão, pula por cima da onda!"
-tempo = 3.5
 
 [node name="CenaAntes" type="Node2D" parent="."]
 position = Vector2(0, 400)

@@ -13,7 +13,6 @@
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="Script" path="res://objetos/portao.gd" id="portao"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/os_fundo.webp" id="fundo"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio"]
 [ext_resource type="PackedScene" path="res://objetos/parede_tabuas.tscn" id="tabuas"]
@@ -184,7 +183,7 @@ position = Vector2(2496, 650)
 [node name="BauDocas" type="Node2D" parent="."]
 position = Vector2(2880, 650)
 script = ExtResource("bau")
-fragmento = "vida"
+fragmento = "folego"
 
 [node name="Esconderijo" type="Node2D" parent="."]
 position = Vector2(2432, 256)
@@ -238,12 +237,6 @@ tipo = "rikishi"
 [node name="Brutamontes2" parent="." instance=ExtResource("inimigo")]
 position = Vector2(4160, 650)
 tipo = "brutamontes"
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(320, 400)
-script = ExtResource("fala")
-texto = "Aquele grandão está guardando a porta. Pelos andaimes dá para subir no telhado."
-tempo = 4.5
 
 [node name="MiniChefe" parent="." instance=ExtResource("mini_chefe")]
 position = Vector2(4416, 650)

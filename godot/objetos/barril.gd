@@ -103,5 +103,5 @@ func _contra_mukuro() -> void:
 func _quebrar() -> void:
 	var fx := Efeitos.de(self)
 	fx.desenho("barril_quebra", global_position, 0.44, lado)
-	Sons.efeito("barril_quebra", 0.55)
+	Sons.cena("barril")
 	queue_free()

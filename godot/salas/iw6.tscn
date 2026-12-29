@@ -14,7 +14,6 @@
 [ext_resource type="Script" path="res://objetos/chuva.gd" id="chuva"]
 [ext_resource type="Script" path="res://objetos/veu.gd" id="veu"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/iw_fundo.webp" id="fundo"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio_gd"]
 [ext_resource type="Script" path="res://objetos/espinho.gd" id="espinho"]
@@ -249,12 +248,6 @@ tipo = "discipulo"
 [node name="Veterano2" parent="." instance=ExtResource("inimigo")]
 position = Vector2(4416, 650)
 tipo = "veterano"
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(256, 400)
-script = ExtResource("fala")
-texto = "É o acampamento deles. Depois daqui só falta o Ryūga."
-tempo = 3.5
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

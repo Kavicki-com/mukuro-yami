@@ -13,7 +13,6 @@
 [ext_resource type="Texture2D" path="res://assets/cenario/ko_objetos.webp" id="ko"]
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="Script" path="res://objetos/bau.gd" id="bau"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/ko_fundo.webp" id="fundo"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio"]
 
@@ -175,19 +174,13 @@ tamanho = Vector2(576, 320)
 [node name="BauCabaca" type="Node2D" parent="."]
 position = Vector2(2905.6, 650)
 script = ExtResource("bau")
-amuleto = "cabaca"
+fragmento = "vida"
 
 [node name="Mukuro" parent="." instance=ExtResource("mukuro")]
 position = Vector2(832, 650)
 
 [node name="Hotaru" parent="." instance=ExtResource("hotaru")]
 position = Vector2(722, 630)
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(1280, 400)
-script = ExtResource("fala")
-texto = "Um jardim escondido embaixo do castelo. Que silêncio bom."
-tempo = 3.5
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

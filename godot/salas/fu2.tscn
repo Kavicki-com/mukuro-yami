@@ -13,7 +13,6 @@
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="PackedScene" path="res://objetos/lanterna.tscn" id="lanterna"]
 [ext_resource type="Script" path="res://objetos/portao.gd" id="portao"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/fu_castelo.webp" id="fundo"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio"]
 [ext_resource type="Script" path="res://objetos/casa.gd" id="casa"]
@@ -223,12 +222,6 @@ position = Vector2(128, 1482)
 
 [node name="Hotaru" parent="." instance=ExtResource("hotaru")]
 position = Vector2(18, 1462)
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(960, 400)
-script = ExtResource("fala")
-texto = "Esse Jizō… quebraram ele. Quem faz uma coisa dessas?"
-tempo = 4
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

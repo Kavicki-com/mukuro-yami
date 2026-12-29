@@ -111,7 +111,14 @@ for (let i = 0; i < lst.length; i++) for (let j = i + 1; j < lst.length; j++) {
 
 // ---------- ligações ----------
 // porta entre duas salas vizinhas: um ponto na parede comum; senão, um risco entre os pontos mais próximos
-const lig = [], saidas = [], visto = {};
+const lig = [], saidas = [], visto = {}, ancoras = {};
+const limita = (v, a, b) => a > b ? (a + b) / 2 : Math.min(b, Math.max(a, v));
+// onde o Mukuro está na sala a (px) quando usa a porta p, e a casa da grade que a proporção da sala daria
+const lugar = (a, p, b) => { const v = S[b].portas.find(q => q.destino == a), e = v && S[a].entradas[v.entrada] || [p.x, p.y], x = S[a].px;
+  return [limita(e[0], x[0], x[0] + x[2]), limita(e[1], x[1], x[1] + x[3])]; };
+const casaX = (a, x) => P[a].x + P[a].w * (x - S[a].px[0]) / S[a].px[2];
+// âncora: o marcador do Mukuro, neste ponto da sala, cai neste ponto da grade (a bolinha da porta)
+const ancorar = (s, px, g) => (ancoras[s] = ancoras[s] || []).push([...px, ...g]);
 const meio = (a0, a1, b0, b1) => { const lo = Math.max(a0, b0), hi = Math.min(a1, b1); return hi > lo ? (lo + hi) / 2 : null; };
 const perto = (a0, a1, b0, b1) => { const m = meio(a0, a1, b0, b1); if (m !== null) return [m, m]; return a1 <= b0 ? [a1, b0] : [a0, b1]; };
 for (const a of lst) for (const p of S[a].portas) {
@@ -139,7 +146,11 @@ for (const a of lst) for (const p of S[a].portas) {
     const y = hi - lo > 1 ? Math.min(hi - 0.5, Math.max(lo + 0.5, Math.floor(fy) + 0.5)) : (lo + hi) / 2;
     const x = A.x + A.w == B_.x ? B_.x : A.x; p1 = p2 = [x, y];
   } else if (mx !== null && (A.y + A.h == B_.y || B_.y + B_.h == A.y)) {
-    const y = A.y + A.h == B_.y ? B_.y : A.y; p1 = p2 = [mx, y];
+    // a bolinha fica entre os lugares reais da passagem nas duas salas, dentro do trecho comum
+    const lo = Math.max(A.x, B_.x), hi = Math.min(A.x + A.w, B_.x + B_.w);
+    const xb = S[b].entradas[p.entrada], xa = casaX(a, lugar(a, p, b)[0]);
+    const x = limita(xb ? (xa + casaX(b, xb[0])) / 2 : xa, lo + 0.25, hi - 0.25);
+    const y = A.y + A.h == B_.y ? B_.y : A.y; p1 = p2 = [x, y];
   } else {
     vizinha = false;
     const xs = perto(A.x, A.x + A.w, B_.x, B_.x + B_.w), ys = perto(A.y, A.y + A.h, B_.y, B_.y + B_.h);
@@ -147,6 +158,8 @@ for (const a of lst) for (const p of S[a].portas) {
     avisos.push(a + ' -> ' + b + ' (' + p.no + '): não são vizinhas na grade; vira um risco');
   }
   lig.push([a, b, p1, p2, !volta]);
+  ancorar(a, lugar(a, p, b), p1);
+  if (S[b].entradas[p.entrada]) ancorar(b, S[b].entradas[p.entrada], p2);
 }
 
 // ---------- saída ----------
@@ -189,6 +202,12 @@ const LIGACOES := [
 `;
 for (const l of lig) o += `\t[${q(l[0])}, ${q(l[1])}, ${v2(l[2])}, ${v2(l[3])}, ${l[4]}],\n`;
 o += `]
+
+## sala: [[ponto da porta em pixels da sala, ponto da porta na grade], ...]: o marcador do Mukuro passa por eles
+const PORTAS := {
+`;
+for (const s in ancoras) o += `\t${q(s)}: [${ancoras[s].map(n => `[${v2(n)}, ${v2(n.slice(2))}]`).join(', ')}],\n`;
+o += `}
 
 ## [sala, lado ("L" leste, "O" oeste), região para onde a porta leva]
 const SAIDAS := [

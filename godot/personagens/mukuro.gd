@@ -13,6 +13,7 @@ const GUP_SOLTO := GUP * 2.6  # gravidade subindo depois de soltar o botão (pul
 const GDN := 4700.0         # gravidade caindo
 const MAXF := 1850.0        # velocidade máxima de queda
 const COY := 0.09           # pulo atrasado na borda (coyote)
+const DESCE := 6.0          # quanto entra na plataforma para passar por ela (↓ + pulo)
 const BUF := 0.12           # pulo antecipado (buffer)
 const ACC_CHAO := 60.0      # aceleração no chão
 const ACC_AR := 46.0        # aceleração no ar
@@ -80,6 +81,7 @@ var VIDA_MAX := 100.0       # sobe com o Omamori (aplicar_amuletos)
 var FOLEGO_MAX := 100.0       # sobe com os fragmentos de fôlego
 const FOLEGO_VOLTA := 45.0
 const FOLEGO_ESPERA := 0.6
+const FOLEGO_ACERTO := 5.0
 const FERIDO_T := 0.3
 const MORTE_T := 2.6
 const BAU_T := 1.26           # abrindo o baú: 9 quadros
@@ -124,11 +126,13 @@ const PAUSA_TSUBAME := 0.35 # depois do Tsubame-gaeshi o combo fecha: sem atacar
 const ATRASO_PESADO := 0.08 # golpe pesado (3º do combo e Tsubame) segura o quadro antes de cortar (pedido do Jorge)
 
 const ESCALA := 0.75
+const ZOOM := 0.86           # câmera mais longe: os personagens ocupam menos da tela (QA, item 11)
 const ESCALA_RASTRO := 0.60891
 
 const TEX := {
 	"NMid": preload("res://assets/mukuro/at_NMid.webp"),
 	"NMr": preload("res://assets/mukuro/at_NMr.webp"),
+	"NMps": preload("res://assets/mukuro/at_NMps.webp"),   # começa a correr (0-2) e freia (3-5)
 	"NMj": preload("res://assets/mukuro/at_NMj.webp"),
 	"NMa": preload("res://assets/mukuro/at_NMa.webp"),
 	"NMb": preload("res://assets/mukuro/at_NMb.webp"),
@@ -179,11 +183,9 @@ const RASTRO_ANCORA := {"mk8": 258.9, "mk9": 193.7, "mk10": 132.1, "mk11": 175.5
 
 # recortes dos atlases (META no HTML): [x no atlas, largura, altura, âncora x]
 const QUADROS := {
-	"NMid0": [0, 186, 387, 90.3], "NMid1": [188, 198, 387, 102.3], "NMid2": [388, 198, 387, 101.8],
-	"NMid3": [588, 190, 387, 94.7], "NMid4": [780, 193, 387, 97.7], "NMid5": [975, 186, 387, 90.3],
-	"NMr0": [0, 326, 375, 173.7], "NMr1": [328, 302, 375, 161.8], "NMr2": [632, 307, 375, 162.1],
-	"NMr3": [941, 310, 375, 164.0], "NMr4": [1253, 328, 375, 174.4], "NMr5": [1583, 307, 375, 165.3],
-	"NMr6": [1892, 307, 375, 157.7], "NMr7": [2201, 331, 375, 179.9],
+"NMid0": [0, 191, 388, 93.6], "NMid1": [193, 203, 388, 104.6], "NMid2": [398, 194, 388, 96.5], "NMid3": [594, 191, 388, 93.3], "NMid4": [787, 190, 388, 92.7], "NMid5": [979, 203, 388, 104.1], "NMid6": [1184, 194, 388, 96.8], "NMid7": [1380, 191, 388, 92.7],
+	"NMr0": [0, 321, 383, 171.0], "NMr1": [323, 297, 383, 160.0], "NMr2": [622, 303, 383, 159.4], "NMr3": [927, 307, 383, 161.8], "NMr4": [1236, 324, 383, 172.5], "NMr5": [1562, 302, 383, 163.0], "NMr6": [1866, 303, 383, 156.3], "NMr7": [2171, 326, 383, 176.6],
+	"NMps0": [0, 210, 381, 112.9], "NMps1": [212, 284, 381, 146.1], "NMps2": [498, 321, 381, 179.7], "NMps3": [821, 283, 381, 132.2], "NMps4": [1106, 261, 381, 142.9], "NMps5": [1369, 210, 381, 117.0],
 	"NMj0": [0, 236, 408, 126.3], "NMj1": [238, 236, 408, 118.8], "NMj2": [476, 239, 408, 127.1],
 	"NMj3": [717, 253, 408, 142.0], "NMj4": [972, 238, 408, 141.8], "NMj5": [1212, 264, 408, 140.6],
 	"NMa0": [0, 339, 480, 133.2], "NMa1": [341, 348, 480, 141.0], "NMa2": [691, 343, 480, 148.5],
@@ -226,7 +228,6 @@ const QUADROS := {
 	"NMvel0": [0, 186, 394, 100.6], "NMvel1": [190, 185, 394, 97.9], "NMvel2": [379, 186, 394, 99.7], "NMvel3": [569, 190, 394, 105.1], "NMvel4": [763, 197, 394, 107.4], "NMvel5": [964, 182, 394, 75.0], "NMvel6": [1150, 179, 394, 75.9], "NMvel7": [1333, 180, 394, 75.5], "NMvel8": [1517, 182, 394, 87.6],
 	"NMafu0": [0, 230, 406, 124.0], "NMafu1": [234, 240, 406, 126.1], "NMafu2": [478, 253, 406, 130.1], "NMafu3": [735, 261, 406, 136.0], "NMafu4": [1000, 264, 406, 124.7], "NMafu5": [1268, 275, 406, 126.5], "NMafu6": [1547, 288, 406, 135.1], "NMafu7": [1839, 302, 406, 143.9], "NMafu8": [2145, 311, 406, 153.5],
 }
-const IDLE_SEQ := [0, 1, 2, 3, 4, 5, 4, 3, 2, 1]
 
 @onready var sprite: Sprite2D = $Sprite
 @onready var camera: Camera2D = $Camera
@@ -251,6 +252,12 @@ var recoil := 0.0           # recuo depois de acertar
 var usar_quadro := -10      # último quadro em que havia algo para usar por perto (objetos/interacao.gd)
 var _apertos := {}          # botões apertados guardados até o próximo quadro sem pausa
 var quadros := QUADROS.duplicate()
+var nome_ant := ""          # desenho mostrado no quadro anterior
+var corria := false
+var corre_ini := -9.0       # quando começou a correr
+var corre_dist := 0.0       # distância em que a corrida entrou
+var arranca := false        # saiu do parado: passa pelos desenhos de arrancada
+var freia_ini := -9.0       # quando parou de correr
 var tex := TEX.duplicate()   # + atlas das armas, carregados no _ready
 var fio := 1.0
 var aura: Sprite2D             # aura do Kekkai-maru
@@ -375,12 +382,20 @@ func _limitar_camera() -> void:
 		if n is TileMapLayer:
 			var r: Rect2i = n.get_used_rect()
 			var t: Vector2i = n.tile_set.tile_size
-			camera.limit_left = maxi(0, r.position.x) * t.x   # a ponta de algumas peças passa uma coluna para fora da sala
+			var larg := r.end.x * t.x - maxi(0, r.position.x) * t.x
+			# sala da largura de uma tela só (poços, dojo): a câmera fica onde era, senão mostraria o lado de fora
+			_zoom_sala = clampf(1536.0 / larg, ZOOM, 1.0)
+			camera.zoom = Vector2.ONE * _zoom_sala
+			var visao := Vector2i((Vector2(1536, 864) / _zoom_sala).ceil())
+			var esq := maxi(0, r.position.x) * t.x   # a ponta de algumas peças passa uma coluna para fora da sala
+			camera.limit_left = esq
 			# o Godot soma o deslocamento da câmera (_foco) depois do limite; desconta aqui para não mostrar fora da sala
-			camera.limit_top = r.position.y * t.y + 140
+			# sala mais baixa que a tela: o chão fica no pé e sobra em cima (salas/sala.gd completa o desenho)
+			var topo := mini(r.position.y * t.y, r.end.y * t.y - visao.y)
+			camera.limit_top = topo + 140
 			camera.limit_right = r.end.x * t.x
 			camera.limit_bottom = r.end.y * t.y + 140
-			_sala_y = Vector2i(r.position.y * t.y, r.end.y * t.y)
+			_sala_y = Vector2i(topo, r.end.y * t.y)
 			return
 
 
@@ -465,7 +480,7 @@ func _physics_process(delta: float) -> void:
 	var estava_agachado := agachado
 	agachado = controla and Input.is_action_pressed("baixo") and no_chao and atk == null and dash <= 0.0
 	if agachado and not estava_agachado:
-		Sons.tocar("kCloth1", 0.3, 60, 1.1)
+		Sons.cena("agacha")
 	agachar_t = agachar_t + dt if agachado else 0.0
 	coy = COY if no_chao else maxf(0.0, coy - dt)
 	buf = BUF if _apertos.has("pular") else maxf(0.0, buf - dt)
@@ -530,6 +545,16 @@ func _physics_process(delta: float) -> void:
 	var interagindo := Input.is_action_pressed("cima") and _perto_de_interacao()
 	if interagindo:
 		buf = 0.0   # senão o pulo guardado sai quando o ↑ é solto (toque curto) ou quando a conversa fecha
+	# ↓ + pulo: desce da plataforma em que está
+	if buf > 0.0 and no_chao and dash <= 0.0 and controla and Input.is_action_pressed("baixo") and em_plataforma():
+		buf = 0.0
+		coy = 0.0
+		if atk != null:
+			_parar_golpe(false)
+		agachado = false
+		global_position.y += DESCE
+		velocity.y = maxf(velocity.y, 200.0)
+		no_chao = false
 	if buf > 0.0 and coy > 0.0 and dash <= 0.0 and controla and not interagindo:
 		if atk != null:
 			_parar_golpe(true)
@@ -537,7 +562,7 @@ func _physics_process(delta: float) -> void:
 		coy = 0.0
 		buf = 0.0
 		jt = 0.07
-		Sons.tocar("jump", 0.35, 50)
+		Sons.cena("pulo")
 
 	# esquiva: no chão, ou uma vez no ar com a esquiva aérea
 	var no_ar_ok: bool = not no_chao and ar_disp and Progresso.poderes.get("ar", false)
@@ -553,8 +578,7 @@ func _physics_process(delta: float) -> void:
 		dcd = dash + DASH_ESPERA
 		inv = dash + 0.02
 		_parar_golpe(false)
-		Sons.tocar("kCloth3", 0.45, 60, 1.15)
-		Sons.tocar("swipeFast", 0.4, 60)
+		Sons.cena("esq")
 
 	# aparar
 	if _apertos.has("aparar") and dash <= 0.0 and pcd <= 0.0:
@@ -653,8 +677,7 @@ func _comecar_golpe(mv: int, no_chao: bool) -> void:
 		sobe_usado = true
 		velocity.x = lado * TECH.sobe.lunge
 		velocity.y = -SOBE_V
-		Sons.tocar("jump", 0.35, 50)
-		Sons.tocar("kCloth3", 0.4, 60, 1.1)
+		Sons.cena("pulo")
 		return
 	if rip_t > 0.0 and Progresso.tem("kaeshi"):
 		rip_t = 0.0
@@ -776,7 +799,7 @@ func _disparar(no_ar: bool) -> void:
 	# sai da mão do arco no quadro do tiro (medido nas folhas Wyumi_c e Wyumi_ar, quadro 5)
 	f.global_position = global_position + (Vector2(lado * 125.0, -158.0) if no_ar else Vector2(lado * 135.0, -209.0))
 	get_parent().add_child(f)
-	ARMAS.tocar("yumi", "tiro")
+	Sons.cena("w_yumi")
 
 
 ## Kekkai-maru: a aura deixa o Mukuro imune a projéteis (flechas, lanças, shuriken, orbes e onda)
@@ -789,7 +812,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	if e is InputEventKey and e.pressed and not e.echo and e.physical_keycode == KEY_F3:
 		var k := Progresso.proxima_arma()
 		Efeitos.de(self).numero(global_position + Vector2(0, -360), ARMAS.ARMAS[k].nome, DOURADO)
-		Sons.tocar("kCloth3", 0.35, 60, 0.9)
+		Sons.cena("troca")
 		trocou_arma()
 
 
@@ -839,8 +862,7 @@ func aparar_golpe(quem: Node2D = null) -> bool:
 		lado = sd
 		Efeitos.de(self).desenho("fx_fumaca_sombra", global_position, 0.65)
 		Efeitos.de(self).numero(global_position + Vector2(0, -360), "Contra-golpe!", Color("d8b4ff"))
-		Sons.tocar("swipeFast", 0.5, 60)
-		Sons.tocar("kLatch", 0.5, 40, 1.2)
+		Sons.cena("contra")
 		quem.levar_golpe(80.0, lado, true, quem.global_position + Vector2(0, -150))
 		bm_anim = {"k": "mukade", "i": 0, "t": 0.0, "feito": true}
 		if quem.vida <= 0.0:
@@ -858,8 +880,7 @@ func aparar_golpe(quem: Node2D = null) -> bool:
 	var fx := Efeitos.de(self)
 	fx.desenho("aparar", faisca, 0.65)
 	fx.numero(global_position + Vector2(0, -330), "Aparado!", VERDE_AGUA)
-	Sons.variacao("iMetH", 3, 0.7, 40)
-	Sons.tocar("kPot", 0.55, 40, 1.25)
+	Sons.cena("aparar")
 	return true
 
 
@@ -891,7 +912,7 @@ func agarrar(quem: Node2D) -> void:
 	atk = null
 	velocity = Vector2.ZERO
 	Efeitos.de(self).numero(global_position + Vector2(0, -330), "Agarrado! Aperte rápido!", Color("ff6a5a"))
-	Sons.variacao("iSoftM", 3, 0.75, 50)
+	Sons.cena("agarrado")
 
 
 func _agarrado(dt: float) -> void:
@@ -946,8 +967,10 @@ func cortando() -> bool:
 ## levar dano (hurtPlayer no HTML)
 func ferir(dano: float, dir: int) -> void:
 	if especial > 0:
-		especial = especial - 1 if Progresso.usa("tsuru") else 0   # Tsuru dourado: perde só uma parte
-		Efeitos.de(self).numero(global_position + Vector2(0, -330), "Barra perdida", Color("b48cff"))
+		# cada golpe recebido apaga uma chama (QA, item 13); com o Tsuru dourado nenhuma se apaga
+		if not Progresso.usa("tsuru"):
+			especial -= 1
+			Efeitos.de(self).numero(global_position + Vector2(0, -330), "Especial: %d/3" % especial, Color("b48cff"))
 	corrente = null
 	if cura_t > 0.0:
 		_parar_cura()
@@ -970,8 +993,7 @@ func ferir(dano: float, dir: int) -> void:
 	Impacto.pausar(0.07)
 	Impacto.clarao(VERMELHO, 0.3, 0.3)
 	Efeitos.de(self).desenho("fx_sangue_sombra", global_position + Vector2(0, -150), 0.6, 1 if dir >= 0 else -1)
-	Sons.variacao("iSoftM", 3, 0.75, 50)
-	Sons.tocar("impMed", 0.7, 50, 0.85)
+	Sons.cena("apanha")
 	VOZ.falar(self, "mukuro", "dor", 0.85)
 	if vida <= 0.0:
 		morrer("mukuro")
@@ -1056,8 +1078,8 @@ func _especial_mais() -> void:
 	if especial >= 3:
 		return
 	especial += 1
-	Sons.tocar("impSoft", 0.5, 30, 0.6 + especial * 0.15)
-	Efeitos.de(self).numero(global_position + Vector2(0, -330), "Especial pronto!" if especial >= 3 else "Combo %d/3" % especial, LILAS)
+	Sons.cena("chama", 1.0, 0.8 + especial * 0.2)
+	Efeitos.de(self).numero(global_position + Vector2(0, -330), "Especial pronto!" if especial >= 3 else "Chama %d/3" % especial, LILAS)
 
 
 ## L / C: a Hotaru vira fantasma gigante (tryGhost no HTML)
@@ -1066,7 +1088,7 @@ func _chamar_hotaru() -> void:
 	if ho == null:
 		return
 	if especial < 3:
-		Efeitos.de(self).numero(global_position + Vector2(0, -300), "Barra especial: %d/3 combos" % especial, Color("b48cff"))
+		Efeitos.de(self).numero(global_position + Vector2(0, -300), "Faltam chamas: %d/3" % especial, Color("b48cff"))
 		return
 	especial = 0
 	fantasma = FANTASMA_T
@@ -1093,13 +1115,13 @@ func _carga(dt: float) -> void:
 		segurar += dt
 		if segurar > CARGA and not carga_som:
 			carga_som = true
-			Sons.tocar("kCloth1", 0.35, 40, 0.8)
+			Sons.cena("carga")
 	else:
 		if segurar >= CARGA and tem_veu and veu_cd <= 0.0 and Input.is_action_pressed("cima") and not morto:
 			_cortar_veu()
 		elif segurar >= CARGA and Progresso.tem("batto") and not (atk != null and atk.tec != ""):
 			_iniciar_tecnica("batto", is_on_floor())
-			Sons.variacao("kDraw", 3, 0.9, 30, 0.92)
+			Sons.cena("batto")
 		segurar = 0.0
 		carga_som = false
 	carga.visible = segurar > 0.2
@@ -1131,6 +1153,31 @@ func _cortar_veu() -> void:
 			o.desfazer()
 
 
+## o chão embaixo dos pés é todo de plataforma, das que se atravessa por baixo?
+func em_plataforma() -> bool:
+	if not is_on_floor():
+		return false
+	var achou := false
+	for dx in [-32.0, 0.0, 32.0]:
+		var de := global_position + Vector2(dx, -8)
+		var q := PhysicsRayQueryParameters2D.create(de, de + Vector2(0, 24), collision_mask, [get_rid()])
+		var r := get_world_2d().direct_space_state.intersect_ray(q)
+		if r.is_empty():
+			continue
+		var c: Object = r.collider
+		var uma := false
+		if c is TileMapLayer:
+			# pelo ponto, não pelo corpo: o Godot junta as peças vizinhas num corpo só
+			var d: TileData = c.get_cell_tile_data(c.local_to_map(c.to_local(r.position + Vector2(0, 4))))
+			uma = d != null and d.get_collision_polygons_count(0) > 0 and d.is_collision_polygon_one_way(0, 0)
+		elif c is CollisionObject2D:
+			uma = c.is_shape_owner_one_way_collision_enabled(c.shape_find_owner(r.shape))
+		if not uma:
+			return false
+		achou = true
+	return achou
+
+
 func _carregando() -> bool:
 	return segurar > 0.2 and atk == null and dash <= 0.0 and is_on_floor()
 
@@ -1143,7 +1190,7 @@ func _mergulho_pousou() -> void:
 		atk.t = 0.0
 	Impacto.tremer(20.0)
 	Impacto.pausar(0.08)
-	Sons.tocar("impSoft", 0.9, 40, 0.7)
+	Sons.cena("mergulho")
 	var fx := Efeitos.de(self)
 	fx.desenho("poeira", global_position, 1.1)
 	for alvo in get_tree().get_nodes_in_group("alvos"):
@@ -1237,6 +1284,9 @@ func _acertar(c: Dictionary) -> void:
 			var h := pivo + (ponta - pivo) * q
 			if absf(h.x - base.x) < 60.0 and h.y > base.y - alvo.altura and h.y < base.y + 20.0:
 				atk.hit.append(alvo)
+				if atk.hit.size() == 1:
+					# golpe que acerta devolve parte do fôlego (gasta 12 a 14): uma vez por corte, não por inimigo
+					folego = minf(FOLEGO_MAX, folego + FOLEGO_ACERTO)
 				var w: Dictionary = atk.w
 				Sons.golpe_de = atk.arma
 				alvo.levar_golpe(c.dmg * w.d * fio * Progresso.dano_amuletos(fio) * Progresso.dano_ferreiro(), lado, c.heavy, h)
@@ -1245,8 +1295,6 @@ func _acertar(c: Dictionary) -> void:
 				_efeito_arma(alvo, w, c.heavy)
 				Impacto.pausar(0.085 if c.heavy else 0.05)
 				Impacto.tremer(14.0 if c.heavy else 7.0)
-				if c.heavy:
-					Impacto.clarao(BRANCO, 0.35, 0.12)
 				recoil = 0.08
 				# combo completo acertando (1º, 2º e 3º) enche 1/3 da barra especial
 				if atk.n >= 0 and corrente != null:
@@ -1271,7 +1319,7 @@ func _comer_onigiri() -> void:
 	Progresso.onigiri -= 1
 	cura_t = CURA_T
 	velocity.x *= 0.3
-	Sons.tocar("kCloth1", 0.4, 40, 0.9)
+	Sons.cena("onigiri")
 
 
 func _comendo(dt: float) -> void:
@@ -1285,7 +1333,7 @@ func _comendo(dt: float) -> void:
 		var fx := Efeitos.de(self)
 		fx.numero(global_position + Vector2(0, -320), "+%d" % h, Color("c9ff8a"))
 		fx.desenho("espirito_verde", global_position, 0.5)
-		Sons.tocar("impSoft", 0.35, 30, 1.5)
+		Sons.cena("cura")
 
 
 func _parar_cura() -> void:
@@ -1322,8 +1370,7 @@ func _pular_parede() -> void:
 	velocity = Vector2(-s * PAREDE_EMPURRA, -PAREDE_PULO)
 	lado = -s
 	jt = 0.07
-	Sons.tocar("kCloth3", 0.4, 60, 1.2)
-	Sons.tocar("swipeFast", 0.3, 60, 0.9)
+	Sons.cena("parede")
 	Efeitos.de(self).desenho("poeira", global_position + Vector2(s * 40, -60), 0.4, 1, -s * PI / 2.0)
 
 
@@ -1337,8 +1384,7 @@ func _pular_de_novo() -> void:
 	buf = 0.0
 	velocity.y = -PULO2_V
 	jt = 0.07
-	Sons.tocar("jump", 0.35, 50)
-	Sons.tocar("iBell1", 0.12, 40)
+	Sons.cena("pulo2")
 	var fx := Efeitos.de(self)
 	fx.desenho("fx_pulo2", global_position + Vector2(0, -6), 0.65)
 
@@ -1452,8 +1498,7 @@ func _comecar_finalizador(e: Node2D) -> void:
 	inv = 2.0
 	velocity = Vector2.ZERO
 	Impacto.lento = FIN_LENTO
-	Sons.tocar("kLatch", 0.55, 40, 0.9)
-	Sons.tocar("kCloth3", 0.3, 40, 1.1)
+	Sons.cena("fim1")
 
 
 func _finalizador(rdt: float) -> void:
@@ -1470,8 +1515,7 @@ func _finalizador(rdt: float) -> void:
 			Impacto.sequencia([[Color.WHITE, 1.0, 0.05, false], [null, 0.0, 0.04, false], [Color.WHITE, 1.0, 0.05, false],
 				[null, 0.0, 0.04, false], [VERMELHO, 0.55, 0.28, true]])
 			Efeitos.de(self).desenho("fx_sangue_sombra", e.global_position + Vector2(0, -150), 1.4, lado)
-			Sons.tocar("impMed", 0.9, 30, 0.7)
-			Sons.tocar("slamBig", 0.4, 30, 1.3)
+			Sons.cena("fim2")
 			e.finalizar(lado)
 	if fin.t > 1.25:
 		fin = null
@@ -1527,7 +1571,7 @@ func descansar(lanterna: Node2D) -> void:
 	get_tree().call_group("inimigos", "reiniciar")
 	get_tree().call_group("dormindo", "acordar")
 	Impacto.clarao(DOURADO, 0.3, 0.6)
-	Sons.tocar("iBell0", 0.5, 20)
+	Sons.cena("descanso")
 	Efeitos.de(self).desenho("fx_luz_ouro", lanterna.global_position + Vector2(0, -120), 0.9)
 
 
@@ -1559,14 +1603,17 @@ func _sentado() -> void:
 func _som_corte(n: int) -> void:
 	var pesado := n == 2
 	if atk != null and atk.arma != "katana":
-		ARMAS.tocar(atk.arma, "giro_pesado" if pesado else "giro")
+		if atk.arma == "yumi":   # pancada com o arco: não estava na página de escolhas
+			ARMAS.tocar(atk.arma, "giro_pesado" if pesado else "giro")
+		else:
+			Sons.cena(Sons.ID_ARMA[atk.arma][0], 1.15 if pesado else 1.0, 0.9 if pesado else 1.0)
 		return
-	Sons.tocar(["swMed", "swHard", "swHard"][n], 0.85 if pesado else 0.7, 50, 0.88 if pesado else 1.0)
+	Sons.cena("katar" if not is_on_floor() else ["kat1", "kat2", "kat3"][n])
 
 
 func _som_passo() -> void:
 	var correndo := absf(velocity.x) > 380.0
-	Sons.variacao("fStone", 5, 0.9 if correndo else 0.6, 80, 1.08 if correndo else 1.0)
+	Sons.passo(1.4 if correndo else 1.0, 1.08 if correndo else 1.0)
 	if correndo:
 		passo_n += 1
 		if passo_n % 2 == 0:
@@ -1574,9 +1621,7 @@ func _som_passo() -> void:
 
 
 func _som_pouso(forte: bool) -> void:
-	Sons.tocar("land", 0.58 if forte else 0.38, 40, 0.92 if forte else 1.0)
-	if forte:
-		Sons.tocar("impSoft", 0.25, 40, 0.8)
+	Sons.cena("pousof" if forte else "pouso")
 
 
 # ---------- visual ----------
@@ -1640,12 +1685,35 @@ func _quadro() -> String:
 		return "NMj5"
 	if agachado:
 		return "NMcro1" if agachar_t < 0.14 else "NMcro%d" % (2 + int(tempo * 2.0) % 2)
+	return _correr_ou_parar()
+
+
+## arranca do parado (NMps0-2), corre, freia (NMps3-5) e volta a respirar
+func _correr_ou_parar() -> String:
 	if absf(velocity.x) > 40.0:
-		return "NMr%d" % (int(dist / 52.0) % 8)
-	return "NMid%d" % IDLE_SEQ[int(tempo * 2.2) % 10]
+		if not corria:
+			corria = true
+			corre_ini = tempo
+			corre_dist = 0.0
+			arranca = nome_ant.begins_with("NMid") or nome_ant.begins_with("NMps")
+		var d := tempo - corre_ini
+		if arranca and d < 0.17:
+			corre_dist = dist - 52.0   # entra na corrida pelo segundo desenho
+			return "NMps0" if d < 0.05 else "NMps1" if d < 0.11 else "NMps2"
+		return "NMr%d" % (int((dist - corre_dist) / 52.0) % 8)
+	if corria:
+		corria = false
+		# só freia quem vinha correndo; virar de lado passa por aqui sem frear
+		var virando := Input.is_action_pressed("esquerda") or Input.is_action_pressed("direita")
+		freia_ini = tempo if nome_ant.begins_with("NMr") and tempo - corre_ini > 0.25 and not virando else -9.0
+	var f := tempo - freia_ini
+	if f < 0.36:
+		return "NMps3" if f < 0.10 else "NMps4" if f < 0.23 else "NMps5"
+	return "NMid%d" % (int(tempo * 5.0) % 8)
 
 
 func _mostrar(nome: String) -> void:
+	nome_ant = nome
 	var q: Array = quadros[nome]
 	sprite.texture = tex[nome.rstrip("0123456789")]
 	sprite.region_rect = Rect2(q[0], 0, q[1], q[2])
@@ -1668,6 +1736,7 @@ var _foco := Vector2(0, -140)
 ## deslocamento a partir do Mukuro e zoom. Zoom 0 = ninguém pede.
 var pede_foco := Vector2.ZERO
 var pede_zoom := 0.0
+var _zoom_sala := ZOOM          # distância da câmera nesta sala
 var _sala_y := Vector2i.ZERO    # alto e fundo da sala, em pixels (_limitar_camera)
 var _pediram := false           # nesta sala alguém já pediu a câmera
 
@@ -1678,7 +1747,7 @@ func _process(_dt: float) -> void:
 		Efeitos.por_quadro(aura, "aura_kekkai", int(tempo * QuadrosEfeitos.FX.aura_kekkai.fps) % 8)   # o 9º quadro repete o 1º
 	# tremor de tela (tempo real, continua durante a pausa de impacto)
 	var foco := Vector2(0, -140)
-	var zoom := 1.0
+	var zoom := _zoom_sala
 	var ho := get_tree().get_first_node_in_group("hotaru")
 	if fin != null and is_instance_valid(fin.e):
 		foco = Vector2((fin.e.global_position.x - global_position.x) / 2.0, -150)
@@ -1686,7 +1755,7 @@ func _process(_dt: float) -> void:
 	elif fantasma > 0.0 and ho != null:
 		# câmera de cinema no especial: entre os dois, um pouco aberta (cineTarget no HTML)
 		foco = Vector2((ho.global_position.x - global_position.x) / 2.0 + lado * 160.0, -260)
-		zoom = 0.82
+		zoom = maxf(0.8, _zoom_sala - 0.08)
 	elif pede_zoom > 0.0:
 		foco = pede_foco
 		zoom = pede_zoom

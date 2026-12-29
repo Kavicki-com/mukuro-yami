@@ -13,7 +13,6 @@
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="Script" path="res://objetos/veu.gd" id="veu"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/fu_castelo.webp" id="fundo"]
 [ext_resource type="Texture2D" path="res://assets/cenario/fu_castelo.webp" id="f_fu_castelo"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio_gd"]
@@ -232,18 +231,6 @@ tipo = "brutamontes"
 [node name="Sombra2" parent="." instance=ExtResource("inimigo")]
 position = Vector2(2560, 650)
 tipo = "sombra"
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(256, 400)
-script = ExtResource("fala")
-texto = "A lua ficou vermelha… É aqui. O castelo do feiticeiro."
-tempo = 4
-
-[node name="Fala2" type="Node2D" parent="."]
-position = Vector2(704, 400)
-script = ExtResource("fala")
-texto = "Mais dessa maldição roxa. Corta com o corte do véu!"
-tempo = 3.5
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

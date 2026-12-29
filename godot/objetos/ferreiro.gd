@@ -86,7 +86,7 @@ func _usar() -> void:
 		else:
 			_depois([])
 	mk.fio = 1.0
-	Sons.variacao("iMetH", 3, 0.6, 40)
+	Sons.cena("ferreiro")
 	Efeitos.de(self).desenho("fx_luz_ouro", mk.global_position + Vector2(mk.lado * 60, -150), 0.6)
 	get_tree().call_group("hud", "mensagem", "O fio da espada está novo.", 2.5)
 

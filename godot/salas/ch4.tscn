@@ -16,7 +16,6 @@
 [ext_resource type="Texture2D" path="res://assets/pecas/ch_parede.png" id="madeira"]
 [ext_resource type="Script" path="res://objetos/esconderijo.gd" id="esconderijo"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/ch_jardim.webp" id="fundo"]
 [ext_resource type="Texture2D" path="res://assets/cenario/ch_porao.webp" id="f_ch_porao"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio"]
@@ -199,7 +198,7 @@ position = Vector2(1920, 330)
 [node name="BauAdega" type="Node2D" parent="."]
 position = Vector2(2432, 330)
 script = ExtResource("bau")
-fragmento = "folego"
+fragmento = "vida"
 
 [node name="Esconderijo" type="Node2D" parent="."]
 position = Vector2(1856, 0)
@@ -245,12 +244,6 @@ tipo = "capanga"
 [node name="Capanga2" parent="." instance=ExtResource("inimigo")]
 position = Vector2(2432, 778)
 tipo = "capanga"
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(896, 400)
-script = ExtResource("fala")
-texto = "Que frio aqui embaixo… e essas marcas roxas na parede não são de chá."
-tempo = 4
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

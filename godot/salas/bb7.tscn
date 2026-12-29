@@ -12,7 +12,6 @@
 [ext_resource type="Texture2D" path="res://assets/cenario/bb_objetos.webp" id="bb"]
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="Script" path="res://objetos/bau.gd" id="bau"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Script" path="res://objetos/cena.gd" id="cena"]
 [ext_resource type="Texture2D" path="res://assets/cenario/bb_fundo.webp" id="fundo"]
 [ext_resource type="Texture2D" path="res://assets/cenario/bb_meio.webp" id="meio"]

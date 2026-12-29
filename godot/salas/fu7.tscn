@@ -14,7 +14,6 @@
 [ext_resource type="PackedScene" path="res://objetos/lanterna.tscn" id="lanterna"]
 [ext_resource type="Script" path="res://objetos/orbe_ronda.gd" id="ronda"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/fu_interior.webp" id="fundo"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio"]
 
@@ -172,12 +171,6 @@ position = Vector2(18, 1462)
 [node name="Sombra1" parent="." instance=ExtResource("inimigo")]
 position = Vector2(1024, 1482)
 tipo = "sombra"
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(256, 400)
-script = ExtResource("fala")
-texto = "Caveiras de maldição! Corta elas, ou espera passarem. A última lanterna está lá em cima."
-tempo = 4
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

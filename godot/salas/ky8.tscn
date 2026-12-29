@@ -14,7 +14,6 @@
 [ext_resource type="PackedScene" path="res://objetos/parede_rachada.tscn" id="parede"]
 [ext_resource type="Script" path="res://objetos/bau.gd" id="bau"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/fundo_cemiterio.webp" id="fundo"]
 [ext_resource type="Texture2D" path="res://assets/cenario/meio_cemiterio.webp" id="meio"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio_gd"]
@@ -145,7 +144,7 @@ position = Vector2(448, 522)
 [node name="BauGrutaRiacho" type="Node2D" parent="."]
 position = Vector2(230.4, 522)
 script = ExtResource("bau")
-fragmento = "vida"
+amuleto = "cabaca"
 
 [node name="Espinhos30" type="Node2D" parent="."]
 position = Vector2(1920, 778)
@@ -224,12 +223,6 @@ tipo = "fantasma"
 [node name="Fantasma3" parent="." instance=ExtResource("inimigo")]
 position = Vector2(832, 778)
 tipo = "fantasma"
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(2752, 400)
-script = ExtResource("fala")
-texto = "Está frio aqui. Tem alguém chorando lá no fundo?"
-tempo = 3.5
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

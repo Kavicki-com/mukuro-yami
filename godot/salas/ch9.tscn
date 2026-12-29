@@ -16,7 +16,6 @@
 [ext_resource type="Texture2D" path="res://assets/pecas/ch_parede.png" id="madeira"]
 [ext_resource type="Script" path="res://objetos/esconderijo.gd" id="esconderijo"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/ch_jardim.webp" id="fundo"]
 [ext_resource type="Script" path="res://objetos/casa.gd" id="casa_gd"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio_gd"]
@@ -210,12 +209,6 @@ tipo = "naginata"
 [node name="Capanga2" parent="." instance=ExtResource("inimigo")]
 position = Vector2(1760, 650)
 tipo = "capanga"
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(896, 400)
-script = ExtResource("fala")
-texto = "Um cantinho que os guardas esqueceram… ou quase."
-tempo = 3
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

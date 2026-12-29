@@ -13,7 +13,6 @@
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="PackedScene" path="res://objetos/lanterna.tscn" id="lanterna"]
 [ext_resource type="Script" path="res://objetos/portao.gd" id="portao"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/bb_fundo.webp" id="fundo"]
 [ext_resource type="Texture2D" path="res://assets/cenario/bb_meio.webp" id="meio"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio"]
@@ -263,18 +262,6 @@ position = Vector2(128, 1482)
 
 [node name="Hotaru" parent="." instance=ExtResource("hotaru")]
 position = Vector2(18, 1462)
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(512, 400)
-script = ExtResource("fala")
-texto = "Que lugar bonito… e tem uma lanterna!"
-tempo = 3.5
-
-[node name="Fala2" type="Node2D" parent="."]
-position = Vector2(1728, 400)
-script = ExtResource("fala")
-texto = "Duas raposas de pedra… parece que guardam alguma coisa."
-tempo = 4
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

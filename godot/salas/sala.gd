@@ -20,6 +20,8 @@ func _ready() -> void:
 	var t := Vector2(p.tile_set.tile_size)
 	_area = Rect2(Vector2(p.get_used_rect().position) * t, Vector2(p.get_used_rect().size) * t)
 	_amenizar()
+	_completar_fundo()
+	_completar_bordas()
 	_sortear()
 	if Mapa.descanso.is_empty():
 		# antes da primeira lanterna, morrer volta para onde o jogo começou
@@ -44,7 +46,8 @@ func _physics_process(_dt: float) -> void:
 	var p: Vector2 = mk.global_position
 	if _firme == Vector2.INF:
 		_firme = p
-	if mk.is_on_floor() and p.y < _area.end.y and p.x > _area.position.x + 100.0 and p.x < _area.end.x - 100.0:
+	var no_barco := get_tree().get_nodes_in_group("barcos").any(func(b): return b.leva(mk))
+	if mk.is_on_floor() and not no_barco and p.y < _area.end.y and p.x > _area.position.x + 100.0 and p.x < _area.end.x - 100.0:
 		_firme = p
 	var caiu := p.y > _area.end.y + 500.0
 	if caiu or p.x < _area.position.x - 160.0 or p.x > _area.end.x + 160.0:
@@ -55,6 +58,64 @@ func _physics_process(_dt: float) -> void:
 		if caiu:
 			mk.ferir(15.0, 0)
 			mk.velocity = Vector2.ZERO
+
+
+## a câmera vê mais do que a altura das salas baixas: o fundo cresce a partir do pé até cobrir
+## o que aparece, e ganha mais uma parte à direita se faltar
+func _completar_fundo() -> void:
+	var visao := Vector2(1536, 864) / 0.78
+	var alto := minf(_area.position.y, _area.end.y - visao.y) - 20.0
+	for n in get_children():
+		if not n is Parallax2D or not (str(n.name).begins_with("Fundo") or str(n.name).begins_with("Meio")):
+			continue
+		var partes: Array = n.get_children().filter(func(s): return s is Sprite2D and s.texture != null and not s.centered)
+		if partes.is_empty():
+			continue
+		var topo := INF
+		var pe := -INF
+		for s: Sprite2D in partes:
+			topo = minf(topo, s.position.y)
+			pe = maxf(pe, s.position.y + s.get_rect().size.y * s.scale.y)
+		if topo > alto and pe > topo:
+			var f := (pe - alto) / (pe - topo)
+			for s: Sprite2D in partes:
+				s.position = Vector2(s.position.x * f, pe - (pe - s.position.y) * f)
+				s.scale *= f
+		var ult: Sprite2D = partes[0]
+		for s: Sprite2D in partes:
+			if s.position.x > ult.position.x:
+				ult = s
+		var larg := ult.get_rect().size.x * ult.scale.x
+		var precisa: float = maxf(0.0, _area.end.x - visao.x) * n.scroll_scale.x + visao.x + 60.0
+		while larg > 0.0 and ult.position.x + larg < precisa:
+			var novo := ult.duplicate() as Sprite2D
+			novo.position.x += larg
+			novo.flip_h = not ult.flip_h
+			n.add_child(novo)
+			ult = novo
+
+
+## o mesmo para o teto: a última fileira de peças se repete para fora da sala, só no desenho
+func _completar_bordas() -> void:
+	var p := $Pecas as TileMapLayer
+	var u := p.get_used_rect()
+	var t := Vector2(p.tile_set.tile_size)
+	var b := TileMapLayer.new()
+	b.name = "Bordas"
+	b.tile_set = p.tile_set
+	b.collision_enabled = false
+	b.z_index = p.z_index
+	b.modulate = p.modulate
+	b.material = p.material
+	var copia := func(de: Vector2i, para: Vector2i) -> void:
+		b.set_cell(para, p.get_cell_source_id(de), p.get_cell_atlas_coords(de), p.get_cell_alternative_tile(de))
+	if u.size.y * t.y < 864.0 / 0.8:
+		for x in range(u.position.x, u.end.x):
+			var c := Vector2i(x, u.position.y)
+			if p.get_cell_source_id(c) >= 0 and p.get_cell_source_id(c + Vector2i.DOWN) >= 0:
+				for k in range(1, 5):
+					copia.call(c, c - Vector2i(0, k))
+	add_child(b)
 
 
 ## os que ficam de fora contam como vencidos até o próximo descanso

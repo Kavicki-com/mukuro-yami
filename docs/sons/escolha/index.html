@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Sons do Mukuro Yami</title>
+<meta name="claude:search" content="Página para ouvir e escolher os efeitos sonoros de um jogo de samurai. Cada momento do jogo (golpes, passos, inimigos, objetos, menus, vozes e músicas) tem o som atual e opções em camadas; a pessoa ouve, marca uma e deixa um recado. Visual noturno em azul-escuro com vermelhão. Também: mesa de som, soundboard, seletor de sonoplastia.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#12131f;--faixa:#1b1d2e;--op:#252840;--ink:#f3f1ec;--fraco:#b3b4c6;--sol:#e2453c;--lenco:#63b7b4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:150px}
+body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:16px/1.5 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Shippori Mincho B1",serif;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:30px;padding:44px 0 6px}
+h3{font-size:18px;margin:0;line-height:1.25}p{margin:0}
+.g{padding-inline:max(16px,calc((100vw - 1240px)/2))}
+header{background:var(--sol);color:#fff;padding-block:28px 24px;overflow:hidden}
+header p{max-width:62ch;margin-top:10px;font-weight:500}
+#barra{position:sticky;top:0;z-index:5;background:var(--faixa);padding-block:10px;box-shadow:0 1px 0 #0006}
+.l{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#prog{flex:1 1 140px;height:10px;background:#0b0c15;border-radius:5px;overflow:hidden}#prog i{display:block;height:100%;width:0;background:var(--lenco)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:6px;background:var(--op);min-height:44px;padding:0 14px;font-weight:500}
+button:hover{background:#343858}:focus-visible{outline:3px solid var(--lenco);outline-offset:2px}
+button[aria-pressed=true]{background:var(--lenco);color:#0c1a1c;font-weight:700}
+nav{display:flex;gap:6px;overflow-x:auto;padding-top:10px;scrollbar-width:thin}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:9px 12px;border-radius:6px;font-size:15px}nav a:hover{background:var(--op)}
+nav b{color:var(--lenco);font-weight:500;margin-left:4px}
+.c{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:12px 28px;padding:18px 0;border-top:1px solid #2c2f47}
+.c.ok h3::after{content:" ✓";color:var(--lenco)}
+.c p{color:var(--fraco);font-size:15px;margin-top:4px}
+.ops{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:8px}
+.o{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:stretch;background:var(--op);border-radius:8px;overflow:hidden}
+.o.m{background:var(--lenco);color:#0c1a1c}
+.o.m button{color:#0c1a1c}.o button{background:none;border-radius:0;min-height:60px}
+.o .t{padding:0;font-size:20px;background:#ffffff14}.o .t:hover{background:#ffffff2e}.o.som .t{background:var(--sol);color:#fff}
+.o .n{text-align:left;padding:7px 10px;line-height:1.25;font-size:15px}.o svg{display:block;width:100%;height:16px;margin-top:4px;opacity:.75}
+.o .v{padding:0 11px;font-size:14px}.o .v:hover{background:#ffffff1c}
+.ex{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.ex button{font-size:15px}
+.ex input{flex:1 1 200px;font-size:16px;background:#0b0c15;border:1px solid #3a3e5c;border-radius:6px;min-height:44px;padding:0 12px}
+input::placeholder{color:#8f91a8}
+#busca{flex:1 1 170px;max-width:280px;background:#0b0c15;border:1px solid #3a3e5c;border-radius:6px;min-height:44px;padding:0 12px;font-size:16px}
+input[type=range]{accent-color:var(--sol);width:110px;height:44px}
+#est{font-size:14px;color:var(--fraco)}#nada{padding:40px 0;color:var(--fraco)}
+#txt{width:100%;height:220px;background:#0b0c15;border:1px solid #3a3e5c;border-radius:8px;padding:12px;font-size:16px}
+footer{background:var(--faixa);margin-top:48px;padding-block:28px 48px}footer h2{padding:0 0 10px}footer p{color:var(--fraco);max-width:68ch;margin-bottom:12px}
+[hidden]{display:none!important}
+@media(max-width:700px){.c{grid-template-columns:minmax(0,1fr)}#barra .vol,#est{display:none}html{scroll-padding-top:160px}#busca{flex-basis:90px}#barra button{padding:0 10px;font-size:15px}}
+</style></head><body>
+<header class="g"><h1>Sons do Mukuro Yami</h1><p>Ouça as opções de cada momento do jogo e clique no nome da que você quer. O primeiro cartão é sempre o som que toca hoje. Se nenhum servir, marque isso e escreva o que você imagina.</p></header>
+<div id="barra" class="g"><div class="l"><strong id="conta" aria-live="polite">0 escolhidos</strong><div id="prog"><i></i></div>
+<input id="busca" type="search" placeholder="Buscar um som" aria-label="Buscar um som"><button id="falta" aria-pressed="false">Só os que faltam</button><button id="para">Parar</button>
+<label class="l vol">Volume <input id="vol" type="range" min="0" max="150" value="100"></label><span id="est" role="status">Abrindo os sons…</span></div><nav id="nav" aria-label="Seções"></nav></div>
+<main class="g" id="lista"></main><p id="nada" class="g" hidden>Nenhum som com esse filtro.</p>
+<footer class="g"><h2>Quando terminar</h2><p>Suas escolhas ficam guardadas sozinhas. Avise na conversa que terminou, ou copie a lista abaixo e cole lá.</p><p><button id="copia">Copiar minhas escolhas</button></p><textarea id="txt" readonly aria-label="Lista das escolhas"></textarea></footer>
+<script src="banco.js"></script><script src="cenas.js"></script><script src="pagina.js"></script>
+</body></html>

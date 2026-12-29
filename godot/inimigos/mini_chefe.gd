@@ -153,7 +153,7 @@ func _depois_recuperar() -> void:
 	reset_physics_interpolation()
 	lado = -int(s)
 	fx.desenho("morte_sombra", global_position, altura * 1.1 / 812.0)
-	Sons.tocar("swipeFast", 0.5, 40, 0.7)
+	Sons.cena("ch_some")
 
 
 ## sem parede entre o Mukuro e x

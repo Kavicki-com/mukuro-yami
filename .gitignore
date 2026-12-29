@@ -3,3 +3,10 @@ __pycache__/
 *.pyc
 node_modules/
 build/
+
+# modelos 3D reprovados, com base de terceiros (o repositório é público)
+tools/personagens3d/**/*.vrm
+tools/personagens3d/**/*.vroid
+tools/personagens3d/**/*.blend
+# recortes que tools/sprites2d/recorta8.py refaz a partir das folhas
+docs/gemini/animacoes/recortes/

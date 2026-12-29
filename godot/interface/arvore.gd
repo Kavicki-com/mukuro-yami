@@ -74,7 +74,7 @@ func abrir() -> void:
 			h.visible = false
 			_hud_escondida.append(h)
 	get_tree().paused = true
-	Sons.tocar("kCloth1", 0.35, 40, 1.1)
+	Sons.cena("ui_abre")
 
 
 ## devolve a HUD que esta tela escondeu
@@ -88,7 +88,7 @@ func _mostrar_hud() -> void:
 func fechar() -> void:
 	visible = false
 	_mostrar_hud()
-	Sons.tocar("kCloth3", 0.3, 40, 1.0)
+	Sons.cena("ui_fecha")
 	# o botão que fechou a tela não pode virar esquiva ou golpe quando o jogo volta
 	for i in 2:
 		await get_tree().physics_frame
@@ -133,7 +133,7 @@ func _process(dt: float) -> void:
 		else:
 			aviso = Progresso.alternar(sel)
 			aviso_t = 2.0 if aviso != "" else 0.0
-			Sons.tocar("kLatch" if aviso == "" else "impSoft", 0.45, 40, 1.2)
+			Sons.cena("ui_ok" if aviso == "" else "ui_nao")
 	elif Input.is_action_just_pressed("esquiva") or Input.is_action_just_pressed("ui_cancel") or Input.is_action_just_pressed("usar"):
 		fechar()
 	tela.queue_redraw()
@@ -147,10 +147,10 @@ func _comprar() -> void:
 		aviso = "Aprendida: " + Progresso.ARVORE[sel].nome
 		if Progresso.ARVORE[sel].tipo == "dojo" and not Progresso.equipados.has(sel):
 			aviso += ". Você já usa 2 golpes: troque na lanterna"
-		Sons.tocar("kCoins", 0.5, 40)
+		Sons.cena("ui_compra")
 		Sons.tocar("iBell1", 0.45, 20)
 	else:
-		Sons.tocar("impSoft", 0.45, 40, 1.2)
+		Sons.cena("ui_nao")
 
 
 ## vai para o golpe mais perto na direção apertada
@@ -170,7 +170,7 @@ func _mover(dir: Vector2) -> void:
 			melhor = k
 	if melhor != "":
 		sel = melhor
-		Sons.tocar("kCloth1", 0.2, 60, 1.4)
+		Sons.cena("ui_move")
 
 
 # ---------- desenho ----------
@@ -346,9 +346,16 @@ func _estado(k: String) -> String:
 	return "cara" if Mapa.prata < a.preco else "pode"
 
 
+## golpe de chefe ainda não vencido: nem o nome, nem o kanji, nem o que ele faz aparecem
+func _oculto(k: String) -> bool:
+	return _estado(k) == "chefe"
+
+
 ## nome curto para escrever embaixo do selo (o golpe de chefe leva só o nome do chefe)
 func _nome_curto(k: String) -> String:
 	var a: Dictionary = Progresso.ARVORE[k]
+	if _oculto(k):
+		return "？？？"
 	if a.tipo == "chefe" and a.nome.contains(" de "):
 		return a.nome.get_slice(" de ", 1)
 	return a.nome
@@ -414,8 +421,11 @@ func _desenhar_no(k: String) -> void:
 				_carimbo_chefe(c, RAIO + 3.0, Color(ROXO, 0.12), Color(ROXO, 0.25))
 				cor_kj = Color(SUMI, 0.4)
 		# os dois kanji do chefe, em pé
-		_kanji(c + Vector2(0, -14), a.kj[0], 26, cor_kj)
-		_kanji(c + Vector2(0, 14), a.kj[1], 26, cor_kj)
+		if _oculto(k):
+			_kanji(c, "？", 34, cor_kj)
+		else:
+			_kanji(c + Vector2(0, -14), a.kj[0], 26, cor_kj)
+			_kanji(c + Vector2(0, 14), a.kj[1], 26, cor_kj)
 	else:
 		match est:
 			"uso": _carimbo(c, RAIO, VERMELHAO)
@@ -458,6 +468,8 @@ func _desenhar_no(k: String) -> void:
 func _desenhar_escolhida() -> void:
 	var a: Dictionary = Progresso.ARVORE[sel]
 	var est := _estado(sel)
+	if _oculto(sel):
+		a = {"nome": "Golpe desconhecido", "kj": "？", "tipo": "chefe", "pai": "", "preco": 0, "como": "？？？", "desc": "Vença o chefe que guarda este golpe para herdá-lo."}
 	var x := LADO
 	var lx := LADO_LARG
 	tela.draw_line(Vector2(x - 24, 150), Vector2(x - 24, 716), Color(SUMI, 0.3), 1.5)
@@ -492,7 +504,7 @@ func _desenhar_escolhida() -> void:
 	y = maxf(y + 44.0, 150.0 + a.kj.length() * 65.0 + 34.0)
 	_txt(Vector2(x, y), "Comando", 17, SUMI_FRACO)
 	y += 28.0
-	y += _txt_linhas(Vector2(x, y), a.como, 21, SUMI, lx, 3) + 6.0
+	y += _txt_linhas(Vector2(x, y), BOTOES.frase(a.como), 21, SUMI, lx, 3) + 6.0
 	if a.has("desc"):
 		_txt_linhas(Vector2(x, y), a.desc, 20, Color(SUMI, 0.82), lx, 5)
 	_pincel(Vector2(x, 602), Vector2(x + lx, 602), 4.0, Color(SUMI, 0.5))

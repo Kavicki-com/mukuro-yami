@@ -26,7 +26,7 @@ func _process(dt: float) -> void:
 	if mk == null or mk.global_position.x < gatilho:
 		return
 	_armada = false
-	Sons.tocar("kCloth3", 0.7, 40, 0.8)
+	Sons.cena("en_embosc")
 	var espera := 0.0
 	for e: Node2D in get_children():
 		if not "leva" in e or e.dorme or e.leva > 1:

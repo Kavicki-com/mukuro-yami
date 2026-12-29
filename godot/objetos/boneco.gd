@@ -38,7 +38,7 @@ func levar_golpe(dano: float, dir: int, pesado: bool, ponto: Vector2) -> void:
 	var fx := Efeitos.de(self)
 	fx.numero(global_position + Vector2(randf_range(-28, 28), -altura - 30 - randf_range(0, 24)), str(roundi(dano)))
 	fx.desenho("corte_impacto", ponto, 0.52 if pesado else 0.38, dir)
-	Sons.acerto(pesado)   # som da arma que acertou (katana: lâmina)
+	Sons.acerto(pesado, "ac_mad")
 
 
 func _process(delta: float) -> void:

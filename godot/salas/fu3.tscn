@@ -15,7 +15,6 @@
 [ext_resource type="Script" path="res://objetos/agua.gd" id="agua"]
 [ext_resource type="Script" path="res://objetos/veu.gd" id="veu"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/fu_passo.webp" id="fundo"]
 [ext_resource type="Texture2D" path="res://assets/cenario/fu_passo.webp" id="f_fu_passo"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio_gd"]
@@ -195,12 +194,6 @@ tipo = "fantasma"
 [node name="Fantasma2" parent="." instance=ExtResource("inimigo")]
 position = Vector2(2816, 650)
 tipo = "fantasma"
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(256, 400)
-script = ExtResource("fala")
-texto = "O fosso do castelo. Corre por cima da água, mas olha as barreiras!"
-tempo = 4
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

@@ -12,7 +12,6 @@
 [ext_resource type="Texture2D" path="res://assets/cenario/ch_objetos.webp" id="ch"]
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/ch_jardim.webp" id="fundo"]
 [ext_resource type="Texture2D" path="res://assets/cenario/ch_porao.webp" id="f_ch_porao"]
 [ext_resource type="Texture2D" path="res://assets/cenario/ch_cozinha.webp" id="f_ch_cozinha"]
@@ -280,18 +279,6 @@ tipo = "samurai"
 [node name="Naginata2" parent="." instance=ExtResource("inimigo")]
 position = Vector2(3904, 650)
 tipo = "naginata"
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(448, 400)
-script = ExtResource("fala")
-texto = "Eles tomaram a cozinha! Cuidado com o alcance da lança comprida."
-tempo = 3.5
-
-[node name="Fala2" type="Node2D" parent="."]
-position = Vector2(4224, 400)
-script = ExtResource("fala")
-texto = "O alçapão está aberto. Vamos descer?"
-tempo = 3
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

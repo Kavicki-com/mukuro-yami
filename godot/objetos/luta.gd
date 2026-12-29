@@ -36,7 +36,7 @@ func _guardar(e: Node2D) -> void:
 
 ## a leva cai do alto, no lugar em que cada um foi posto
 func _chamar(n: int) -> void:
-	Sons.tocar("kCloth3", 0.7, 40, 0.8)
+	Sons.cena("lutaini")
 	var mk := get_tree().get_first_node_in_group("mukuro") as Node2D
 	var espera := 0.3
 	for e in get_children():
@@ -106,7 +106,7 @@ func _premiar() -> void:
 	var poder := "" if buda else ensina
 	var texto := "" if buda else recado
 	if poder != "":
-		Sons.tocar("iBell1", 0.6, 20)
+		Sons.cena("lutafim")
 		var ho := get_tree().get_first_node_in_group("hotaru") as Node2D
 		if ho != null:
 			ho.comemorar()

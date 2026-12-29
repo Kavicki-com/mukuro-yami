@@ -90,8 +90,7 @@ func _process(dt: float) -> void:
 		aberto = true
 		_t = 0.0
 		_mostrar()
-		Sons.tocar("kCreak", 0.7, 20, 0.7)
-		Sons.tocar("impDeep", 0.5, 20)
+		Sons.cena("portao")
 		Impacto.tremer(8.0)
 		Efeitos.de(self).desenho("poeira", global_position, 0.8)
 		return

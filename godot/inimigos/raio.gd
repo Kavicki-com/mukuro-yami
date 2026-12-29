@@ -52,7 +52,7 @@ func _process(delta: float) -> void:
 		caiu = true
 		Impacto.tremer(12.0)
 		Impacto.clarao(Color("dfe8ff"), 0.25, 0.12)
-		Sons.tocar("slamBig", 0.5, 40, 1.4)
+		Sons.cena("ch_raio")
 		Efeitos.de(self).faiscas(global_position, 26, Color("e6eeff"), 700, 0.4, 5, 500)
 		if mk != null and absf(mk.global_position.x - global_position.x) < 85.0 and absf(mk.global_position.y - global_position.y) < 400.0:
 			mk.golpe_chefe(dano, int(signf(mk.global_position.x - global_position.x)) if mk.global_position.x != global_position.x else 1, null)

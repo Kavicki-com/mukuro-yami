@@ -13,7 +13,6 @@
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="Script" path="res://objetos/agua.gd" id="agua"]
 [ext_resource type="Script" path="res://objetos/bau.gd" id="bau"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/on_becos.webp" id="fundo"]
 
 [sub_resource type="RectangleShape2D" id="m0"]
@@ -139,12 +138,6 @@ position = Vector2(576, 650)
 
 [node name="Hotaru" parent="." instance=ExtResource("hotaru")]
 position = Vector2(466, 630)
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(550.4, 400)
-script = ExtResource("fala")
-texto = "É longe demais para pular. Só andando em cima da água…"
-tempo = 3.5
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

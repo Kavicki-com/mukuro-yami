@@ -14,7 +14,6 @@
 [ext_resource type="Script" path="res://objetos/portao.gd" id="portao"]
 [ext_resource type="Script" path="res://objetos/luta.gd" id="luta"]
 [ext_resource type="PackedScene" path="res://inimigos/chefe.tscn" id="chefe"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Script" path="res://objetos/cena.gd" id="cena"]
 [ext_resource type="Script" path="res://objetos/fim.gd" id="fim"]
 [ext_resource type="Texture2D" path="res://assets/cenario/fu_trono.webp" id="fundo"]
@@ -127,13 +126,6 @@ position = Vector2(2642, 630)
 [node name="Yomikage" parent="Luta" instance=ExtResource("chefe")]
 position = Vector2(1024, 650)
 tipo = "feiticeiro"
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(2688, 400)
-script = ExtResource("fala")
-depois_de = "cena/fu8_yomikage_antes"
-texto = "É ele. Corta as caveiras e não fica embaixo dos raios!"
-tempo = 4
 
 [node name="CenaAntes" type="Node2D" parent="."]
 position = Vector2(0, 400)

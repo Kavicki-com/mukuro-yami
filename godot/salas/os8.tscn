@@ -12,7 +12,6 @@
 [ext_resource type="Texture2D" path="res://assets/cenario/os_objetos.webp" id="os"]
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="Script" path="res://objetos/bau.gd" id="bau"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/os_fundo.webp" id="fundo"]
 [ext_resource type="Texture2D" path="res://assets/pecas/vi_madeira.png" id="madeira"]
 
@@ -151,12 +150,6 @@ position = Vector2(2880, 650)
 
 [node name="Hotaru" parent="." instance=ExtResource("hotaru")]
 position = Vector2(2770, 630)
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(2624, 400)
-script = ExtResource("fala")
-texto = "Esse barco é enorme. Será que deixaram alguma coisa no convés?"
-tempo = 3.5
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

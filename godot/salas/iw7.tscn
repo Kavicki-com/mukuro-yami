@@ -16,7 +16,6 @@
 [ext_resource type="Script" path="res://objetos/portao.gd" id="portao"]
 [ext_resource type="Script" path="res://objetos/luta.gd" id="luta"]
 [ext_resource type="PackedScene" path="res://inimigos/chefe.tscn" id="chefe"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Script" path="res://objetos/cena.gd" id="cena"]
 [ext_resource type="Texture2D" path="res://assets/cenario/iw_pontes.webp" id="fundo"]
 
@@ -168,13 +167,6 @@ position = Vector2(210, 630)
 [node name="Ryuga" parent="Luta" instance=ExtResource("chefe")]
 position = Vector2(2048, 650)
 tipo = "rival"
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(384, 400)
-script = ExtResource("fala")
-depois_de = "cena/iw7_ryuga_antes"
-texto = "É o Ryūga. Ele esperou por você. Não pula por cima dele!"
-tempo = 4
 
 [node name="CenaAntes" type="Node2D" parent="."]
 position = Vector2(0, 400)

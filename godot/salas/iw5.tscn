@@ -12,7 +12,6 @@
 [ext_resource type="Texture2D" path="res://assets/cenario/iw_objetos.webp" id="iw"]
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/iw_fundo.webp" id="fundo"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio"]
 
@@ -214,12 +213,6 @@ tipo = "samurai"
 [node name="Arqueiro2" parent="." instance=ExtResource("inimigo")]
 position = Vector2(1312, 650)
 tipo = "arqueiro"
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(224, 400)
-script = ExtResource("fala")
-texto = "Uma torre de vigia. Tem um arqueiro lá em cima, cuidado na subida."
-tempo = 3.5
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

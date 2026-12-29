@@ -12,7 +12,6 @@
 [ext_resource type="Texture2D" path="res://assets/cenario/os_objetos.webp" id="os"]
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="Script" path="res://objetos/bau.gd" id="bau"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/vi_celeiro.webp" id="fundo"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
 [ext_resource type="Texture2D" path="res://assets/pecas/vi_madeira.png" id="madeira"]
@@ -168,12 +167,6 @@ position = Vector2(128, 650)
 
 [node name="Hotaru" parent="." instance=ExtResource("hotaru")]
 position = Vector2(18, 630)
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(384, 400)
-script = ExtResource("fala")
-texto = "Que vão enorme… Só pulando não dá. E se você esquivar no meio do ar?"
-tempo = 4
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

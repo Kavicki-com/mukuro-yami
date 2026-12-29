@@ -51,7 +51,10 @@ func levar_golpe(_dano: float, dir: int, pesado: bool, ponto: Vector2) -> void:
 	vida = maxi(0, vida - (2 if pesado else 1))
 	_treme = 0.2
 	Efeitos.de(self).desenho("corte_impacto", ponto, 0.52 if pesado else 0.38, dir)
-	Sons.acerto(pesado)
+	if som == "":
+		Sons.cena("bambu", 1.18 if pesado else 1.0)
+	else:
+		Sons.acerto(pesado, "ac_mad" if voa == "fx_lascas" else "")
 	if voa != "":
 		var fx := Efeitos.de(self)
 		fx.desenho(voa, ponto, 1.0 if pesado else 0.75, dir)
@@ -66,7 +69,7 @@ func levar_golpe(_dano: float, dir: int, pesado: bool, ponto: Vector2) -> void:
 		remove_from_group("alvos")
 		($Corpo as CollisionShape2D).set_deferred("disabled", true)
 		if som != "":
-			Sons.tocar(som, 0.6, 30)
+			Sons.cena("paredeq")
 			Impacto.tremer(8.0)
 	_t = 0.0
 	_mostrar(_fila.pop_front())

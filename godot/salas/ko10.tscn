@@ -16,7 +16,6 @@
 [ext_resource type="Script" path="res://objetos/bau.gd" id="bau"]
 [ext_resource type="Texture2D" path="res://assets/pecas/ko_parede.png" id="madeira"]
 [ext_resource type="Script" path="res://objetos/esconderijo.gd" id="esconderijo"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/bb_fundo.webp" id="fundo"]
 [ext_resource type="Texture2D" path="res://assets/cenario/bb_fundo.webp" id="f_bb_fundo"]
 [ext_resource type="Texture2D" path="res://assets/cenario/bb_meio.webp" id="meio"]
@@ -203,18 +202,6 @@ position = Vector2(2880, 650)
 
 [node name="Hotaru" parent="." instance=ExtResource("hotaru")]
 position = Vector2(2770, 630)
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(2688, 400)
-script = ExtResource("fala")
-texto = "Agora dá para subir! Agarra na parede e pula."
-tempo = 3.5
-
-[node name="Fala2" type="Node2D" parent="."]
-position = Vector2(704, 400)
-script = ExtResource("fala")
-texto = "Um poço seco. Será que é só isso mesmo?"
-tempo = 3.5
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

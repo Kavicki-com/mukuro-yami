@@ -13,7 +13,6 @@
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="Script" path="res://objetos/bau.gd" id="bau"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/bb_fundo.webp" id="fundo"]
 [ext_resource type="Texture2D" path="res://assets/cenario/bb_meio.webp" id="meio"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio_gd"]
@@ -217,12 +216,6 @@ tipo = "samurai"
 [node name="Capanga3" parent="." instance=ExtResource("inimigo")]
 position = Vector2(3712, 650)
 tipo = "capanga"
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(896, 400)
-script = ExtResource("fala")
-texto = "Dá para ver o bambuzal inteiro daqui!"
-tempo = 3
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

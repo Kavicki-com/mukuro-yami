@@ -94,11 +94,9 @@ func arma_nova(kj: String, nome: String, txt: String) -> void:
 	tw.tween_callback(caixa.queue_free)
 
 
-## teclas da faixa de arma nova; com controle ligado, também o botão que abre a bolsa (F3 não tem botão)
+## teclas da faixa de arma nova, com o botão do controle que abre a bolsa (F3 não tem botão)
 func _dica_arma() -> String:
-	var bolsa := "I"
-	if not Input.get_connected_joypads().is_empty():
-		bolsa = "%s · I" % BOTOES.nomes().menos
+	var bolsa := "I / %s" % BOTOES.nomes().menos
 	return "%s: abrir a bolsa para empunhar   ·   F3: trocar de arma" % bolsa
 
 
@@ -279,7 +277,7 @@ func _desenhar_almas(mk: Node, ho: Node, x: float, y: float, agora: float) -> vo
 	for i in 3:
 		_chama(Vector2(x + 12.0 + i * 30.0, y + 22.0), 10.0, i < mk.especial, pulso)
 	var fim := x + 92.0
-	var botao := _botao("fantasma")
+	var botao := BOTOES.tecla("fantasma") + ": Hotaru"
 	if cheio:
 		# especial cheio: o botão que o solta
 		_txt(Vector2(fim + 2.0, y + 29.0), botao, 19, Color("d8c2ff"))
@@ -293,26 +291,6 @@ func _desenhar_almas(mk: Node, ho: Node, x: float, y: float, agora: float) -> vo
 		# no último golpe a luz que resta pulsa em âmbar
 		var fraca: bool = aceso and vida <= 1
 		_vagalume(Vector2(xh + 12.0 + i * 30.0, y + 19.0), aceso, AMBAR if fraca else VERDE, 0.5 + 0.5 * sin(agora * 8.0) if fraca else 0.0)
-
-
-## nome da tecla e, com controle ligado, do botão de um comando do jogo
-func _botao(acao: String) -> String:
-	var tecla := ""
-	var botao := ""
-	var n := BOTOES.nomes()
-	var por_indice := {JOY_BUTTON_A: n.baixo, JOY_BUTTON_B: n.direita, JOY_BUTTON_X: n.esquerda, JOY_BUTTON_Y: n.cima,
-		JOY_BUTTON_LEFT_SHOULDER: n.l, JOY_BUTTON_RIGHT_SHOULDER: n.r, JOY_BUTTON_START: n.start, JOY_BUTTON_BACK: n.menos}
-	if InputMap.has_action(acao):
-		for e in InputMap.action_get_events(acao):
-			if e is InputEventKey and tecla == "":
-				tecla = OS.get_keycode_string(e.physical_keycode if e.physical_keycode != 0 else e.keycode)
-			elif e is InputEventJoypadButton and botao == "":
-				botao = por_indice.get(e.button_index, "")
-			elif e is InputEventJoypadMotion and botao == "" and e.axis == JOY_AXIS_TRIGGER_LEFT:
-				botao = n.zl
-	if Input.get_connected_joypads().is_empty() or botao == "":
-		return tecla
-	return botao if tecla == "" else "%s · %s" % [botao, tecla]
 
 
 # ---------- arma, golpes e amuletos ----------

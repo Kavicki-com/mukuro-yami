@@ -13,7 +13,6 @@
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="Script" path="res://objetos/agua.gd" id="agua"]
 [ext_resource type="Script" path="res://objetos/bau.gd" id="bau"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/iw_fundo.webp" id="fundo"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio"]
 
@@ -172,19 +171,13 @@ largura = 1600.0
 [node name="BauPente" type="Node2D" parent="."]
 position = Vector2(2969.6, 650)
 script = ExtResource("bau")
-amuleto = "pente"
+fragmento = "vida"
 
 [node name="Mukuro" parent="." instance=ExtResource("mukuro")]
 position = Vector2(768, 330)
 
 [node name="Hotaru" parent="." instance=ExtResource("hotaru")]
 position = Vector2(658, 310)
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(896, 400)
-script = ExtResource("fala")
-texto = "O porão encheu de água. Só andando por cima dela."
-tempo = 3.5
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

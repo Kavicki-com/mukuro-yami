@@ -5,12 +5,13 @@ extends CanvasLayer
 const BOTOES := preload("res://sistema/botoes.gd")
 const TEXTO := """COMANDOS  (F1 esconde)
 Andar: A / D  ou  ← →      Agachar: S ou ↓
+Descer da plataforma: ↓ + pulo
 Pular: W, ↑ ou Espaço  (segure = mais alto)
 Corte: J ou X  (aperte de novo = combo de 3)
 Esquiva: K, Z ou Shift  (no ar, depois de Osaka)
 Parede (depois de Himeji): no ar, segure para o lado dela; pule para sair
 Aparar: Q, H ou U  (na hora do golpe do samurai)
-Onigiri (cura): R ou O      Hotaru (barra cheia): L ou C
+Onigiri (cura): R ou O      Hotaru (3 chamas): L ou C
 Descansar: ↑ ou E perto da lanterna (troca os golpes)
 Finalizador: J no inimigo atordoado (Hotaru ou Racha-terra)
 

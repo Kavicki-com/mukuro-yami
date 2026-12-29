@@ -29,5 +29,5 @@ func _usar() -> void:
 				n += 1
 		get_tree().call_group("hud", "mensagem", "Jizō %d de 11" % n, 2.5)
 		Efeitos.de(self).desenho("fx_vagalumes", global_position, 0.9)
-	Sons.tocar("iBell0", 0.45, 20)
+	Sons.cena("rezar")
 	dizer("“%s”" % escrito, 4.0)

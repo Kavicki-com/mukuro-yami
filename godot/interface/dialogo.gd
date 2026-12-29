@@ -8,6 +8,7 @@ extends CanvasLayer
 
 signal terminou(id: int, completa: bool)
 
+const BOTOES := preload("res://sistema/botoes.gd")
 const FONTES := preload("res://sistema/fonte.gd")   # a letra do inventário
 const CUTSCENE := preload("res://interface/cutscene.gd")
 const DADOS := preload("res://interface/cutscenes_dados.gd")
@@ -48,6 +49,7 @@ var _nome: Label
 var _texto: Label
 var _narra: Label
 var _seta: Control
+var _tecla: Label          # o botão que passa a fala, escrito na própria caixa
 
 
 func _ready() -> void:
@@ -85,6 +87,9 @@ func _ready() -> void:
 	_seta.position = Vector2(1188, 168)
 	_seta.draw.connect(func(): _seta.draw_colored_polygon(PackedVector2Array([Vector2(0, 0), Vector2(22, 0), Vector2(11, 13)]), COR_NPC))
 	faixa.add_child(_seta)
+	_tecla = _letreiro(faixa, Vector2(780, 159), Vector2(396, 30), 18)
+	_tecla.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_tecla.add_theme_color_override("font_color", Color(COR_NPC, 0.85))
 
 
 func _letreiro(pai: Control, pos: Vector2, tam: Vector2, letra: int) -> Label:
@@ -287,6 +292,7 @@ func _abrir(p: Dictionary) -> void:
 		_fechar(true)
 		return
 	_guarda = GUARDA
+	_tecla.text = BOTOES.continuar()
 	_caixa.visible = true
 	_linha(0)
 
@@ -307,7 +313,7 @@ func _linha(i: int) -> void:
 	_pausa = f.get("pausa", 0.0)
 	_seta.visible = false
 	if i > 0:
-		Sons.tocar("kCloth1", 0.12, 40, 1.5)
+		Sons.cena("ui_fala")
 
 
 func _viver(delta: float) -> void:
@@ -331,6 +337,8 @@ func confirmou(e: InputEvent, com_b := true) -> bool:
 	for a in CONFIRMA:
 		if e.is_action_pressed(a):
 			return true
+	if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+		return true
 	# no controle, o botão da direita (A da Nintendo) também confirma, como nos menus
 	return com_b and e is InputEventJoypadButton and e.pressed and e.button_index == JOY_BUTTON_B
 

@@ -15,7 +15,6 @@
 [ext_resource type="Script" path="res://objetos/portao.gd" id="portao"]
 [ext_resource type="Script" path="res://objetos/luta.gd" id="luta"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/fundo_vila.webp" id="fundo"]
 [ext_resource type="Texture2D" path="res://assets/cenario/meio_vila.webp" id="meio"]
 [ext_resource type="Script" path="res://objetos/casa.gd" id="casa"]
@@ -185,18 +184,19 @@ position = Vector2(4064, 650)
 script = ExtResource("alavanca")
 chave = "alavanca_ky5"
 luta = "luta_ky5"
+recado = "O portão se abriu. Outro se destrancou lá em cima, perto do cemitério."
 
 [node name="PortaoDeKyoto" type="StaticBody2D" parent="."]
 position = Vector2(4384, 650)
 script = ExtResource("portao")
-chave = "luta_ky5"
-aviso = "O portão só abre quando os guardas caírem."
+chave = "alavanca_ky5"
+aviso = "Trancado. Vença os guardas e puxe a alavanca."
 
 [node name="Luta" type="Node2D" parent="."]
 position = Vector2(0, 0)
 script = ExtResource("luta")
 chave = "luta_ky5"
-recado = "O portão se abriu."
+recado = "Os guardas caíram. A alavanca do portão está solta."
 
 [node name="Mukuro" parent="." instance=ExtResource("mukuro")]
 position = Vector2(128, 650)
@@ -230,12 +230,6 @@ leva = 2
 position = Vector2(3264, 650)
 tipo = "capanga"
 leva = 2
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(512, 400)
-script = ExtResource("fala")
-texto = "Dá para subir pelo telhado. Tem uma trilha lá em cima."
-tempo = 4
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

@@ -14,7 +14,6 @@
 [ext_resource type="Script" path="res://objetos/portao.gd" id="portao"]
 [ext_resource type="Script" path="res://objetos/luta.gd" id="luta"]
 [ext_resource type="PackedScene" path="res://inimigos/chefe.tscn" id="chefe"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Script" path="res://objetos/cena.gd" id="cena"]
 [ext_resource type="Texture2D" path="res://assets/cenario/on_becos.webp" id="fundo"]
 
@@ -121,7 +120,7 @@ chave = "chefe_mukade"
 position = Vector2(0, 0)
 script = ExtResource("luta")
 chave = "chefe_mukade"
-recado = "Corte do véu: segure o ataque, segure ↑ e solte. Rasga a maldição roxa."
+recado = "Corte do véu: segure o ataque (J / Y), segure ↑ e solte. Rasga a maldição roxa."
 ensina = "veu"
 buda = true
 
@@ -134,13 +133,6 @@ position = Vector2(210, 630)
 [node name="Mukade" parent="Luta" instance=ExtResource("chefe")]
 position = Vector2(2048, 650)
 tipo = "assassino"
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(384, 400)
-script = ExtResource("fala")
-depois_de = "cena/on8_mukade_antes"
-texto = "Mukade! Se agarrar você, aperta tudo até soltar!"
-tempo = 4
 
 [node name="CenaAntes" type="Node2D" parent="."]
 position = Vector2(0, 400)

@@ -16,7 +16,6 @@
 [ext_resource type="Script" path="res://objetos/veu.gd" id="veu"]
 [ext_resource type="Script" path="res://objetos/emboscada.gd" id="emboscada"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/ko_fundo.webp" id="fundo"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio"]
 
@@ -175,18 +174,6 @@ leva = 2
 position = Vector2(1600, 650)
 tipo = "samurai"
 leva = 2
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(448, 400)
-script = ExtResource("fala")
-texto = "Um pátio vazio, bem no meio do castelo… Não gosto disso."
-tempo = 3.5
-
-[node name="Fala2" type="Node2D" parent="."]
-position = Vector2(1728, 400)
-script = ExtResource("fala")
-texto = "Isso roxo no chão é uma maldição. Tem alguma coisa embaixo."
-tempo = 3.5
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

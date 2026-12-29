@@ -15,7 +15,6 @@
 [ext_resource type="Script" path="res://objetos/jizo.gd" id="jizo"]
 [ext_resource type="Script" path="res://objetos/veu.gd" id="veu"]
 [ext_resource type="Script" path="res://objetos/portao.gd" id="portao"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Script" path="res://objetos/cena.gd" id="cena"]
 [ext_resource type="Texture2D" path="res://assets/cenario/mi_torii.webp" id="fundo"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio"]

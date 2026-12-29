@@ -177,7 +177,7 @@ func _comecar(k: String) -> void:
 	acertou_sp = false
 	pousou = false
 	lado = int(signf(mk.global_position.x - global_position.x)) if mk.global_position.x != global_position.x else lado
-	Sons.tocar("kCloth3", 0.45, 40, 0.8)
+	Sons.cena("en_aviso", 1.3, 0.85)
 	VOZ.falar(self, tipo, "ataque", 0.75)
 	if ho != null:
 		ho.avisar()
@@ -217,7 +217,7 @@ func _especial(dt: float) -> void:
 					ms = 1
 					mt = 0.0
 					tel = false
-					Sons.tocar("swipeFast", 0.6, 40, 0.7)
+					Sons.cena("ch_dash")
 					Impacto.tremer(8.0)
 					fx.faiscas(global_position, 16, Color("b9a58a"), 400, 0.5, 6, 300)
 			elif ms == 1:
@@ -236,7 +236,7 @@ func _especial(dt: float) -> void:
 					ms = 2
 					mt = 0.0
 					Impacto.tremer(24.0)
-					Sons.tocar("slamBig", 0.6, 30, 1.1)
+					Sons.cena("ch_onda")
 					fx.faiscas(global_position + Vector2(lado * 120, -150), 30, Color("d8c8a8"), 600, 0.6, 7, 500)
 					fx.numero(global_position + Vector2(0, -altura - 70), "Atordoado!", Color("ffd36b"))
 			else:
@@ -268,7 +268,7 @@ func _especial(dt: float) -> void:
 				if tt > 0.25:
 					ms = 1
 					mt = 0.0
-					Sons.tocar("swipeFast", 0.4, 40, 0.6)
+					Sons.cena("ch_some")
 					fx.desenho("fx_fumaca_sombra", global_position, altura * 1.15 / 480.0)
 					esconde = true
 			elif ms == 1:
@@ -292,7 +292,7 @@ func _especial(dt: float) -> void:
 				if tt > 0.5:
 					ms = 3
 					mt = 0.0
-					Sons.tocar("swipeFast", 0.6, 40, 1.1)
+					Sons.cena("ch_dash", 1.0, 1.15)
 			else:
 				tel = false
 				fr = "NNf6" if wy > 0.0 else "NNf7"
@@ -316,7 +316,7 @@ func _especial(dt: float) -> void:
 						mt = 0.0
 						tel = false
 						Impacto.tremer(10.0)
-						Sons.tocar("swipeFast", 0.6, 40, 0.9)
+						Sons.cena("ch_onda", 0.9, 1.1)
 						var o := ONDA.instantiate()
 						o.lado = lado
 						o.inimiga = true
@@ -344,7 +344,7 @@ func _especial(dt: float) -> void:
 					mt = 0.0
 					tel = false
 					Impacto.tremer(8.0)
-					Sons.tocar("swipeFast", 0.6, 40, 1.0)
+					Sons.cena("ch_dash", 1.0, 1.1)
 					fx.faiscas(global_position, 18, Color("cfeaff"), 520, 0.45, 6, 420)
 			elif ms == 1:
 				fr = "NRs" + str(mini(5, 2 + int(tt * 10.0)))
@@ -381,7 +381,7 @@ func _especial(dt: float) -> void:
 					mt = 0.0
 					tel = false
 					destino = mk.global_position.x + lado * 200.0
-					Sons.tocar("swipeFast", 0.5, 40, 0.8)
+					Sons.cena("ch_dash")
 			elif ms == 1:
 				fr = "NAg" + str(1 + int(tt * 12.0) % 3)
 				alfa = 0.55
@@ -442,7 +442,7 @@ func _especial(dt: float) -> void:
 			tel = tt < 0.5
 			if tt > 0.55 and ms == 0:   # quando a bola desenhada sai da mão
 				ms = 1
-				Sons.tocar("swipeFast", 0.5, 40, 0.6)
+				Sons.cena("ch_orbe", 1.15)
 				var n := 5 if _fase2() else 3
 				var s := global_position + Vector2(lado * 180, -280) * (sprite.scale.y / 0.825)   # onde a bola está no desenho
 				var base_a := (mk.global_position + Vector2(0, -150) - s).angle()
@@ -456,7 +456,7 @@ func _especial(dt: float) -> void:
 			tel = tt < 0.7
 			if tt > 0.6 and ms == 0:
 				ms = 1
-				Sons.tocar("slamBig", 0.4, 30, 1.6)
+				Sons.cena("ch_raio", 0.75)
 				var n := 6 if _fase2() else 4
 				for i in n:
 					var x: float = mk.global_position.x if i == 0 else mk.global_position.x + randf_range(-600.0, 600.0)
@@ -477,7 +477,7 @@ func _especial(dt: float) -> void:
 func _tremor() -> void:
 	Impacto.tremer(30.0)
 	Impacto.pausar(0.06)
-	Sons.tocar("slamBig", 0.7, 30, 0.9)
+	Sons.cena("ch_onda", 1.15, 0.9)
 	var fx := Efeitos.de(self)
 	fx.onda_terra(global_position + Vector2(lado * 110, 0), 960.0, 0.8)
 	if mk.morto:
@@ -498,7 +498,7 @@ func _shuriken() -> void:
 	get_parent().add_child(f)
 	f.global_position = s
 	f.reset_physics_interpolation()
-	Sons.tocar("swipeFast", 0.4, 60, 1.6)
+	Sons.cena("en_shuri", 0.9)
 
 
 func _orbe(s: Vector2, v: Vector2, espera: float, segue: bool) -> void:
@@ -523,7 +523,7 @@ func _golpear() -> void:
 		_orbe(global_position + Vector2(lado * 90, y), Vector2(lado * 620.0, 0), 0.0, false)
 		if _fase2():
 			_orbe(global_position + Vector2(lado * 90, y - 120.0), Vector2(lado * 520.0, 0), 0.5, false)
-		Sons.tocar("swipeFast", 0.4, 40, 0.7)
+		Sons.cena("ch_orbe")
 		return
 	if T.get("shock", false):
 		_tremor()
@@ -576,7 +576,7 @@ func _depois_recuperar() -> void:
 			reset_physics_interpolation()
 			lado = int(signf(mk.global_position.x - x))
 			fx.desenho("morte_sombra", global_position, altura * 1.1 / 812.0)
-			Sons.tocar("swipeFast", 0.5, 40, 0.7)
+			Sons.cena("ch_some")
 			return
 
 
@@ -592,7 +592,7 @@ func levar_golpe(dano: float, dir: int, pesado: bool, ponto: Vector2) -> void:
 	var fx := Efeitos.de(self)
 	fx.desenho("corte_impacto", ponto, 0.52 if pesado else 0.38, dir)
 	fx.numero(global_position + Vector2(randf_range(-20, 20), -altura - 30), str(roundi(dano)))
-	Sons.acerto(pesado)   # som da arma que acertou (katana: lâmina)
+	Sons.acerto(pesado)
 	if vida <= 0.0:
 		_soltar()
 		_morrer()

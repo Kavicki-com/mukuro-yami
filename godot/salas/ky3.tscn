@@ -16,7 +16,6 @@
 [ext_resource type="Script" path="res://objetos/cartografo.gd" id="cartografo"]
 [ext_resource type="Script" path="res://objetos/bau.gd" id="bau"]
 [ext_resource type="Script" path="res://objetos/portao.gd" id="portao"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/fundo_cemiterio.webp" id="fundo"]
 [ext_resource type="Texture2D" path="res://assets/cenario/meio_cemiterio.webp" id="meio"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio"]
@@ -245,12 +244,6 @@ position = Vector2(128, 1482)
 
 [node name="Hotaru" parent="." instance=ExtResource("hotaru")]
 position = Vector2(18, 1462)
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(896, 400)
-script = ExtResource("fala")
-texto = "Uma lanterna. Vamos descansar um pouco?"
-tempo = 3.5
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

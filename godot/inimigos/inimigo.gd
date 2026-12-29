@@ -9,6 +9,7 @@ const VOZ := preload("res://sistema/vozes.gd")
 const VOZ_DE := {"veterano": "grande", "brutamontes": "grande", "rikishi": "grande", "carregador": "grande",
 	"kunoichi": "kunoichi", "naginata": "kunoichi", "fantasma": "fantasma", "sombra": "fantasma"}
 const ESCALA := 0.75
+const DE_ARMADURA := ["veterano", "naginata"]   # o corte neles soa em placa
 # os inimigos saíam uns 10% mais baixos que o Mukuro (256 px contra 281 na tela); o Jorge pediu do tamanho dele.
 # Vale para desenho, altura do acerto e alcance do golpe.
 const TAMANHO := 1.1
@@ -20,20 +21,21 @@ const VOLTA_T := 2.0
 # tipos (TYPES no HTML). sees: vê a Hotaru e às vezes vai atrás dela. light: golpe nele no preparo cancela.
 # big: investida e pisão. combo: golpes seguidos. archer/thrower: atira parado. float: flutua.
 const TIPOS := {
-	"capanga": {"w": "NCw", "a": "NCa", "d": "NCd", "hp": 40, "dmg": 14, "spd": 240, "wind": 0.5, "reach": 185, "rec": 0.6, "sees": true, "light": true, "h": 250, "stride": 34,
+	"capanga": {"guarda": "5", "w": "NCw", "a": "NCa", "d": "NCd", "hp": 40, "dmg": 14, "spd": 240, "wind": 0.5, "reach": 185, "rec": 0.6, "sees": true, "light": true, "h": 250, "stride": 34,
 		"golpes": ["rapido", "rapido", "estocada", "alto"]},
-	"lanceiro": {"w": "NLw", "a": "NLa", "d": "NLd", "hp": 52, "dmg": 16, "spd": 190, "wind": 0.65, "reach": 285, "rec": 0.75, "sees": true, "light": true, "h": 255, "stride": 30,
+	"lanceiro": {"guarda": "0", "w": "NLw", "a": "NLa", "d": "NLd", "hp": 52, "dmg": 16, "spd": 190, "wind": 0.65, "reach": 285, "rec": 0.75, "sees": true, "light": true, "h": 255, "stride": 30,
 		"golpes": ["estocada", "estocada", "rasteira"]},
-	"samurai": {"w": "NSw", "a": "NSa", "d": "NSd", "jumper": true, "sprint": 2.4, "hp": 75, "dmg": 18, "spd": 250, "wind": 0.45, "reach": 205, "rec": 0.6, "h": 255, "stride": 32,
+	"samurai": {"guarda": "5", "w": "NSw", "a": "NSa", "d": "NSd", "jumper": true, "sprint": 2.4, "hp": 75, "dmg": 18, "spd": 250, "wind": 0.45, "reach": 205, "rec": 0.6, "h": 255, "stride": 32,
 		"golpes": ["rapido", "pesado", "estocada", "alto"]},
 	"veterano": {"w": "NVw", "a": "NVa", "d": "NVd", "big": true, "sprint": 3.3, "hp": 150, "dmg": 24, "spd": 200, "wind": 0.6, "reach": 235, "rec": 0.8, "combo": 2, "h": 285, "stride": 30,
 		"golpes": ["pesado", "estocada", "rasteira", "alto"]},
-	"lanceiroT": {"w": "NLw", "a": "NLa", "d": "NLd", "hp": 52, "dmg": 14, "spd": 0, "wind": 0.8, "reach": 0, "rec": 0.8, "light": true, "h": 255, "stride": 30, "archer": true, "thrower": true,
+	"lanceiroT": {"guarda": "0", "w": "NLw", "a": "NLa", "d": "NLd", "hp": 52, "dmg": 14, "spd": 0, "wind": 0.8, "reach": 0, "rec": 0.8, "light": true, "h": 255, "stride": 30, "archer": true, "thrower": true,
 		"golpes": ["rapido"]},
-	"arqueiro": {"w": "NQw", "a": "NQa", "d": "NQd", "hp": 44, "dmg": 12, "spd": 0, "wind": 0.7, "reach": 0, "rec": 0.8, "light": true, "h": 255, "stride": 30, "archer": true,
+	"arqueiro": {"guarda": "5", "w": "NQw", "a": "NQa", "d": "NQd", "hp": 44, "dmg": 12, "spd": 0, "wind": 0.7, "reach": 0, "rec": 0.8, "light": true, "h": 255, "stride": 30, "archer": true,
 		"golpes": ["rapido"]},
 	"brutamontes": {"w": "NBw", "a": "NBa", "d": "NBd", "big": true, "sprint": 3.8, "hp": 150, "dmg": 26, "spd": 170, "wind": 0.75, "reach": 250, "rec": 0.85, "sees": true, "combo": 2, "h": 330, "stride": 44, "swing": true,
 		"golpes": ["pesado", "rapido", "pesado", "rasteira"]},
+	# guarda: quadro do ataque com os dois pés no chão, usado quando o mob está parado (sem ela, o quadro 0 do andar)
 	# mobs novos por chefe (folhas de 9 quadros: ataque 0-3 preparo, 4-5 golpe, 6-8 volta;
 	# morte 0 dano, 1-2 atordoado, 3-8 queda). armadura: apanhar não interrompe.
 	"rikishi": {"w": "NKw", "a": "NKa", "d": "NKd", "n": 9, "hp": 90, "dmg": 20, "spd": 200, "wind": 0.7, "reach": 210, "rec": 0.8, "h": 300, "stride": 40, "armadura": true, "sc": 1.3,
@@ -45,17 +47,17 @@ const TIPOS := {
 		"golpes": ["rapido"]},
 	"kunoichi": {"w": "Mkunw", "a": "Mkuna", "d": "Mkund", "n": 9, "hp": 50, "dmg": 15, "spd": 380, "wind": 0.6, "reach": 320, "rec": 0.5, "light": true, "h": 255, "stride": 28, "guarda": "8", "voo": "0",
 		"golpes": ["estocada", "estocada", "rasteira"]},
-	"rato": {"w": "Mratw", "a": "Mrata", "d": "Mratd", "n": 9, "jumper": true, "sprint": 2.6, "hp": 34, "dmg": 13, "spd": 320, "wind": 0.4, "reach": 175, "rec": 0.5, "light": true, "sees": true, "h": 220, "stride": 38, "ciclo": [3, 5], "voo": "5",
+	"rato": {"guarda": "0", "w": "Mratw", "a": "Mrata", "d": "Mratd", "n": 9, "jumper": true, "sprint": 2.6, "hp": 34, "dmg": 13, "spd": 320, "wind": 0.4, "reach": 175, "rec": 0.5, "light": true, "sees": true, "h": 220, "stride": 38, "ciclo": [3, 5], "voo": "5",
 		"golpes": ["rapido", "rasteira"]},
-	"gancho": {"w": "Mganw", "a": "Mgana", "d": "Mgand", "n": 9, "hp": 55, "dmg": 12, "spd": 210, "wind": 0.8, "reach": 300, "rec": 0.8, "h": 255, "stride": 32, "puxa": true,
+	"gancho": {"guarda": "1", "w": "Mganw", "a": "Mgana", "d": "Mgand", "n": 9, "hp": 55, "dmg": 12, "spd": 210, "wind": 0.8, "reach": 300, "rec": 0.8, "h": 255, "stride": 32, "puxa": true,
 		"golpes": ["estocada"]},
-	"discipulo": {"w": "Mdisw", "a": "Mdisa", "d": "Mdisd", "n": 9, "jumper": true, "sprint": 2.4, "hp": 80, "dmg": 19, "spd": 250, "wind": 0.5, "reach": 225, "rec": 0.6, "h": 260, "stride": 34,
+	"discipulo": {"guarda": "8", "w": "Mdisw", "a": "Mdisa", "d": "Mdisd", "n": 9, "jumper": true, "sprint": 2.4, "hp": 80, "dmg": 19, "spd": 250, "wind": 0.5, "reach": 225, "rec": 0.6, "h": 260, "stride": 34,
 		"golpes": ["rapido", "pesado", "alto"]},
 	"naginata": {"w": "Mnagw", "a": "Mnaga", "d": "Mnagd", "n": 9, "hp": 70, "dmg": 17, "spd": 210, "wind": 0.75, "reach": 290, "rec": 0.75, "h": 260, "stride": 34,
 		"golpes": ["rasteira", "estocada", "rasteira"]},
 	"monge": {"w": "Mmonw", "a": "Mmona", "d": "Mmond", "n": 9, "hp": 48, "dmg": 13, "spd": 0, "wind": 0.9, "reach": 0, "rec": 0.9, "light": true, "h": 260, "stride": 30, "archer": true, "proj": "orbe", "float": true, "ronda": 80.0,
 		"golpes": ["rapido"]},
-	"sombra": {"w": "Msomw", "a": "Msoma", "d": "Msomd", "n": 9, "hp": 70, "dmg": 20, "spd": 260, "wind": 0.55, "reach": 230, "rec": 0.65, "sees": true, "h": 265, "stride": 38, "ciclo": [3, 4], "voo": "7",
+	"sombra": {"guarda": "7", "w": "Msomw", "a": "Msoma", "d": "Msomd", "n": 9, "hp": 70, "dmg": 20, "spd": 260, "wind": 0.55, "reach": 230, "rec": 0.65, "sees": true, "h": 265, "stride": 38, "ciclo": [3, 4], "voo": "7",
 		"golpes": ["alto", "rapido", "estocada"]},
 	"fantasma": {"w": "NGw", "a": "NGa", "d": "NGd", "hp": 90, "dmg": 22, "spd": 220, "wind": 0.55, "reach": 240, "rec": 0.7, "sees": true, "h": 300, "stride": 40, "float": true,
 		"golpes": ["estocada", "alto", "pesado"]},
@@ -75,6 +77,8 @@ const GOLPES := {
 }
 
 const Q := preload("res://inimigos/quadros_inimigos.gd")
+const QP := preload("res://inimigos/quadros_passagem.gd")   # parado e passagens: tools/sprites2d/exporta.py
+const Q2 := preload("res://inimigos/quadros_lote2.gd")   # andar, golpe e queda de 8 desenhos: tools/sprites2d/exporta2.py
 const FLECHA := preload("res://inimigos/flecha.tscn")
 const MOEDA := preload("res://objetos/moeda.gd")
 const BARRIL := preload("res://objetos/barril.gd")
@@ -124,6 +128,13 @@ var jcd := 1.0              # espera do pulo
 var tcd := 0.8              # espera do barril (carregador)
 var mexeu := 0.0            # > 0: andou há pouco (parado de pé não fica na pose de corrida)
 var x_antes := 0.0
+var mexia := false          # estava andando no quadro anterior
+var muda_t := 9.0           # há quanto tempo começou a andar ou parou
+var de_re := false          # o último passo foi para trás
+var susto := 0.0            # acabou de ver o Mukuro: reage antes de correr
+var estuda := 0.0           # mede a distância em guarda antes de atacar de novo
+var estuda_dir := 0
+var estuda_t := 0.0
 var atira_no_ar := false    # ninja: pulo para trás jogando shuriken
 var passeio := 0.0          # ninja: anda de lado entre um tiro e outro
 var passeio_dir := 0
@@ -161,6 +172,7 @@ func _ready() -> void:
 		_dormir.call_deferred()
 	casa = global_position
 	fase = randf() * 6.0
+	dist = T.stride * 9000.0   # longe do zero: ele também anda de costas
 	if tipo == "capanga" and randf() < 0.3:
 		rapido = 2.5
 	if tipo == "lanceiro" and randf() < 0.5:
@@ -190,7 +202,12 @@ func _process(delta: float) -> void:
 	rcd = maxf(0.0, rcd - dt)
 	tcd = maxf(0.0, tcd - dt)
 	jcd = maxf(0.0, jcd - dt)
-	mexeu = 0.1 if absf(global_position.x - x_antes) > 0.2 else maxf(0.0, mexeu - dt)
+	var passo_x := global_position.x - x_antes
+	mexeu = 0.1 if absf(passo_x) > 0.2 else maxf(0.0, mexeu - dt)
+	if absf(passo_x) > 0.2:
+		de_re = passo_x * lado < 0.0
+	muda_t = 0.0 if (mexeu > 0.0) != mexia else muda_t + dt
+	mexia = mexeu > 0.0
 	x_antes = global_position.x
 	if estado == "morto":
 		_morto(dt)
@@ -237,6 +254,8 @@ func _estados(dt: float, dP: float) -> void:
 			notou = notou + dt if dP < VE and not mk.morto else 0.0
 			if notou > (0.8 if Progresso.usa("kitsune") else 0.0):
 				estado = "persegue"
+				if TIPOS.has(tipo):
+					susto = 0.18 + randf() * 0.14
 				_escolher_alvo()
 				Sons.tocar("kCloth3", 0.35, 60, 0.9)
 		"persegue":
@@ -253,7 +272,7 @@ func _estados(dt: float, dP: float) -> void:
 				estado = "investida"
 				t = 0.85
 				acertou = false
-				Sons.tocar("swipeFast", 0.5, 60, 0.8)
+				Sons.cena("en_invest")
 			elif t <= 0.0:
 				estado = "golpe"
 				t = 0.18
@@ -279,6 +298,8 @@ func _estados(dt: float, dP: float) -> void:
 			t -= dt
 			if t <= 0.0:
 				estado = "persegue"
+				if TIPOS.has(tipo) and randf() < 0.55:
+					estuda = 0.35 + randf() * 0.55
 				_escolher_alvo()
 				_depois_recuperar()
 		"atordoado":
@@ -475,13 +496,38 @@ func _patrulhar(dt: float) -> void:
 			dist += sp * dt
 		if not andou or (pdir < 0 and global_position.x <= casa.x - 260.0) or (pdir > 0 and global_position.x >= casa.x + 260.0):
 			pdir = -pdir
-			patrulha = 0.3 + randf() * 0.6
+			patrulha = 0.4 + randf() * 0.9
+		elif TIPOS.has(tipo) and not T.has("ronda") and randf() < dt * 0.22:
+			patrulha = 0.5 + randf() * 0.8   # para no meio do caminho e olha em volta
+			if randf() < 0.5:
+				lado = -lado
+
+
+## em guarda, sem tirar os olhos do Mukuro: avança, recua ou espera antes do próximo golpe
+func _estudar(dt: float, d: float) -> void:
+	estuda -= dt
+	estuda_t -= dt
+	if estuda_t <= 0.0:
+		estuda_t = 0.2 + randf() * 0.25
+		estuda_dir = [-1, -1, 0, 1].pick_random()
+	if d < T.reach * TAMANHO * 0.6:
+		estuda_dir = -1
+	var passo: float = lado * estuda_dir * T.spd * 0.4 * dt
+	if estuda_dir != 0 and _andar(passo):
+		dist += estuda_dir * absf(passo)
 
 
 func _perseguir(dt: float, dP: float) -> void:
 	var dx: float = _alvo().global_position.x - global_position.x
 	lado = int(signf(dx)) if dx != 0.0 else lado
 	var mesma_altura: bool = absf(mk.global_position.y - global_position.y) < 120.0
+	if susto > 0.0:
+		susto -= dt
+		return
+	if estuda > 0.0 and mesma_altura and absf(dx) < 460.0:
+		_estudar(dt, absf(dx))
+		return
+	estuda = 0.0
 	# carregador: de longe joga o barril e espera o próximo; de perto, bate com ele
 	if T.get("arremessa", false) and mesma_altura and absf(dx) > 380.0 and absf(dx) < 950.0:
 		if tcd <= 0.0:
@@ -576,7 +622,7 @@ func _arqueiro(dt: float) -> void:
 	elif absf(dx) < 1100.0 and not mk.morto and cd <= 0.0:
 		estado = "mira"
 		t = T.wind
-		Sons.tocar("kCloth1", 0.35, 40, 0.8)
+		Sons.cena("en_arco")
 
 
 ## quem atira não deixa chegar perto: pula para trás; encurralado, pula por cima do Mukuro
@@ -652,7 +698,7 @@ func _atirar() -> void:
 		get_parent().add_child(o)
 		o.global_position = s
 		o.reset_physics_interpolation()
-		Sons.tocar("swipeFast", 0.4, 60, 0.6)
+		Sons.cena("ch_orbe")
 		return
 	if proj == "shuriken":   # genin: três estrelas em leque
 		for i in 3:
@@ -665,7 +711,7 @@ func _atirar() -> void:
 			get_parent().add_child(sh)
 			sh.global_position = s
 			sh.reset_physics_interpolation()
-		Sons.tocar("swipeFast", 0.45, 60, 1.4)
+		Sons.cena("en_shuri")
 		return
 	var alvo: Vector2 = mk.global_position + Vector2(mk.velocity.x * (0.18 if arco else 0.25), -140.0)
 	var sp := 1300.0 if arco else 950.0
@@ -679,7 +725,7 @@ func _atirar() -> void:
 	get_parent().add_child(f)
 	f.global_position = s
 	f.reset_physics_interpolation()
-	Sons.tocar("swipeFast", 0.45, 60, 1.3 if arco else 0.8)
+	Sons.cena("en_flecha" if arco else "en_shuri", 1.0, 1.0 if arco else 0.7)
 
 
 ## não repete o mesmo golpe três vezes seguidas (pickMove no HTML)
@@ -701,7 +747,7 @@ func _preparar(k: String, tempo_preparo: float) -> void:
 	estado = "prepara"
 	wt = tempo_preparo
 	t = wt
-	Sons.tocar("kCloth1", 0.3, 60, 1.3)
+	Sons.cena("en_aviso")
 	if ho != null and golpe.get("hv", false):
 		ho.avisar()
 
@@ -721,7 +767,7 @@ func _golpear() -> void:
 		# pisão: treme o chão; acerta quem está na plataforma logo acima
 		Impacto.tremer(22.0)
 		fx.desenho("poeira", global_position, 1.3)
-		Sons.tocar("slamBig", 0.5, 30, 1.2)
+		Sons.cena("en_forte")
 		if mk.is_on_floor() and global_position.y - mk.global_position.y > 10.0 and absf(mk.global_position.x - global_position.x) < 380.0 and mk.inv <= 0.0:
 			mk.ferir(10.0, int(signf(mk.global_position.x - global_position.x)) if mk.global_position.x != global_position.x else 1)
 			fx.numero(mk.global_position + Vector2(0, -330), "Pisão!", Color("ff9b7a"))
@@ -732,7 +778,7 @@ func _golpear() -> void:
 	# rasteira: pular por cima escapa
 	if golpe.get("sw", false) and not mk.is_on_floor() and dy < -40.0 and dx > -40.0 and dx < r:
 		fx.numero(mk.global_position + Vector2(0, -250), "Pulou!", Color("9fd3cf"))
-		Sons.tocar("swMed", 0.5, 60, 1.05)
+		Sons.cena("en_golpe")
 		return
 	if dx > -40.0 and dx < r and dy > -230.0 and dy < 70.0:
 		var mv: Dictionary = golpe.duplicate()
@@ -747,14 +793,14 @@ func _golpear() -> void:
 		if res == "aparado":
 			_aparado()
 		elif res != "dano":
-			Sons.tocar("swMed", 0.5, 60, 1.05)
+			Sons.cena("en_golpe")
 		return
 	if alvo_h and ho != null:
 		var hx: float = (ho.global_position.x - global_position.x) * lado
 		if hx > -40.0 and hx < r:
 			ho.ferir()
 			return
-	Sons.tocar("swMed", 0.5, 60, 1.05)
+	Sons.cena("en_golpe")
 
 
 func _aparado() -> void:
@@ -777,7 +823,7 @@ func levar_golpe(dano: float, dir: int, pesado: bool, ponto: Vector2) -> void:
 	var fx := Efeitos.de(self)
 	fx.desenho("corte_impacto", ponto, 0.52 if pesado else 0.38, dir)
 	fx.numero(global_position + Vector2(randf_range(-20, 20), -altura - 30), str(roundi(dano)))
-	Sons.acerto(pesado)   # som da arma que acertou (katana: lâmina)
+	Sons.acerto(pesado, "ac_arma" if tipo in DE_ARMADURA else "")
 	if vida <= 0.0:
 		_morrer()
 		return
@@ -821,7 +867,7 @@ func _morrer() -> void:
 	t = 1.6 if T.get("n", 6) == 9 else 1.1   # tempo de cair inteiro antes de sumir
 	morto_t = 0.0
 	alvo_h = false
-	Sons.tocar("impMed", 0.6, 40, 0.8)
+	Sons.cena("en_cai")
 	VOZ.falar(self, _voz(), "morte")
 	if ho != null:
 		ho.acenar()
@@ -919,6 +965,12 @@ func reiniciar() -> void:
 # ---------- desenho (enemyFrame no HTML) ----------
 
 func _quadro() -> String:
+	var passagem := _passagem()
+	if passagem != "":
+		return passagem
+	var novo := _lote2()
+	if novo != "":
+		return novo
 	var a: String = T.a
 	var w: String = T.w
 	var d: String = T.d
@@ -930,13 +982,15 @@ func _quadro() -> String:
 			"golpe":
 				return "NLbA3" if t > 0.09 else "NLbA4"
 			"recupera":
-				return "NLbA5" if t > T.rec - 0.15 else "NLw0"
+				return "NLbA5" if t > T.rec - 0.15 else "NLa0"
 			"morto":
 				return "NLbD%d" % mini(5, int(morto_t * 9.0))
 			"ferido", "atordoado", "preso":
 				return "NLbA0"
 	if T.get("n", 6) == 9:
 		return _quadro9(a, w, d)
+	# parado de pé: guarda, em vez de congelar no meio de um passo
+	var de_pe: String = a + T.guarda if T.has("guarda") else w + "0"
 	if no_ar and estado != "morto":
 		return a + "3" if cai_ataque and vel.y > 0.0 else w + "2"
 	match estado:
@@ -945,7 +999,7 @@ func _quadro() -> String:
 		"golpe":
 			return a + ("3" if t > 0.09 else "4")
 		"recupera":
-			return a + "5" if t > T.rec - 0.15 else w + "0"
+			return a + "5" if t > T.rec - 0.15 else de_pe
 		"ferido":
 			return d + "0"
 		"atordoado", "preso":
@@ -956,11 +1010,9 @@ func _quadro() -> String:
 			return a + str(mini(2, int((1.0 - t / T.wind) * 3.0)))
 		"investida":
 			return w + str(int(dist / (T.stride * 0.8)) % 6)
-		"persegue":
-			return w + str(int(dist / T.stride) % 6)
-		"parado":
-			return w + str(int(dist / T.stride) % 6) if andando else w + "0"
-	return w + "0"
+		"persegue", "parado":
+			return w + str(int(dist / T.stride) % 6) if mexeu > 0.0 else de_pe
+	return de_pe
 
 
 ## folhas de 9 quadros dos mobs novos
@@ -990,25 +1042,120 @@ func _quadro9(a: String, w: String, d: String) -> String:
 		"mira":
 			return a + str(mini(3, int((1.0 - t / T.wind) * 4.0)))
 		"persegue", "investida":
-			return anda if mexeu > 0.0 or not T.has("guarda") else de_pe
+			return anda if mexeu > 0.0 else de_pe
 		"parado":
 			return anda if mexeu > 0.0 else de_pe
 	return de_pe
 
 
+const PARADO_T := [0.34, 0.26, 0.36, 0.26]
+
+## parado respirando (p0-p3) e os desenhos entre uma ação e outra; "" = segue a folha antiga.
+## Só troca o desenho: os tempos de preparo, golpe e volta são os mesmos.
+func _passagem() -> String:
+	var p: String = T.w + "_p"
+	if no_ar or estado == "morto" or not QP.QUADROS.has(p + "0"):
+		return ""
+	var ordem: Array = [0, 1, 3] if T.w in ["NBw", "NKw"] else [0, 1, 2, 3]   # nestes dois o terceiro desenho muda a roupa
+	var ciclo := 0.0
+	for k in ordem.size():
+		ciclo += PARADO_T[k]
+	var u := fmod(tempo + fase, ciclo)
+	var parado: String = p + "0"
+	for k in ordem.size():
+		if u < PARADO_T[k]:
+			parado = p + str(ordem[k])
+			break
+		u -= PARADO_T[k]
+	if T.w == "NBw":   # as passagens dele saíram sem as mangas: ficam só os desenhos de parado
+		return parado if estado == "sp" or (estado in ["parado", "persegue", "investida"] and mexeu <= 0.0) or (estado == "recupera" and 1.0 - t / T.rec > 0.75) else ""
+	var arco: bool = T.w == "NQw"
+	var golpe8: bool = Q2.QUADROS.has(T.w + "_g0") and not alt_b and not T.has("thrower")
+	match estado:
+		"parado", "persegue", "investida":
+			if mexeu > 0.0:
+				return p + "4" if muda_t < 0.11 and not de_re and not arco and estado != "investida" else ""
+			return p + "5" if muda_t < 0.17 and not de_re and not arco else parado
+		"sp":
+			return parado
+		"prepara":
+			return p + "6" if not alt_b and not arco and 1.0 - t / wt < 0.2 else ""
+		"mira":
+			var f: float = 1.0 - t / T.wind
+			if arco:
+				return ""
+			return p + "6" if f < 0.2 and not T.has("thrower") else ""
+		"recupera":
+			var f: float = 1.0 - t / T.rec
+			if golpe8 and f < (0.55 if arco else 0.6):
+				return ""
+			if arco:
+				return p + "7" if f < 0.8 else parado
+			if alt_b or T.has("thrower"):
+				return "" if t > T.rec - 0.15 else parado
+			if f > 0.68:
+				return p + "7"
+			return T.a + "5" if T.get("n", 6) != 9 else ""
+	return ""
+
+
+## andar, golpe e queda com 8 desenhos; "" = este mob ainda não tem a folha e segue a antiga.
+## Os tempos são os mesmos de antes: a queda de 8 desenhos dura o que durava a de 6.
+func _lote2() -> String:
+	var w: String = T.w
+	if estado == "morto" or estado in ["ferido", "atordoado", "preso"]:
+		if alt_b or not Q2.QUADROS.has(w + "_d0"):
+			return ""
+		var bruto: bool = w == "NBw"   # nele o primeiro desenho saiu sem as mangas e os dois últimos já queimando
+		if estado == "morto":
+			var k := mini(7, int(morto_t * 12.0))
+			return w + "_d%d" % (clampi(k, 1, 5) if bruto else k)
+		if estado == "ferido":
+			return w + ("_d1" if bruto else "_d0")
+		return w + "_d1" if bruto or int(tempo * 3.0) % 2 == 0 else w + "_d0"
+	if no_ar:
+		return ""
+	match estado:
+		"prepara", "mira", "golpe", "recupera":
+			if alt_b or T.has("thrower") or not Q2.QUADROS.has(w + "_g0"):
+				return ""
+			match estado:
+				"prepara":
+					return w + "_g%d" % mini(3, int((1.0 - t / wt) * 4.2))
+				"mira":
+					return w + "_g%d" % mini(4, int((1.0 - t / T.wind) * 6.0))
+				"golpe":
+					return w + ("_g4" if t > 0.09 else "_g5")
+			var f: float = 1.0 - t / T.rec
+			if T.has("archer"):
+				return w + ("_g5" if f < 0.18 else ("_g6" if f < 0.36 else "_g7"))
+			return w + ("_g6" if f < 0.3 else "_g7")
+		"persegue", "parado", "investida":
+			if mexeu <= 0.0 or not Q2.QUADROS.has(w + "_a0"):
+				return ""
+			if T.get("float", false):   # quem flutua não dá passo: o pano ondula no tempo
+				return w + "_a%d" % (int((tempo + fase) * 9.0) % 8)
+			# a volta completa (dois passos) cobre o mesmo chão de antes; quem dava passo curto demais patinava
+			var volta: float = maxf(float(T.stride) * (T.ciclo[1] if T.has("ciclo") else T.get("n", 6)), float(T.h) * 0.8)
+			if estado == "investida":
+				volta *= 0.8
+			return w + "_a%d" % (int(dist * 8.0 / volta) % 8)
+	return ""
+
+
 func _mostrar() -> void:
 	var nome := _quadro()
-	if not Q.QUADROS.has(nome):
+	var novo: bool = Q2.QUADROS.has(nome)
+	var passagem: bool = novo or QP.QUADROS.has(nome)
+	if not passagem and not Q.QUADROS.has(nome):
 		nome = T.w + "0"
-	var q: Array = Q.QUADROS[nome]
+	var q: Array = Q2.QUADROS[nome] if novo else (QP.QUADROS[nome] if passagem else Q.QUADROS[nome])
 	sprite.texture = load("res://assets/inimigos/%s.webp" % q[5])
 	sprite.region_rect = Rect2(q[0], q[1], q[2], q[3])
-	sprite.offset = Vector2(-q[4], -q[3])
+	sprite.offset = Vector2(-q[4], -q[3] - (q[6] if passagem else 0.0))
 	sprite.scale = Vector2(ESCALA * lado, ESCALA) * T.get("sc", 1.0) * TAMANHO   # sc: mobs novos desenhados maiores
-	if q.size() > 6 and estado == "morto":
+	if not passagem and q.size() > 6 and estado == "morto":
 		sprite.scale *= q[6]   # a folha desenha o corpo caído menor que em pé
-	if T.has("guarda") and mexeu <= 0.0 and estado in ["parado", "persegue"]:
-		sprite.scale.y *= 1.0 + sin(tempo * 3.2 + fase) * 0.008   # respira
 	# fantasma flutua; brutamontes inclina o corpo no golpe (swing)
 	sprite.position.y = sin(tempo * 2.2 + fase) * 12.0 if T.get("float", false) and estado != "morto" else 0.0
 	sprite.rotation = 0.0
@@ -1020,12 +1167,13 @@ func _mostrar() -> void:
 	var m := sprite.material as ShaderMaterial
 	if flash > 0.0:
 		m.set_shader_parameter("cor", Color.WHITE)
-		m.set_shader_parameter("quanto", 0.55)
+		m.set_shader_parameter("quanto", 0.3)
 	elif estado == "prepara" or estado == "mira":
 		var cor: Color = golpe.cor if estado == "prepara" else Color("ffdc3c")
 		var dur := wt if estado == "prepara" else float(T.wind)
 		m.set_shader_parameter("cor", cor)
-		m.set_shader_parameter("quanto", minf(0.3, (1.0 - t / dur) * 0.34))
+		# na roupa preta do arqueiro o amarelo somado parecia erro de cor (QA, item 8): a mira brilha bem menos
+		m.set_shader_parameter("quanto", minf(0.3, (1.0 - t / dur) * 0.34) if estado == "prepara" else minf(0.07, (1.0 - t / dur) * 0.08))
 	elif estado == "atordoado":
 		m.set_shader_parameter("cor", Color("ffd040"))
 		m.set_shader_parameter("quanto", 0.25 + sin(tempo * 12.0) * 0.15)

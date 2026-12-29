@@ -15,7 +15,6 @@
 [ext_resource type="Script" path="res://objetos/agua.gd" id="agua"]
 [ext_resource type="Script" path="res://objetos/jizo.gd" id="jizo"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/po_fundo.webp" id="fundo"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio"]
 
@@ -215,12 +214,6 @@ tipo = "lanceiro"
 [node name="Fantasma3" parent="." instance=ExtResource("inimigo")]
 position = Vector2(5760, 650)
 tipo = "fantasma"
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(256, 400)
-script = ExtResource("fala")
-texto = "Não dá para ver quase nada. Fica com a espada pronta!"
-tempo = 3.5
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

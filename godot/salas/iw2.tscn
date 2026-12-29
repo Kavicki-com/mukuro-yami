@@ -15,7 +15,6 @@
 [ext_resource type="Script" path="res://objetos/chuva.gd" id="chuva"]
 [ext_resource type="PackedScene" path="res://objetos/lanterna.tscn" id="lanterna"]
 [ext_resource type="Script" path="res://objetos/veu.gd" id="veu"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/iw_fundo.webp" id="fundo"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio"]
 [ext_resource type="Script" path="res://objetos/cartografo.gd" id="cartografo"]
@@ -221,12 +220,6 @@ position = Vector2(128, 586)
 
 [node name="Hotaru" parent="." instance=ExtResource("hotaru")]
 position = Vector2(18, 566)
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(1920, 400)
-script = ExtResource("fala")
-texto = "O dojo está fechado, mas a lanterna ainda acende. Vamos descansar."
-tempo = 3.5
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

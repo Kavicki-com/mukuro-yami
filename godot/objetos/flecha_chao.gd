@@ -55,5 +55,5 @@ func _process(delta: float) -> void:
 	var d: Vector2 = mk.global_position - global_position
 	if absf(d.x) < 70.0 and d.y > -40.0 and d.y < 200.0 and Progresso.pegar_flecha():
 		Efeitos.de(self).numero(global_position + Vector2(0, -60), "Flecha %d/%d" % [Progresso.flechas, Progresso.flechas_max], Color("ffd36b"))
-		Sons.tocar("kCloth3", 0.4, 60, 1.5)
+		Sons.cena("flechap")
 		queue_free()

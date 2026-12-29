@@ -32,15 +32,7 @@ func _process(rdt: float) -> void:
 		if pausa <= 0.0:
 			pausa = 0.0
 	tremor = maxf(0.0, tremor - rdt * 40.0)
-	if not _seq.is_empty():
-		_seq_t += rdt
-		if _seq_t >= _seq[0][2]:
-			_seq_t = 0.0
-			_seq.pop_front()
-			if _seq.is_empty():
-				_clarao.color.a = 0.0
-			else:
-				_seq_passo()
+	_descanso = maxf(0.0, _descanso - rdt)
 	if _clarao_t < _clarao_d:
 		_clarao_t += rdt
 		_clarao.color.a = _clarao_a * maxf(0.0, 1.0 - _clarao_t / _clarao_d)
@@ -55,8 +47,11 @@ func dt(delta: float) -> float:
 	return 0.0 if pausa > 0.0 else delta * lento
 
 
+## Os números de quem chama são os do HTML; aqui o golpe comum quase não treme e só o impacto grande sacode
+## (QA de 24/12/2026, item 6). O ajuste do menu multiplica o resto.
 func tremer(forca: float) -> void:
-	tremor = maxf(tremor, forca)
+	var k := 0.2 if forca < 10.0 else (0.4 if forca < 20.0 else 0.65)
+	tremor = maxf(tremor, forca * k * Ajustes.tremor)
 
 
 ## deslocamento da câmera neste instante (mesma fórmula do HTML)
@@ -66,36 +61,23 @@ func deslocamento() -> Vector2:
 
 
 ## sequência de clarões (flashSeq no HTML): [[cor ou null, alfa, duração, some?], ...]
-var _seq: Array = []
-var _seq_t := 0.0
-
-
+## Piscar várias vezes seguidas é risco para quem tem epilepsia fotossensível: toca só o último clarão, que some devagar.
 func sequencia(passos: Array) -> void:
-	_seq = passos.duplicate()
-	_seq_t = 0.0
-	_seq_passo()
+	var p: Array = passos[-1]
+	_descanso = 0.0
+	clarao(p[0], p[1], maxf(p[2], 0.5))
 
 
-func _seq_passo() -> void:
-	if _seq.is_empty():
-		return
-	var p: Array = _seq[0]
-	if p[0] == null:
-		_clarao.color.a = 0.0
-		_clarao_a = 0.0
-		_clarao_d = p[2]
-		_clarao_t = p[2]
-	elif p[3]:
-		clarao(p[0], p[1], p[2])
-	else:
-		_clarao.color = Color(p[0].r, p[0].g, p[0].b, p[1])
-		_clarao_a = p[1]
-		_clarao_d = p[2]
-		_clarao_t = p[2]   # fica fixo até o próximo passo
+const ENTRE_CLAROES := 0.5     # nunca mais de dois clarões por segundo
+var _descanso := 0.0
 
 
 func clarao(cor: Color, alfa: float, duracao: float) -> void:
+	if _descanso > 0.0:
+		return
+	_descanso = ENTRE_CLAROES
+	alfa *= 0.12 if Ajustes.menos_clarao else 0.5
 	_clarao.color = Color(cor.r, cor.g, cor.b, alfa)
 	_clarao_a = alfa
-	_clarao_d = duracao
+	_clarao_d = maxf(duracao, 0.25)
 	_clarao_t = 0.0

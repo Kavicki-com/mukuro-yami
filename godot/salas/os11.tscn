@@ -12,7 +12,6 @@
 [ext_resource type="Texture2D" path="res://assets/cenario/os_objetos.webp" id="os"]
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/os_fundo.webp" id="fundo"]
 [ext_resource type="Script" path="res://objetos/casa.gd" id="casa_gd"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio_gd"]
@@ -204,12 +203,6 @@ tipo = "arqueiro"
 [node name="LanceiroT7" parent="." instance=ExtResource("inimigo")]
 position = Vector2(3392, 202)
 tipo = "lanceiroT"
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(320, 400)
-script = ExtResource("fala")
-texto = "O caminho dos telhados deve ser mais calmo."
-tempo = 3
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

@@ -18,6 +18,11 @@ const FALAS := {
 	"feiticeiro": {"entrada": 1, "ataque": 2, "dor": 1, "morte": 1},
 	"ninja": {"entrada": 1, "ataque": 2, "dor": 1, "morte": 1},
 }
+## gravações que o Jorge tirou (29/12): número contado a partir de 0
+const FORA := {"mukuro_forte": [0], "fantasma_ataque": [0], "fantasma_dor": [1], "feiticeiro_ataque": [1],
+	"kunoichi_ataque": [2], "grande_ataque": [0], "grande_dor": [1]}
+## uma gravação no lugar de outra: a 2ª dor do inimigo grande virou a morte dele
+const EM_VEZ := {"grande_morte_0": "grande_dor_1"}
 const PESO := {"riso": 0, "ataque": 1, "cuidado": 2, "dor": 3, "susto": 3, "forte": 4, "consegui": 4, "mukuro": 4, "choro": 4, "entrada": 5, "morte": 6}
 # volume de cada um, em dB
 const VOLUME := {"mukuro": -8.0, "hotaru": -9.0, "inimigo": -11.0, "grande": -9.0, "kunoichi": -11.0, "fantasma": -9.0}
@@ -29,12 +34,16 @@ static var _ultimo_grito := -10000
 
 
 static func falar(no: Node2D, quem: String, fala: String, chance := 1.0, qual := -1) -> bool:
+	var fora: Array = FORA.get(quem + "_" + fala, [])
+	if fora.size() >= FALAS[quem][fala]:
+		return false
 	if randf() >= chance or not no.is_inside_tree():
 		return false
 	var p := no.get_node_or_null("Voz") as AudioStreamPlayer2D
 	if p == null:
 		p = AudioStreamPlayer2D.new()
 		p.name = "Voz"
+		p.bus = &"Efeitos"
 		p.position = Vector2(0, -150)
 		p.max_distance = 2600.0
 		p.panning_strength = 0.5
@@ -51,9 +60,12 @@ static func falar(no: Node2D, quem: String, fala: String, chance := 1.0, qual :=
 	var i := qual if qual >= 0 else randi() % n
 	if qual < 0 and n > 1 and i == p.get_meta(fala, -1):
 		i = (i + 1) % n
+	while i in fora:
+		i = (i + 1) % n
 	p.set_meta(fala, i)
 	p.set_meta("peso", PESO[fala])
-	p.stream = load("%s%s_%s_%d.wav" % [PASTA, quem, fala, i])
+	var nome := "%s_%s_%d" % [quem, fala, i]
+	p.stream = load(PASTA + EM_VEZ.get(nome, nome) + ".wav")
 	p.volume_db = VOLUME.get(quem, VOLUME_CHEFE)
 	p.pitch_scale = p.get_meta("tom") * randf_range(0.98, 1.02)
 	p.play()

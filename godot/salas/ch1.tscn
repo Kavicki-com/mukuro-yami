@@ -13,7 +13,6 @@
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="Script" path="res://objetos/agua.gd" id="agua"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/ch_jardim.webp" id="fundo"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio"]
 [ext_resource type="Script" path="res://objetos/espinho.gd" id="espinho"]
@@ -245,18 +244,6 @@ position = Vector2(18, 630)
 [node name="Samurai1" parent="." instance=ExtResource("inimigo")]
 position = Vector2(2080, 586)
 tipo = "samurai"
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(256, 400)
-script = ExtResource("fala")
-texto = "Uma casa de chá! Dá para sentir o cheiro daqui."
-tempo = 3.5
-
-[node name="Fala2" type="Node2D" parent="."]
-position = Vector2(1856, 400)
-script = ExtResource("fala")
-texto = "Tem alguém guardando a entrada…"
-tempo = 3
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

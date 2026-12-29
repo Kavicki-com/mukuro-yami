@@ -14,7 +14,6 @@
 [ext_resource type="Script" path="res://objetos/jizo.gd" id="jizo"]
 [ext_resource type="Script" path="res://objetos/portao.gd" id="portao"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/ch_jardim.webp" id="fundo"]
 [ext_resource type="Texture2D" path="res://assets/cenario/ch_andar.webp" id="f_ch_andar"]
 [ext_resource type="Texture2D" path="res://assets/cenario/ch_porao.webp" id="f_ch_porao"]
@@ -271,12 +270,6 @@ position = Vector2(18, 2358)
 [node name="Arqueiro1" parent="." instance=ExtResource("inimigo")]
 position = Vector2(1152, 1418)
 tipo = "arqueiro"
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(512, 400)
-script = ExtResource("fala")
-texto = "Uma escada até lá em cima. Tem alguém atirando!"
-tempo = 3.5
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

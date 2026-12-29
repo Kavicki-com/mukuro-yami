@@ -3,7 +3,7 @@ extends Node
 ## Continuar volta sempre para a última lanterna (Mapa.descanso), como depois de morrer.
 
 const ARQUIVO := "user://mukuro.save"
-const VERSAO := 1
+const VERSAO := 2
 const DE_PROGRESSO := ["liberados", "equipados", "onigiri", "poderes", "armas", "arma", "flechas", "flechas_max", "vida_extra", "amuletos", "usados", "fragmentos", "onigiri_max", "tempera"]
 
 var mortes := 0      # quantas vezes o Mukuro morreu (o Yomikage pergunta)
@@ -81,8 +81,32 @@ func ler() -> bool:
 		Progresso.armas = Progresso.ARMAS.ORDEM.duplicate()
 		if not p.has("flechas"):
 			Progresso.flechas = Progresso.flechas_max
+	if int(d.get("versao", 1)) < 2:
+		_passar_para_2()
 	Progresso.conferir_heranca()  # golpe de chefe só de chefe vencido
 	return true
+
+
+## versão 2 (28/12/2026): os baús de fragmento e dois de amuleto trocaram de conteúdo entre salas, e o portão de KY5
+## passou a depender da alavanca. Quem já abriu um baú trocado recebe o que ele guarda agora; ninguém perde nada.
+func _passar_para_2() -> void:
+	const VIDA := ["ky2", "bb8", "ch4", "po8", "ko9", "on11", "iw8", "fu11"]
+	const FOLEGO := ["vi3", "os6", "on10", "mi9"]
+	var abertos := {}
+	for k: String in Mapa.feito:
+		if k.contains("/Bau"):
+			abertos[k.get_slice("/", 0).to_lower()] = true
+	for par in [["vida", VIDA], ["folego", FOLEGO]]:
+		var n := 0
+		for s in par[1]:
+			if abertos.has(s):
+				n += 1
+		Progresso.fragmentos[par[0]] = maxi(int(Progresso.fragmentos.get(par[0], 0)), n)
+	for par in [["ky8", "cabaca"], ["ky6", "pente"]]:
+		if abertos.has(par[0]) and not Progresso.amuletos.has(par[1]):
+			Progresso.amuletos.append(par[1])
+	if Mapa.feito.has("luta_ky5") and (Mapa.feito.has("visitou/BB1") or Mapa.feito.has("visitou/bb1")):
+		Mapa.feito["alavanca_ky5"] = true
 
 
 ## tudo como no começo do jogo

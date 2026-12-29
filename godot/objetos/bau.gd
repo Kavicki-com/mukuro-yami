@@ -64,8 +64,7 @@ func _abrir() -> void:
 	aberto = true
 	t = 0.0
 	Mapa.feito[Mapa.chave(self)] = true
-	Sons.tocar("kCreak", 0.6, 40)
-	Sons.tocar("iBell1", 0.45, 20)
+	Sons.cena("bau")
 	Impacto.tremer(4.0)
 	if amuleto != "":
 		Progresso.ganhar_amuleto(amuleto)

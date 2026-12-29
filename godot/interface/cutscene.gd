@@ -177,6 +177,7 @@ func _acha(nome: String, pontos: Array) -> String:
 
 func _video(caminho: String) -> VideoStreamPlayer:
 	var v := VideoStreamPlayer.new()
+	v.bus = &"Efeitos"
 	if ResourceLoader.exists(caminho):
 		v.stream = load(caminho)
 	else:
@@ -343,6 +344,7 @@ func _som(caminho: String) -> void:
 		return
 	var s := AudioStreamPlayer.new()
 	s.stream = load(caminho)
+	s.bus = &"Musica"
 	s.finished.connect(s.queue_free)
 	_tudo.add_child(s)
 	s.play()
@@ -429,7 +431,7 @@ func _input(e: InputEvent) -> void:
 			_letras = l.get_total_character_count()
 			l.visible_characters = -1
 			return
-		Sons.tocar("kCloth1", 0.12, 40, 1.5)
+		Sons.cena("ui_fala")
 		_esconder_fala()
 		_fi += 1
 		_passou_t = _pt

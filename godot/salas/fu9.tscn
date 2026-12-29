@@ -15,7 +15,6 @@
 [ext_resource type="Script" path="res://objetos/portao.gd" id="portao"]
 [ext_resource type="Script" path="res://objetos/bau.gd" id="bau"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/fu_interior.webp" id="fundo"]
 [ext_resource type="Texture2D" path="res://assets/cenario/fu_interior.webp" id="f_fu_interior"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio"]
@@ -205,12 +204,6 @@ position = Vector2(4306, 630)
 [node name="Samurai1" parent="." instance=ExtResource("inimigo")]
 position = Vector2(1920, 522)
 tipo = "samurai"
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(4224, 400)
-script = ExtResource("fala")
-texto = "Por aqui os guardas trocavam de turno. Deve sair no pátio."
-tempo = 3.5
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

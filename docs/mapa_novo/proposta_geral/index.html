@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Mapas do Mukuro, proposta geral</title>
+<meta name="claude:search" content="Proposta de redesenho dos mapas de um jogo de samurai no estilo metroidvania: 11 regiões e 118 salas desenhadas em escala, com o que muda em cada uma, esboços das salas repetidas, atalhos entre regiões e as decisões pendentes. Visual noturno azul-escuro com vermelhão. Também: plano de level design, mapa do mundo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#12131f;--faixa:#1b1d2e;--op:#252840;--ink:#f3f1ec;--fraco:#b9bacb;--sol:#e2453c;--lenco:#74cbc7}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:70px}
+body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Shippori Mincho B1",Georgia,serif;font-weight:800;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5vw,50px)}h2{font-size:32px}h3{font-size:18px;margin:0 0 4px;line-height:1.3}p{margin:0;max-width:68ch}
+.g{padding-inline:max(16px,calc((100vw - 1240px)/2))}
+header{background:var(--sol);color:#fff;padding-block:32px 28px}header p{margin-top:12px;font-weight:500;font-size:17px}
+#mundo{background:var(--faixa);padding-block:26px 30px;display:flex;flex-wrap:wrap;gap:22px 26px;align-items:flex-end}
+#mundo a{color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;display:block;max-width:100%}#mundo a:hover{color:var(--lenco)}#mundo svg{display:block;max-width:100%;height:auto;margin-top:6px}
+section{padding-block:44px 8px}section>p,section>.sub{color:var(--fraco);margin:10px 0 18px}
+.d{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:22px 32px}.d p{color:var(--fraco)}
+nav{position:sticky;top:0;z-index:3;background:var(--bg);display:flex;gap:4px;overflow-x:auto;padding-block:8px;box-shadow:0 1px 0 #ffffff1c;scrollbar-width:thin}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:9px 12px;border-radius:6px;font-size:15px}nav a:hover{background:var(--op)}:focus-visible{outline:3px solid var(--lenco);outline-offset:2px}
+.mapa{overflow-x:auto;background:var(--faixa);border-radius:8px;padding:14px;margin-bottom:18px}.mapa svg{display:block;height:auto;margin:auto}
+.n{font-weight:700;color:var(--ink)}
+.r{columns:3 330px;column-gap:32px}.r div{break-inside:avoid;padding:9px 0;border-top:1px solid #2c2f47}.r p{color:var(--fraco);font-size:15px;line-height:1.45}.r b{font-weight:700}
+.e{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;margin:14px 0 34px}.e figure{margin:0}.e svg{display:block;width:100%;height:auto;background:#0b0c15;border-radius:6px}figcaption{font-size:15px;margin-top:6px}
+.t{border-collapse:collapse;width:100%}.t td{border-top:1px solid #2c2f47;padding:10px 12px 10px 0;vertical-align:top}.t td:first-child{font-weight:700;width:34%}
+footer{background:var(--sol);color:#fff;margin-top:48px;padding-block:34px 44px}footer ol{padding-left:22px;max-width:70ch}footer li{margin:12px 0}
+</style></head><body>
+<header class="g"><h1>Mapas do Mukuro, proposta geral</h1><p>As 118 salas continuam, com a mesma história e os mesmos prêmios. O que muda é a forma: hoje 24 têm mais de uma tela de altura; na proposta, <span id="alt"></span>. Nenhuma sala de prêmio repete outra, e as regiões passam a se ligar também por trás.</p></header>
+<div id="mundo" class="g"></div>
+<nav class="g" id="nav" aria-label="Seções"></nav>
+<main class="g">
+<section id="regras"><h2>O que vale para todas as regiões</h2><div class="d" style="margin-top:20px">
+<div><h3>Dois caminhos por sala</h3><p>Sala de passagem tem um caminho por cima e outro por baixo: um mais rápido e arriscado, outro mais seguro e com luta.</p></div>
+<div><h3>Prêmio se conquista</h3><p>Cada baú pede uma coisa: subir, fugir, achar, vencer ou usar um poder. Ele aparece antes de dar para alcançar.</p></div>
+<div><h3>Poder em três tempos</h3><p>Primeiro num lugar seguro, depois com perigo, depois junto com inimigos e outros poderes.</p></div>
+<div><h3>Inimigo faz parte do terreno</h3><p>Arqueiro cobre o salto, lanceiro segura a passagem, fantasma ataca na subida. Menos inimigo solto em chão reto.</p></div>
+<div><h3>Voltas até a lanterna</h3><p>O caminho afasta você da lanterna e abre um atalho de volta. Morrer custa caro só até achar o atalho.</p></div>
+<div><h3>Medidas do próprio Mukuro</h3><p>Pelo cálculo, ele pula cerca de 5,8 blocos de altura e 7,9 de distância. No caminho principal os saltos usam até 70% disso; nos opcionais, quase tudo.</p></div>
+</div></section>
+<section id="repetidas"><h2>As salas que eram iguais</h2><p>São esboços da ideia, ainda sem arte. O desenho final sai na montagem de cada região.</p><div id="esb"></div></section>
+<div id="regs"></div>
+<section id="atalhos"><h2>Passagens novas entre regiões</h2><p>Hoje o jogo é uma fila de 11 regiões. Estas quatro ligações dão motivo para voltar com poderes novos e encurtam o caminho.</p><table class="t"><tbody id="pt"></tbody></table></section>
+<section id="custo"><h2>O que isso exige</h2><div class="d" style="margin-top:20px">
+<div><h3>Refazer 114 salas</h3><p>KY1, KY10 e o dojo não mudam de forma, e a KY2 muda pouco. As outras são remontadas à mão, com as peças que já temos.</p></div>
+<div><h3>Programação nova</h3><p>Água que sobe e desce (Vila, Miyajima, depósito, torre alagada), sala escura com a luz da Hotaru, barris que descem sozinhos, plataformas que sobem por corda, vento e véu que volta a fechar.</p></div>
+<div><h3>Arte que pode faltar</h3><p>Elevador de carga com cordas, comporta, cargas penduradas, biombo e toldo. Antes de cada região eu confiro o que existe; se faltar, aviso e paro.</p></div>
+<div><h3>Risco nos chefes</h3><p>Eles foram feitos para chão reto. Cada arena precisa de teste com o chefe; se ele travar no relevo, o relevo cede.</p></div>
+</div></section></main>
+<footer class="g"><h2>O que preciso que você decida</h2><ol>
+<li><b>A direção geral.</b> As ideias das 11 regiões servem? Se alguma não servir, basta dizer qual.</li>
+<li><b>Dificuldade.</b> Proponho caminho principal médio e prêmios opcionais difíceis. A outra opção é o caminho principal já ser duro, como no Hollow Knight.</li>
+<li><b>Passagens entre regiões.</b> As quatro entram ou ficam de fora?</li></ol></footer>
+<script src="dados.js"></script><script>{
+const $=i=>document.getElementById(i),salas={},ordem=REGIOES;
+for(const r of REGIOES){r.l=r.salas.split("\n").map(t=>{const[c,nome,tx]=t.split("|"),[id,k]=c.split(" "),[x,y,w,h]=k.split(",").map(Number);return salas[id]={id,nome,tx,x,y,w,h}});
+ r.x0=Math.min(...r.l.map(s=>s.x));r.y0=Math.min(...r.l.map(s=>s.y));r.W=Math.max(...r.l.map(s=>s.x+s.w))-r.x0;r.H=Math.max(...r.l.map(s=>s.y+s.h))-r.y0;}
+const tudo=REGIOES.flatMap(r=>r.l);$("alt").textContent=tudo.filter(s=>s.h>1).length;
+const CEN={KY3:1,BB2:1,VI2:1,CH2:1,PO3:1,OS2:1,KO2:1,ON2:1,IW2:1,MI2:1,FU2:1,FU7:1},CHEFE={OS9:"Ōiwa",KO8:"Kagerō",ON8:"Mukade",IW7:"Ryūga",FU8:"Yomikage"};
+const mini=r=>{const k=9;return`<svg width="${r.W*k}" height="${r.H*k}" viewBox="0 0 ${r.W*k} ${r.H*k}" aria-hidden="true">${r.l.map(s=>`<rect x="${(s.x-r.x0)*k+.6}" y="${(s.y-r.y0)*k+.6}" width="${s.w*k-1.2}" height="${s.h*k-1.2}" rx="1.5" fill="${CHEFE[s.id]?"#e2453c":CEN[s.id]?"#f3f1ec":r.cor}"/>`).join("")}</svg>`};
+$("mundo").innerHTML=REGIOES.map(r=>`<a href="#${r.id}">${r.nome}${mini(r)}</a>`).join("");
+$("nav").innerHTML=[["regras","Regras"],["repetidas","Salas iguais"],...REGIOES.map(r=>[r.id,r.nome]),["atalhos","Passagens"],["custo","O que exige"]].map(([i,n])=>`<a href="#${i}">${n}</a>`).join("");
+function mapa(r){const k=56,X=s=>(s.x-r.x0)*k,Y=s=>(s.y-r.y0)*k;let o="";
+ for(const s of r.l){const c=CEN[s.id],b=CHEFE[s.id],p=DA[s.id]&&DA[s.id]!=="chave"?PODER[DA[s.id]]:"";
+  o+=`<rect x="${X(s)+2}" y="${Y(s)+2}" width="${s.w*k-4}" height="${s.h*k-4}" rx="5" fill="${b?"#e2453c":r.cor}" fill-opacity="${b?.75:.32}" stroke="${c?"#f3f1ec":r.cor}" stroke-width="${c?3:1.5}"/>`;
+  const ls=[s.id,...(s.w>1?quebra(s.nome,s.w*k-16):[])].slice(0,s.h>1?4:3);if(c)ls.push("Lanterna");if(b)ls.push("Chefe: "+b);if(p)ls.push("Dá: "+p);if(s.id==="OS5")ls.push("Dá: Chave do porto");
+  ls.forEach((t,i)=>{const forte=i===0||/^(Lanterna|Chefe|Dá)/.test(t);o+=`<text x="${X(s)+9}" y="${Y(s)+19+i*15}" font-size="13" font-weight="${forte?700:400}" fill="${/^(Dá)/.test(t)?"#74cbc7":"#f3f1ec"}">${t}</text>`});}
+ for(const t of r.lig.split(",")){const m=t.match(/^(\w+)([->])(\w+)(?: (\w+))?$/),a=salas[m[1]],b=salas[m[3]],ox0=Math.max(a.x,b.x),ox1=Math.min(a.x+a.w,b.x+b.w),oy0=Math.max(a.y,b.y),oy1=Math.min(a.y+a.h,b.y+b.h),g=m[4];
+  const v=ox1===ox0,x=((ox0+ox1)/2-r.x0)*k,y=((v?oy1-.28:(oy0+oy1)/2)-r.y0)*k;
+  o+=`<rect x="${x-(v?6:13)}" y="${y-(v?13:6)}" width="${v?12:26}" height="${v?26:12}" rx="3" fill="${!g?"#f3f1ec":g==="at"?"#ffb35c":"#74cbc7"}"/>`;
+ }
+ return`<div class="mapa"><svg width="${r.W*k}" viewBox="0 0 ${r.W*k} ${r.H*k}" style="min-width:${Math.min(r.W*k,r.W*46)}px;max-width:100%" role="img" aria-label="Mapa proposto de ${r.nome}" font-family="Zen Kaku Gothic New,system-ui,sans-serif">${o}</svg></div>`}
+function quebra(t,w){const m=Math.floor(w/7.2),l=[""];for(const p of t.split(" ")){if((l.at(-1)+" "+p).trim().length>m&&l.at(-1))l.push(p);else l[l.length-1]=(l.at(-1)+" "+p).trim()}return l}
+$("regs").innerHTML=REGIOES.map(r=>{const pd=r.lig.split(",").map(t=>t.match(/^(\w+)[->](\w+) (\w+)$/)).filter(m=>m&&m[3]!=="at");
+ return`<section id="${r.id}"><h2>${r.nome}</h2><p><span class="n">${r.ideia}</span> ${r.texto}</p>${mapa(r)}<p>Salas com mais de uma tela de altura: hoje ${r.altas} de ${r.l.length}, na proposta ${r.l.filter(s=>s.h>1).length}. Portas: brancas são livres, laranja são atalhos que abrem pelo outro lado${pd.length?`, verde-água pedem poder ou chave (${pd.map(m=>`${m[1]} e ${m[2]}: ${PODER[m[3]].toLowerCase()}`).join("; ")})`:""}.</p><div class="r">${r.l.slice().sort((a,b)=>a.id.slice(2)-b.id.slice(2)).map(s=>`<div><b>${s.id} ${s.nome}</b><p>${s.tx}</p></div>`).join("")}</div></section>`}).join("");
+const R=(l,f,e="")=>(l||[]).map(([x,y,w,h])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${e}/>`).join("");
+function esb([id,n,W,H,d]){const u=W/48;return`<figure><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Esboço da ${id}: ${n}">${R(d.a,"#2f6f9c")}${R(d.s,"#6b6f92")}${R((d.p||[]).map(p=>[...p,1]),"#c9a27a")}${R((d.t||[]).map(p=>[...p,1]),"none",`stroke="#ffb35c" stroke-width=".5" stroke-dasharray="1.4 .8"`)}${R((d.x||[]).map(p=>[...p,1]),"#ffb35c")}${(d.v||[]).map(([x,y,h])=>`<rect x="${x-.5}" y="${y}" width="1.6" height="${h}" fill="#a06be0"/>`).join("")}${(d.e||[]).map(([x,y,w])=>Array.from({length:Math.floor(w/2)},(_,i)=>`<path d="M${x+i*2} ${y}l1-3 1 3z" fill="#e2453c"/>`).join("")).join("")}${(d.r||[]).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.7" fill="#a06be0"/>`).join("")}${(d.b||[]).map(([x,y])=>`<rect x="${x-1}" y="${y-3.4}" width="2" height="3.4" rx=".8" fill="#e2453c"/>`).join("")}${(d.o||[]).map(([x,y])=>`<rect x="${x-1.5}" y="${y-3}" width="3" height="3" rx=".4" fill="#74cbc7"/>`).join("")}</svg><figcaption><b>${id}</b> ${n}</figcaption></figure>`}
+$("esb").innerHTML=ESBOCOS.map(([t,tx,l])=>`<h3>${t}</h3><p class="sub">${tx}</p><div class="e">${l.map(esb).join("")}</div>`).join("")+`<p class="sub">Verde-água: prêmio ou Buda. Vermelho: inimigo, chefe ou estaca. Laranja: piso que cede. Roxo: véu ou orbe. Azul: água.</p>`;
+$("pt").innerHTML=PONTES.map(p=>`<tr><td>${p[3]} e ${p[4]}</td><td>${p[5]} Liga ${p[0]} e ${p[1]} e pede: ${PODER[p[2]].toLowerCase()}.</td></tr>`).join("");
+}</script></body></html>

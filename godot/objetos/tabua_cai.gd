@@ -1,5 +1,5 @@
 extends StaticBody2D
-## Tábua podre: racha e solta lascas quando o Mukuro pisa, quebra em pedaços e volta depois de um tempo.
+## Tábua podre, com cara de tábua inteira: racha e solta lascas quando o Mukuro pisa, quebra em pedaços e volta depois de um tempo.
 
 @export var aguenta := 0.55
 @export var volta := 3.0
@@ -17,11 +17,19 @@ var _lasca := 0.0
 
 
 func _ready() -> void:
+	# a plataforma comum da região (peça de 6 com as pontas prontas, sem a 5ª coluna): inteira até ele pisar
+	var folha: Image = (load("res://assets/pecas/%s_plataformas.png" % regiao) as Texture2D).get_image()
+	if folha.is_compressed():
+		folha.decompress()
+	folha.convert(Image.FORMAT_RGBA8)
+	var inteira := Image.create(int(LARG), 64, false, Image.FORMAT_RGBA8)
+	for i in 5:
+		inteira.blit_rect(folha, Rect2i([1, 2, 3, 4, 6][i] * 64, 13 * 64, 64, 64), Vector2i(i * 64, 0))
 	_spr = Sprite2D.new()
-	_spr.texture = load("res://assets/pecas/%s_plataformas.png" % regiao)
+	_spr.texture = ImageTexture.create_from_image(inteira)
 	_spr.centered = false
 	_spr.region_enabled = true
-	_spr.region_rect = Rect2(704, 256, LARG, 64)
+	_spr.region_rect = Rect2(0, 0, LARG, 64)
 	_spr.position.y = -10
 	_spr.z_index = -1
 	add_child(_spr)
@@ -31,7 +39,7 @@ func _ready() -> void:
 		var c := Sprite2D.new()
 		c.texture = _spr.texture
 		c.region_enabled = true
-		c.region_rect = Rect2(704 + cortes[i], 256, cortes[i + 1] - cortes[i], 64)
+		c.region_rect = Rect2(cortes[i], 0, cortes[i + 1] - cortes[i], 64)
 		c.z_index = -1
 		c.visible = false
 		add_child(c)
@@ -73,7 +81,7 @@ func _physics_process(dt: float) -> void:
 		if mk != null and mk.is_on_floor() and absf(mk.global_position.y - global_position.y) < 12.0 \
 				and mk.global_position.x > global_position.x - 24.0 and mk.global_position.x < global_position.x + LARG + 24.0:
 			_t = 0.0
-			Sons.tocar("kCreak", 0.5, 40, 1.3)
+			Sons.cena("tabua1")
 		return
 	_t += dt
 	_spr.position = Vector2(sin(_t * 70.0) * 3.0, -10.0 + absf(sin(_t * 52.0)) * 3.0)
@@ -87,7 +95,7 @@ func _physics_process(dt: float) -> void:
 		_fora = volta
 		_quebrar()
 		_forma.set_deferred("disabled", true)
-		Sons.tocar("impSoft", 0.6, 40, 0.8)
+		Sons.cena("tabua2")
 		Efeitos.de(self).desenho("fx_lascas", global_position + Vector2(LARG / 2.0, 8), 0.6, 1, -PI / 2.0)
 
 
@@ -113,7 +121,6 @@ func _quebrar() -> void:
 		c[1] = Vector2(randf_range(-70, 70), randf_range(-120, 40))
 		c[2] = randf_range(-3.5, 3.5)
 		c[3] = ordem[i]
-	Sons.tocar("kChop", 0.5, 60, 0.8)
 
 
 func _voltar() -> void:

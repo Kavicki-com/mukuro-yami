@@ -12,7 +12,6 @@
 [ext_resource type="Texture2D" path="res://assets/cenario/on_objetos.webp" id="on"]
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/on_fundo.webp" id="fundo"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio"]
 [ext_resource type="Script" path="res://objetos/espinho.gd" id="espinho"]
@@ -274,12 +273,6 @@ tipo = "gancho"
 [node name="Veterano2" parent="." instance=ExtResource("inimigo")]
 position = Vector2(4480, 650)
 tipo = "veterano"
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(384, 400)
-script = ExtResource("fala")
-texto = "As barracas estão fechadas, mas tem gente armada entre elas."
-tempo = 3.5
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

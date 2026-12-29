@@ -57,7 +57,7 @@ func _process(delta: float) -> void:
 	var p: Vector2 = _mk.global_position
 	if _mk.cortando() and absf(global_position.x - (p.x + _mk.lado * 160.0)) < 130.0 and absf(global_position.y - (p.y - 170.0)) < 160.0:
 		Efeitos.de(self).desenho("bola_cortada", global_position, TAM * 1.1, _mk.lado)
-		Sons.variacao("iMetH", 3, 0.6, 40)
+		Sons.cena("rebate")
 		_fora = volta
 		return
 	if absf(global_position.x - p.x) < 60.0 and absf(global_position.y - (p.y - 140.0)) < 140.0 and _mk.inv <= 0.0:

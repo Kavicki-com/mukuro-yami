@@ -11,5 +11,5 @@ func _pronto() -> void:
 
 
 func _usar() -> void:
-	Sons.tocar("kCreak", 0.5, 30, 0.9)
+	Sons.cena("porta")
 	Mapa.ir(destino, entrada)

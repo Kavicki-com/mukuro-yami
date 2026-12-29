@@ -146,7 +146,7 @@ func abrir() -> void:
 			h.visible = false
 			_hud_escondida.append(h)
 	get_tree().paused = true
-	Sons.tocar("kCloth1", 0.35, 40, 1.1)
+	Sons.cena("ui_abre")
 	_tela.queue_redraw()
 
 
@@ -159,7 +159,7 @@ func fechar() -> void:
 		if is_instance_valid(h):
 			h.visible = true
 	_hud_escondida.clear()
-	Sons.tocar("kCloth3", 0.3, 40, 1.0)
+	Sons.cena("ui_fecha")
 	# o botão que fechou a tela não pode virar esquiva ou golpe quando o jogo volta
 	for i in 2:
 		await get_tree().physics_frame
@@ -273,7 +273,7 @@ func _input(e: InputEvent) -> void:
 func _trocar_aba(d: int) -> void:
 	aba = posmod(aba + d, ABAS.size())
 	aviso_t = 0.0
-	Sons.tocar("kFlip", 0.4, 40)
+	Sons.cena("ui_vira")
 
 
 func _mover(c: String) -> void:
@@ -299,7 +299,7 @@ func _mover(c: String) -> void:
 			_trocar_aba(1)
 	if som:
 		aviso_t = 0.0
-		Sons.tocar("kCloth1", 0.2, 60, 1.4)
+		Sons.cena("ui_move")
 
 
 ## última posição de rolagem do suporte (0 quando todas as armas cabem)
@@ -339,7 +339,7 @@ func _empunhar(k: String) -> void:
 	if mk != null:
 		mk.trocou_arma()
 	_mudou = true
-	Sons.tocar("kLatch", 0.45, 40, 1.2)
+	Sons.cena("ui_ok")
 
 
 func _alternar_amuleto(k: String) -> void:
@@ -363,13 +363,13 @@ func _alternar_amuleto(k: String) -> void:
 	if ho != null:
 		ho.vida = clampi(ho.vida + ho.VIDA_MAX - ho_antes, 1, ho.VIDA_MAX)
 	_mudou = true
-	Sons.tocar("kLatch", 0.45, 40, 1.2)
+	Sons.cena("ui_ok")
 
 
 func _avisar(txt: String) -> void:
 	aviso = txt
 	aviso_t = 3.0
-	Sons.tocar("impSoft", 0.45, 40, 1.2)
+	Sons.cena("ui_nao")
 
 
 # ---------- desenho ----------

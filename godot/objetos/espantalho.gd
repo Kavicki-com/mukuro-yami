@@ -47,6 +47,6 @@ func _revelar(mk: Node2D) -> Node2D:
 	get_parent().add_child(e)
 	Efeitos.de(self).desenho("fx_palha", global_position, 0.72)
 	Efeitos.de(self).desenho("poeira", global_position, 0.6)
-	Sons.tocar("kCloth3", 0.7, 40, 0.8)
+	Sons.cena("en_embosc")
 	queue_free()
 	return e

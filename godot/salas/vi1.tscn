@@ -14,7 +14,6 @@
 [ext_resource type="Script" path="res://objetos/agua.gd" id="agua"]
 [ext_resource type="Script" path="res://objetos/espantalho.gd" id="espantalho"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/vi_arrozal.webp" id="fundo"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio_gd"]
 
@@ -267,18 +266,6 @@ position = Vector2(18, 630)
 [node name="Capanga1" parent="." instance=ExtResource("inimigo")]
 position = Vector2(1312, 586)
 tipo = "capanga"
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(256, 400)
-script = ExtResource("fala")
-texto = "Os arrozais da vila… os canais são fundos, cuidado."
-tempo = 3.5
-
-[node name="Fala2" type="Node2D" parent="."]
-position = Vector2(2496, 400)
-script = ExtResource("fala")
-texto = "Esses espantalhos me dão arrepio."
-tempo = 3
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

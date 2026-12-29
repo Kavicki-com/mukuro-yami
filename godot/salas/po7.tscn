@@ -12,7 +12,6 @@
 [ext_resource type="Texture2D" path="res://assets/cenario/po_objetos.webp" id="po"]
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="Script" path="res://objetos/bau.gd" id="bau"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/po_fundo.webp" id="fundo"]
 
 [sub_resource type="RectangleShape2D" id="m0"]
@@ -124,12 +123,6 @@ position = Vector2(128, 650)
 
 [node name="Hotaru" parent="." instance=ExtResource("hotaru")]
 position = Vector2(18, 630)
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(512, 400)
-script = ExtResource("fala")
-texto = "Uma torre no meio da ponte. O que será que guardavam lá em cima?"
-tempo = 3.5
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

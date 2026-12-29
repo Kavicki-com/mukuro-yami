@@ -67,7 +67,7 @@ func _mostrar(_completa := true) -> void:
 	caixa.alignment = BoxContainer.ALIGNMENT_CENTER
 	caixa.add_theme_constant_override("separation", 28)
 	_tela.add_child(caixa)
-	for l in [[titulo, 64, Color("f3e6c8")], [texto, 28, Color("cfc6d8")], ["Enter · voltar ao castelo", 22, Color("8f86a0")]]:
+	for l in [[titulo, 64, Color("f3e6c8")], [texto, 28, Color("cfc6d8")], ["Enter / %s · voltar ao castelo" % preload("res://sistema/botoes.gd").nomes().direita, 22, Color("8f86a0")]]:
 		if l[0] == "":
 			continue
 		var r := Label.new()

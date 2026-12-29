@@ -13,7 +13,6 @@
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="Script" path="res://objetos/agua.gd" id="agua"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/mi_palco.webp" id="fundo"]
 [ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio"]
 
@@ -182,12 +181,6 @@ position = Vector2(18, 566)
 [node name="Fantasma1" parent="." instance=ExtResource("inimigo")]
 position = Vector2(512, 1162)
 tipo = "fantasma"
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(224, 400)
-script = ExtResource("fala")
-texto = "A maré sobe aqui dentro. Tem um caminho para cima e outro para baixo."
-tempo = 3.5
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

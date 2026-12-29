@@ -32,6 +32,6 @@ static func botao(pai: Node, texto: String, ao_apertar: Callable) -> Button:
 		s.modulate_color = Color.WHITE if estado != "normal" else Color(0.72, 0.72, 0.78)
 		b.add_theme_stylebox_override(estado, s)
 	b.pressed.connect(ao_apertar)
-	b.focus_entered.connect(func(): Sons.tocar("kCloth1", 0.2, 60, 1.4))
+	b.focus_entered.connect(func(): Sons.cena("ui_move"))
 	pai.add_child(b)
 	return b

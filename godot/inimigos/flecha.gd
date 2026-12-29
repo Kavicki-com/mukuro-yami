@@ -79,7 +79,7 @@ func _process(delta: float) -> void:
 		rotation = vel.angle()
 	if _bateu_no_chao(dt):
 		fx.desenho("poeira", global_position, 0.22)
-		Sons.tocar("impSoft", 0.3, 60, 1.4)
+		Sons.cena("flechac")
 		queue_free()
 		return
 	if mk != null and not mk.morto and mk.agarrado == null:
@@ -88,7 +88,7 @@ func _process(delta: float) -> void:
 		if mk.cortando() and absf(global_position.x - (p.x + mk.lado * 140.0)) < 130.0 and absf(global_position.y - (p.y - 170.0)) < 150.0:
 			fx.desenho("aparar", global_position, 0.4)
 			fx.numero(global_position + Vector2(0, -40), "Rebatida!", Color("e9d0ff"))
-			Sons.variacao("iMetH", 3, 0.6, 40)
+			Sons.cena("rebate")
 			queue_free()
 			return
 		var acerta: bool
@@ -190,7 +190,7 @@ func _orbe(dt: float, fx: Node) -> void:
 	if mk.cortando() and absf(global_position.x - (p.x + mk.lado * 160.0)) < 120.0 and absf(global_position.y - (p.y - 170.0)) < 140.0:
 		fx.desenho("bola_cortada", global_position, tamanho * 1.1, -1 if vel.x < 0.0 else 1)
 		fx.numero(global_position + Vector2(0, -40), "Rebatido!", Color("e9d0ff"))
-		Sons.variacao("iMetH", 3, 0.6, 40)
+		Sons.cena("rebate")
 		queue_free()
 		return
 	if t > 4.0:

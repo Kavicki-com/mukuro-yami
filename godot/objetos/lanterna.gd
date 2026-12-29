@@ -18,6 +18,7 @@ var mk: CharacterBody2D
 func _ready() -> void:
 	add_to_group("lanternas")
 	mk = get_tree().get_first_node_in_group("mukuro")
+	aviso.text = preload("res://sistema/botoes.gd").aviso(aviso.text)
 
 
 func _process(delta: float) -> void:

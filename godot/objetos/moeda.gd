@@ -54,7 +54,7 @@ func _process(delta: float) -> void:
 		r.collision_mask = 1
 		if vel.y > 0.0 and not get_world_2d().direct_space_state.intersect_ray(r).is_empty():
 			if vel.y > 200.0:
-				Sons.tocar("kLatch", 0.18, 60, 1.7)
+				Sons.cena("moedac")
 			vel = Vector2(vel.x * 0.5, -vel.y * 0.38)
 			para = global_position
 		global_position = para
@@ -63,6 +63,6 @@ func _process(delta: float) -> void:
 	var alvo := mk.global_position + Vector2(0, -140)
 	global_position = global_position.lerp(alvo, clampf(_puxa * _puxa * 6.0 * dt * 8.0, 0.0, 1.0))
 	if global_position.distance_to(alvo) < 50.0 or _puxa > 2.0:
-		Sons.tocar("kCoins", 0.4, 80, 1.2)
+		Sons.cena("moeda")
 		Efeitos.de(self).numero(alvo + Vector2(0, -190), "+1 ouro" if ouro else "+1 prata", Color("ffd36b") if ouro else Color("e4e8f0"))
 		queue_free()

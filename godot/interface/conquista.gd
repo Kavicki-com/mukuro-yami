@@ -22,16 +22,16 @@ const SELO_FIG := preload("res://assets/interface/inv/selo.png")
 const HABILIDADES := {
 	"pulo_duplo": {"kj": "蛍跳び", "nome": "Pulo do vaga-lume",
 		"desc": "Um segundo pulo no ar, com um clarão de vaga-lumes sob os pés. Alcança plataformas altas e corrige quedas.",
-		"como": "No ar, aperte pular de novo."},
+		"como": "No ar, aperte pular de novo ({pular})."},
 	"ar": {"kj": "空蝉", "nome": "Esquiva no ar",
 		"desc": "Rolamento no ar que deixa uma casca espectral para trás. Atravessa buracos largos sem pousar.",
-		"como": "No meio do pulo, aperte esquiva. Vale uma vez por pulo."},
+		"como": "No meio do pulo, aperte esquiva ({esquiva}). Vale uma vez por pulo."},
 	"parede": {"kj": "鴉爪", "nome": "Garra do corvo",
 		"desc": "Agarra paredes de bambu e de pedra e pula de uma para outra, subindo poços estreitos.",
-		"como": "No ar, segure para o lado da parede e pule para subir."},
+		"como": "No ar, segure para o lado da parede e pule ({pular}) para subir."},
 	"veu": {"kj": "帳斬り", "nome": "Corte do véu",
 		"desc": "Corte carregado de luz de vaga-lume que rasga as barreiras de maldição roxa. A barreira cortada não volta.",
-		"como": "Segure o ataque, segure ↑ e solte."},
+		"como": "Segure o ataque ({golpe}), segure ↑ e solte."},
 	"garca": {"kj": "鷺歩き", "nome": "Passo da garça",
 		"desc": "Corre sobre a água enquanto houver fôlego, deixando círculos de luz a cada passo. Sem fôlego, afunda.",
 		"como": "Corra sobre a água. Gasta fôlego."},
@@ -287,7 +287,7 @@ func _desenhar() -> void:
 	if a > 0.0:
 		var y := y0 + 520 + 10.0 * (1.0 - a)
 		_tela.draw_string(_f, Vector2(TEXTO_X, y), "Como usar", HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color(SUMI_FRACO, SUMI_FRACO.a * a))
-		_tela.draw_multiline_string(_f, Vector2(TEXTO_X, y + 44), _dados.get("como", ""), HORIZONTAL_ALIGNMENT_LEFT, TEXTO_L, 32, 3, Color(VERMELHAO, a))
+		_tela.draw_multiline_string(_f, Vector2(TEXTO_X, y + 44), _como(), HORIZONTAL_ALIGNMENT_LEFT, TEXTO_L, 32, 3, Color(VERMELHAO, a))
 	# vaga-lumes subindo, por cima de tudo
 	var forca := _entra(0.2, 0.8)
 	for l in _lumes:
@@ -301,6 +301,13 @@ func _desenhar() -> void:
 	a = _entra(_t_pode, 0.3)
 	if a > 0.0 and _saindo < 0.0:
 		var pulso := 0.75 + 0.25 * sin((_t - _t_pode) * 3.2)
-		var com_controle := not Input.get_connected_joypads().is_empty()
-		var botao: String = BOTOES.nomes().direita if com_controle else "Enter ou J"
+		var botao := "Enter, J ou %s (controle)" % BOTOES.nomes().direita
 		_tela.draw_string(_f, Vector2(0, FOLHA.end.y + 52), "%s: continuar" % botao, HORIZONTAL_ALIGNMENT_CENTER, tela.x, 26, Color(CREME, a * pulso))
+
+
+## o comando, com a tecla e o botão do controle no lugar de {pular}, {esquiva} e {golpe}
+func _como() -> String:
+	var t: String = _dados.get("como", "")
+	for a in ["pular", "esquiva", "golpe"]:
+		t = t.replace("{%s}" % a, BOTOES.tecla(a))
+	return t

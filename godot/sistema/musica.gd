@@ -7,7 +7,13 @@ extends Node
 
 const PASTA := "res://assets/sons/musica/"
 ## volume geral. Os arquivos já saem com o volume do HTML (MUS_VOL .11, eco .22, master .9): 0 dB = igual ao HTML
+const MINI := preload("res://inimigos/mini_chefe.gd")
 const VOLUME_DB := 0.0
+## as músicas novas saem todas em -18 LUFS (tools/musicas.js); aqui descem para perto do volume das antigas (-27 a -30),
+## senão cobrem os efeitos. O zumbido novo desce até o nível do antigo (-39 e -52).
+const NOVA_DB := -8.0
+const ZUMBIDO_NOVO_DB := -21.0
+const SOMBRIO_NOVO_DB := -30.0
 const ABAFADO_DB := -8.0       # quanto desce com abafar(true). No HTML a pausa não mexia na música
 const TROCA := 1.5             # troca de tema em segundos (no HTML o peso de cada trilha anda 10% a cada 90 ms)
 const CALA := 0.1              # a abertura cala a música de uma vez (HTML l.1243: ganho a 0 com constante de .03 s)
@@ -22,7 +28,10 @@ const BATALHA := {
 	"os": "batalha_os", "ko": "batalha_vi", "on": "batalha_on", "iw": "batalha_po", "mi": "batalha_mi",
 	"fu": "batalha_fu",
 }
-## tema de chefe: só existe para as regiões que têm chefe; nas outras (sala de teste) vale o de Osaka
+## músicas novas, com instrumentos (docs/sons/musicas_gemini): <tema>.ogg ganha do .wav antigo. Pedido do Jorge (29/12):
+## todos os chefes com o mesmo tema ("chefe"), todos os subchefes com outro ("subchefe") e o Yomikage com o dele ("yomikage").
+## Enquanto o arquivo novo não existe, toca o antigo.
+## tema de chefe antigo: só existe para as regiões que têm chefe; nas outras (sala de teste) vale o de Osaka
 const CHEFE := {"os": "chefe_os", "ko": "chefe_ko", "on": "chefe_on", "iw": "chefe_iw"}
 ## zumbido (drone do HTML): nível por situação; os arquivos foram gravados no nível .04 (e .045 × .35 o sombrio)
 const ZUMBIDO := {"final": 0.065, "chefe": 0.052, "fu": 0.045, "ch": 0.022, "titulo": 0.035, "resto": 0.04}
@@ -41,6 +50,7 @@ var _eg := 0.0                # parte sombria do zumbido (final e Fukuoka)
 var _zumbido: AudioStreamPlayer
 var _sombrio: AudioStreamPlayer
 var _arquivos := {}
+var _onde := {}                # música nova: ponto em que cada tema parou, para continuar dali
 
 
 func _ready() -> void:
@@ -127,8 +137,9 @@ func _process(delta: float) -> void:
 	for i in range(_vozes.size() - 1, -1, -1):
 		var v: Dictionary = _vozes[i]
 		v.v = move_toward(v.v, v.alvo, delta / maxf(v.dur, 0.01))
-		v.p.volume_linear = v.v * geral
+		v.p.volume_linear = v.v * geral * _ajuste(v.tema, NOVA_DB)
 		if v.alvo <= 0.0 and v.v <= 0.0:
+			_onde[v.tema] = v.p.get_playback_position()
 			v.p.stop()
 			v.p.queue_free()
 			_vozes.remove_at(i)
@@ -154,7 +165,13 @@ func _escolher(cena: Node) -> String:
 	_regiao = nome.left(2) if BATALHA.has(nome.left(2)) else "ky"
 	for c in get_tree().get_nodes_in_group("chefes"):
 		if c is Node2D and c.get("estado") != "morto" and absf(c.global_position.x - mk.global_position.x) < PERTO_CHEFE:
-			return "final" if c.get("tipo") == "feiticeiro" else String(CHEFE.get(_regiao, "chefe_os"))
+			if c.get("tipo") == "feiticeiro":
+				return "yomikage" if _nova("yomikage") else "final"
+			return "chefe" if _nova("chefe") else String(CHEFE.get(_regiao, "chefe_os"))
+	if _nova("subchefe"):
+		for e in get_tree().get_nodes_in_group("inimigos"):
+			if e is Node2D and e.get_script() == MINI and not (e.get("estado") in ["parado", "morto"]) and absf(e.global_position.x - mk.global_position.x) < PERTO_CHEFE:
+				return "subchefe"
 	if not get_tree().paused:   # na pausa a batalha volta para a exploração (HTML: fight && !G.paused)
 		for e in get_tree().get_nodes_in_group("inimigos"):
 			if e is Node2D and e.get("estado") in LUTANDO and absf(e.global_position.x - mk.global_position.x) < PERTO_LUTA:
@@ -187,13 +204,25 @@ func _trocar(tema: String, fade: float) -> void:
 	if p == null:
 		return
 	p.volume_linear = 0.0
-	p.play(ponto * p.stream.get_length())
+	# as novas não têm o mesmo compasso: a da região continua de onde parou, as de luta entram do começo
+	if _nova(tema):
+		p.play(_onde.get(tema, 0.0) if BATALHA.has(tema) else 0.0)
+	else:
+		p.play(ponto * p.stream.get_length())
 	_vozes.append({"tema": tema, "p": p, "v": 0.0 if fade > 0.0 else 1.0, "alvo": 1.0, "dur": fade})
+
+
+func _ajuste(tema: String, db: float) -> float:
+	return db_to_linear(db) if _nova(tema) else 1.0
+
+
+func _nova(tema: String) -> bool:
+	return ResourceLoader.exists(PASTA + tema + ".ogg")
 
 
 func _player(tema: String) -> AudioStreamPlayer:
 	if not _arquivos.has(tema):
-		var caminho := PASTA + tema + ".wav"
+		var caminho := PASTA + tema + (".ogg" if _nova(tema) else ".wav")
 		_arquivos[tema] = load(caminho) if ResourceLoader.exists(caminho) else null
 		if _arquivos[tema] == null:
 			push_warning("Musica: não achei " + caminho)
@@ -202,6 +231,7 @@ func _player(tema: String) -> AudioStreamPlayer:
 	var p := AudioStreamPlayer.new()
 	p.stream = _arquivos[tema]
 	p.volume_linear = 0.0
+	p.bus = &"Musica"
 	add_child(p)
 	return p
 
@@ -212,18 +242,18 @@ func _zumbir(delta: float, geral: float) -> void:
 	var nivel: float = ZUMBIDO.resto
 	if _tema == "" or _tema == "abertura":
 		nivel = 0.0
-	elif _tema == "final":
+	elif _tema == "final" or _tema == "yomikage":
 		nivel = ZUMBIDO.final
-	elif _tema.begins_with("chefe_"):
+	elif _tema.begins_with("chefe") or _tema == "subchefe":
 		nivel = ZUMBIDO.chefe
 	elif _regiao == "fu" or _regiao == "ch":
 		nivel = ZUMBIDO[_regiao]
 	elif _tema == "titulo":
 		nivel = ZUMBIDO.titulo
-	var sombrio := _tema == "final" or (_tema != "" and _regiao == "fu")
+	var sombrio := _tema == "final" or _tema == "yomikage" or (_tema != "" and _regiao == "fu")
 	_g += (nivel - _g) * (1.0 - exp(-delta / 1.5))
 	_eg += ((1.0 if sombrio else 0.0) - _eg) * (1.0 - exp(-delta / 2.0))
 	if _zumbido != null:
-		_zumbido.volume_linear = _g / 0.04 * geral
+		_zumbido.volume_linear = _g / 0.04 * geral * _ajuste("drone", ZUMBIDO_NOVO_DB)
 	if _sombrio != null:
-		_sombrio.volume_linear = _g / 0.045 * _eg * geral
+		_sombrio.volume_linear = _g / 0.045 * _eg * geral * _ajuste("drone_sombrio", SOMBRIO_NOVO_DB)

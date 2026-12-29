@@ -14,7 +14,6 @@
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="Script" path="res://objetos/agua.gd" id="agua"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Texture2D" path="res://assets/cenario/bb_fundo.webp" id="fundo"]
 [ext_resource type="Texture2D" path="res://assets/cenario/bb_meio.webp" id="meio"]
 [ext_resource type="Texture2D" path="res://assets/cenario/at_estruturas.webp" id="estr"]
@@ -235,12 +234,6 @@ position = Vector2(18, 630)
 [node name="Genin1" parent="." instance=ExtResource("inimigo")]
 position = Vector2(1792, 586)
 tipo = "genin"
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(384, 400)
-script = ExtResource("fala")
-texto = "Que vão largo! Pula e esquiva no ar."
-tempo = 3.5
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
 

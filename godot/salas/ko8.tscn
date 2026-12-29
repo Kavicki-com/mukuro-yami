@@ -14,7 +14,6 @@
 [ext_resource type="Script" path="res://objetos/portao.gd" id="portao"]
 [ext_resource type="Script" path="res://objetos/luta.gd" id="luta"]
 [ext_resource type="PackedScene" path="res://inimigos/chefe.tscn" id="chefe"]
-[ext_resource type="Script" path="res://objetos/fala.gd" id="fala"]
 [ext_resource type="Script" path="res://objetos/cena.gd" id="cena"]
 [ext_resource type="Texture2D" path="res://assets/cenario/ko_telhados.webp" id="fundo"]
 
@@ -140,13 +139,6 @@ position = Vector2(2642, 630)
 [node name="Kagero" parent="Luta" instance=ExtResource("chefe")]
 position = Vector2(1024, 650)
 tipo = "ninja"
-
-[node name="Fala1" type="Node2D" parent="."]
-position = Vector2(2688, 400)
-script = ExtResource("fala")
-depois_de = "cena/ko8_kagero_antes"
-texto = "Kagerō! Quando sumir na fumaça, sai de baixo. O corte vem do alto!"
-tempo = 4
 
 [node name="CenaAntes" type="Node2D" parent="."]
 position = Vector2(0, 400)
