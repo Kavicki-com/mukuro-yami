@@ -64,6 +64,7 @@ func _physics_process(delta: float) -> void:
 	_t = -1.0
 	_solta = 1.0
 	if em_cima or (mk != null and mk.is_on_floor() and absf(mk.global_position.y - global_position.y) < 16.0 and absf(mk.global_position.x - global_position.x - LARG / 2.0) < LARG / 2.0 + 24.0):
-		mk.velocity.y = -mk.PULO * sqrt(lanca) if "PULO" in mk else -1500.0 * sqrt(lanca)
+		mk.velocity.y = -mk.JV * sqrt(lanca)
+		mk.lancado = true
 		Sons.tocar("kCloth3", 0.7, 40, 1.1)
 		Efeitos.de(self).desenho("poeira", mk.global_position, 0.5)

@@ -83,6 +83,7 @@ const FOLEGO_VOLTA := 45.0
 const FOLEGO_ESPERA := 0.6
 const FOLEGO_ACERTO := 5.0
 const FERIDO_T := 0.3
+var lancado := false         # subindo pelo impulso do toldo: a altura não depende de segurar o pulo
 const MORTE_T := 2.6
 const BAU_T := 1.26           # abrindo o baú: 9 quadros
 const BAU_LONGE := 95.0       # distância do baú em que as mãos alcançam a tampa
@@ -623,7 +624,9 @@ func _physics_process(delta: float) -> void:
 		var g := GDN
 		if velocity.y < 0.0:
 			var subindo_golpe: bool = atk != null and atk.tec == "sobe"
-			g = GUP if Input.is_action_pressed("pular") or subindo_golpe else GUP_SOLTO
+			g = GUP if Input.is_action_pressed("pular") or subindo_golpe or lancado else GUP_SOLTO
+		else:
+			lancado = false
 		var v0 := velocity.y
 		v1 = minf(MAXF, velocity.y + g * dt)
 		velocity.y = (v0 + v1) * 0.5

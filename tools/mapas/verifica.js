@@ -14,7 +14,10 @@ const TS={};function pecas(f){if(TS[f])return TS[f];const t=fs.readFileSync('god
  return TS[f]=P}
 const S={};for(const f of fs.readdirSync(D)){const id=f.slice(0,-5);if(!/^[a-z]{2}\d+$/.test(id)||!f.endsWith('.tscn'))continue;const b=fs.readFileSync(D+f,'utf8').replace(/\r/g,'').split(/\n(?=\[)/);const ext={};
  for(const x of b){const m=x.match(/^\[ext_resource .*path="([^"]+)".* id="([^"]+)"/);if(m)ext[m[2]]=m[1]}
- const s=S[id]={id,sol:new Map(),um:[],E:{},portas:[],obj:[],agua:[],esp:[],trava:[],luta:null,w:0,h:0,t:0};
+ const s=S[id]={id,sol:new Map(),um:[],E:{},portas:[],obj:[],agua:[],esp:[],trava:[],fixo:[],luta:null,w:0,h:0,t:0};
+ {const tam={},ps={};for(const x of b){const r=x.match(/^\[sub_resource type="RectangleShape2D" id="([^"]+)"\]\nsize = Vector2\(([\d.]+), ([\d.]+)\)/);if(r)tam[r[1]]=[+r[2],+r[3]];
+   const q=x.match(/^\[node name="([^"]+)" type="StaticBody2D" parent="\."\]/);if(q&&!/^script = /m.test(x)){const m=x.match(/^position = Vector2\(([-\d.e]+), ([-\d.e]+)\)/m);ps[q[1]]=m?[+m[1],+m[2]]:[0,0]}
+   const c=x.match(/^\[node name="[^"]+" type="CollisionShape2D" parent="([^"]+)"\]/),h=(x.match(/^shape = SubResource\("([^"]+)"\)/m)||[])[1];if(c&&ps[c[1]]&&tam[h]){const m=x.match(/^position = Vector2\(([-\d.e]+), ([-\d.e]+)\)/m),X=ps[c[1]][0]+(m?+m[1]:0),Y=ps[c[1]][1]+(m?+m[2]:0),[w,a]=tam[h];s.fixo.push({n:c[1],x0:X-w/2,x1:X+w/2,y0:Y-a/2,y1:Y+a/2})}}}
  for(const x of b){const l=x.split('\n')[0],n=(l.match(/^\[node name="([^"]+)"/)||[])[1],p=(l.match(/ parent="([^"]*)"/)||[])[1];if(!n)continue;const pr=k=>(x.match(new RegExp('^'+k+' = "?([^"\\n]*)','m'))||[])[1];
   const m=x.match(/^position = Vector2\(([-\d.e]+), ([-\d.e]+)\)/m),X=m?+m[1]:0,Y=m?+m[2]:0;const i=(l.match(/instance=ExtResource\("([^"]+)"\)/)||x.match(/^script = ExtResource\("([^"]+)"\)/m)||[])[1];const tp=(ext[i]||'').split('/').pop().split('.')[0];
   if(n=='Pecas'){const P=pecas(ext[x.match(/^tile_set = ExtResource\("([^"]+)"\)/m)[1]].split('/').pop());const B=Buffer.from(x.match(/PackedByteArray\("([^"]*)"\)/)[1],'base64');for(let o=2;o+12<=B.length;o+=12){const cx=B.readInt16LE(o),cy=B.readInt16LE(o+2),k=B.readUInt16LE(o+4)+':'+B.readUInt16LE(o+6)+':'+B.readUInt16LE(o+8);s.w=Math.max(s.w,cx+1);s.h=Math.max(s.h,cy+1);s.t=Math.min(s.t,cy);const q=P.get(k);if(!q)continue;if(q.um)s.um.push({x0:cx*T,x1:cx*T+T,y:cy*T+q.t,k:'p'});else s.sol.set(cx+','+cy,q.t)}continue}
@@ -37,7 +40,7 @@ const S={};for(const f of fs.readdirSync(D)){const id=f.slice(0,-5);if(!/^[a-z]{
  }}
 // ---------- física ----------
 const VAZ=[];const RUN=560,JV=1500,GUP=3000,GDN=4700,MAXF=1850,DV=1380,DT=.2,P2=1150,PP=1380,PE=640,PQ=260,dt=1/60,MX=34,ALT=238;
-function mundo(s,K,P){const tr=s.trava.filter(t=>!(t.poder?P.has(t.poder):K.has(t.chave)));const parede=[...tr];
+function mundo(s,K,P){const tr=s.trava.filter(t=>!(t.poder?P.has(t.poder):K.has(t.chave)));const parede=[...tr,...s.fixo];
  const ag=s.agua.map(a=>a.chave?{...a,y:a.y-(a.cheia!=K.has(a.chave)?a.sobe:0),sobe:0}:a).map(a=>({...a,baixa:a.y,alta:a.y-a.sobe}));
  const um=[...s.um];for(const b of s.boia||[]){const a0=s.agua.find(a=>a.n==b.de),a1=ag.find(a=>a.n==b.de);um.push({x0:b.x0,x1:b.x1,y:b.y+a1.y-a0.y,k:b.k,mov:1})}if(P.has('garca'))for(const a of ag)for(const y of a.sobe?[a.baixa,a.alta]:[a.baixa])um.push({x0:a.x0,x1:a.x1,y:y+12,k:'agua'+a.x0+y,ag:1,mov:a.sobe?1:0});
  const por=new Map();for(const u of um)for(let c=Math.floor(u.x0/T);c<=Math.floor((u.x1-1)/T);c++)(por.get(c)||por.set(c,[]).get(c)).push(u);

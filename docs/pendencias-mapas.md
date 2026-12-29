@@ -35,3 +35,7 @@ Começou em 29/12/2026. O que ficou faltando em cada região (arte que não exis
 ## Himeji
 - **Só jogando:** KO1, os dois vãos que pedem pulo duplo com esquiva no ar; KO4 e KO7, a subida longa com arqueiros; KO6, a emboscada que desce dos telhados; KO8, a Kagerō saltando entre os três telhados (cair custa 15 de vida); KO9, se dá para entender a pista da areia; KO12, sair do altar com a garra.
 - **Arte:** os riscos da areia do jardim (KO9) são linhas desenhadas pelo jogo, não uma pintura. As peças de telhado são as mesmas das outras regiões.
+
+## Onomichi
+- **Só jogando:** ON3, subir o muro com a garra e cair atrás dos inimigos; ON5, os toldos que lançam para cima (9 blocos, contra 5,8 do pulo; segurar ↓ não lança); ON7, os fantasmas que atravessam os muros; ON8, a luta com o Mukade entre as duas paredes; ON10, correr entre os véus antes que fechem; ON11, as telhas que cedem em meio segundo; ON12, os barris nos dois andares.
+- **Arte:** as telhas que caem (ON11) são vigas de madeira e estacas de bambu, porque não há telha solta. Os muros são blocos de madeira, sem pintura própria de muro.

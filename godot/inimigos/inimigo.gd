@@ -111,6 +111,7 @@ var alvo_h := false
 var rcd := 0.0
 var lado_mk := 0
 var casa := Vector2.ZERO
+var atravessa := false      # fantasma que passa pelas paredes (objetos/atravessa.gd)
 var casa_id := ""             # "ky2/Capanga1": para lembrar que já foi vencido
 var dorme := false             # vencido: fica guardado, invisível, até o próximo descanso
 var extra := false             # chamado no meio da luta: não deixa moeda nem volta
@@ -339,6 +340,9 @@ func _andar(dx: float, empurrado := false) -> bool:
 	if dx == 0.0:
 		return false
 	var nx := global_position.x + dx
+	if atravessa:
+		global_position.x = nx
+		return true
 	var frente := nx + signf(dx) * 40.0
 	# parede na frente (raio na altura da cintura)
 	var qp := PhysicsRayQueryParameters2D.create(global_position + Vector2(0, -60), Vector2(frente, global_position.y - 60.0))
