@@ -1,13 +1,15 @@
 // Onomichi: uma ladeira que se dobra. Becos estreitos, muros para subir e gatos nas saídas com segredo.
-const {estaca,junta,macico:M,pisos,cumes,refaz,espinho,C,sobe,funda,barril,cai}=require('../remonta.js');
-const piso=pisos('sacada'),cume=cumes('telhado');
+const {casaCheia,frente,estaca,junta,macico:M,pisos,cumes,refaz,espinho,C,sobe,funda,barril,cai}=require('../remonta.js');
+const piso=pisos('sacada'),cume=cumes('telhado'),casa=casaCheia('cumeeira');
+// sobrado com passagem embaixo: andar de cima maciço com telhado, térreo aberto entre esteios
+const sobrado=(x,r,base,w=9)=>junta(casa(x,r,w,base-6),{tabuas:[[x-1,base-6,w+2,6]]});
 const toldo=(n,x,r,ate)=>['toldo',n,x,r,[`pe = ${(ate-r)*64}.0`]];
 // escadaria: a luta é embaixo; quem sobe o muro com a garra passa por cima
 refaz('ON1',{w:72,h:27,base:23,fundo:'on',chao:[[10,15],[10,17],[14,19],[14,21],[24,23]],inicio:[2,15],
- ...junta(M([[21,5,3,10]]),{tabuas:[[21,15,3,4]],plats:[['sacada',25,7],['sacada',36,9],['sacada',47,11],['varanda',58,15]]}),
- enf:[['lampiao',5,15,.8],['carroca',15,17,.8],['tumulos',30,19,.9],['lampiao',44,21,.8],['cestos',53,23,1],['sinao',66,23,.9],['gato',50.5,11,.8]],
- objs:[espinho(61,23,3,'madeira')],
- inimigos:[['rato',28,19],['gancho',40,21],['rato',44,21],['veterano',55,23],['arqueiro',40,9]],
+ ...junta(casa(22,11,9,19),{plats:[['sacada',34,9],['sacada',47,11],['varanda',58,15]]}),
+ enf:[['lampiao',5,15,.8],['carroca',15,17,.8],['lampiao',44,21,.8],['cestos',53,23,1],['sinao',66,23,.9],['gato',50.5,11,.8]],
+ objs:[frente('Casa1',22,11,9,19),espinho(61,23,3,'madeira')],
+ inimigos:[['rato',16,17],['gancho',40,21],['rato',44,21],['veterano',55,23],['arqueiro',38,9]],
  entradas:[['Oeste',2,15],['Leste',70,23]],portas:[C('SaidaOeste',.2,'ko7','Leste'),C('SaidaLeste',71.8,'on2','Oeste')]});
 // a lanterna embaixo, a capela selada no alto, o poço que desce para os becos
 refaz('ON2',{w:48,h:41,base:37,fundo:'on',chao:[[10,17],[10,37],[4,99],[24,37]],inicio:[2,17],
@@ -19,10 +21,10 @@ refaz('ON2',{w:48,h:41,base:37,fundo:'on',chao:[[10,17],[10,37],[4,99],[24,37]],
  portas:[C('SaidaOeste',.2,'on1','Leste',-3,40),C('SaidaLeste',47.8,'on3','Oeste',33,12),C('SaidaAlto',47.8,'on10','Oeste',-9,39),{n:'Queda',x:22,y:43.3,w:5,h:3,d:'on6',e:'Cima'}]});
 // quatro muros entre os inimigos: subir, saltar e cair atrás deles
 refaz('ON3',{w:72,h:27,base:23,fundo:'onbeco',chao:[[72,23]],inicio:[2,23],
- ...junta(M([[15,3,3,15],[29,3,3,15],[43,3,3,15],[57,3,3,15]]),{tabuas:[15,29,43,57].map(x=>[x,18,3,5]),plats:[['degrau',10,19],['varanda',20,14],['varanda',34,12],['varanda',48,14],['degrau',61,19]]}),
- enf:[['cestos',5,23,1],['roupas',24,23,1],['carroca',37.5,23,.8],['cestos',52,23,1],['roupas',66,23,1]],
- tira:['TetoA','TetoB'],objs:[espinho(33.5,23,2,'madeira')],
- inimigos:[['rato',22,23],['gancho',26,23],['rato',38,23],['gancho',41,23],['samurai',52,23],['rato',64,23],['arqueiro',37,12]],
+ ...junta(casa(12,14,9,23),casa(31,12,9,23),casa(50,14,9,23),{plats:[['degrau',6,19],['degrau',61,19]]}),
+ enf:[['cestos',4,23,1],['roupas',27,23,1],['carroca',45,23,.8],['gato',18,14,.8],['lampiao',57,14,.7],['roupas',68,23,1]],
+ tira:['TetoA','TetoB'],objs:[frente('Casa1',12,14,9,23),frente('Casa2',31,12,9,23),frente('Casa3',50,14,9,23),espinho(24.5,23,2,'madeira')],
+ inimigos:[['rato',23,23],['gancho',27.5,23],['rato',43,23],['samurai',46.5,23],['gancho',54,14],['rato',65,23],['arqueiro',35.5,12]],
  entradas:[['Oeste',2,23],['Leste',70,23]],portas:[C('SaidaOeste',.2,'on2','Leste'),C('SaidaLeste',71.8,'on4','Topo')]});
 // seis telas de escada; o gato espera na saída que tem segredo
 refaz('ON4',{w:24,h:81,base:76,fundo:'onbeco',chao:[[24,76]],inicio:[2,10],
@@ -41,11 +43,11 @@ refaz('ON5',{w:72,h:27,base:23,fundo:'on',chao:[[72,23]],inicio:[2,23],
  entradas:[['Oeste',2,23],['Leste',70,23],['Cima',55,7]],portas:[C('SaidaOeste',.2,'on4','Leste'),C('SaidaLeste',71.8,'on12','Oeste'),sobe('SaidaCima',55,7,'on9','Baixo',7)]});
 // labirinto curto: três portas e uma alavanca que devolve à praça
 refaz('ON6',{w:96,h:27,base:23,fundo:'onbeco',chao:[[34,23],[7,99],[29,23],[8,99],[18,23]],inicio:[93.8,23],
- ...junta(M([[21,0,3,16],[46,2,3,16],[56,9,3,14]]),{tabuas:[[21,16,3,7],[46,18,3,5]],plats:[['degrau',5,19],['degrau',11,15],['degrau',5,11],['degrau',11,7],['varanda',49,13],['degrau',42,19],['degrau',60,18],['degrau',59,12],['pranchas',79,19],['pranchas',85,15],['pranchas',79,11],['pranchas',85,7]]}),
- enf:[['tumulos',16,23,1],['cestos',30,23,1],['roupas',44,23,1],['gato',52,13,.9],['carroca',67,23,.9],['cestos',91,23,1]],
- objs:[funda('Canal1',34,7,23.6,300),funda('Canal2',63+7,8,23.6,300)],
+ ...junta(M([[21,0,3,16],[0,0,10,2],[17,0,4,2]]),casa(47,14,9,23),{tabuas:[[0,2,21,21],[21,16,3,7]],plats:[['degrau',5,19],['degrau',11,15],['degrau',5,11],['degrau',11,7],['degrau',41,19],['degrau',58,19],['pranchas',79,19],['pranchas',85,15],['pranchas',79,11],['pranchas',85,7]]}),
+ enf:[['tumulos',16,23,1],['cestos',30,23,1],['roupas',44,23,1],['gato',54,14,.9],['carroca',67,23,.9],['cestos',91,23,1]],
+ objs:[frente('Casa1',47,14,9,23),funda('Canal1',34,7,23.6,300),funda('Canal2',63+7,8,23.6,300)],
  tira:['TetoB'],onde:{Alavanca:[27,23],PortaoTemplo:[22.5,23],TetoA:[22.5,-22,0]},
- inimigos:[['rato',31,23],['gancho',52,23],['rato',61,23],['fantasma',64,20],['gancho',82,23],['rato',88,23],['arqueiro',51.5,13]],
+ inimigos:[['rato',31,23],['gancho',60,23],['rato',63.5,23],['fantasma',64,20],['gancho',82,23],['rato',88,23],['arqueiro',50.5,14]],
  entradas:[['Leste',93.8,23],['Cima',13.5,7],['Telhado',87.5,7]],muros:[['ParedeEsquerda',-.5,-40,28]],
  portas:[C('SaidaLeste',95.8,'on4','Meio'),sobe('SaidaCima',13.5,7,'on2','Baixo',7),sobe('SaidaTelhado',87.5,7,'on11','Buraco',7)]});
 // três terraços alagados; os fantasmas passam pelos muros, você sobe por eles
@@ -57,8 +59,9 @@ refaz('ON7',{w:72,h:41,base:37,fundo:'onjar',chao:[[8,17],[6,99],[10,17],[8,27],
  entradas:[['Oeste',2,17],['Leste',70,37]],portas:[C('SaidaOeste',.2,'on12','Leste',-3,40),C('SaidaLeste',71.8,'on8','Oeste',21,40)]});
 // beco com muros altos: subir é o jeito de fugir do veneno
 refaz('ON8',{w:72,h:27,base:23,fundo:'onbeco',chao:[[72,23]],inicio:[5,23],
- ...junta(M([[20,2,3,14],[49,2,3,14]]),{tabuas:[[20,16,3,7],[49,16,3,7]]}),
+ ...junta(sobrado(16,12,23),sobrado(47,12,23)),
  enf:[['cestos',10,23,1],['roupas',35.5,23,1],['cestos',61,23,1]],
+ objs:[frente('Sobrado1',16,12,9,17),frente('Sobrado2',47,12,9,17)],
  onde:{PortaoEntrada:[2.4,23],PortaoSaida:[68.4,23],Mukade:[44,23],CenaAntes:[0,19.25,0],CenaSaida:[69,19.25,0]},
  entradas:[['Oeste',5,23],['Leste',65,23]],portas:[C('SaidaOeste',.2,'on7','Leste'),C('SaidaLeste',71.8,'on13','Oeste')]});
 // casas alagadas: só com o passo da garça

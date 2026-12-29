@@ -20,7 +20,7 @@ function bloco(M,x0,r,w,h,e,d,erros,id){let L=w-(e?3:0)-(d?3:0);const seg=[];if(
      else if(borda){v=k==0?[0,c,1,0]:y<lim?[0,c,2,0]:y==lim?[0,c,3,0]:[0,c,4,(y-lim)%2?0:F];}
      else v=k<4?[0,c,ay+k,0]:[0,c,ay+3,k%2==0?F:0];
      M.set(x+i,y,v);}}x+=sw;}}
-function plat(M,t,x,y){const[a,b,w]=PL[t];for(let i=0;i<w;i++)for(const k of[-1,0,1])if(!M.has(x+i,y+k)||k==0)M.set(x+i,y+k,[1,a+i%w0,b+k,0]);}
+function plat(M,t,x,y){const[a,b,w]=PL[t];for(let i=0;i<w;i++)for(const k of[-1,0,1])if(!M.has(x+i,y+k)||k==0)M.set(x+i,y+k,[1,a+i%w,b+k,0]);}
 function solido(M,x,y){const v=M.m.get(x+','+y);return v&&v[0]==0&&has(S,v[1],v[2]);}
 // parede de terra escura atrás de valas e buracos: tudo que fica abaixo das duas bordas
 function tras(M,w,h){const R=mapa();const topo=[];for(let x=0;x<w;x++){let y=0;while(y<h&&!solido(M,x,y))y++;topo.push(y)}

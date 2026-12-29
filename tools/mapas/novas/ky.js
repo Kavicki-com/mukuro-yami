@@ -1,5 +1,5 @@
 // Estrada de Kyoto: aprender que o caminho também sobe e desce. KY1 e KY10 ficam como estavam.
-const {refaz,espinho,C,sobe,queda,cai}=require('../remonta.js');
+const {sob,refaz,espinho,C,sobe,queda,cai}=require('../remonta.js');
 // os galhos viram uma travessia só, da esquerda para a direita; caiu, recomeça
 refaz('KY2',{w:96,h:27,base:23,fundo:'estrada',chao:[[20,23],[12,21],[13,23],[4,25],[13,23],[12,21],[22,23]],inicio:[2,23],
  plats:[['raiz',24,17],['raiz',32,14],['raiz',41,13],['raiz',50,11],['raiz',60,9],['raiz',70,8],['raiz',80,10],['raiz',89,6]],
@@ -25,7 +25,7 @@ refaz('KY4',{w:73,h:27,base:23,fundo:'ponte',chao:[[24,23],[5,99],[17,23],[4,21]
  blocos:[[0,10,13,6,0,1],[30,10,12,5,1,1]],
  plats:[['quebrada',16,9],['quebrada',52,8],['quebrada',18,19],['quebrada',24,15],['quebrada',17,13],['quebrada',50,17],['quebrada',43,14],['quebrada',51,12]],
  enf:[['pinheiro',5,10,1.4],['moita',33,10,.7],['pinheiro',69,10,1.5,1],['moita',10,23,.8],['moita',41,23,.8,1],['seca',15,23,1.2]],
- objs:[cai('Tabua1',24,9,'ky'),cai('Tabua2',45,9,'ky'),['agua','Riacho',24,23.5,['largura = 320.0']],espinho(38,23,2)],onde:{Jizo:[33,23]},
+ objs:[sob('Escora1',31.5,15,23,'poste'),sob('Escora2',40.5,15,23,'poste'),cai('Tabua1',24,9,'ky'),cai('Tabua2',45,9,'ky'),['agua','Riacho',24,23.5,['largura = 320.0']],espinho(38,23,2)],onde:{Jizo:[33,23]},
  inimigos:[['fantasma',21,17],['fantasma',50,16],['capanga',36,10],['capanga',62,10],['samurai',67,10],['capanga',12,23]],
  entradas:[['Oeste',2,10],['Leste',71,10],['Gruta',2,23]],
  portas:[C('SaidaOeste',.2,'ky3','Leste',-10,42),C('SaidaLeste',72.8,'ky9','Oeste',-10,42),C('SaidaGruta',.2,'ky8','Leste',19.8,8)]});

@@ -11,6 +11,7 @@
 [ext_resource type="Script" path="res://efeitos/efeitos.gd" id="efeitos"]
 [ext_resource type="Texture2D" path="res://assets/cenario/bb_objetos.webp" id="bb"]
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
+[ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio"]
 [ext_resource type="Script" path="res://objetos/espinho.gd" id="espinho"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
 [ext_resource type="Texture2D" path="res://assets/cenario/bb_fundo.webp" id="fundo"]
@@ -259,6 +260,46 @@ script = ExtResource("porta")
 destino = "bb2"
 entrada = "Oeste"
 tamanho = Vector2(64, 2176)
+
+[node name="Escora1" type="Node2D" parent="."]
+position = Vector2(1408, 1802)
+script = ExtResource("apoio")
+z_index = -3
+modulate = Color(0.72, 0.74, 0.8, 1)
+tipo = "bambu"
+altura = 576.0
+
+[node name="Escora2" type="Node2D" parent="."]
+position = Vector2(1856, 1802)
+script = ExtResource("apoio")
+z_index = -3
+modulate = Color(0.72, 0.74, 0.8, 1)
+tipo = "bambu"
+altura = 576.0
+
+[node name="Escora3" type="Node2D" parent="."]
+position = Vector2(2304, 1802)
+script = ExtResource("apoio")
+z_index = -3
+modulate = Color(0.72, 0.74, 0.8, 1)
+tipo = "bambu"
+altura = 448.0
+
+[node name="Escora4" type="Node2D" parent="."]
+position = Vector2(3040, 1738)
+script = ExtResource("apoio")
+z_index = -3
+modulate = Color(0.72, 0.74, 0.8, 1)
+tipo = "bambu"
+altura = 640.0
+
+[node name="Escora5" type="Node2D" parent="."]
+position = Vector2(3744, 1738)
+script = ExtResource("apoio")
+z_index = -3
+modulate = Color(0.72, 0.74, 0.8, 1)
+tipo = "bambu"
+altura = 640.0
 
 [node name="Espinhos20_37" type="Node2D" parent="."]
 position = Vector2(1280, 2378)

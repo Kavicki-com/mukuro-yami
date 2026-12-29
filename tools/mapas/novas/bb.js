@@ -1,5 +1,5 @@
 // Bambuzal: três andares de floresta, raízes, chão e copas. BB7 (santuário da raposa) fica como estava.
-const {refaz,espinho,C,sobe,cai}=require('../remonta.js');const e=(x,r,w)=>espinho(x,r,w,'bambu');
+const {sob,refaz,espinho,C,sobe,cai}=require('../remonta.js');const e=(x,r,w)=>espinho(x,r,w,'bambu');
 // cortar o primeiro bambu faz a ponte; quem não corta vai pelo fundo, com estacas
 refaz('BB1',{w:96,h:27,base:23,fundo:'bambuzal',chao:[[16,23],[12,21],[14,25],[14,21],[7,23],[15,19],[7,24],[11,22]],inicio:[2,23],
  plats:[['bambu',46,17],['passarela',51,14],['passarela',61,12],['passarela',71,10],['bambu',80,13]],
@@ -13,7 +13,7 @@ refaz('BB9',{w:72,h:41,base:37,fundo:'bambuzal',chao:[[14,23],[20,37],[8,35],[30
  blocos:[[20,23,18,5,1,1],[46,22,14,5,1,1],[56,9,16,5,1,0]],
  plats:[['bambu',15,33],['bambu',16,28],['bambu',40,32],['bambu',41,27],['bambu',41,18],['passarela',49,17],['bambu',51,13]],
  enf:[['bambuzao',5,23,1.1],['bambuzinho',26,23,1],['samambaia',34,23,.9],['bambuzao',52,22,1],['bambuzinho',66,9,1],['bambuzao',30,37,1],['samambaia',57,37,1],['bambuzao',67,37,1.1],['feixe',24,37,.8]],
- objs:[e(20,37,4),e(45,37,5)],
+ objs:[...[22,29,36].map((x,i)=>sob('Escora'+(i+1),x,28,i>1?35:37,'bambu')),...[47.5,58.5].map((x,i)=>sob('Escora'+(i+4),x,27,37,'bambu')),e(20,37,4),e(45,37,5)],
  inimigos:[['capanga',30,23],['arqueiro',53,22],['lanceiro',37,35],['lanceiro',56,37],['capanga',63,37],['lanceiro',64,9]],
  entradas:[['Oeste',2,23],['Leste',70,9]],muros:[['ParedeDireita',72.5,14,41]],
  portas:[C('SaidaOeste',.2,'bb1','Leste',11,26),C('SaidaLeste',71.8,'bb2','Oeste',-6,34)]});

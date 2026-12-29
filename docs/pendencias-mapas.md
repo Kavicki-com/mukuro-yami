@@ -38,4 +38,4 @@ Começou em 29/12/2026. O que ficou faltando em cada região (arte que não exis
 
 ## Onomichi
 - **Só jogando:** ON3, subir o muro com a garra e cair atrás dos inimigos; ON5, os toldos que lançam para cima (9 blocos, contra 5,8 do pulo; segurar ↓ não lança); ON7, os fantasmas que atravessam os muros; ON8, a luta com o Mukade entre as duas paredes; ON10, correr entre os véus antes que fechem; ON11, as telhas que cedem em meio segundo; ON12, os barris nos dois andares.
-- **Arte:** as telhas que caem (ON11) são vigas de madeira e estacas de bambu, porque não há telha solta. Os muros são blocos de madeira, sem pintura própria de muro.
+- **Arte:** as telhas que caem (ON11) são vigas de madeira e estacas de bambu, porque não há telha solta. As casas que fecham o caminho usam o mesmo desenho de casa das outras regiões.

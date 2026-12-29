@@ -51,6 +51,10 @@ function grava(so){const MAN=path.join(__dirname,'remontadas.json'),man=fs.exist
   const t=M.junta(b);fs.writeFileSync(f,t);man[k]=hs(t);ok.push(k)}
  fs.writeFileSync(MAN,JSON.stringify(man));console.log(ok.length,'salas gravadas:',ok.join(' '))}
 const funda=(n,x,w,y,px)=>{const o=M.agua(n,x,w,y);return[...o.slice(0,4),[...o[4],`fundura = ${px}.0`]]};
+// casa maciça da largura do desenho: parede embaixo do beiral, telhado em cima
+const casaCheia=peca=>(x,r,w,b)=>({madeira:[[x,r+1,w,2],[x-1,r+3,w+2,b-r-3]],plats:[[peca,x,r,w]],linhas:[forro(x,r,w)]});
+const frente=(n,x,r,w,b)=>['casa',n,x+w/2,r,[`largura = ${w*64}.0`,`altura = ${(b-r)*64}.0`]];
+const sob=(n,x,r,ate,tipo)=>['apoio',n,x,r,['z_index = -3','modulate = Color(0.72, 0.74, 0.8, 1)',`tipo = "${tipo}"`,`altura = ${(ate-r)*64}.0`]];
 const forro=(x,r,w)=>Object.assign([x+.05,r+.8,x+w-.05,r+.8],{larg:30});
 const abismo=(n,x,w,y)=>{const o=M.agua(n,x,w,y);return[...o.slice(0,4),[...o[4],'abismo = true']]};
 // ajudantes de toda região: junta pedaços de sala, bloco de madeira/pedra com contorno, piso com a peça de pisar em cima, casa com telhado
@@ -58,7 +62,7 @@ const junta=(...a)=>a.reduce((o,p)=>{for(const k in p)o[k]=[...(o[k]||[]),...p[k
 const maciço=l=>({madeira:l,linhas:l.flatMap(([x,y,w,h])=>[[x,y,x+w,y],[x,y+h,x+w,y+h],[x,y,x,y+h],[x+w,y,x+w,y+h]])});
 const pisos=peca=>(x,r,w,h=2,p=peca)=>({madeira:[[x,r+1,w,h]],plats:[[p,x,r,w]],linhas:[forro(x,r,w),[x,r+1,x,r+1+h,x+w,r+1+h,x+w,r+1]]});
 const cumes=peca=>(x,r,w,b)=>({madeira:[[x,r+1,w,b-r-1]],plats:[[peca,x,r,w]],linhas:[forro(x,r,w),[x,r+1,x,b],[x+w,r+1,x+w,b]]});
-module.exports={...M,forro,abismo,junta,macico:maciço,pisos,cumes,refaz,funda,
+module.exports={casaCheia,frente,sob,...M,forro,abismo,junta,macico:maciço,pisos,cumes,refaz,funda,
  // tábua que cai apoiada em estacas até a linha 'ate'
  estaca:(n,x,r,reg,ate,l=[])=>['tabua_cai',n,x,r,[`regiao = "${reg}"`,`pe = ${Math.round((ate-r)*64)}.0`,...l]],espinho:(x,r,w,tipo='madeira')=>['espinho','Espinhos'+String(x).replace('.','_')+'_'+r,x,r,[`largura = ${w*64}.0`,`tipo = "${tipo}"`]],
  E:(x,t=-10,b=40)=>['ParedeEsquerda',x??-.5,t,b],cai:(n,x,r,reg,l=[])=>['tabua_cai',n,x,r,[`regiao = "${reg}"`,...(PECA[reg]?[`peca = Vector2i(${PECA[reg]})`]:[]),...(l.includes('solta')?[]:[`pendura = ${(r+3)*64}.0`,...(['ky','bb'].includes(reg)?['pendura_tipo = "raiz"']:[])]),...l.filter(v=>v!='solta')]],

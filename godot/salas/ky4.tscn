@@ -11,6 +11,7 @@
 [ext_resource type="Script" path="res://efeitos/efeitos.gd" id="efeitos"]
 [ext_resource type="Texture2D" path="res://assets/cenario/at_estruturas.webp" id="estr"]
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
+[ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio"]
 [ext_resource type="Script" path="res://objetos/tabua_cai.gd" id="tabua_cai"]
 [ext_resource type="Script" path="res://objetos/agua.gd" id="agua"]
 [ext_resource type="Script" path="res://objetos/espinho.gd" id="espinho"]
@@ -259,6 +260,22 @@ script = ExtResource("porta")
 destino = "ky8"
 entrada = "Leste"
 tamanho = Vector2(64, 512)
+
+[node name="Escora1" type="Node2D" parent="."]
+position = Vector2(2016, 970)
+script = ExtResource("apoio")
+z_index = -3
+modulate = Color(0.72, 0.74, 0.8, 1)
+tipo = "poste"
+altura = 512.0
+
+[node name="Escora2" type="Node2D" parent="."]
+position = Vector2(2592, 970)
+script = ExtResource("apoio")
+z_index = -3
+modulate = Color(0.72, 0.74, 0.8, 1)
+tipo = "poste"
+altura = 512.0
 
 [node name="Tabua1" type="StaticBody2D" parent="."]
 position = Vector2(1536, 586)
