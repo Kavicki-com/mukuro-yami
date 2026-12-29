@@ -93,217 +93,217 @@ tile_set = ExtResource("pecas")
 [node name="Contorno1" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(0, 0, 512, 0)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno2" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(0, 128, 512, 128)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno3" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(0, 0, 0, 128)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno4" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(512, 0, 512, 128)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno5" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(896, 0, 4608, 0)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno6" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(896, 128, 4608, 128)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno7" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(896, 0, 896, 128)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno8" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(4608, 0, 4608, 128)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno9" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(0, 128, 128, 128)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno10" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(0, 1472, 128, 1472)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno11" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(0, 128, 0, 1472)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno12" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(128, 128, 128, 1472)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno13" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(1152, 128, 1344, 128)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno14" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(1152, 1024, 1344, 1024)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno15" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(1152, 128, 1152, 1024)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno16" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(1344, 128, 1344, 1024)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno17" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(1856, 640, 2112, 640)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno18" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(1856, 1472, 2112, 1472)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno19" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(1856, 640, 1856, 1472)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno20" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(2112, 640, 2112, 1472)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno21" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(2880, 384, 3904, 384)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno22" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(2880, 512, 3904, 512)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno23" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(2880, 384, 2880, 512)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno24" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(3904, 384, 3904, 512)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno25" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(3776, 512, 3904, 512)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno26" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(3776, 960, 3904, 960)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno27" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(3776, 512, 3776, 960)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno28" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(3904, 512, 3904, 960)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno29" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(2880, 896, 3776, 896)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno30" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(2880, 960, 3776, 960)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno31" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(2880, 896, 2880, 960)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno32" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(3776, 896, 3776, 960)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno33" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(3392, 1280, 3648, 1280)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno34" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(3392, 1472, 3648, 1472)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno35" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(3392, 1280, 3392, 1472)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno36" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(3648, 1280, 3648, 1472)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Escuro" type="Polygon2D" parent="."]

@@ -32,7 +32,7 @@ const S={};for(const f of fs.readdirSync(D)){const id=f.slice(0,-5);if(!/^[a-z]{
   else if(tp=='espinho')s.esp.push({x0:X-30,x1:X+ +(pr('largura')||128)+30,y:Y});
   else if(tp=='ponte_bambu')s.um.push({x0:X,x1:X+ +(pr('largura')||896),y:Y,k:n});
   else if(tp=='tabua_cai')s.um.push({x0:X,x1:X+320,y:Y,k:n});
-  else if(tp=='barco'){const a=+(pr('ate')||X);if(/^agua = /m.test(x))s.boia=[...(s.boia||[]),{x0:Math.min(X,a),x1:Math.max(X,a)+320,y:Y,k:n,de:(x.match(/^agua = NodePath\("\.\.\/([^"]+)/m)||[])[1]}];else for(let q=Math.min(X,a);q<=Math.max(X,a)+1;q+=64)s.um.push({x0:q,x1:q+320,y:Y,k:n,mov:1})}
+  else if(tp=='barco'||tp=='jangada'){const a=+(pr('ate')||X);if(/^agua = /m.test(x))s.boia=[...(s.boia||[]),{x0:Math.min(X,a),x1:Math.max(X,a)+320,y:Y,k:n,de:(x.match(/^agua = NodePath\("\.\.\/([^"]+)/m)||[])[1]}];else for(let q=Math.min(X,a);q<=Math.max(X,a)+1;q+=64)s.um.push({x0:q,x1:q+320,y:Y,k:n,mov:1})}
   else if(tp=='roda'&&+pr('pas'))for(let q=0;q<24;q++){const a=q*Math.PI/12;s.um.push({x0:X+Math.cos(a)*440-160,x1:X+Math.cos(a)*440+160,y:Y+Math.sin(a)*440,k:n,mov:1})}
   else if(tp=='plataforma_corda'){const a=+(pr('ate')||-384);for(let q=0;q<=Math.abs(a);q+=64)s.um.push({x0:X,x1:X+320,y:Y+Math.sign(a)*q,k:n,mov:1})}
   else if(['bau','alavanca','lanterna','buda','jizo','ferreiro','cartografo','jizo_quebrado','sensei','velhinha'].includes(tp))s.obj.push({n,tp,x:X,y:Y,chave:pr('chave'),luta:pr('luta'),ensina:pr('ensina'),dep:pr('depois_de')});

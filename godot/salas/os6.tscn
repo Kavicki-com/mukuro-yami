@@ -72,49 +72,49 @@ tile_set = ExtResource("pecas")
 [node name="Contorno1" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(1152, 1088, 1856, 1088)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno2" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(1152, 1152, 1856, 1152)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno3" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(1152, 1088, 1152, 1152)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno4" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(1856, 1088, 1856, 1152)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno5" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(1792, 1152, 1856, 1152)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno6" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(1792, 1472, 1856, 1472)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno7" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(1792, 1152, 1792, 1472)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno8" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(1856, 1152, 1856, 1472)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Escuro" type="Polygon2D" parent="."]

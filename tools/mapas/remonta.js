@@ -6,7 +6,7 @@ const fs=require('fs'),path=require('path'),cp=require('child_process'),crypto=r
 const BASE='antes-remontagem',DIR='godot/salas/';
 const NOVE=new Set(['Ceu','Tras','TerraDeTras','Pecas','Escuro','Mukuro','Hotaru','HUD','Arvore','Invocar','Comandos','Efeitos','Luta','Enfeites','Entradas','Apoios','Fundo','Meio']);
 const REFEITOS=['porta','espinho','fala','moeda','agua','tabua_cai','barco','orbe_ronda','nevoa'];     // descritos de novo em cada sala
-const NOTIPO={toldo:'StaticBody2D',atravessa:'Node',tampa:'StaticBody2D',ponte_bambu:'StaticBody2D',biombo:'StaticBody2D',veu:'StaticBody2D',plataforma_corda:'AnimatableBody2D',barco:'AnimatableBody2D',tabua_cai:'StaticBody2D',roda:'Sprite2D'};
+const NOTIPO={jangada:'AnimatableBody2D',toldo:'StaticBody2D',atravessa:'Node',tampa:'StaticBody2D',ponte_bambu:'StaticBody2D',biombo:'StaticBody2D',veu:'StaticBody2D',plataforma_corda:'AnimatableBody2D',barco:'AnimatableBody2D',tabua_cai:'StaticBody2D',roda:'Sprite2D'};
 const atual=id=>M.blocos(cp.execSync(`git show ${BASE}:${DIR}${id}.tscn`,{maxBuffer:1e8}).toString());
 const res=b=>new Map(b.filter(x=>x.startsWith('[ext_resource')).map(x=>[x.match(/ id="([^"]+)"/)[1],x]));
 const val=v=>typeof v=='string'&&!/^(Vector|NodePath|Rect|Color|Array|"|true|false)/.test(v)?`"${v}"`:v;

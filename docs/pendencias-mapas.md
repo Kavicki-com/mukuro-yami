@@ -39,3 +39,19 @@ Começou em 29/12/2026. O que ficou faltando em cada região (arte que não exis
 ## Onomichi
 - **Só jogando:** ON3, subir o muro com a garra e cair atrás dos inimigos; ON5, os toldos que lançam para cima (9 blocos, contra 5,8 do pulo; segurar ↓ não lança); ON7, os fantasmas que atravessam os muros; ON8, a luta com o Mukade entre as duas paredes; ON10, correr entre os véus antes que fechem; ON11, as telhas que cedem em meio segundo; ON12, os barris nos dois andares.
 - **Arte:** as telhas que caem (ON11) são vigas de madeira e estacas de bambu, porque não há telha solta. As casas que fecham o caminho usam o mesmo desenho de casa das outras regiões.
+
+## Iwakuni
+
+Só dá para validar jogando:
+- IW1 e IW4: se as jangadas que descem o rio dão tempo de pular para a seguinte antes de afundar.
+- IW3: tábuas do arco que cedem, com arqueiros atirando.
+- IW5: ritmo dos quatro véus e a passagem pelas janelas da torre.
+- IW6: o alarme do tambor contra o caminho por cima.
+- IW7: duelo do Ryūga em cima do arco. No teste ele sobe e desce os degraus e não cai no rio; falta lutar.
+- IW8: passar por baixo da parede só com a maré baixa.
+- IW9 e IW11: travessia com a garça. No teste sobram 23 e 34 de fôlego de 100, correndo sem parar.
+- IW10: rajada de vento contra o pulo.
+
+Arte que falta:
+- A jangada usa a peça de balsa de bambu; não há tronco à deriva.
+- O arco da ponte é feito em degraus; não há tábua curva.

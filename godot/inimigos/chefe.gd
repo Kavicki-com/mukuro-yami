@@ -119,9 +119,9 @@ func _pular() -> bool:
 	return false
 
 
-## só a Kagerō salta de um telhado para outro
+## a Kagerō salta de um telhado para outro; o Ryūga vence os degraus do arco da ponte
 func _pular_obstaculo(sd: float) -> bool:
-	return super(sd) if tipo == "ninja" else false
+	return super(sd) if tipo in ["ninja", "rival"] else false
 
 
 ## o recuo de um golpe não derruba o chefe da beirada

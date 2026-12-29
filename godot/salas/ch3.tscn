@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" path="res://interface/comandos.tscn" id="comandos"]
 [ext_resource type="Script" path="res://salas/sala.gd" id="sala"]
 [ext_resource type="Script" path="res://efeitos/efeitos.gd" id="efeitos"]
+[ext_resource type="Texture2D" path="res://assets/pecas/ch_parede.png" id="madeira"]
 [ext_resource type="Texture2D" path="res://assets/cenario/ch_objetos.webp" id="ch"]
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="Script" path="res://objetos/espinho.gd" id="espinho"]
@@ -95,85 +96,88 @@ tile_set = ExtResource("pecas")
 [node name="Contorno1" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(0, 0, 4608, 0)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno2" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(0, 64, 4608, 64)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno3" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(0, 0, 0, 64)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno4" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(4608, 0, 4608, 64)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno5" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(4480, 64, 4608, 64)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno6" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(4480, 1472, 4608, 1472)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno7" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(4480, 64, 4480, 1472)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno8" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(4608, 64, 4608, 1472)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno9" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(0, 960, 128, 960)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno10" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(0, 1472, 128, 1472)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno11" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(0, 960, 0, 1472)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Contorno12" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(128, 960, 128, 1472)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
-[node name="Contorno13" type="Line2D" parent="."]
+[node name="Contorno13" type="Sprite2D" parent="."]
 z_index = -2
-points = PackedVector2Array(3.2, 691.2, 3580.8, 691.2)
-width = 30.0
-default_color = Color(0.07, 0.055, 0.05, 1)
+texture_repeat = 2
+position = Vector2(0, 670)
+texture = ExtResource("madeira")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 158, 3584, 34)
 
 [node name="Contorno14" type="Line2D" parent="."]
 z_index = -2
 points = PackedVector2Array(0, 704, 0, 832, 3584, 832, 3584, 704)
-width = 7.0
+width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
 [node name="Escuro" type="Polygon2D" parent="."]
