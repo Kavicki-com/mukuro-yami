@@ -25,7 +25,7 @@ const S={};for(const f of fs.readdirSync(D)){const id=f.slice(0,-5);if(!/^[a-z]{
   if(p!='.'&&p!='Luta')continue;const C={n,x:X,y:Y,tp,pr};
   if(tp=='porta'){const t=x.match(/^tamanho = Vector2\(([\d.]+), ([\d.]+)\)/m)||[0,60,700];if(pr('destino'))s.portas.push({n,d:pr('destino'),e:pr('entrada'),x0:X-t[1]/2,x1:X+t[1]/2,y0:Y-t[2]/2,y1:Y+t[2]/2})}
   else if(tp=='entrada')s.portas.push({n,d:pr('destino'),e:pr('entrada'),x0:X-90,x1:X+90,y0:Y-90,y1:Y+20});
-  else if(tp=='portao')s.trava.push({n,chave:pr('chave'),poder:pr('poder'),x0:X-45,x1:X+45,y0:Y-1600,y1:Y});
+  else if(tp=='portao')s.trava.push({n,chave:pr('chave'),poder:pr('poder'),x0:X-45,x1:X+45,y0:Y-+(pr('barra')||1600),y1:Y});
   else if(tp=='tampa')s.trava.push({n,chave:pr('chave'),x0:X,x1:X+ +(pr('largura')||256),y0:Y,y1:Y+40,piso:1});
   else if(tp=='veu'){const d=pr('deitado')=='true',c=+(pr('comprimento')||384);s.trava.push(d?{n,poder:'veu',x0:X-c/2,x1:X+c/2,y0:Y-10,y1:Y+40,piso:1}:{n,poder:'veu',x0:X-45,x1:X+45,y0:Y-1600,y1:Y,veu:1})}
   else if(tp=='agua'){const sb=+(pr('sobe')||0);s.agua.push({n,x0:X,x1:X+ +(pr('largura')||640),y:Y,sobe:sb,chave:pr('chave')||'',cheia:pr('cheia')=='true'})}

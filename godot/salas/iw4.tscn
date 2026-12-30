@@ -242,21 +242,14 @@ fundura = 300.0
 [node name="Jangada1" type="AnimatableBody2D" parent="."]
 position = Vector2(2214.4, 1488.4)
 script = ExtResource("jangada")
-ate = 1689.6.0
+ate = 1689.6
 velocidade = 120.0
 comeco = 0
-
-[node name="Jangada2" type="AnimatableBody2D" parent="."]
-position = Vector2(2214.4, 1488.4)
-script = ExtResource("jangada")
-ate = 1689.6.0
-velocidade = 120.0
-comeco = 0.55
 
 [node name="Jangada3" type="AnimatableBody2D" parent="."]
 position = Vector2(4518.4, 1488.4)
 script = ExtResource("jangada")
-ate = 4249.6.0
+ate = 4249.6
 velocidade = 80.0
 comeco = 0.3
 

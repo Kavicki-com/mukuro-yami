@@ -142,9 +142,9 @@ altura = 272.0
 [node name="Enfeites" type="Node2D" parent="."]
 
 [node name="Barraca1" type="Sprite2D" parent="Enfeites"]
-z_index = 4
-position = Vector2(320, 1494)
-scale = Vector2(1, 1)
+z_index = -1
+position = Vector2(320, 1470)
+scale = Vector2(1.4, 1.4)
 texture = ExtResource("os")
 centered = false
 modulate = Color(0.8, 0.84, 0.9, 1)
@@ -153,9 +153,9 @@ region_enabled = true
 region_rect = Rect2(498, 0, 309, 257)
 
 [node name="Carroca1" type="Sprite2D" parent="Enfeites"]
-z_index = 4
-position = Vector2(1408, 1494)
-scale = Vector2(1, 1)
+z_index = -1
+position = Vector2(1318.4, 1470)
+scale = Vector2(1.45, 1.45)
 texture = ExtResource("on")
 centered = false
 modulate = Color(0.8, 0.84, 0.92, 1)
@@ -164,9 +164,9 @@ region_enabled = true
 region_rect = Rect2(825, 0, 291, 265)
 
 [node name="Barraca2" type="Sprite2D" parent="Enfeites"]
-z_index = 4
-position = Vector2(1856, 1494)
-scale = Vector2(1, 1)
+z_index = -1
+position = Vector2(1792, 1470)
+scale = Vector2(1.4, 1.4)
 texture = ExtResource("os")
 centered = false
 modulate = Color(0.8, 0.84, 0.9, 1)
@@ -186,9 +186,9 @@ region_enabled = true
 region_rect = Rect2(1120, 0, 214, 182)
 
 [node name="Barraca3" type="Sprite2D" parent="Enfeites"]
-z_index = 4
-position = Vector2(2944, 1494)
-scale = Vector2(1, 1)
+z_index = -1
+position = Vector2(2944, 1470)
+scale = Vector2(1.4, 1.4)
 texture = ExtResource("os")
 centered = false
 modulate = Color(0.8, 0.84, 0.9, 1)
@@ -198,9 +198,9 @@ region_enabled = true
 region_rect = Rect2(498, 0, 309, 257)
 
 [node name="Carroca2" type="Sprite2D" parent="Enfeites"]
-z_index = 4
-position = Vector2(3872, 1494)
-scale = Vector2(1, 1)
+z_index = -1
+position = Vector2(3872, 1470)
+scale = Vector2(1.45, 1.45)
 texture = ExtResource("on")
 centered = false
 modulate = Color(0.8, 0.84, 0.92, 1)

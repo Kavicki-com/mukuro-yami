@@ -15,7 +15,7 @@ var _pas: Array[AnimatableBody2D] = []
 
 func _ready() -> void:
 	texture = preload("res://assets/cenario/vi_roda.webp")
-	z_index = -6
+	z_index = 2      # na frente dos postes, das plataformas e do Mukuro; a água (3) cobre a parte de baixo
 	for i in pas:
 		_criar_pa.call_deferred()
 

@@ -14,7 +14,7 @@ refaz('CH1',{w:72,h:27,base:23,fundo:'ch',chao:[[12,23],[22,99],[8,23],[6,22],[2
  entradas:[['Oeste',2,23],['Leste',70,23]],portas:[C('SaidaOeste',.2,'vi5','Leste'),C('SaidaLeste',71.8,'ch2','Oeste')]});
 // dois mezaninos sobre a lanterna; fundos e telhado à vista, só com o pulo duplo
 refaz('CH2',{w:48,h:41,base:38,fundo:'ch',fundos:[['ch_salao',37,1.35,.865],['ch_andar',20,1.35,.865]],chao:[[48,38]],inicio:[2,37],
- ...junta(M([[0,0,20,2],[28,0,20,2]]),piso(0,10,12),piso(36,10,12),{plats:[['galeria',0,37,48],['prateleira',28,33],['galeria',6,29,18],['sotao',14,24],['galeria',24,20,18],['prateleira',29,15],['sotao',18,16],['sotao',13,13],['tatami',21,11],['sotao',21,4]]}),
+ ...junta(piso(0,10,12),piso(36,10,12),{plats:[['galeria',0,37,48],['prateleira',28,33],['galeria',6,29,18],['sotao',14,24],['galeria',24,20,18],['prateleira',29,15],['sotao',18,16],['sotao',13,13],['tatami',21,11],['sotao',21,4]]}),
  enf:[['armario',41,37,1.1],['biombo',8.5,37,1],['caixotes',44,20-0,.001]].slice(0,2),
  onde:{Lanterna:[16.5,37],Cartografo:[11,37],Velhinha:[22,37],PortaoGuardas:[45,10],PortaoFundos:[3.4,10]},
  entradas:[['Oeste',2,37],['Leste',46,37],['Alto',42.6,10],['Fundos',5.8,10],['Telhado',23.5,4]],muros:[['ParedeEsquerda',-.5,12,27],['ParedeDireita',48.5,12,27]],
@@ -29,11 +29,11 @@ refaz('CH3',{w:72,h:27,base:24,fundo:'ch',fundos:[['ch_cozinha',23,1.02,.865],['
  portas:[C('SaidaOeste',.2,'ch2','Leste',4,18),{n:'Queda',x:11,y:29.3,w:6,h:3,d:'ch4',e:'Alcapao'}]});
 // caixas empilhadas: passa por baixo de uma, por cima da outra; o fragmento atrás da parede falsa do alto
 refaz('CH4',{w:72,h:27,base:23,fundo:'ch',fundos:[['ch_porao',23,1.3,.865],['ch_porao',10,1.02,.865]],chao:[[72,23]],inicio:[11,5],
- ...junta(M([[0,0,8,2],[14,0,58,2],[0,2,2,21],[18,2,3,14],[29,10,4,13],[45,6,16,2],[59,8,2,7],[45,14,14,1],[54,20,4,3]]),
+ ...junta(M([[0,0,8,2],[14,0,58,2],[0,2,2,21],[18,2,3,14],[29,10,4,13],[45,6,16,2],[59,8,2,6],[45,14,16,1],[54,20,4,3]]),
  {plats:[['sotao',8,5],['caixas',3,11],['sotao',8,8],['caixas',8,15],['caixas',3,19],['caixas',22,19],['caixas',24,15],['sotao',22,12],['caixas',34,20],['caixas',37,16],['sotao',38,13],['galeria',45,13,14],['caixas',48,20],['caixas',64,19]]}),
  enf:[['armario',14.5,23,1],['caixotes',26.3,23,.9],['caixotes',42,23,1],['armario',62.5,23,1],['caixotes',31,10,.8],['caixotes',68,23,.9]],
  objs:[espinho(58,23,2)],
- onde:{ParedeAdega:[46,13],BauAdega:[54,13],Esconderijo:[45,8,0]},
+ cobre:[45,8,14,6],onde:{ParedeAdega:[46,13],BauAdega:[54,13],Esconderijo:[45,8,0]},
  inimigos:[['capanga',11,23],['rato',24,23],['lanceiro',39,23],['naginata',49,23],['capanga',65,23],['rato',36,23]],
  entradas:[['Alcapao',10.5,5],['Leste',70,23]],portas:[sobe('SaidaAlto',11,5,'ch3','Alcapao',6),C('SaidaLeste',71.8,'ch8','Oeste')]});
 // sem luz: a Hotaru clareia, e as estacas só aparecem perto dela

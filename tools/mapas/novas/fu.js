@@ -40,8 +40,8 @@ refaz('FU4',{w:24,h:68,base:64,fundo:'fuint',chao:[[24,64]],inicio:[2,64],
 // calma: o ferreiro preso; a alavanca da cela fica num vão da parede
 refaz('FU5',{w:48,h:27,base:23,fundo:'fuint',chao:[[48,23]],inicio:[13,6],
  ...junta(bloco([[29,0,19,3],[37,3,11,7],[29,10,19,8]],[29,0,29,3,37,3,37,10,29,10,29,18,48,18]),{tabuas:[[29,3,8,7],[29,18,19,5]],plats:[['grade',9,6],['corrente',20,9],['corrente',11,14],['corrente',4,18],['piso',29,10,8]]}),
- enf:[['armaduras',20,23,.9],['braseiro',26.5,23,.9],['jaula',45.6,23,.9],['altar',9,23,.8]],
- objs:[['portao','PortaoCela',38.6,23,['chave = "fu5_cela"','aviso = "A cela está trancada. A alavanca não deve estar longe."']],['alavanca','AlavancaCela',34.5,10,['chave = "fu5_cela"','recado = "A cela do ferreiro se abriu."']]],
+ enf:[['armaduras',18.5,23,.9],['braseiro',23.5,23,.9],['jaula',45.6,23,.9],['altar',9,23,.8]],
+ objs:[['portao','PortaoCela',28.2,23,['barra = 600.0','chave = "fu5_cela"','aviso = "A cela está trancada. A alavanca não deve estar longe."']],['alavanca','AlavancaCela',34.5,10,['chave = "fu5_cela"','recado = "A cela do ferreiro se abriu."']]],
  onde:{Ferreiro:[42.5,23]},
  entradas:[['Cima',12,6]],muros:[['ParedeEsquerda',-.5,-40,28],['ParedeDireita',48.5,-40,28]],portas:[sobe('SaidaCima',13,6,'fu6','Baixo',8)]});
 // dois andares e um véu no meio do campo
@@ -53,7 +53,7 @@ refaz('FU6',{w:72,h:27,base:23,fundo:'fuint',chao:[[50,23],[5,99],[17,23]],inici
  inimigos:[['veterano',18,23],['brutamontes',36,23],['monge',40,18],['arqueiro',32,14],['sombra',13,18,2],['sombra',42,23,2],['samurai',32,23,2]],
  entradas:[['Oeste',5,23],['Leste',69.8,23],['Baixo',58,23]],portas:[C('SaidaOeste',.2,'fu12','Leste'),C('SaidaLeste',71.8,'fu7','Baixo')]});
 // a subida final: garra, garça, corte do véu, pulo duplo e esquiva, um depois do outro
-refaz('FU7',{w:24,h:68,base:64,fundo:'fuint',chao:[[24,64]],inicio:[2,64],
+refaz('FU7',{nu:[[6,56]],w:24,h:68,base:64,fundo:'fuint',chao:[[24,64]],inicio:[2,64],
  ...junta(bloco([[0,53,6,5],[6,56,11,2],[17,53,2,6]],[0,53,6,53,6,56,17,56,17,53,19,53,19,59,17,59,17,58,0,58]),piso(6,44,18,2),piso(0,23,8,3),{tabuas:[[0,0,24,68]],
   plats:[['corrente',0,48],['laje',18,39],['corrente',9,35],['corrente',18,31],['corrente',10,27]]}),
  enf:[['braseiro',10.5,64,.9],['altar',14.5,64,.8],['braseiro',21,44,.8],['armaduras',4.5,23,.8]],

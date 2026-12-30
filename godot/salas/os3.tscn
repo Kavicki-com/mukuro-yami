@@ -115,9 +115,9 @@ region_enabled = true
 region_rect = Rect2(315, 0, 177, 157)
 
 [node name="Barraca1" type="Sprite2D" parent="Enfeites"]
-z_index = 4
-position = Vector2(1536, 1430)
-scale = Vector2(1, 1)
+z_index = -1
+position = Vector2(1536, 1406)
+scale = Vector2(1.4, 1.4)
 texture = ExtResource("os")
 centered = false
 modulate = Color(0.8, 0.84, 0.9, 1)

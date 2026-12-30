@@ -187,53 +187,17 @@ script = ExtResource("agua")
 largura = 1792.0
 fundura = 300.0
 
-[node name="Casco1" type="AnimatableBody2D" parent="."]
-position = Vector2(4736, 1482)
+[node name="Barco1" type="AnimatableBody2D" parent="."]
+position = Vector2(921.6, 1482)
 script = ExtResource("barco")
-ate = 4736.0
-afunda = 1.5
+ate = 2214.4
+velocidade = 130.0
 
-[node name="Casco2" type="AnimatableBody2D" parent="."]
-position = Vector2(4288, 1482)
+[node name="Barco2" type="AnimatableBody2D" parent="."]
+position = Vector2(3353.6, 1482)
 script = ExtResource("barco")
-ate = 4288.0
-afunda = 1.5
-
-[node name="Casco3" type="AnimatableBody2D" parent="."]
-position = Vector2(3840, 1482)
-script = ExtResource("barco")
-ate = 3840.0
-afunda = 1.5
-
-[node name="Casco4" type="AnimatableBody2D" parent="."]
-position = Vector2(3424, 1482)
-script = ExtResource("barco")
-ate = 3424.0
-afunda = 1.5
-
-[node name="Casco5" type="AnimatableBody2D" parent="."]
-position = Vector2(2176, 1482)
-script = ExtResource("barco")
-ate = 2176.0
-afunda = 1.2
-
-[node name="Casco6" type="AnimatableBody2D" parent="."]
-position = Vector2(1760, 1482)
-script = ExtResource("barco")
-ate = 1760.0
-afunda = 1.2
-
-[node name="Casco7" type="AnimatableBody2D" parent="."]
-position = Vector2(1344, 1482)
-script = ExtResource("barco")
-ate = 1344.0
-afunda = 1.2
-
-[node name="Casco8" type="AnimatableBody2D" parent="."]
-position = Vector2(960, 1482)
-script = ExtResource("barco")
-ate = 960.0
-afunda = 1.2
+ate = 4774.4
+velocidade = 130.0
 
 [node name="BauChave" type="Node2D" parent="."]
 position = Vector2(448, 1482)

@@ -1,10 +1,12 @@
 // Himeji: do fosso ao terraço, cada etapa mais alta e com menos chão.
 const {junta,macico:M,pisos,cumes,abismo,refaz,espinho,C,sobe,funda}=require('../remonta.js');
 const piso=pisos('caiado'),cume=cumes('telhado');
+// estacas que saem da parede esquerda, apontadas para o vão
+const deLado=(x,r,h)=>{const e=espinho(x,r,h,'madeira');return[...e.slice(0,4),[...e[4],'rotation = 1.5708']]};
 // degraus com vãos que só a esquiva no ar cruza; embaixo é água
 refaz('KO1',{w:72,h:27,base:23,fundo:'bambuzal',chao:[[12,23],[14,99],[10,20],[15,99],[9,17],[12,14]],inicio:[2,23],
  plats:[['andaime',30,15],['andaime',55,12]],
- enf:[['bambuzinho',5,23,1],['samambaia',10,23,1],['pinheiro',28.5,20,1],['bambuzinho',34.5,20,.9],['pinheiro',58,17,1],['bandeira',68,14,.8]],
+ enf:[['lampiao',5,23,1],['lancas',9.6,23,.9],['bandeira',28.2,20,.8],['escudo',34.4,20,1],['lampiao',52.6,17,1],['bandeira',68,14,.8]],
  objs:[funda('Riacho1',12,14,23.6,300),funda('Riacho2',36,15,23.6,300)],
  inimigos:[['genin',32,20],['samurai',56,17],['lanceiro',66,14],['arqueiro',57.5,12],['arqueiro',32.5,15]],
  entradas:[['Oeste',2,23],['Leste',70,14]],portas:[C('SaidaOeste',.2,'os12','Leste'),C('SaidaLeste',71.8,'ko2','Oeste')]});
@@ -86,9 +88,9 @@ refaz('KO9',{w:72,h:27,base:23,fundo:'ko',chao:[[72,23]],inicio:[13.5,7],
  entradas:[['Cima',13.5,7]],muros:[['ParedeEsquerda',-.5,-40,28],['ParedeDireita',72.5,-40,28]],portas:[sobe('SaidaCima',13.5,7,'ko6','Baixo',7)]});
 // quatro telas só de parede: a aljava no meio, a tantō no alto, depois das estacas
 refaz('KO10',{w:24,h:54,base:49,fundo:'bambuzal',chao:[[24,49]],inicio:[21.8,49],
- ...junta(M([[0,2,5,47],[16,20,8,1].slice(0,0)].filter(b=>b.length)),piso(16,4,8,15),piso(16,26,8,18),M([[5,33,3,1],[5,15,3,1]]),{tabuas:[[16,20,8,6]]}),
+ ...junta(M([[0,2,5,47],[16,20,8,1].slice(0,0)].filter(b=>b.length)),piso(16,4,8,15),piso(16,26,8,18),{tabuas:[[16,20,8,6]]}),
  enf:[['bambuzinho',10,49,.9],['samambaia',19,49,1],['samambaia',19.5,4,1.1]],
- objs:[espinho(5.2,33,2.5,'madeira'),espinho(5.2,15,2.5,'madeira'),espinho(16.5,4,2,'madeira')],
+ objs:[deLado(5,31.5,3),deLado(5,13.5,3),espinho(16.5,4,2,'madeira')],
  onde:{ParedeCastelo:[17,26],BauAljava:[22,26],Esconderijo:[16,20,0]},tira:['BauTanto'],
  inimigos:[['genin',12,49]],
  entradas:[['Leste',21.8,49],['Fundo',10,49]],muros:[['ParedeEsquerda',-.5,-40,54],['ParedeDireita',24.5,-40,44]],portas:[C('SaidaLeste',23.8,'ko2','Poco',46,12)]});

@@ -126,9 +126,9 @@ altura = 272.0
 [node name="Enfeites" type="Node2D" parent="."]
 
 [node name="Barraca1" type="Sprite2D" parent="Enfeites"]
-z_index = 4
-position = Vector2(448, 1494)
-scale = Vector2(1, 1)
+z_index = -1
+position = Vector2(448, 1470)
+scale = Vector2(1.4, 1.4)
 texture = ExtResource("os")
 centered = false
 modulate = Color(0.8, 0.84, 0.9, 1)
@@ -242,6 +242,13 @@ region_rect = Rect2(512, 256, 128, 384)
 points = PackedVector2Array(0, 0, 0, 384)
 width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
+
+[node name="Casa" type="Node2D" parent="Esconderijo"]
+position = Vector2(352, -62)
+script = ExtResource("fachada_gd")
+largura = 704.0
+altura = 448.0
+telhado = true
 
 [node name="MiniChefe" parent="." instance=ExtResource("mini_chefe")]
 position = Vector2(3648, 1482)

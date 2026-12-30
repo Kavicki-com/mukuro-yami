@@ -14,6 +14,8 @@ const AFUNDA := 24.0        # o pilar da frente pisa na beira do caminho; o de t
 @export var chave := ""
 @export var poder := ""
 @export_multiline var aviso := ""
+## altura que ele barra: menor quando há caminho por cima
+@export var barra := 1600.0
 
 var aberto := false
 var _avisou := 0.0
@@ -43,9 +45,9 @@ func _ready() -> void:
 		folha.scale.x = -ESCALA
 	_forma = CollisionShape2D.new()
 	var r := RectangleShape2D.new()
-	r.size = Vector2(90, 1600)
+	r.size = Vector2(90, barra)
 	_forma.shape = r
-	_forma.position.y = -800
+	_forma.position.y = -barra / 2.0
 	add_child(_forma)
 	aberto = _livre()
 	_mostrar()

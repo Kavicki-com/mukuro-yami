@@ -25,7 +25,7 @@ var _feridos := {}
 func _ready() -> void:
 	z_index = 1
 	add_to_group("espinhos")
-	var n := maxi(2, roundi(largura / PASSO[tipo]))
+	var n := maxi(1 if largura < 100.0 else 2, roundi(largura / PASSO[tipo]))
 	for i in n:
 		var q: Array = Q[tipo][i % Q[tipo].size()]
 		var s := Sprite2D.new()
@@ -42,7 +42,22 @@ func _ready() -> void:
 
 ## o ponto está em cima das estacas?
 func pega(p: Vector2, folga := 14.0) -> bool:
+	if _na_parede():
+		return false
 	return absf(p.y - global_position.y) < 14.0 and p.x > global_position.x + folga and p.x < global_position.x + largura - folga
+
+
+## virado 90 graus: as estacas saem da parede e pegam quem encosta de lado, no ar também
+func _na_parede() -> bool:
+	return absf(sin(rotation)) > 0.7
+
+
+func _espeta(pe: Vector2) -> bool:
+	for alto: float in [20.0, 80.0, 140.0, 200.0]:
+		var q := to_local(pe - Vector2(0, alto))
+		if q.x > 6.0 and q.x < largura - 6.0 and q.y < 10.0 and q.y > -118.0:
+			return true
+	return false
 
 
 ## algum espinho da sala neste ponto
@@ -60,6 +75,11 @@ func _physics_process(dt: float) -> void:
 		mk.velocity.y = -760.0
 		mk.inv = 1.1   # dá tempo de sair das estacas largas
 		Efeitos.de(self).numero(mk.global_position + Vector2(0, -300), "Espinhas!" if tipo == "peixe" else "Espinhos!", Color("ff9b7a"))
+	if _na_parede() and mk != null and not mk.morto and mk.inv <= 0.0 and _espeta(mk.global_position):
+		var fora := 1 if sin(rotation) > 0.0 else -1
+		mk.ferir(roundf(mk.VIDA_MAX * DANO), fora)
+		mk.inv = 1.1
+		Efeitos.de(self).numero(mk.global_position + Vector2(0, -300), "Espinhos!", Color("ff9b7a"))
 	for k in _feridos.keys():
 		_feridos[k] -= dt
 		if _feridos[k] <= 0.0:

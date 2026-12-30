@@ -143,9 +143,9 @@ altura = 272.0
 [node name="Enfeites" type="Node2D" parent="."]
 
 [node name="Iwtenda1" type="Sprite2D" parent="Enfeites"]
-z_index = 4
-position = Vector2(1024, 1494)
-scale = Vector2(1, 1)
+z_index = -1
+position = Vector2(998.4, 1470)
+scale = Vector2(1.5, 1.5)
 texture = ExtResource("iw")
 centered = false
 modulate = Color(0.84, 0.88, 0.95, 1)
@@ -154,9 +154,9 @@ region_enabled = true
 region_rect = Rect2(461, 0, 304, 198)
 
 [node name="Iwtenda2" type="Sprite2D" parent="Enfeites"]
-z_index = 4
-position = Vector2(1600, 1494)
-scale = Vector2(1, 1)
+z_index = -1
+position = Vector2(1664, 1470)
+scale = Vector2(1.5, 1.5)
 texture = ExtResource("iw")
 centered = false
 modulate = Color(0.84, 0.88, 0.95, 1)
@@ -176,9 +176,9 @@ region_enabled = true
 region_rect = Rect2(597, 0, 226, 323)
 
 [node name="Iwtenda3" type="Sprite2D" parent="Enfeites"]
-z_index = 4
-position = Vector2(2304, 1494)
-scale = Vector2(1, 1)
+z_index = -1
+position = Vector2(2304, 1470)
+scale = Vector2(1.5, 1.5)
 texture = ExtResource("iw")
 centered = false
 modulate = Color(0.84, 0.88, 0.95, 1)
@@ -198,9 +198,9 @@ region_enabled = true
 region_rect = Rect2(917, 0, 208, 175)
 
 [node name="Iwtenda4" type="Sprite2D" parent="Enfeites"]
-z_index = 4
-position = Vector2(4160, 1494)
-scale = Vector2(1, 1)
+z_index = -1
+position = Vector2(4160, 1470)
+scale = Vector2(1.5, 1.5)
 texture = ExtResource("iw")
 centered = false
 modulate = Color(0.84, 0.88, 0.95, 1)

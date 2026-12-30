@@ -82,9 +82,9 @@ points = PackedVector2Array(4480, 1088, 4544, 1088)
 width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
-[node name="Contorno7" type="Line2D" parent="."]
+[node name="Contorno901" type="Line2D" parent="."]
 z_index = -2
-points = PackedVector2Array(4480, 704, 4480, 1088)
+points = PackedVector2Array(4477, 704, 4477, 1088)
 width = 2.5
 default_color = Color(0.07, 0.055, 0.05, 1)
 
@@ -185,22 +185,22 @@ position = Vector2(4640, -384)
 [node name="Forma" type="CollisionShape2D" parent="ParedeDireita"]
 shape = SubResource("m1")
 
-[node name="Espinhos35_25" type="Node2D" parent="."]
-position = Vector2(2240, 1610)
+[node name="Espinhos36_27_25" type="Node2D" parent="."]
+position = Vector2(2321.28, 1610)
 script = ExtResource("espinho")
-largura = 128.0
+largura = 92.8
 tipo = "madeira"
 
-[node name="Espinhos43_25" type="Node2D" parent="."]
-position = Vector2(2752, 1610)
+[node name="Espinhos44_27_25" type="Node2D" parent="."]
+position = Vector2(2833.28, 1610)
 script = ExtResource("espinho")
-largura = 128.0
+largura = 92.8
 tipo = "madeira"
 
-[node name="Espinhos51_25" type="Node2D" parent="."]
-position = Vector2(3264, 1610)
+[node name="Espinhos52_27_25" type="Node2D" parent="."]
+position = Vector2(3345.28, 1610)
 script = ExtResource("espinho")
-largura = 128.0
+largura = 92.8
 tipo = "madeira"
 
 [node name="Esconderijo" type="Node2D" parent="."]

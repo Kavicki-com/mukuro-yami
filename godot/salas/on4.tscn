@@ -125,6 +125,7 @@ position = Vector2(256, 704)
 script = ExtResource("fachada_gd")
 largura = 512.0
 altura = 128.0
+sobe = 42.0
 
 [node name="Fachada2" type="Node2D" parent="."]
 z_index = -2
@@ -132,6 +133,7 @@ position = Vector2(1280, 1216)
 script = ExtResource("fachada_gd")
 largura = 512.0
 altura = 128.0
+sobe = 42.0
 
 [node name="Fachada3" type="Node2D" parent="."]
 z_index = -2
@@ -139,6 +141,7 @@ position = Vector2(256, 1792)
 script = ExtResource("fachada_gd")
 largura = 512.0
 altura = 128.0
+sobe = 42.0
 
 [node name="Fachada4" type="Node2D" parent="."]
 z_index = -2
@@ -146,6 +149,7 @@ position = Vector2(1280, 2432)
 script = ExtResource("fachada_gd")
 largura = 512.0
 altura = 128.0
+sobe = 42.0
 
 [node name="Fachada5" type="Node2D" parent="."]
 z_index = -2
@@ -153,6 +157,7 @@ position = Vector2(256, 3072)
 script = ExtResource("fachada_gd")
 largura = 512.0
 altura = 128.0
+sobe = 42.0
 
 [node name="Fachada6" type="Node2D" parent="."]
 z_index = -2
@@ -160,6 +165,7 @@ position = Vector2(1280, 3712)
 script = ExtResource("fachada_gd")
 largura = 512.0
 altura = 128.0
+sobe = 42.0
 
 [node name="Apoios" type="Node2D" parent="."]
 z_index = -3
@@ -284,17 +290,6 @@ modulate = Color(0.8, 0.84, 0.92, 1)
 offset = Vector2(-137.5, -191)
 region_enabled = true
 region_rect = Rect2(546, 0, 275, 197)
-
-[node name="Gato1" type="Sprite2D" parent="Enfeites"]
-z_index = 4
-position = Vector2(403.2, 3030)
-scale = Vector2(1, 1)
-texture = ExtResource("on")
-centered = false
-modulate = Color(0.8, 0.84, 0.92, 1)
-offset = Vector2(-55, -178)
-region_enabled = true
-region_rect = Rect2(1338, 0, 110, 184)
 
 [node name="Cestos2" type="Sprite2D" parent="Enfeites"]
 z_index = 4

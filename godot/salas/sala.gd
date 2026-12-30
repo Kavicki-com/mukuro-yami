@@ -26,7 +26,7 @@ func _ready() -> void:
 	var miolo := preload("res://objetos/miolo.gd").new()
 	add_child(miolo)
 	move_child(miolo, p.get_index() + 1)
-	miolo.montar(p)
+	miolo.montar(p, _gruta_tapada(p))
 	_sortear()
 	if Mapa.descanso.is_empty():
 		# antes da primeira lanterna, morrer volta para onde o jogo começou
@@ -41,6 +41,44 @@ func _ready() -> void:
 	if not Mapa.feito.has(k):
 		Mapa.feito[k] = true
 		get_tree().call_group.call_deferred("hud", "titulo", nome)
+
+
+## gruta secreta de terra (objetos/esconderijo.gd): enquanto a parede não quebra, a terra passa por cima do buraco
+func _gruta_tapada(p: TileMapLayer) -> Dictionary:
+	var e := get_node_or_null("Esconderijo")
+	var gruta := {}
+	if e == null or not e.has_node("Teto") or get_node(NodePath(str(e.parede).trim_prefix("../"))).vida <= 0:
+		return gruta
+	for s in e.get_children():
+		var r: Rect2 = Rect2(e.position + s.position, s.region_rect.size)
+		for y in range(roundi(r.position.y / 64.0), roundi(r.end.y / 64.0)):
+			for x in range(roundi(r.position.x / 64.0), roundi(r.end.x / 64.0)):
+				var c := Vector2i(x, y)
+				if p.get_cell_source_id(c) != 0:
+					gruta[c] = Vector2i(1 + x % 8, 3)
+		s.visible = false
+	# as pedras que contornam o buraco também viram terra lisa; só a face de fora continua de pedra
+	var terra := func(c: Vector2i) -> bool:      # as linhas 0 e 6 da folha são só o capim
+		return gruta.has(c) or (p.get_cell_source_id(c) == 0 and not p.get_cell_atlas_coords(c).y in [0, 6])
+	var lisa := {}
+	var u := p.get_used_rect()
+	for y in range(u.position.y, u.end.y):
+		for x in range(u.position.x, u.end.x):
+			var c := Vector2i(x, y)
+			var perto := false
+			for dy in range(-2, 2):
+				for dx in range(-1, 2):
+					perto = perto or gruta.has(c + Vector2i(dx, dy))
+			if perto and (gruta.has(c) or p.get_cell_source_id(c) == 0) and (terra.call(c + Vector2i.UP) or lisa.has(c + Vector2i.UP)):
+				lisa[c] = Vector2i(1 + x % 8, 2 + y % 3) if terra.call(c + Vector2i.LEFT) or lisa.has(c + Vector2i.LEFT) else Vector2i(17, 2)
+	gruta.merge(lisa, true)
+	var m := preload("res://objetos/miolo.gd").new()
+	m.name = "Terra"
+	e.add_child(m)
+	m.position = -e.position
+	m.montar(p, gruta, true)
+	m.z_index = 0
+	return gruta
 
 
 ## ninguém cai para sempre: saiu do mapa, volta para o último chão firme

@@ -67,7 +67,7 @@ refaz('MI8',{w:48,h:14,base:10,fundo:'micor',chao:[[8,10],[30,99],[10,10]],inici
 refaz('MI9',{w:72,h:27,base:23,fundo:'mibos',chao:[[20,23],[6,99],[4,25],[3,20],[5,25],[3,18],[5,25],[3,16],[5,25],[18,17]],inicio:[17,23],
  ...junta(M([[60,10,11,1],[70,11,1,6]]),{tabuas:[[60,11,10,6]],plats:[['corredor',60,10],['pier',6,18]],esconde:[60,11,10,6,2,'ParedeTabuas','BauAltar']}),
  enf:[['bordo',4,23,1],['mitoro',13,23,.95],['mirocha',56.5,17,.8]],
- objs:[espinho(35,25,2,'madeira'),espinho(43,25,2,'madeira'),espinho(51,25,2,'madeira')],
+ objs:[espinho(36.27,25,1.45,'madeira'),espinho(44.27,25,1.45,'madeira'),espinho(52.27,25,1.45,'madeira')],
  onde:{Queda:[23,29.3,0,{tamanho:'Vector2(384, 192)'}],ParedeTabuas:[61,17],BauAltar:[67,17]},tira:['Esconderijo'],
  inimigos:[['monge',8.5,18],['arqueiro',39.5,18],['sombra',28,25],['arqueiro',65,10],['sombra',56.5,17]],
  entradas:[['Buraco',17,23]],muros:[['ParedeEsquerda',-.5,-40,28],['ParedeDireita',72.5,-40,28]]});

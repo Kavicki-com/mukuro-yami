@@ -38,7 +38,7 @@ refaz('KY5',{w:72,h:27,base:23,fundo:'vila',chao:[[34,23],[7,21],[31,23]],inicio
  entradas:[['Leste',70,23],['Oeste',2,23],['Alto',14.5,6]],muros:[['ParedeDireita',72.5,-40,20]],
  portas:[C('SaidaOeste',.2,'ky9','Leste'),sobe('SaidaAlto',14.5,6,'ky6','Buraco',7),C('SaidaLeste',71.3,'bb1','Oeste')]});
 // três morros: por cima os capangas, por baixo o túnel dos fantasmas; o pente fica no fim do túnel
-refaz('KY6',{w:144,h:27,base:23,gruta:[[15,16,22,9],[54,16,26,9],[97,16,24,9]],fundo:'cemiterio',chao:[[44,23],[6,25],[32,23],[5,25],[40,23],[4,99],[8,24],[3,17],[2,16]],inicio:[5.8,23],
+refaz('KY6',{tira:['Barranco'],w:144,h:27,base:23,gruta:[[15,16,22,9],[54,16,26,9],[97,16,24,9]],fundo:'cemiterio',chao:[[44,23],[6,25],[32,23],[5,25],[40,23],[4,99],[8,24],[3,17],[2,16]],inicio:[5.8,23],
  blocos:[[14,14,24,3,1,1],[20,10,12,4,1,1],[53,13,28,4,1,1],[60,9,14,4,1,1],[96,12,26,5,1,1],[134,17,5,2,0,0]],
  plats:[['raiz',8,19],['raiz',9,16],['raiz',43,15],['raiz',47,19],['raiz',64,5],['raiz',86,15],['raiz',81,19]],
  enf:[['seca',9,23,1.3],['ema',17,14,.45],['seca',34,14,1.1,1],['moita',52,23,.8],['seca',56,13,1.2],['moita',71,9,.7],['ema',78,13,.4],['seca',93,23,1.3,1],['seca',100,12,1.4],['moita',109,12,.8],['ema',118,12,.45],['moita',123,23,.7]],

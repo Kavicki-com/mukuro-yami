@@ -41,6 +41,14 @@ func _process(dt: float) -> void:
 
 
 func _soltar() -> void:
+	if has_node("Casa"):      # a fachada de madeira cai e mostra a parede rachada
+		var tw := create_tween()
+		tw.tween_property($Casa, "modulate:a", 0.0, 0.3)
+		tw.tween_callback($Casa.queue_free)
+	if has_node("Terra"):     # a terra solta cai; volta o desenho em partes
+		$Terra.free()
+		for s: Sprite2D in get_children():
+			s.visible = true
 	var f := $Frente as Sprite2D
 	if not f.visible:
 		return

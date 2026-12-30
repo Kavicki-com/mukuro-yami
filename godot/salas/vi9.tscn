@@ -150,17 +150,6 @@ offset = Vector2(-115, -146)
 region_enabled = true
 region_rect = Rect2(1181, 0, 230, 152)
 
-[node name="Varal1" type="Sprite2D" parent="Enfeites"]
-z_index = 4
-position = Vector2(3520, 982)
-scale = Vector2(0.8, 0.8)
-texture = ExtResource("vi")
-centered = false
-modulate = Color(0.62, 0.68, 0.76, 1)
-offset = Vector2(-211.5, -491)
-region_enabled = true
-region_rect = Rect2(209, 0, 423, 497)
-
 [node name="Fardos1" type="Sprite2D" parent="Enfeites"]
 z_index = 4
 position = Vector2(4352, 1238)

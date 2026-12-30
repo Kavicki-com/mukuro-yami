@@ -22,13 +22,13 @@ refaz('VI2',{w:48,h:41,base:37,fundo:'aldeia',chao:[[48,37]],inicio:[2,37],
  portas:[C('SaidaOeste',.2,'vi1','Leste',32,12),C('SaidaLeste',47.8,'vi3','Oeste',32,12),C('SaidaAlto',47.8,'vi6','Oeste',-9,38),C('SaidaFazenda',.2,'vi7','Leste',-9,38)]});
 // sobe-se por dentro: a parede do meio só se passa por cima; o fragmento fica atrás das tábuas do sótão
 refaz('VI3',{w:72,h:27,base:23,fundo:'celeiro',chao:[[10,23],[12,25],[14,23],[16,25],[20,23]],inicio:[2.4,23],
- madeira:[[0,0,2,18],[70,0,2,18],[2,0,24,1],[31,0,39,1],[38,5,16,2],[52,7,2,8],[38,14,14,1],[30,11,2,14]],
+ madeira:[[0,0,2,18],[70,0,2,18],[2,0,24,1],[31,0,39,1],[38,5,16,2],[52,7,2,7],[38,14,16,1],[30,11,2,14]],
  linhas:[[2,1,2,18,0,18],[70,1,70,18,72,18],[2,1,26,1,26,0],[31,0,31,1,38,1],[54,1,70,1],[38,5,38,7],[38,14,38,15,54,15,54,5],[30,25,30,11,32,11,32,25]],
  tabuas:[[2,1,68,9]],
  plats:[['jirau',32,13],['jirau',38,13],['jirau',44,13],['tabua',50,13,2],['fardo',11,21],['fardo',18,18],['tabua',23,14],['jirau',29,8],['fardo',33,21],['fardo',33,17],['fardo',55,17],['fardo',62,20]],
  enf:[['fardos',6.5,23,.9],['fardos',47,25,1.05],['fardos',66.5,23,.8]],
  objs:[espinho(24,23,3)],
- onde:{ParedeTabuas:[39,13],BauCeleiro:[47,13],Esconderijo:[38,7,0]},
+ cobre:[38,7,14,7],onde:{ParedeTabuas:[39,13],BauCeleiro:[47,13],Esconderijo:[38,7,0]},
  inimigos:[['lanceiro',16,25],['capanga',20,18],['samurai',43,25],['capanga',36,23],['capanga',60,23]],
  entradas:[['Oeste',2.4,23],['Leste',69.5,23],['Telhado',28.5,8]],portas:[C('SaidaOeste',.2,'vi2','Leste',19,12),C('SaidaLeste',71.8,'vi9','Oeste',19,12)]});
 // a roda carrega: entra na pá pela margem, sai por cima; depois os cestos de corda
@@ -61,7 +61,7 @@ refaz('VI6',{w:144,h:27,base:26,fundo:'telhados',chao:[[144,99]],inicio:[141,20]
 // duas comportas: a de cima enche o tanque e ergue o barco, a de baixo abre a estrada; fora de ordem, os fantasmas vêm
 refaz('VI9',{w:72,h:27,base:19,gruta:[[16,21,18,4],[42,15,6,12]],fundo:'arrozal',chao:[[8,19],[8,16],[18,25],[8,12],[6,99],[10,15],[14,19]],inicio:[2,19],
  plats:[['tabua',17,22],['tabua',17,19],['tabua',9,11],['tabua',61,15]],
- enf:[['arroz',4.5,19,.7],['cerca',38,12,.8],['varal',55,15,.8],['fardos',68,19,.9]],
+ enf:[['arroz',4.5,19,.7],['cerca',38,12,.8],['fardos',68,19,.9]],
  objs:[['alavanca','ComportaDeCima',11.5,11,['chave = "vi9_cima"','recado = "O tanque está enchendo."']],['alavanca','ComportaDeBaixo',13,16,['chave = "vi9_baixo"','recado = "A cancela da estrada se abriu, lá do outro lado."']],
   mare('Tanque',16,18,25.45,8,['raso = true','chave = "vi9_cima"','leva = 6.0']),['barco','Barco',17.5,24.5,['ate = 1792.0','velocidade = 70.0','agua = NodePath("../Tanque")']],
   ['portao','CancelaDaEstrada',52,15,['chave = "vi9_baixo"','aviso = "Trancada. A comporta de baixo abre."']],

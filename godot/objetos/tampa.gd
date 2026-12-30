@@ -4,6 +4,8 @@ extends StaticBody2D
 
 @export var chave := ""
 @export var largura := 256.0
+## folha de onde vêm as tábuas; vazio = as tábuas soltas do Bambuzal
+@export var regiao := ""
 
 const TEX := preload("res://assets/pecas/bb_plataformas.png")
 
@@ -14,21 +16,29 @@ func _ready() -> void:
 	if Mapa.feito.has(chave):
 		queue_free()
 		return
-	var s := Sprite2D.new()
-	s.texture = TEX
-	s.centered = false
-	s.region_enabled = true
-	s.region_rect = Rect2(448, 192, 192, 192)
-	s.position = Vector2(0, -74)
-	s.scale.x = largura / 192.0
-	s.z_index = -1
-	add_child(s)
+	if regiao != "":      # continua o piso dos dois lados, sem pontas
+		for i in ceili(largura / 64.0):
+			_tabua(load("res://assets/pecas/%s_plataformas.png" % regiao), Rect2((2 + i % 4) * 64, 0, 64, 192), Vector2(i * 64, -74))
+	else:
+		_tabua(TEX, Rect2(448, 192, 192, 192), Vector2(0, -74)).scale.x = largura / 192.0
 	var f := CollisionShape2D.new()
 	var r := RectangleShape2D.new()
 	r.size = Vector2(largura, 40)
 	f.shape = r
 	f.position = Vector2(largura / 2.0, 20)
 	add_child(f)
+
+
+func _tabua(tex: Texture2D, r: Rect2, p: Vector2) -> Sprite2D:
+	var s := Sprite2D.new()
+	s.texture = tex
+	s.centered = false
+	s.region_enabled = true
+	s.region_rect = r
+	s.position = p
+	s.z_index = -1
+	add_child(s)
+	return s
 
 
 func _physics_process(dt: float) -> void:

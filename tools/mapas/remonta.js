@@ -41,6 +41,8 @@ function refaz(id,s){id=id.toLowerCase();const A=atual(id),r=id.slice(0,2),RA=re
   x=trazSub(traz(x));const pai=c.p=='Luta'?B.findLastIndex(y=>cab(y).p=='Luta'||cab(y).n=='Luta')+1:c.p=='.'?B.findIndex(y=>cab(y).n=='Mukuro'&&cab(y).p=='.'):B.findLastIndex(y=>cab(y).p==c.p||(c.p==(cab(y).p=='.'?cab(y).n:cab(y).p+'/'+cab(y).n)))+1;B.splice(pai,0,x)}
  for(const k of[...Object.keys(onde),...tira])if(!usados.has(k))av('não existe na sala atual:',k);
  if(s.escuroForca!==undefined);
+ if(s.pecas)B=B.map(x=>x.replace(/res:\/\/salas\/pecas_\w+\.tres/,'res://salas/'+s.pecas+'.tres'));
+ if(s.capa){const[x,y,w,h]=s.capa,k=B.findLastIndex(q=>/^Esconderijo/.test(cab(q).p||'')),e=B.find(q=>cab(q).n=='Esconderijo'),o=M.pos(e);B.splice(k+1,0,`[node name="Casa" type="Node2D" parent="Esconderijo"]\nposition = Vector2(${(x+w/2)*T-o[0]}, ${(y-1)*T+2-o[1]})\nscript = ExtResource("fachada_gd")\nlargura = ${w*T}.0\naltura = ${(h+1)*T}.0\ntelhado = true`)}
  feitas.set(id,B);return B}
 const hs=t=>crypto.createHash('md5').update(t.replace(/\r/g,'')).digest('hex');
 function grava(so){const MAN=path.join(__dirname,'remontadas.json'),man=fs.existsSync(MAN)?JSON.parse(fs.readFileSync(MAN)):{};const ok=[];
@@ -48,13 +50,14 @@ function grava(so){const MAN=path.join(__dirname,'remontadas.json'),man=fs.exist
   const soltos=b.filter(x=>/ExtResource\("inimigo"\)\]/.test(cab(x).l)&&cab(x).p=='.').length;const i=b.findIndex(x=>cab(x).n&&cab(x).p===undefined);b[i]=b[i].replace(/\nsorteio = .*/,'');if(soltos>3)b[i]+=`\nsorteio = Vector2i(${Math.ceil(soltos*.75)}, ${soltos})`;
   const f=DIR+k+'.tscn',h=hs(fs.readFileSync(f,'utf8')),velha=hs(cp.execSync(`git show ${BASE}:${f}`,{maxBuffer:1e8}).toString());
   if(h!=man[k]&&h!=velha){console.log('PULEI',k,'(mexida à mão depois da montagem)');continue}
-  const t=M.junta(b);fs.writeFileSync(f,t);man[k]=hs(t);ok.push(k)}
+  // 92.8 com ".0" no fim vira 92.8.0: o Godot não acusa erro e mistura este nó com os seguintes
+  const t=M.junta(b).replace(/^(\w+ = -?\d+\.\d+)\.0(?=\r?$)/gm,"$1");if(/^\w+ = -?[\d.]*\.\d*\./m.test(t))throw Error(k+": número inválido");fs.writeFileSync(f,t);man[k]=hs(t);ok.push(k)}
  fs.writeFileSync(MAN,JSON.stringify(man));console.log(ok.length,'salas gravadas:',ok.join(' '))}
 const funda=(n,x,w,y,px)=>{const o=M.agua(n,x,w,y);return[...o.slice(0,4),[...o[4],`fundura = ${px}.0`]]};
 // casa maciça da largura do desenho: parede embaixo do beiral, telhado em cima
 const casaCheia=peca=>(x,r,w,b)=>({madeira:[[x,r+1,w,2],[x-1,r+3,w+2,b-r-3]],plats:[[peca,x,r,w]],linhas:[forro(x,r,w)]});
 const frente=(n,x,r,w,b)=>['casa',n,x+w/2,r,[`largura = ${w*64}.0`,`altura = ${(b-r)*64}.0`]];
-const sob=(n,x,r,ate,tipo)=>['apoio',n,x,r,['z_index = -3','modulate = Color(0.72, 0.74, 0.8, 1)',`tipo = "${tipo}"`,`altura = ${(ate-r)*64}.0`]];
+const sob=(n,x,r,ate,tipo)=>['apoio',n,x,r,['z_index = -3','modulate = Color(0.72, 0.74, 0.8, 1)',`tipo = "${tipo}"`,`altura = ${Math.round((ate-r)*64)}.0`]];
 const forro=(x,r,w)=>Object.assign([x+.05,r+.8,x+w-.05,r+.8],{larg:30});
 const abismo=(n,x,w,y)=>{const o=M.agua(n,x,w,y);return[...o.slice(0,4),[...o[4],'abismo = true']]};
 // ajudantes de toda região: junta pedaços de sala, bloco de madeira/pedra com contorno, piso com a peça de pisar em cima, casa com telhado

@@ -10,8 +10,7 @@ extends AnimatableBody2D
 ## empurrão na inclinação máxima, em pixels por segundo
 @export var escorrega := 150.0
 
-const PISO := preload("res://assets/pecas/mi_plataformas.png")
-const CASCO := preload("res://assets/pecas/vi_madeira.png")
+const CHAO := preload("res://assets/pecas/mi_chao.png")      # os mesmos blocos de chão da região
 const ALTO := 224.0      # do piso ao fundo do casco
 
 var _t := 0.0
@@ -23,25 +22,21 @@ func _ready() -> void:
 	collision_mask = 0
 	sync_to_physics = false
 	z_index = -1
-	var casco := Sprite2D.new()
-	casco.texture = CASCO
-	casco.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
-	casco.region_enabled = true
-	casco.region_rect = Rect2(0, 0, largura, ALTO)
-	casco.centered = false
-	casco.position = Vector2(-largura / 2.0, 30)
-	add_child(casco)
 	var n := int(largura / 64.0)
 	for i in n:
-		var s := Sprite2D.new()
-		s.texture = PISO
-		s.centered = false
-		s.region_enabled = true
-		# pontas da peça só nas pontas do convés; no meio, as tábuas repetidas
-		var c := 0 if i == 0 else (4 if i == n - 1 else 1 + (i - 1) % 3)
-		s.region_rect = Rect2((8 + c) * 64, (20 if c == 0 or c == 4 else 8) * 64, 64, 64)
-		s.position = Vector2(-largura / 2.0 + i * 64, -10)
-		add_child(s)
+		for l in 5:      # a linha 0 é a beira de cima da pedra; as outras, o corpo do bloco
+			var c := Vector2i(1 + i % 8, l)
+			if i == 0:
+				c = Vector2i(17, l) if l < 3 else Vector2i(15, 9)
+			elif i == n - 1:
+				c = Vector2i(12, l) if l < 3 else Vector2i(16, 9)
+			var s := Sprite2D.new()
+			s.texture = CHAO
+			s.centered = false
+			s.region_enabled = true
+			s.region_rect = Rect2(Vector2(c) * 64.0, Vector2(64, 64))
+			s.position = Vector2(-largura / 2.0 + i * 64, (l - 1) * 64)
+			add_child(s)
 	var r := RectangleShape2D.new()
 	r.size = Vector2(largura, ALTO)
 	var f := CollisionShape2D.new()

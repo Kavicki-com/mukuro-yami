@@ -26,7 +26,7 @@ var spr: Sprite2D
 
 func _pronto() -> void:
 	texto_aviso = "↑ · Aprender"
-	altura_aviso = 290.0
+	altura_aviso = 335.0
 	z_index = -1
 	spr = Sprite2D.new()
 	spr.texture = TEX
@@ -48,7 +48,7 @@ func _viver(dt: float) -> void:
 				Sons.tocar("swMed", 0.5, 20)
 			break
 	if mostra > TEMPOS[-1]:   # só vira de lado quando não está no meio do corte
-		spr.scale = Vector2(0.75 * (-1.0 if mk.global_position.x < global_position.x else 1.0), 0.75)
+		spr.scale = Vector2(0.88 * (-1.0 if mk.global_position.x < global_position.x else 1.0), 0.88)
 	spr.region_rect = Rect2(f[0], f[1], f[2], f[3])
 	spr.offset = Vector2(-f[4], -f[3] + 2)
 
@@ -73,4 +73,4 @@ func _depois(aprendidas: Array) -> void:
 	dizer("Assim. Agora repita até esquecer que aprendeu.", 4.5)
 	mostra = 0.0
 	_cortou = false
-	spr.scale.x = 0.75 if mk.global_position.x < global_position.x else -0.75   # corta para o lado livre
+	spr.scale.x = 0.88 if mk.global_position.x < global_position.x else -0.88   # corta para o lado livre

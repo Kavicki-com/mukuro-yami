@@ -13,7 +13,14 @@ iw:{'1,0':'poste','9,0':'poste','1,3':'pedra','11,3':'poste','1,7':'pedra','8,7'
 fu:{'1,0':'poste','9,0':'casa','1,3':'poste','11,3':'corda','1,7':'pedra','8,7':'poste','15,7':'casa'}};
 // plataforma que é caixa ou fardo: o apoio é uma pilha da própria peça (região:peça -> linha da folha, altura do desenho)
 const PILHA={vi:{'1,7':[512,40]},ch:{'1,7':[512,86]},os:{}};
-const CONSTRUCAO=new Set(['casa','dojo','santuario']);   // prédio que se atravessa por dentro fica atrás; o resto do cenário, na frente
+const CONSTRUCAO=new Set(['casa','dojo','santuario','carroca','barraca','iwtenda']);   // prédio que se atravessa por dentro fica atrás; o resto do cenário, na frente
+// barraca, tenda e quadro de placas tinham o tamanho de um brinquedo perto dos personagens (Mukuro = 238 px)
+const CRESCE={carroca:1.45,barraca:1.4,iwtenda:1.5,miplacas:1.45};
+// quanto a beira direita da peça a difere da beira esquerda da peça b: o meio do piso usa a sequência que menos aparece
+const folhas={};function folha(r){if(folhas[r])return folhas[r];const f=`godot/assets/pecas/${r}_plataformas.png`,B=fs.readFileSync(f),w=B.readUInt32BE(16);return folhas[r]={w,px:cp.execFileSync('ffmpeg',['-v','error','-i',f,'-f','rawvideo','-pix_fmt','rgba','-'],{maxBuffer:1e9})}}
+const custos={};function custo(r,a,la,b,lb){const k=[r,a,la,b,lb].join();if(k in custos)return custos[k];const{w,px}=folha(r);let s=0;for(let y=0;y<192;y++){const p=((la-1)*64+y)*w*4+(a*64+63)*4,q=((lb-1)*64+y)*w*4+b*64*4,A=px[p+3],Z=px[q+3];for(let i=0;i<3;i++)s+=Math.abs(px[p+i]*A-px[q+i]*Z)/255;s+=Math.abs(A-Z)}return custos[k]=s}
+function sequencia(r,a,w,pe,pd){const[c0,l,n]=a,F=l+12,meio=[...Array(n-2)].map((_,i)=>c0+1+i),op=[...Array(w)].map((_,i)=>i==0&&pe?[[c0,F]]:i==w-1&&pd?[[c0+n-1,F]]:meio.map(c=>[c,l]));
+ let t=op[0].map(o=>({s:0,v:[o[0]]})),u=op[0];for(let i=1;i<w;i++){t=op[i].map(o=>{let m=null;t.forEach((q,j)=>{const rep=q.v.slice(-2).includes(o[0])?400:0,s=q.s+custo(r,u[j][0],u[j][1],o[0],o[1])+rep;if(!m||s<m.s)m={s,v:q.v,}});return{s:m.s,v:[...m.v,o[0]]}});u=op[i]}return t.reduce((x,y)=>y.s<x.s?y:x).v}
 const mots={};let saida=null;
 function motor(r){if(mots[r])return mots[r];const cod=fs.readFileSync(path.join(__dirname,'motores',r+'.js'),'utf8').replace(/^const fs=require\('fs'\);/,'');
  const f={...fs,writeFileSync:(n,t)=>{saida=t}};
@@ -31,8 +38,9 @@ function acaba(r,txt,s){const m=motor(r);let b=blocos(txt);const iP=b.findIndex(
  const conta={};let nomeE={};(s.enf||[]).forEach(([t,x,y,e,f,fr])=>{conta[t]=(conta[t]||0)+1;nomeE[t[0].toUpperCase()+t.slice(1)+conta[t]]=fr});
  b=b.map(x=>{const c=cab(x);if(c.p!='Enfeites')return x;const bz=/^Bambuzao/.test(c.n);const tras=CONSTRUCAO.has(c.n.replace(/\d+$/,'').toLowerCase());const z=tras?-1:bz?6:4;return move(x.replace(/^z_index = .*$/m,'z_index = '+z),0,tras?-12:12)});
  const nos=[];const col=[];let n=0,uc=0,ua=0,up=0;const ps=(s.plats||[]).map(([t,x,y,q])=>({a:m.PL[t],x,y,w:q||m.PL[t][2]})).sort((a,c)=>a.y-c.y);
- for(const p of ps){const x2=p.x+p.w-1;const viz=x=>C.has(x+','+p.y);if(r=='iw'&&p.a[0]==1&&p.a[1]==1&&p.w>6)for(let i=6;i<p.w-1;i++)for(const q of[-1,0,1]){const c=C.get((p.x+i)+','+(p.y+q));if(c&&c[0]==1)c[1]=2+(i-1)%4}else if(r=='iw'&&p.a[0]==1&&p.a[1]==1&&p.w==6);
-  for(const[x,v]of[[p.x,p.x-1],[x2,x2+1]]){if(viz(v))continue;for(const q of[-1,0,1]){const c=C.get(x+','+(p.y+q));if(c&&c[0]==1&&c[2]<12&&m.def.has(c[1]+':'+(c[2]+12)))c[2]+=12}}}
+ for(const p of ps){const x2=p.x+p.w-1;const viz=x=>C.has(x+','+p.y)||(s.emenda||[]).some(([a,q,z])=>q==p.y&&x>=a&&x<z);if(r=='iw'&&p.a[0]==1&&p.a[1]==1&&p.w>6)for(let i=6;i<p.w-1;i++)for(const q of[-1,0,1]){const c=C.get((p.x+i)+','+(p.y+q));if(c&&c[0]==1)c[1]=2+(i-1)%4}else if(r=='iw'&&p.a[0]==1&&p.a[1]==1&&p.w==6);
+  for(const[x,v]of[[p.x,p.x-1],[x2,x2+1]]){if(viz(v))continue;for(const q of[-1,0,1]){const c=C.get(x+','+(p.y+q));if(c&&c[0]==1&&c[2]<12&&m.def.has(c[1]+':'+(c[2]+12)))c[2]+=12}}
+  if(p.a[2]>3&&p.w>3&&!(r=='iw'&&p.a[0]==1&&p.a[1]==1)&&m.def.has(p.a[0]+':'+(p.a[1]+12))){const pe=!viz(p.x-1),pd=!viz(x2+1);if(p.w!=p.a[2]||!pe||!pd)sequencia(r,p.a,p.w,pe,pd).forEach((k,i)=>{for(const q of[-1,0,1]){const c=C.get((p.x+i)+','+(p.y+q));if(c&&c[0]==1&&m.def.has(k+':'+c[2]))c[1]=k}})}}
  const so=(x,y)=>{for(let q=y;q<h;q++){const c=C.get(x+','+q);if(c&&c[0]!=1)return q}return h};
  const agua=(s.objs||[]).filter(o=>o[0]=='agua').map(o=>({x:o[2],w:+((o[4]||[]).join('\n').match(/largura = ([\d.]+)/)||[0,0])[1]/T,y:o[3]}));const molha=(x,y)=>agua.some(a=>x>=a.x*T-8&&x<=(a.x+a.w)*T+8&&a.y>=y-1);
  const piso2=(x,y)=>ps.filter(q=>q.y>y&&x>=q.x*T+4&&x<=(q.x+q.w)*T-4).reduce((a,q)=>Math.min(a,q.y),999);
@@ -51,6 +59,7 @@ function acaba(r,txt,s){const m=motor(r);let b=blocos(txt);const iP=b.findIndex(
  funde(C,h);
  b[iP]=poe(b[iP],C);
  b=veste(b,s,r,h);
+ b=limpaLinhas(b,s);
  if(nos.length){const i=b.findIndex(x=>cab(x).n=='Enfeites');b.splice(i,0,'[node name="Apoios" type="Node2D" parent="."]\nz_index = -3\nmodulate = Color(0.72, 0.74, 0.8, 1)',...nos);const e=b.findLastIndex(x=>x.startsWith('[ext_resource'));if(ua)b.splice(e+1,0,'[ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio_gd"]');if(up)b.splice(e+1,0,`[ext_resource type="Texture2D" path="res://assets/pecas/${r}_plataformas.png" id="folha_plat"]`);if(uc)b.splice(e+1,0,'[ext_resource type="Script" path="res://objetos/casa.gd" id="casa_gd"]')}
  // leva da luta
  let i=0;const lev={};for(const[t,,,l]of s.inimigos||[]){i++;if(l>1)lev[t[0].toUpperCase()+t.slice(1)+i]=l}b=b.map(x=>{const c=cab(x);return lev[c.n]&&/inimigo"\)\]/.test(c.l)?x+`\nleva = ${lev[c.n]}`:x});
@@ -61,6 +70,9 @@ function acaba(r,txt,s){const m=motor(r);let b=blocos(txt);const iP=b.findIndex(
 function funde(C,h){const g=(x,y)=>C.get(x+','+y),terra=c=>c&&c[0]==0&&c[2]!=0&&c[2]!=6&&!(c[2]==2&&c[1]>=13&&c[1]<=16);
  const S=(x,y)=>terra(g(x,y)),topo=c=>c[2]==1||c[2]==7||(c[2]==3&&c[1]>=13&&c[1]<=16),pe=c=>c[2]==8&&c[1]>=3&&c[1]<=8,dir=c=>c[1]==12||(c[1]==3&&c[2]>8),esq=c=>c[1]==17||(c[1]==8&&c[2]>8);
  const LG=1+Math.max(...[...C.keys()].map(k=>+k.split(',')[0]));const N=[];const meio=x=>[0,1+((x%8)+8)%8,3,0];
+ // dois chãos na mesma altura encostados: nada de quina de pedra no meio do gramado
+ for(const[k,c]of C){if(c[0]!=0||c[2]>1||(c[1]!=17&&c[1]!=12))continue;const[x,y]=k.split(',').map(Number),v=g(x+(c[1]==17?-1:1),y);if(v&&v[0]==0&&v[2]==c[2])N.push([k,[0,1+x%8,c[2],0]])}
+ for(const[k,n]of N)C.set(k,n);N.length=0;
  for(const[k,c]of C){if(!terra(c))continue;const[x,y]=k.split(',').map(Number);const cima=S(x,y-1),baixo=S(x,y+1)||y+1>=h,e=S(x-1,y),d=S(x+1,y);let n=null;
   if(topo(c)&&cima){const ar=(q)=>!S(q,y-1);if(!e)n=[0,8,9,0];else if(!d)n=[0,3,9,0];else if(ar(x-1)&&topo(g(x-1,y)))n=[0,17,3,0];else if(ar(x+1)&&topo(g(x+1,y)))n=[0,12,3,0];else n=meio(x)}
   else if(pe(c)&&baixo&&y+1<h){const la=q=>S(q,y)&&!S(q,y+1);if(la(x-1))n=[0,8,8,0];else if(la(x+1))n=[0,3,8,0];else if(!e)n=[0,8,9,0];else if(!d)n=[0,3,9,0];else n=meio(x)}
@@ -72,12 +84,20 @@ function funde(C,h){const g=(x,y)=>C.get(x+','+y),terra=c=>c&&c[0]==0&&c[2]!=0&&
  for(const[k,n]of N)C.set(k,n);return N.length}
 // piso ou telhado apoiado em bloco de parede: por fora vira construção de madeira (objetos/fachada.gd); a colisão é a mesma
 const TELHAS=new Set(['telhado','telha','cumeeira','telhinha']);
-function veste(b,s,r,h){const F=[];for(const[x,y,w,a]of s.madeira||[]){const p=(s.plats||[]).find(q=>q[1]==x&&q[2]==y-1&&(q[3]||motor(r).PL[q[0]][2])==w);if(!p){if(a<=3&&w>a)F.push({x,y,w,a,te:false});continue}const te=TELHAS.has(p[0]);if(!te&&['ko','fu'].includes(r)&&a>5)continue;F.push({x,y,w,a,te})}
+function veste(b,s,r,h){if(s.nu===true)return b;const F=(s.vestir||[]).map(([x,y,w,a])=>({x,y,w,a,te:false}));for(const[x,y,w,a]of s.madeira||[]){if((s.nu||[]).some(q=>q[0]==x&&q[1]==y))continue;const p=(s.plats||[]).find(q=>q[1]==x&&q[2]==y-1&&(q[3]||motor(r).PL[q[0]][2])==w);if(!p){if(a<=3&&w>a)F.push({x,y,w,a,te:false});continue}const te=TELHAS.has(p[0]);if(!te&&['ko','fu'].includes(r)&&a>5)continue;F.push({x,y,w,a,te,sobe:te?0:42})}
  if(!F.length)return b;const na=(l,f)=>l.every((v,i)=>i%2?v>=f.y&&v<=f.y+f.a+1:v>=f.x&&v<=f.x+f.w);
- b=b.filter(x=>{if(!/^\[node name="Contorno\d+" type="Line2D" parent="\."/.test(x))return 1;const l=x.match(/PackedVector2Array\(([^)]*)\)/)[1].split(',').map(v=>v/T);return !F.some(f=>na(l,f))});
- const i=b.findIndex(x=>cab(x).n=='Enfeites');b.splice(i,0,...F.map((f,k)=>`[node name="Fachada${k+1}" type="Node2D" parent="."]\nz_index = -2\nposition = Vector2(${(f.x+f.w/2)*T}, ${f.te?(f.y-1)*T+2:f.y*T})\nscript = ExtResource("fachada_gd")\nlargura = ${f.w*T}.0\naltura = ${(f.a+(f.te?1:0))*T}.0${f.te?'\ntelhado = true':''}`));
+ b=b.filter(x=>{if(!/^\[node name="Contorno\d+" type="Line2D" parent="\."/.test(x))return 1;const l=x.match(/PackedVector2Array\(([^)]*)\)/)[1].split(',').map(v=>v/T);return !F.some(f=>na(l,f)||(f.sobe&&l.length==4&&l[1]==l[3]&&Math.abs(l[1]-f.y+.2)<.05&&Math.abs(l[0]-f.x-.05)<.02&&Math.abs(l[2]-f.x-f.w+.05)<.02))});
+ const i=b.findIndex(x=>cab(x).n=='Enfeites');b.splice(i,0,...F.map((f,k)=>`[node name="Fachada${k+1}" type="Node2D" parent="."]\nz_index = -2\nposition = Vector2(${(f.x+f.w/2)*T}, ${f.te?(f.y-1)*T+2:f.y*T})\nscript = ExtResource("fachada_gd")\nlargura = ${f.w*T}.0\naltura = ${(f.a+(f.te?1:0))*T}.0${f.te?'\ntelhado = true':''}${f.sobe?`\nsobe = ${f.sobe}.0`:''}`));
  b.splice(b.findLastIndex(x=>x.startsWith('[ext_resource'))+1,0,'[ext_resource type="Script" path="res://objetos/fachada.gd" id="fachada_gd"]');return b}
-function monta(r,s){const m=motor(r);saida=null;m.sala({aberta:1,fundo:Object.keys(m.FUN)[0],moedas:[],entradas:[],portas:[],inicio:[2,10],...s});return acaba(r,saida,s);}
+// contorno entre dois blocos que se encostam some, e o que fica na boca de um esconderijo entra para debaixo da tampa: nenhum risco entrega a parede falsa
+function limpaLinhas(b,s){const B=s.madeira||[],E=s.cobre;if(!B.length)return b;const ch=(x,y)=>B.some(q=>x>=q[0]&&x<q[0]+q[2]&&y>=q[1]&&y<q[1]+q[3]),cv=(x,y)=>E&&x>=E[0]&&x<E[0]+E[2]&&y>=E[1]&&y<E[1]+E[3];const sai=[];let n=0;
+ for(const x of b){const m=/^\[node name="Contorno\d+" type="Line2D" parent="\."/.test(x)&&x.match(/PackedVector2Array\(([^)]*)\)/);const l=m&&m[1].split(',').map(v=>v/T);if(!m||l.some(v=>v!=Math.round(v))){sai.push(x);continue}
+  const S=[];let mudou=false;for(let i=0;i+3<l.length;i+=2){const[x0,y0,x1,y1]=l.slice(i,i+4),vert=x0==x1,k=vert?Math.abs(y1-y0):Math.abs(x1-x0),sg=Math.sign(vert?y1-y0:x1-x0);let a=null;const fecha=()=>{if(a){S.push(a);a=null}};
+   for(let j=0;j<k;j++){const ux=vert?x0:x0+sg*j+(sg<0?-1:0),uy=vert?y0+sg*j+(sg<0?-1:0):y0;const A=vert?[ux-1,uy]:[ux,uy-1],Z=[ux,uy],h=[ch(...A),ch(...Z)],c=[cv(...A),cv(...Z)];let d=0;
+    if(h[0]&&h[1]){fecha();mudou=true;continue}if(h[0]&&c[1])d=3;else if(h[1]&&c[0])d=-3;if(d)mudou=true;const p=vert?[x0*T+d,(y0+sg*j)*T,x0*T+d,(y0+sg*(j+1))*T]:[(x0+sg*j)*T,y0*T+d,(x0+sg*(j+1))*T,y0*T+d];
+    if(a&&(vert?a[2]==p[0]:a[3]==p[1])){a[2]=p[2];a[3]=p[3]}else{fecha();a=p}}fecha()}
+  if(!mudou){sai.push(x);continue}for(const p of S)sai.push(x.replace(/name="Contorno\d+"/,`name="Contorno9${String(++n).padStart(2,'0')}"`).replace(m[0],`PackedVector2Array(${p.join(', ')})`))}return sai}
+function monta(r,s){if(s.enf)s={...s,enf:s.enf.map(e=>CRESCE[e[0]]?[e[0],e[1],e[2],+((e[3]||1)*CRESCE[e[0]]).toFixed(3),...e.slice(4)]:e)};if(s.esconde)s={...s,cobre:s.cobre||s.esconde};const m=motor(r);saida=null;m.sala({aberta:1,fundo:Object.keys(m.FUN)[0],moedas:[],entradas:[],portas:[],inicio:[2,10],...s});return acaba(r,saida,s);}
 const arq=new Map();const le=id=>{const k=id.toLowerCase();if(!arq.has(k))arq.set(k,blocos(cp.execSync(`git show ${BASE}:${DIR}${k}.tscn`,{maxBuffer:1e8}).toString()));return arq.get(k)};
 const novas=[];
 function nova(s){const r=s.id.slice(0,2).toLowerCase();arq.set(s.id.toLowerCase(),monta(r,s));if(!s.refaz)novas.push([s.id.toLowerCase(),s.nome]);return s.id}

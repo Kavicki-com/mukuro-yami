@@ -9,8 +9,6 @@
 [ext_resource type="PackedScene" path="res://interface/comandos.tscn" id="comandos"]
 [ext_resource type="Script" path="res://salas/sala.gd" id="sala"]
 [ext_resource type="Script" path="res://efeitos/efeitos.gd" id="efeitos"]
-[ext_resource type="Texture2D" path="res://assets/cenario/bb_objetos.webp" id="bb"]
-[ext_resource type="Texture2D" path="res://assets/cenario/at_estruturas.webp" id="estr"]
 [ext_resource type="Texture2D" path="res://assets/cenario/ko_objetos.webp" id="ko"]
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="Script" path="res://objetos/agua.gd" id="agua"]
@@ -117,57 +115,62 @@ altura = 336.0
 
 [node name="Enfeites" type="Node2D" parent="."]
 
-[node name="Bambuzinho1" type="Sprite2D" parent="Enfeites"]
+[node name="Lampiao1" type="Sprite2D" parent="Enfeites"]
 z_index = 4
 position = Vector2(320, 1494)
 scale = Vector2(1, 1)
-texture = ExtResource("bb")
+texture = ExtResource("ko")
 centered = false
-offset = Vector2(-117, -403)
+modulate = Color(0.78, 0.82, 0.9, 1)
+offset = Vector2(-67.5, -338)
 region_enabled = true
-region_rect = Rect2(373, 0, 234, 409)
+region_rect = Rect2(458, 0, 135, 344)
 
-[node name="Samambaia1" type="Sprite2D" parent="Enfeites"]
+[node name="Lancas1" type="Sprite2D" parent="Enfeites"]
 z_index = 4
-position = Vector2(640, 1494)
-scale = Vector2(1, 1)
-texture = ExtResource("bb")
-centered = false
-offset = Vector2(-124, -147)
-region_enabled = true
-region_rect = Rect2(1021, 0, 248, 153)
-
-[node name="Pinheiro1" type="Sprite2D" parent="Enfeites"]
-z_index = 4
-position = Vector2(1824, 1302)
-scale = Vector2(1, 1)
-texture = ExtResource("estr")
-centered = false
-offset = Vector2(-179, -331)
-region_enabled = true
-region_rect = Rect2(1038, 368, 358, 337)
-
-[node name="Bambuzinho2" type="Sprite2D" parent="Enfeites"]
-z_index = 4
-position = Vector2(2208, 1302)
+position = Vector2(614.4, 1494)
 scale = Vector2(0.9, 0.9)
-texture = ExtResource("bb")
+texture = ExtResource("ko")
 centered = false
-offset = Vector2(-117, -403)
+modulate = Color(0.78, 0.82, 0.9, 1)
+offset = Vector2(-130, -366)
 region_enabled = true
-region_rect = Rect2(373, 0, 234, 409)
-
-[node name="Pinheiro2" type="Sprite2D" parent="Enfeites"]
-z_index = 4
-position = Vector2(3712, 1110)
-scale = Vector2(1, 1)
-texture = ExtResource("estr")
-centered = false
-offset = Vector2(-179, -331)
-region_enabled = true
-region_rect = Rect2(1038, 368, 358, 337)
+region_rect = Rect2(194, 0, 260, 372)
 
 [node name="Bandeira1" type="Sprite2D" parent="Enfeites"]
+z_index = 4
+position = Vector2(1804.8, 1302)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("ko")
+centered = false
+modulate = Color(0.78, 0.82, 0.9, 1)
+offset = Vector2(-95, -560)
+region_enabled = true
+region_rect = Rect2(0, 0, 190, 566)
+
+[node name="Escudo1" type="Sprite2D" parent="Enfeites"]
+z_index = 4
+position = Vector2(2201.6, 1302)
+scale = Vector2(1, 1)
+texture = ExtResource("ko")
+centered = false
+modulate = Color(0.78, 0.82, 0.9, 1)
+offset = Vector2(-89.5, -266)
+region_enabled = true
+region_rect = Rect2(827, 0, 179, 272)
+
+[node name="Lampiao2" type="Sprite2D" parent="Enfeites"]
+z_index = 4
+position = Vector2(3366.4, 1110)
+scale = Vector2(1, 1)
+texture = ExtResource("ko")
+centered = false
+modulate = Color(0.78, 0.82, 0.9, 1)
+offset = Vector2(-67.5, -338)
+region_enabled = true
+region_rect = Rect2(458, 0, 135, 344)
+
+[node name="Bandeira2" type="Sprite2D" parent="Enfeites"]
 z_index = 4
 position = Vector2(4352, 918)
 scale = Vector2(0.8, 0.8)

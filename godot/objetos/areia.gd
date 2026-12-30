@@ -9,10 +9,16 @@ extends Node2D
 @export var certa := 0
 
 const LINHAS := 5
+const AREIA := Color(0.36, 0.36, 0.36)      # leito de areia: sem ele os riscos ficavam soltos por cima da pedra
 
 
 func _ready() -> void:
 	z_index = -1
+	var leito := Polygon2D.new()
+	leito.polygon = PackedVector2Array([Vector2(0, 30), Vector2(largura, 30), Vector2(largura, 128), Vector2(largura, 176), Vector2(0, 176), Vector2(0, 128)])
+	var some := Color(AREIA, 0.0)
+	leito.vertex_colors = PackedColorArray([AREIA, AREIA, AREIA, some, some, AREIA])
+	add_child(leito)
 	for i in LINHAS:
 		var l := Line2D.new()
 		l.width = 4.0

@@ -126,17 +126,6 @@ offset = Vector2(-109.5, -192)
 region_enabled = true
 region_rect = Rect2(644, 0, 219, 198)
 
-[node name="Poste1" type="Sprite2D" parent="Enfeites"]
-z_index = 4
-position = Vector2(2944, 1430)
-scale = Vector2(1, 1)
-texture = ExtResource("po")
-centered = false
-modulate = Color(0.78, 0.84, 0.92, 1)
-offset = Vector2(-75, -256)
-region_enabled = true
-region_rect = Rect2(0, 0, 150, 262)
-
 [node name="Guarda1" type="Sprite2D" parent="Enfeites"]
 z_index = 4
 position = Vector2(3296, 1430)
@@ -169,17 +158,6 @@ modulate = Color(0.78, 0.84, 0.92, 1)
 offset = Vector2(-98, -140)
 region_enabled = true
 region_rect = Rect2(1125, 0, 196, 146)
-
-[node name="Poste2" type="Sprite2D" parent="Enfeites"]
-z_index = 4
-position = Vector2(5952, 1494)
-scale = Vector2(1, 1)
-texture = ExtResource("po")
-centered = false
-modulate = Color(0.78, 0.84, 0.92, 1)
-offset = Vector2(-75, -256)
-region_enabled = true
-region_rect = Rect2(0, 0, 150, 262)
 
 [node name="Entradas" type="Node2D" parent="."]
 

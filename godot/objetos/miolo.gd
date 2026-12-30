@@ -11,9 +11,11 @@ var _pecas: TileMapLayer
 var _tex: Texture2D
 var _cor := Color(0.1, 0.08, 0.07)
 var _celulas := {}
+var _cheias := {}      # terra de verdade mais a gruta ainda tapada: a sombra não denuncia o buraco
+var _tapa := {}        # a gruta que este nó tapa (célula -> peça)
 
 
-func montar(p: TileMapLayer) -> void:
+func montar(p: TileMapLayer, gruta := {}, tampa := false) -> void:
 	_pecas = p
 	z_index = p.z_index
 	modulate = p.modulate
@@ -22,6 +24,12 @@ func montar(p: TileMapLayer) -> void:
 			var a := p.get_cell_atlas_coords(c)
 			if a.y > 0 and a.y != 6:      # as linhas 0 e 6 da folha são só o capim que passa para cima
 				_celulas[c] = true
+	_cheias = _celulas.duplicate()
+	for c in gruta:
+		_cheias[c] = true
+	if tampa:
+		_tapa = gruta
+		_celulas = gruta
 	if _celulas.is_empty():
 		return
 	var fonte := p.tile_set.get_source(0) as TileSetAtlasSource
@@ -37,7 +45,7 @@ func montar(p: TileMapLayer) -> void:
 
 
 func _livre(c: Vector2i) -> bool:
-	if _celulas.has(c):
+	if _cheias.has(c):
 		return false
 	var u := _pecas.get_used_rect()
 	return c.y < u.end.y and c.x >= u.position.x and c.x < u.end.x and _pecas.get_cell_source_id(c) != 2
@@ -60,20 +68,24 @@ func _lisa(a: Vector2i) -> bool:
 	return (a.x in [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 18, 19] and a.y >= 2 and a.y <= 4) or (a.y == 8 and a.x >= 4 and a.x <= 7)
 
 
+func _peca(c: Vector2i) -> Vector2i:
+	return _tapa[c] if _tapa.has(c) else _pecas.get_cell_atlas_coords(c)
+
+
 ## a vizinha entra espelhada na borda e some aos poucos: na linha da emenda as duas ficam iguais
 func _emendas() -> void:
 	var tam := _tex.get_size()
 	var opaco := Color.WHITE
 	var nada := Color(1, 1, 1, 0)
 	for c: Vector2i in _celulas:
-		var b := _pecas.get_cell_atlas_coords(c)
+		var b := _peca(c)
 		if not _lisa(b):
 			continue
 		var o := Vector2(c) * T
 		for lado: Vector2i in [Vector2i.LEFT, Vector2i.UP]:
-			if not _celulas.has(c + lado):
+			if not _cheias.has(c + lado) or (_tapa.is_empty() and not _celulas.has(c + lado)):
 				continue
-			var a := _pecas.get_cell_atlas_coords(c + lado)
+			var a := _peca(c + lado)
 			if not _lisa(a) or a == b + lado or a.y == 8 and lado == Vector2i.UP:
 				continue
 			var u := Vector2(a) * T
@@ -88,6 +100,8 @@ func _emendas() -> void:
 func _draw() -> void:
 	if _celulas.is_empty():      # sala sem terra
 		return
+	for c: Vector2i in _tapa:
+		draw_texture_rect_region(_tex, Rect2(Vector2(c) * T, Vector2(T, T)), Rect2(Vector2(_tapa[c]) * T, Vector2(T, T)))
 	_emendas()
 	var cantos := {}
 	var alfa := func(q: Vector2i) -> Color:

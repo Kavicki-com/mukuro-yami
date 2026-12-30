@@ -15,13 +15,16 @@ const TINTA := Color(0.07, 0.055, 0.05)
 	set(v): largura = v; queue_redraw()
 @export var altura := 256.0:
 	set(v): altura = v; queue_redraw()
+## quanto sobe por baixo do assoalho, para a viga encostar nas tábuas e a ponta do piso fechar
+@export var sobe := 0.0:
+	set(v): sobe = v; queue_redraw()
 @export var telhado := false:
 	set(v): telhado = v; queue_redraw()
 
 
 func _draw() -> void:
 	var x0 := -largura / 2.0
-	var topo := 226.0 * K if telhado else 0.0
+	var topo := 226.0 * K if telhado else -sobe
 	var y := topo
 	while y < altura:
 		var h := minf(512.0, altura - y)

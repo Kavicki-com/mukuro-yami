@@ -49,7 +49,7 @@ refaz('OS4',{w:24,h:54,base:49,fundo:'os',chao:[[24,49]],inicio:[2,10],
 refaz('OS5',{w:96,h:27,base:23,fundo:'os',chao:[[14,23],[26,99],[12,22],[28,99],[16,23]],inicio:[94,23],
  plats:[['doca',56,18],['bambu',26,18]],
  enf:[['barcao',9,23,.9],['amarra',12.5,23,1],['pilha',50,22,1],['amarra',41.5,22,.9],['barris',86,23,1],['amarra',81.5,23,1]],
- objs:[funda('Canal1',14,26,23.6,300),funda('Canal2',52,28,23.6,300),furado('Casco1',74,23),furado('Casco2',67,23),furado('Casco3',60,23),furado('Casco4',53.5,23),furado('Casco5',34,23,1.2),furado('Casco6',27.5,23,1.2),furado('Casco7',21,23,1.2),furado('Casco8',15,23,1.2)],
+ objs:[funda('Canal1',14,26,23.6,300),funda('Canal2',52,28,23.6,300),['barco','Barco1',14.4,23,[`ate = ${34.6*64}`,'velocidade = 130.0']],['barco','Barco2',52.4,23,[`ate = ${74.6*64}`,'velocidade = 130.0']]],
  onde:{BauChave:[7,23],PortaoDoBarco:[3,23]},
  inimigos:[['rikishi',45,22],['capanga',88,23],['arqueiro',60,18],['lanceiroT',28.5,18],['capanga',11,23]],
  entradas:[['Leste',93.8,23],['Oeste',5,23]],portas:[C('SaidaLeste',95.8,'os4','Baixo'),C('SaidaOeste',.2,'os8','Leste')]});
@@ -58,7 +58,7 @@ refaz('OS6',{w:72,h:27,base:23,fundo:'os',chao:[[37,23],[7,19],[28,23]],inicio:[
  ...junta(M([[18,17,11,1],[28,18,1,5]]),{tabuas:[[18,17,10,6]],plats:[['telhado',18,16],['caixa',12,19],['bambu',30,11]]}),
  enf:[['barraca',7,23,1],['barris',32,23,1],['guindaste',50,23,1],['pilha',39.5,19,.9]],
  objs:[barril('BarrisDireita',65,23,-1,['intervalo = 6.0','comeco = 3.0','alcance = 1500.0'])],
- onde:{ParedeTabuas:[19,23],BauDocas:[25,23],Esconderijo:[18,17,0],PortaoDaArena:[68.4,23],MiniChefe:[57,23]},
+ capa:[18,17,11,6],onde:{ParedeTabuas:[19,23],BauDocas:[25,23],Esconderijo:[18,17,0],PortaoDaArena:[68.4,23],MiniChefe:[57,23]},
  inimigos:[['capanga',9,23],['arqueiro',25,16],['brutamontes',34,23]],
  entradas:[['Oeste',2,23],['Leste',66.4,23],['Cima',32.5,11]],portas:[C('SaidaOeste',.2,'os4','Leste'),C('SaidaLeste',71.8,'os9','Oeste')]});
 // correr pelos telhados: cinco vãos, cada um cai numa sala diferente lá embaixo
@@ -73,18 +73,18 @@ refaz('OS7',{w:192,h:27,base:26,fundo:'os',chao:[[192,99]],inicio:[5.8,19],
  portas:[C('SaidaOeste',.2,'os2','Alto'),C('SaidaLeste',191.8,'os10','Oeste'),vao('QuedaBeco2',22.5,'os3','Telhado'),vao('QuedaBeco1',52.5,'os3','Telhado'),vao('QuedaPoco2',84.5,'os4','Alto'),vao('QuedaPoco1',118.5,'os4','Leste'),vao('QuedaPoco3',163.5,'os4','Telhado')]});
 // dentro do casco até o convés; do convés, o mastro
 refaz('OS8',{w:48,h:27,base:23,fundo:'os',chao:[[48,23]],inicio:[45.8,23],
- ...junta(M([[0,7,4,16],[12,14,2,5],[14,14,34,2]]),{tabuas:[[4,14,44,9]],plats:[['doca',12,13,36],['caixa',22,20],['caixote',34,20]]}),
+ vestir:[[0,7,4,16]],...junta(M([[0,7,4,16],[12,14,36,2]]),{tabuas:[[4,14,44,9]],plats:[['doca',12,13,36],['caixa',22,20],['caixote',34,20]]}),
  enf:[['pilha',17,23,1],['barris',29,23,1],['pilha',42,23,.9],['barris',44,13,.9],['pilha',18,13,.9]],
  tira:['BauContas'],
  inimigos:[['capanga',32,23],['rikishi',20,23],['capanga',24,13],['arqueiro',40,13]],
  entradas:[['Leste',45.8,23]],muros:[['ParedeEsquerda',-.5,-40,7],['ParedeDireita',48.5,-40,14]],portas:[C('SaidaLeste',47.8,'os5','Oeste',17,10)]});
 // cais com água dos dois lados; o tremor derruba a carga pendurada
-refaz('OS9',{w:72,h:27,base:23,fundo:'arena',chao:[[8,99],[56,23],[8,99]],inicio:[5,23],
- plats:[['doca',0,23],['doca',64,23],['caixa',10,19],['caixa',57,19]],
- enf:[['amarra',9.5,23,1],['amarra',62.5,23,1]],
- objs:[funda('Mar1',0,8,24,300),funda('Mar2',64,8,24,300),...[[19,.6],[29.5,.95],[42.5,.75],[53,1.1]].map(([x,a],i)=>['carga','Carga'+(i+1),x,14,[`atraso = ${a}`]])],
- onde:{PortaoEntrada:[2.4,23],PortaoDeHimeji:[68.4,23],Oiwa:[48,23],CenaAntes:[0,19.25,0],CenaDepois:[0,19.25,0]},
- entradas:[['Oeste',5,23],['Leste',66.4,23]],portas:[C('SaidaOeste',.2,'os6','Leste'),C('SaidaLeste',71.8,'os12','Oeste')]});
+refaz('OS9',{w:72,h:27,base:23,fundo:'arena',chao:[[8,99],[56,23],[8,99]],inicio:[13,23],
+ plats:[['doca',0,23],['doca',64,23],['caixa',14,19],['caixa',53,19]],
+ enf:[['amarra',12.7,23,.9],['amarra',59.3,23,.9]],
+ objs:[funda('Mar1',0,8,24,300),funda('Mar2',64,8,24,300),...[[21,.6],[29.5,.95],[42.5,.75],[51,1.1]].map(([x,a],i)=>['carga','Carga'+(i+1),x,14,[`atraso = ${a}`]])],
+ onde:{PortaoEntrada:[10,23],PortaoDeHimeji:[62,23],Oiwa:[48,23],CenaAntes:[0,19.25,0],CenaDepois:[0,19.25,0]},
+ entradas:[['Oeste',13,23],['Leste',66.4,23]],portas:[C('SaidaOeste',.2,'os6','Leste'),C('SaidaLeste',71.8,'os12','Oeste')]});
 // pilhas de arroz longe demais para o pulo duplo sozinho
 refaz('OS10',{w:48,h:27,base:26,fundo:'os',fundos:[['vi_celeiro',26,1.35,.9]],chao:[[48,99]],inicio:[2,16],
  ...junta(M([[0,0,48,2]]),piso(0,16,7,10,'caixa'),piso(23,16,6,10,'caixa'),piso(41,13,7,13,'caixa')),
