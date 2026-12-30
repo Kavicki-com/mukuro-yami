@@ -32,15 +32,15 @@ refaz('VI3',{w:72,h:27,base:23,fundo:'celeiro',chao:[[10,23],[12,25],[14,23],[16
  inimigos:[['lanceiro',16,25],['capanga',20,18],['samurai',43,25],['capanga',36,23],['capanga',60,23]],
  entradas:[['Oeste',2.4,23],['Leste',69.5,23],['Telhado',28.5,8]],portas:[C('SaidaOeste',.2,'vi2','Leste',19,12),C('SaidaLeste',71.8,'vi9','Oeste',19,12)]});
 // a roda carrega: entra na pá pela margem, sai por cima; depois os cestos de corda
-refaz('VI4',{w:24,h:68,base:63,fundo:'aldeia',chao:[[6,63],[18,99]],inicio:[2,63],
+refaz('VI4',{w:24,h:68,base:63,fundo:'aldeia',chao:[[6,63],[15,99],[3,63]],inicio:[2,63],
  blocos:[[0,34,7,5,0,1],[17,22,7,5,1,0],[0,14,6,4,0,1]],
  plats:[['tabua',18,47],['tabua',10,43],['tabua',17,39],['tabua',9,37],['tabua',10,18]],
- enf:[['fardos',3,63,.8],['fardos',21,22,.6]],
- objs:[['roda','Roda',14,57.2,['agua = 403.0','giro = 0.26','pas = 4']],agua('Agua',6,18,63.45),corda('Cesto',10,33,-7,['corda = 2100.0','regiao = "vi"'])],
+ enf:[['fardos',3,63,.8],['fardos',21,22,.6],['arroz',23.3,63,.7]],
+ objs:[['roda','Roda',14,57.2,['agua = 403.0','giro = 0.26','pas = 4']],agua('Agua',6,15,63.45),corda('Cesto',10,33,-7,['corda = 2100.0','regiao = "vi"'])],
  tira:['Roda'],onde:{Jizo:[2.5,14]},
  inimigos:[['arqueiro',19.5,39],['fantasma',5,45],['lanceiro',20,22]],
- entradas:[['Oeste',2,63],['Meio',2,34],['Leste',22,22]],muros:[['ParedeEsquerda',-.5,-14,24],['ParedeEsquerda2',-.5,36,48],['ParedeDireita',24.5,24,68]],
- portas:[C('SaidaOeste',.2,'vi9','Leste',57,16),C('SaidaMeio',.2,'vi6','Leste',30,10),C('SaidaLeste',23.8,'vi5','Oeste',5,40)]});
+ entradas:[['Oeste',2,63],['Meio',2,34],['Leste',22,22],['Canal',22.3,63]],muros:[['ParedeEsquerda',-.5,-14,24],['ParedeEsquerda2',-.5,36,48],['ParedeDireita',24.5,24,55]],
+ portas:[C('SaidaOeste',.2,'vi9','Leste',57,16),C('SaidaMeio',.2,'vi6','Leste',30,10),C('SaidaLeste',23.8,'vi5','Oeste',5,40),C('SaidaCanal',23.8,'po8','Oeste',59.5,9)]});
 // luta entre as casas: o arqueiro do telhado só para se você subir
 refaz('VI5',{w:72,h:27,base:23,fundo:'aldeia',chao:[[27,23],[17,22],[28,23]],inicio:[2,23],
  plats:[['telha',9,18],['tabua',19,15],['palha',26,13],['tabua',39,17],['telha',46,18],['tabua',55,14],['jirau',60,18]],

@@ -72,10 +72,10 @@ refaz('IW8',{w:72,h:27,base:26,fundo:'iw',chao:[[16,18],[44,99],[12,18]],inicio:
  entradas:[['Cima',5.5,6]],muros:[['ParedeEsquerda',-.5,-40,28],['ParedeDireita',72.5,-40,28]],portas:[sobe('SaidaCima',5.5,6,'iw6','Baixo',7)]});
 // corrida sobre a água, sem lugar para parar
 refaz('IW9',{w:48,h:14,base:10,fundo:'iw',chao:[[6,10],[30,99],[12,10]],inicio:[45.8,10],
- enf:[['iwjunco',4.5,10,.9],['iwjunco',38,10,1],['iwposte',42,10,.9]],
+ enf:[['iwposte',1.3,10,.9],['iwjunco',5.1,10,.8],['iwjunco',38,10,1],['iwposte',42,10,.9]],
  objs:[agitada('Rio',6,30,10.6,2)],
- onde:{BauAljava:[2.6,10]},inimigos:[['fantasma',20,7]],
- entradas:[['Leste',45.8,10]],muros:[['ParedeEsquerda',-.5,-40,15]],portas:[C('SaidaLeste',47.8,'iw2','Pier')]});
+ onde:{BauAljava:[2.9,10]},inimigos:[['fantasma',20,7]],
+ entradas:[['Leste',45.8,10],['Oeste',1.8,10]],portas:[C('SaidaOeste',.2,'on9','Leste'),C('SaidaLeste',47.8,'iw2','Pier')]});
 // beirada com vento contra: esperar a rajada passar para saltar
 refaz('IW10',{w:72,h:27,base:23,fundo:'iwp',chao:[[10,16],[6,99],[9,17],[6,99],[10,15],[6,99],[10,17],[5,99],[10,16]],inicio:[2,16],
  plats:[['torre',19,12],['torre',50,12]],

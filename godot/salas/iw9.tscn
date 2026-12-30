@@ -17,9 +17,6 @@
 [ext_resource type="Script" path="res://objetos/chuva.gd" id="chuva"]
 [ext_resource type="Script" path="res://objetos/bau.gd" id="bau"]
 
-[sub_resource type="RectangleShape2D" id="m0"]
-size = Vector2(64, 3520)
-
 [node name="IW9" type="Node2D"]
 script = ExtResource("sala")
 nome = "Píer selado"
@@ -65,10 +62,21 @@ vertex_colors = PackedColorArray(0.06, 0.05, 0.06, 0, 0.06, 0.05, 0.06, 0, 0.06,
 
 [node name="Enfeites" type="Node2D" parent="."]
 
+[node name="Iwposte1" type="Sprite2D" parent="Enfeites"]
+z_index = 4
+position = Vector2(83.2, 662)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("iw")
+centered = false
+modulate = Color(0.84, 0.88, 0.95, 1)
+offset = Vector2(-72, -287)
+region_enabled = true
+region_rect = Rect2(769, 0, 144, 293)
+
 [node name="Iwjunco1" type="Sprite2D" parent="Enfeites"]
 z_index = 4
-position = Vector2(288, 662)
-scale = Vector2(0.9, 0.9)
+position = Vector2(326.4, 662)
+scale = Vector2(0.8, 0.8)
 texture = ExtResource("iw")
 centered = false
 modulate = Color(0.84, 0.88, 0.95, 1)
@@ -87,7 +95,7 @@ offset = Vector2(-107, -118)
 region_enabled = true
 region_rect = Rect2(1129, 0, 214, 124)
 
-[node name="Iwposte1" type="Sprite2D" parent="Enfeites"]
+[node name="Iwposte2" type="Sprite2D" parent="Enfeites"]
 z_index = 4
 position = Vector2(2688, 662)
 scale = Vector2(0.9, 0.9)
@@ -103,11 +111,15 @@ region_rect = Rect2(769, 0, 144, 293)
 [node name="Leste" type="Marker2D" parent="Entradas"]
 position = Vector2(2931.2, 650)
 
-[node name="ParedeEsquerda" type="StaticBody2D" parent="."]
-position = Vector2(-32, -800)
+[node name="Oeste" type="Marker2D" parent="Entradas"]
+position = Vector2(115.2, 650)
 
-[node name="Forma" type="CollisionShape2D" parent="ParedeEsquerda"]
-shape = SubResource("m0")
+[node name="SaidaOeste" type="Node2D" parent="."]
+position = Vector2(12.8, 384)
+script = ExtResource("porta")
+destino = "on9"
+entrada = "Leste"
+tamanho = Vector2(64, 2560)
 
 [node name="SaidaLeste" type="Node2D" parent="."]
 position = Vector2(3059.2, 384)
@@ -129,7 +141,7 @@ script = ExtResource("chuva")
 forca = 0.5
 
 [node name="BauAljava" type="Node2D" parent="."]
-position = Vector2(166.4, 650)
+position = Vector2(185.6, 650)
 script = ExtResource("bau")
 amuleto = "lua"
 

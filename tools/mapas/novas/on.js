@@ -67,11 +67,11 @@ refaz('ON8',{w:72,h:27,base:23,fundo:'onbeco',chao:[[72,23]],inicio:[5,23],
 // casas alagadas: só com o passo da garça
 refaz('ON9',{w:72,h:27,base:23,fundo:'onbeco',chao:[[3,23],[4,99],[7,23],[45,99],[13,23]],inicio:[9,23],
  ...junta({tabuas:[[19,15,9,6],[44,17,9,4]],plats:[['telhado',18,14,11],['telhado',43,16,11],['pranchas',35,22]]}),
- enf:[['roupas',11,23,.9],['gato',26.5,14,.9],['cestos',62,23,1],['cestos',69.4,23,1,0,1]],
+ enf:[['roupas',11,23,.9],['gato',26.5,14,.9],['cestos',62,23,1],['cestos',65.2,23,1,0,1],['lampiao',70.6,23,.9]],
  objs:[funda('Canal',14,45,23.6,300)],tira:[],
- onde:{BauCarpa:[69.6,23]},
+ onde:{BauCarpa:[67.6,23]},
  inimigos:[['fantasma',30,21],['fantasma',50,21]],
- entradas:[['Baixo',9.5,23]],muros:[['ParedeEsquerda',-.5,-40,28],['ParedeDireita',72.5,-40,28]],portas:[{n:'Queda',x:5,y:29.3,w:4,h:3,d:'on5',e:'Cima'}]});
+ entradas:[['Baixo',9.5,23],['Leste',69.8,23]],muros:[['ParedeEsquerda',-.5,-40,28]],portas:[{n:'Queda',x:5,y:29.3,w:4,h:3,d:'on5',e:'Cima'},C('SaidaLeste',71.8,'iw9','Oeste')]});
 // três véus que voltam a fechar: corta um, corre para o outro
 refaz('ON10',{w:48,h:14,base:10,fundo:'onjar',chao:[[48,10]],inicio:[2,10],
  plats:[['lapides',24,6]],

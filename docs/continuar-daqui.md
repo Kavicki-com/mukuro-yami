@@ -4,11 +4,11 @@ Ordem dos mapas: `docs/fila-mapas.md`. O que falta validar jogando: `docs/penden
 
 ## Mapas
 
-Feito e enviado ao branch `godot`: mecânicas novas, verificador e as 11 regiões, de Kyoto a Fukuoka. O verificador não acusa nada nas 12 salas de Fukuoka; na Miyajima só acusa a passagem que falta (MI8 para OS8).
+Feito e enviado ao branch `godot`: mecânicas novas, verificador e as 11 regiões, de Kyoto a Fukuoka. O verificador não acusa nada nas 12 salas de Fukuoka, nem nas outras regiões.
 
 Falta a etapa 4:
 
-1. As 4 passagens, nenhuma começada: KY7-BB7 (pulo duplo), VI4-PO8, OS8-MI8 e ON9-IW9 (garça). Em cada sala, abrir a parede do lado que hoje é fechado, criar entrada e porta e pôr o que pede o poder. As ligações já estão no verificador. A BB7 não passou pela remontagem: a cena dela é editada direto. As outras estão em `tools/mapas/novas/<região>.js`. O portão que pede poder é o `godot/objetos/portao.gd` (campo `poder`).
+1. As 4 passagens estão montadas (30/12): KY7-BB7 (pulo duplo), VI4-PO8, OS8-MI8 e ON9-IW9 (garça). A PO8 e a OS8 têm portão que só abre com a garça. **Falta o Jorge jogar e aprovar.** Teste: `tools/revisao/testa_passagens.gd` (trocar de sala grava o jogo: rodar com `APPDATA` em outra pasta).
 2. Lutar com cada chefe e mini chefe na arena nova. Nenhuma luta completa foi feita. Só há testes parciais: o Ryūga atravessa o arco da IW7, e na FU8 os véus sobem e somem na hora certa. Se o chefe travar no relevo, o relevo cede.
 3. Entregar a lista do que falta e do que só dá para validar jogando, e tirar a exceção do CLAUDE.md.
 

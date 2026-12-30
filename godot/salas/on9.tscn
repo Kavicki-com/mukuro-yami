@@ -10,6 +10,7 @@
 [ext_resource type="Script" path="res://salas/sala.gd" id="sala"]
 [ext_resource type="Script" path="res://efeitos/efeitos.gd" id="efeitos"]
 [ext_resource type="Texture2D" path="res://assets/cenario/on_objetos.webp" id="on"]
+[ext_resource type="Texture2D" path="res://assets/cenario/ko_objetos.webp" id="ko"]
 [ext_resource type="Script" path="res://objetos/porta.gd" id="porta"]
 [ext_resource type="Script" path="res://objetos/agua.gd" id="agua"]
 [ext_resource type="PackedScene" path="res://inimigos/inimigo.tscn" id="inimigo"]
@@ -19,9 +20,6 @@
 [ext_resource type="Script" path="res://objetos/bau.gd" id="bau"]
 
 [sub_resource type="RectangleShape2D" id="m0"]
-size = Vector2(64, 4352)
-
-[sub_resource type="RectangleShape2D" id="m1"]
 size = Vector2(64, 4352)
 
 [node name="ON9" type="Node2D"]
@@ -177,7 +175,7 @@ region_rect = Rect2(1120, 0, 214, 182)
 
 [node name="Cestos2" type="Sprite2D" parent="Enfeites"]
 z_index = 4
-position = Vector2(4441.6, 1494)
+position = Vector2(4172.8, 1494)
 scale = Vector2(1, 1)
 texture = ExtResource("on")
 centered = false
@@ -186,22 +184,30 @@ offset = Vector2(-107, -176)
 region_enabled = true
 region_rect = Rect2(1120, 0, 214, 182)
 
+[node name="Lampiao1" type="Sprite2D" parent="Enfeites"]
+z_index = 4
+position = Vector2(4518.4, 1494)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("ko")
+centered = false
+modulate = Color(0.78, 0.82, 0.9, 1)
+offset = Vector2(-67.5, -338)
+region_enabled = true
+region_rect = Rect2(458, 0, 135, 344)
+
 [node name="Entradas" type="Node2D" parent="."]
 
 [node name="Baixo" type="Marker2D" parent="Entradas"]
 position = Vector2(608, 1482)
+
+[node name="Leste" type="Marker2D" parent="Entradas"]
+position = Vector2(4467.2, 1482)
 
 [node name="ParedeEsquerda" type="StaticBody2D" parent="."]
 position = Vector2(-32, -384)
 
 [node name="Forma" type="CollisionShape2D" parent="ParedeEsquerda"]
 shape = SubResource("m0")
-
-[node name="ParedeDireita" type="StaticBody2D" parent="."]
-position = Vector2(4640, -384)
-
-[node name="Forma" type="CollisionShape2D" parent="ParedeDireita"]
-shape = SubResource("m1")
 
 [node name="Queda" type="Node2D" parent="."]
 position = Vector2(320, 1875.2)
@@ -210,6 +216,13 @@ destino = "on5"
 entrada = "Cima"
 tamanho = Vector2(256, 192)
 
+[node name="SaidaLeste" type="Node2D" parent="."]
+position = Vector2(4595.2, 384)
+script = ExtResource("porta")
+destino = "iw9"
+entrada = "Oeste"
+tamanho = Vector2(64, 2560)
+
 [node name="Canal" type="Sprite2D" parent="."]
 position = Vector2(896, 1520.4)
 script = ExtResource("agua")
@@ -217,7 +230,7 @@ largura = 2880.0
 fundura = 300.0
 
 [node name="BauCarpa" type="Node2D" parent="."]
-position = Vector2(4454.4, 1482)
+position = Vector2(4326.4, 1482)
 script = ExtResource("bau")
 amuleto = "carpa"
 

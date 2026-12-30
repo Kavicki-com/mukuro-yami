@@ -16,9 +16,6 @@
 [ext_resource type="Texture2D" path="res://assets/cenario/mi_corredores.webp" id="fundo"]
 [ext_resource type="Script" path="res://objetos/bau.gd" id="bau"]
 
-[sub_resource type="RectangleShape2D" id="m0"]
-size = Vector2(64, 3520)
-
 [node name="MI8" type="Node2D"]
 script = ExtResource("sala")
 nome = "Passarela de madeira"
@@ -91,11 +88,15 @@ region_rect = Rect2(1376, 0, 176, 173)
 [node name="Leste" type="Marker2D" parent="Entradas"]
 position = Vector2(2931.2, 650)
 
-[node name="ParedeEsquerda" type="StaticBody2D" parent="."]
-position = Vector2(-32, -800)
+[node name="Oeste" type="Marker2D" parent="Entradas"]
+position = Vector2(115.2, 650)
 
-[node name="Forma" type="CollisionShape2D" parent="ParedeEsquerda"]
-shape = SubResource("m0")
+[node name="SaidaOeste" type="Node2D" parent="."]
+position = Vector2(12.8, 384)
+script = ExtResource("porta")
+destino = "os8"
+entrada = "Oeste"
+tamanho = Vector2(64, 2560)
 
 [node name="SaidaLeste" type="Node2D" parent="."]
 position = Vector2(3059.2, 384)
@@ -120,7 +121,7 @@ sopra = 60.0
 para = 0.1
 
 [node name="BauVida" type="Node2D" parent="."]
-position = Vector2(179.2, 650)
+position = Vector2(256, 650)
 script = ExtResource("bau")
 vida = 25
 recado = "Água do santuário\nVida máxima +25"

@@ -64,15 +64,15 @@ refaz('PO7',{w:48,h:27,base:23,fundo:'po',chao:[[14,23],[7,13],[7,23],[20,4]],in
  inimigos:[['fantasma',8,21],['fantasma',24.5,18],['lanceiro',36,4]],
  entradas:[['Oeste',2,23]],muros:[['ParedeDireita',48.5,-30,28]],portas:[C('SaidaOeste',.2,'po3','Vigia')]});
 // andaimes podres até o fragmento; a alavanca abre o alçapão da cabeceira
-refaz('PO8',{w:48,h:27,base:23,fundo:'po',chao:[[34,99],[14,23]],inicio:[46,23],
+refaz('PO8',{w:48,h:27,base:23,fundo:'po',chao:[[6,23],[28,99],[14,23]],inicio:[46,23],
  plats:[['pier',38,19],['pier',13,13],['viga',28,5]],
- enf:[['bote',42,23,1],['junco',36,23,.9],['rede',30.4,5,1,0,1]],
- objs:[funda('Rio',0,34,23.6,300),seq('Tabua1',29,16,27),seq('Tabua2',21,14,27),seq('Tabua3',4,10,27),seq('Tabua4',11,8,27,['aguenta = 0.45']),seq('Tabua5',19,6,27,['aguenta = 0.45']),
-  ['alavanca','AlavancaDoAlcapao',37.6,5,['chave = "atalho_po8"','recado = "O alçapão da cabeceira se abriu."']],nev(48,27,.4)],
+ enf:[['bote',42,23,1],['junco',36,23,.9],['junco',5.4,23,.8,1],['rede',30.4,5,1,0,1]],
+ objs:[funda('Rio',6,28,23.6,300),seq('Tabua1',29,16,27),seq('Tabua2',21,14,27),seq('Tabua3',7,10,27),seq('Tabua4',11,8,27,['aguenta = 0.45']),seq('Tabua5',19,6,27,['aguenta = 0.45']),
+  ['alavanca','AlavancaDoAlcapao',37.6,5,['chave = "atalho_po8"','recado = "O alçapão da cabeceira se abriu."']],['portao','PortaoDoCanal',4,23,['poder = "garca"','barra = 2600.0']],nev(48,27,.4)],
  onde:{BauAndaime:[30.5,5]},
  inimigos:[['lanceiroT',15.5,13],['fantasma',24,18],['lanceiro',41,23]],
- entradas:[['Leste',46,23],['Cima',35.5,5]],muros:[['ParedeEsquerda',-.5,-40,28]],
- portas:[C('SaidaLeste',47.8,'po6','Oeste'),sobe('SaidaAlto',34,5,'po1','Andaime',5)]});
+ entradas:[['Leste',46,23],['Cima',35.5,5],['Oeste',1.7,23]],muros:[['ParedeEsquerda',-.5,-40,12]],
+ portas:[C('SaidaLeste',47.8,'po6','Oeste'),C('SaidaCanal',.2,'vi4','Canal',18,12),sobe('SaidaAlto',34,5,'po1','Andaime',5)]});
 // juncos escondem estacas e emboscadas; a pedra da Sakura pede um salto a partir do barco
 refaz('PO9',{w:72,h:27,base:23,fundo:'po',chao:[[12,23],[18,99],[10,22],[14,99],[18,23]],inicio:[2,23],
  plats:[['pedra',18,19],['pedra',24,15]],

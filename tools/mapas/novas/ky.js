@@ -51,10 +51,10 @@ refaz('KY6',{tira:['Barranco'],w:144,h:27,base:23,gruta:[[15,16,22,9],[54,16,26,
 refaz('KY7',{w:48,h:27,base:23,gruta:[[14,23,12,4]],fundo:'santuario',chao:[[14,23],[12,25],[22,23]],inicio:[2,23],
  blocos:[[34,8,14,4,1,0]],
  plats:[['tabua',9,16],['tabua',17,19],['tabua',18,10],['tabua',28,14],['tabua',27,5]],
- enf:[['torii',12,23,.62],['torii',21,25,.9],['torii',31,23,.75],['santuario',42.5,8,.8],['seca',44,23,1.3,1],['moita',4,23,.8],['moita',45,8,.7,0,1]],
+ enf:[['torii',12,23,.62],['torii',21,25,.9],['torii',31,23,.75],['santuario',42.5,8,.8],['seca',44,23,1.3,1],['moita',4,23,.8],['moita',39,8,.7,0,1],['raposa',45.7,8,.8,1]],
  objs:[espinho(16,25,3),espinho(22,25,3)],tira:['BauMagatama'],
  inimigos:[['fantasma',31,13],['fantasma',38,22]],
- entradas:[['Oeste',2,23]],muros:[['ParedeDireita',48.5,-40,28]],portas:[C('SaidaOeste',.2,'ky6','Leste')]});
+ entradas:[['Oeste',2,23],['Leste',46,8]],muros:[['ParedeDireita',48.5,12,28]],portas:[C('SaidaOeste',.2,'ky6','Leste'),C('SaidaLeste',47.8,'bb7','Oeste',-5,27)]});
 // descida entre estalagmites; a volta é por dentro da rocha, até o chão do cemitério
 refaz('KY8',{w:48,h:27,base:23,alto:3,fundo:'cemiterio',gruta:[[9,22,28,5]],chao:[[9,23],[5,25],[6,22],[6,25],[6,20],[5,25],[11,10]],inicio:[46,10],
  blocos:[[0,-3,13,4,0,1],[21,-3,27,4,1,0]],

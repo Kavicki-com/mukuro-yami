@@ -1,5 +1,5 @@
 // Osaka: porto em movimento. Barris nas ladeiras, carga nas cordas, a chave lá embaixo no canal.
-const {forro,refaz,espinho,C,sobe,corda,barril,funda}=require('../remonta.js');
+const {sob,forro,refaz,espinho,C,sobe,corda,barril,funda}=require('../remonta.js');
 const junta=(...a)=>a.reduce((o,p)=>{for(const k in p)o[k]=[...(o[k]||[]),...p[k]];return o},{});
 const M=l=>({madeira:l,linhas:l.flatMap(([x,y,w,h])=>[[x,y,x+w,y],[x,y+h,x+w,y+h],[x,y,x,y+h],[x+w,y,x+w,y+h]])});
 const piso=(x,r,w,h=2,p='doca')=>({madeira:[[x,r+1,w,h]],plats:[[p,x,r,w]],linhas:[forro(x,r,w),[x,r+1,x,r+1+h,x+w,r+1+h,x+w,r+1]]});
@@ -72,12 +72,13 @@ refaz('OS7',{w:192,h:27,base:26,fundo:'os',chao:[[192,99]],inicio:[5.8,19],
  entradas:[['Oeste',5.8,19],['Baixo',169,18],['Leste',189.8,16]],muros:[],
  portas:[C('SaidaOeste',.2,'os2','Alto'),C('SaidaLeste',191.8,'os10','Oeste'),vao('QuedaBeco2',22.5,'os3','Telhado'),vao('QuedaBeco1',52.5,'os3','Telhado'),vao('QuedaPoco2',84.5,'os4','Alto'),vao('QuedaPoco1',118.5,'os4','Leste'),vao('QuedaPoco3',163.5,'os4','Telhado')]});
 // dentro do casco até o convés; do convés, o mastro
-refaz('OS8',{w:48,h:27,base:23,fundo:'os',chao:[[48,23]],inicio:[45.8,23],
- vestir:[[0,7,4,16]],...junta(M([[0,7,4,16],[12,14,36,2]]),{tabuas:[[4,14,44,9]],plats:[['doca',12,13,36],['caixa',22,20],['caixote',34,20]]}),
- enf:[['pilha',17,23,1],['barris',29,23,1],['pilha',42,23,.9],['barris',44,13,.9],['pilha',18,13,.9]],
+refaz('OS8',{w:48,h:27,base:23,fundo:'os',chao:[[5,23],[9,99],[34,23]],inicio:[45.8,23],
+ vestir:[[0,7,4,6]],...junta(M([[0,7,4,6],[12,14,36,2]]),{tabuas:[[0,13,4,10],[4,14,44,9]],plats:[['doca',12,13,36],['caixa',22,20],['caixote',34,20]]}),
+ enf:[['pilha',17,23,1],['barris',29,23,1],['pilha',42,23,.9],['barris',44,13,.9],['pilha',18,13,.9],['amarra',15,23,.9]],
  tira:['BauContas'],
+ objs:[sob('Esteio1',.35,13,23,'poste'),sob('Esteio2',3.65,13,23,'poste'),funda('Agua',5,9,23.6,300),['portao','PortaoDoCais',3,23,['poder = "garca"','barra = 640.0']]],
  inimigos:[['capanga',32,23],['rikishi',20,23],['capanga',24,13],['arqueiro',40,13]],
- entradas:[['Leste',45.8,23]],muros:[['ParedeEsquerda',-.5,-40,7],['ParedeDireita',48.5,-40,14]],portas:[C('SaidaLeste',47.8,'os5','Oeste',17,10)]});
+ entradas:[['Leste',45.8,23],['Oeste',1.6,23]],muros:[['ParedeEsquerda',-.5,-40,13],['ParedeDireita',48.5,-40,14]],portas:[C('SaidaLeste',47.8,'os5','Oeste',17,10),C('SaidaOeste',.2,'mi8','Oeste',18.5,10)]});
 // cais com água dos dois lados; o tremor derruba a carga pendurada
 refaz('OS9',{w:72,h:27,base:23,fundo:'arena',chao:[[8,99],[56,23],[8,99]],inicio:[13,23],
  plats:[['doca',0,23],['doca',64,23],['caixa',14,19],['caixa',53,19]],

@@ -61,8 +61,8 @@ refaz('MI7',{w:120,h:27,base:23,fundo:'mibos',chao:[[20,23],[4,14],[8,23],[4,10]
 refaz('MI8',{w:48,h:14,base:10,fundo:'micor',chao:[[8,10],[30,99],[10,10]],inicio:[45.8,10],
  enf:[['mitoro',5.8,10,.9],['mirocha',42,10,.8]],
  objs:[agitada('Mar',8,30,10.6,1.6),vento('Vento',8,0,30,14,110,['sopra = 60.0','para = 0.1'])],
- onde:{BauVida:[2.8,10]},
- entradas:[['Leste',45.8,10]],muros:[['ParedeEsquerda',-.5,-40,15]],portas:[C('SaidaLeste',47.8,'mi2','Veu')]});
+ onde:{BauVida:[4,10]},
+ entradas:[['Leste',45.8,10],['Oeste',1.8,10]],portas:[C('SaidaOeste',.2,'os8','Oeste'),C('SaidaLeste',47.8,'mi2','Veu')]});
 // pilares espaçados sobre estacas, cada um mais alto, com arqueiros; o altar fica atrás da parede de tábuas
 refaz('MI9',{w:72,h:27,base:23,fundo:'mibos',chao:[[20,23],[6,99],[4,25],[3,20],[5,25],[3,18],[5,25],[3,16],[5,25],[18,17]],inicio:[17,23],
  ...junta(M([[60,10,11,1],[70,11,1,6]]),{tabuas:[[60,11,10,6]],plats:[['corredor',60,10],['pier',6,18]],esconde:[60,11,10,6,2,'ParedeTabuas','BauAltar']}),
