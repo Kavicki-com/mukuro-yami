@@ -71,9 +71,9 @@ refaz('FU8',{w:72,h:27,base:23,fundo:'futro',chao:[[72,23]],inicio:[67,23],
  entradas:[['Leste',66,23]],muros:[['ParedeEsquerda',-.5,-40,28]],portas:[C('SaidaLeste',71.8,'fu7','Trono')]});
 // por baixo, os lanceiros de frente; por trás da parede, um corredor que desce às costas deles
 refaz('FU9',{w:96,h:27,base:23,fundo:'fuint',chao:[[96,23]],inicio:[2,23],
- ...junta(M([[18,0,38,9],[62,0,14,9]]),piso(18,14,26,2),piso(48,14,28,2),{tabuas:[[18,9,58,6]],plats:[['laje',12,19],['laje',77,19],['corrente',56,9],['corrente',57,4]]}),
+ ...junta(M([[18,0,38,8],[62,0,14,8]]),piso(18,14,26,2),piso(48,14,28,2),{tabuas:[[18,8,58,7]],plats:[['laje',12,19],['laje',77,19],['corrente',56,9],['corrente',57,4]]}),
  enf:[['braseiro',8,23,.9],['armaduras',24,23,.8],['jaula',36,23,.8],['armaduras',62,23,.8],['braseiro',72,23,.8],['braseiro',90,23,.9],['altar',30,14,.7]],
- objs:[espinho(50,23,2,'madeira')],
+ objs:[espinho(50,23,2,'madeira'),['bau','BauContas',74,14,['amuleto = "contas"']]],
  onde:{PortaoPatio:[4.4,23],Alavanca:[9.5,23],SaidaSotao:[59,-2.9,0]},
  inimigos:[['lanceiro',30,23],['lanceiroT',41,23],['samurai',38,14],['lanceiro',57,23],['lanceiroT',68,23],['arqueiro',72,14],['veterano',86,23]],
  entradas:[['Oeste',2,23],['Leste',94,23],['Sotao',58.5,4]],portas:[C('SaidaOeste',.2,'fu2','Alto'),C('SaidaLeste',95.8,'fu4','Meio')]});

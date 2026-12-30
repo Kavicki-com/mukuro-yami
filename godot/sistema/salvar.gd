@@ -3,7 +3,7 @@ extends Node
 ## Continuar volta sempre para a última lanterna (Mapa.descanso), como depois de morrer.
 
 const ARQUIVO := "user://mukuro.save"
-const VERSAO := 2
+const VERSAO := 4
 const DE_PROGRESSO := ["liberados", "equipados", "onigiri", "poderes", "armas", "arma", "flechas", "flechas_max", "vida_extra", "amuletos", "usados", "fragmentos", "onigiri_max", "tempera"]
 
 var mortes := 0      # quantas vezes o Mukuro morreu (o Yomikage pergunta)
@@ -83,6 +83,8 @@ func ler() -> bool:
 			Progresso.flechas = Progresso.flechas_max
 	if int(d.get("versao", 1)) < 2:
 		_passar_para_2()
+	if int(d.get("versao", 1)) < 4:
+		_passar_para_4()
 	Progresso.conferir_heranca()  # golpe de chefe só de chefe vencido
 	return true
 
@@ -107,6 +109,18 @@ func _passar_para_2() -> void:
 			Progresso.amuletos.append(par[1])
 	if Mapa.feito.has("luta_ky5") and (Mapa.feito.has("visitou/BB1") or Mapa.feito.has("visitou/bb1")):
 		Mapa.feito["alavanca_ky5"] = true
+
+
+## versão 4 (29/12/2026): nove baús mudaram de sala. Quem já abriu um deles encontra o lugar novo aberto,
+## para não ganhar o mesmo item duas vezes.
+func _passar_para_4() -> void:
+	const MUDOU := {
+		"ky2/baugalho": "OS7/BauTelhados", "bb7/bauyari": "BB5/BauYari", "ch7/bauleque": "CH3/BauLeque",
+		"ko10/bautanto": "KO7/BauTanto", "on10/bauyumi": "OS10/BauYumi", "os10/baualjava": "ON5/BauAljava",
+		"ky7/baumagatama": "IW5/BauMagatama", "ky8/baugrutariacho": "MI5/BauCabaca", "os8/baucontas": "FU9/BauContas"}
+	for k: String in Mapa.feito.keys():
+		if MUDOU.has(k.to_lower()):
+			Mapa.feito[MUDOU[k.to_lower()].to_lower().get_slice("/", 0) + "/" + MUDOU[k.to_lower()].get_slice("/", 1)] = true
 
 
 ## tudo como no começo do jogo

@@ -5,12 +5,12 @@ const barco=(n,x,ate,y,l=[])=>['barco',n,x,y,[`ate = ${ate*64}.0`,...l]];
 const seq=(n,x,r,ate,l)=>estaca(n,x,r,'po',ate,l);
 // a ponte perde tábuas enquanto a luta com o mini chefe dura
 refaz('PO1',{w:72,h:27,base:19,fundo:'po',chao:[[12,19],[60,99]],inicio:[2,19],
- plats:[['viga',12,19],['viga',28,19],['viga',44,19],['viga',61,19],['prancha',46,14],['prancha',54,11]],
+ plats:[['viga',12,19],['viga',28,19],['viga',44,19],['viga',61,19],['prancha',46,14],['prancha',50,11]],
  enf:[['poste',4,19,1],['guarda',8,19,1],['rede',30.5,19,1],['poste',69,19,1],['guarda',49,19,1]],
  objs:[funda('Rio',12,43,24,300),funda('Rio2',61,11,24,300),seq('Tabua1',23,19,27,['chefe = NodePath("../MiniChefe")','fracao = 0.7']),seq('Tabua2',39,19,27,['chefe = NodePath("../MiniChefe")','fracao = 0.4']),
   ['tampa','AlcapaoDaPonte',55,19,['largura = 384.0','chave = "atalho_po8"']],nev(72,27,.3)],
  onde:{MiniChefe:[34,19]},
- inimigos:[['lanceiro',17,19],['fantasma',50,18],['lanceiroT',57,11],['lanceiro',67,19]],
+ inimigos:[['lanceiro',17,19],['fantasma',50,18],['lanceiroT',52.5,11],['lanceiro',67,19]],
  entradas:[['Oeste',2,19],['Leste',70,19],['Andaime',63,19]],
  portas:[C('SaidaOeste',.2,'ch5','Leste'),C('SaidaLeste',71.8,'po2','Oeste'),{n:'Queda',x:58,y:23,w:5.6,h:2,d:'po8',e:'Cima'}]});
 // duas linhas: a de cima é rápida e frágil, a de baixo é firme e tem inimigos; cair dá no rio
@@ -75,7 +75,7 @@ refaz('PO8',{w:48,h:27,base:23,fundo:'po',chao:[[34,99],[14,23]],inicio:[46,23],
 // juncos escondem estacas e emboscadas; a pedra da Sakura pede um salto a partir do barco
 refaz('PO9',{w:72,h:27,base:23,fundo:'po',chao:[[12,23],[18,99],[10,22],[14,99],[18,23]],inicio:[2,23],
  plats:[['pedra',18,19],['pedra',24,15]],
- enf:[['junco',6,23,1.1],['junco',10,23,1],['junco',32,22,1.1],['junco',35,22,1],['junco',38,22,1.1],['junco',57,23,1.1],['junco',60.5,23,1.2,0,1],['junco',63,23,1.1,1,1],['bote',68,23,1]],
+ enf:[['junco',6,23,1.1],['junco',10,23,1],['junco',32,22,1.1],['junco',35,22,1],['junco',38,22,1.1],['junco',57,23,1.1],['junco',57.5,23,1.2,0,1],['junco',65.5,23,1.1,1,1],['bote',68,23,1]],
  objs:[funda('Rio1',12,18,23.6,300),funda('Rio2',40,14,23.6,300),barco('Barco1',12.5,24.5,23.1),barco('Barco2',40.5,48.5,23.1),espinho(60,23,3),
   ['acorda','Emboscada1',35,22,['perto = 230.0','tipo = "lanceiro"','lugares = PackedVector2Array(-190, 0, 190, 0)']],['acorda','Emboscada2',57,23,['perto = 240.0','tipo = "capanga"','lugares = PackedVector2Array(-90, 0)']],nev(72,27,.45)],
  onde:{BauPedra:[26.5,15]},

@@ -11,8 +11,8 @@ refaz('BB1',{w:96,h:27,base:23,fundo:'bambuzal',chao:[[16,23],[12,21],[14,25],[1
 // entra no andar do meio, sai no de cima; caiu, os lanceiros esperam nas raízes
 refaz('BB9',{w:72,h:41,base:37,fundo:'bambuzal',chao:[[14,23],[20,37],[8,35],[30,37]],inicio:[2,23],
  blocos:[[20,23,18,5,1,1],[46,22,14,5,1,1],[56,9,16,5,1,0]],
- plats:[['bambu',15,33],['bambu',16,28],['bambu',40,32],['bambu',41,27],['bambu',41,18],['passarela',49,17],['bambu',51,13]],
- enf:[['bambuzao',5,23,1.1],['bambuzinho',26,23,1],['samambaia',34,23,.9],['bambuzao',52,22,1],['bambuzinho',66,9,1],['bambuzao',30,37,1],['samambaia',57,37,1],['bambuzao',67,37,1.1],['feixe',24,37,.8]],
+ plats:[['bambu',15,34],['bambu',16,30],['bambu',15,26],['bambu',47,34],['bambu',40,31],['bambu',41,27],['bambu',41,18],['passarela',49,17],['bambu',51,13]],
+ enf:[['bambuzao',5,23,1.1],['bambuzinho',26,23,1],['samambaia',34,23,.9],['bambuzao',52,22,1],['bambuzinho',66,9,1],['bambuzao',30,37,1],['samambaia',57,37,1],['bambuzao',67,37,1.1],['feixe',27,37,.8]],
  objs:[...[22,29,36].map((x,i)=>sob('Escora'+(i+1),x,28,i>1?35:37,'bambu')),...[47.5,58.5].map((x,i)=>sob('Escora'+(i+4),x,27,37,'bambu')),e(20,37,4),e(45,37,5)],
  inimigos:[['capanga',30,23],['arqueiro',53,22],['lanceiro',37,35],['lanceiro',56,37],['capanga',63,37],['lanceiro',64,9]],
  entradas:[['Oeste',2,23],['Leste',70,9]],muros:[['ParedeDireita',72.5,14,41]],
@@ -20,16 +20,16 @@ refaz('BB9',{w:72,h:41,base:37,fundo:'bambuzal',chao:[[14,23],[20,37],[8,35],[30
 // a lanterna no meio: copas em cima, poço embaixo, o santuário trancado à vista
 refaz('BB2',{w:48,h:41,base:23,fundo:'bambuzal',gruta:[[22,28,26,9]],chao:[[22,23],[26,37]],inicio:[2,23],
  blocos:[[22,23,8,5,0,1],[36,23,12,5,1,0],[0,8,10,3,0,1],[35,10,13,3,1,0]],
- plats:[['bambu',30,10],['bambu',12,11],['passarela',23,12],['passarela',14,15],['passarela',6,18],['bambu',32,33],['bambu',31,28]],
+ plats:[['bambu',30,10],['bambu',12,11],['passarela',23,12],['passarela',14,15],['passarela',6,19],['bambu',32,33],['bambu',31,30],['bambu',33,26]],
  enf:[['bambuzao',3,23,1],['raposa',4.8,8,.8],['bambuzinho',28,23,1],['samambaia',44,23,.9],['bambuzao',40.5,10,.9],['samambaia',37,37,.8]],
- objs:[e(25,37,4)],onde:{Lanterna:[17,23],Cartografo:[9.4,23],PortaoCopas:[45,10],PortaoRaposa:[3.4,8]},
+ objs:[e(25,37,3)],onde:{Lanterna:[17,23],Cartografo:[9.4,23],PortaoCopas:[45,10],PortaoRaposa:[3.4,8]},
  inimigos:[['lanceiro',41,37]],
  entradas:[['Oeste',2,23],['Leste',46,37],['Alto',42.6,10],['Raposa',5.8,8]],muros:[['ParedeEsquerda',-.5,8,12],['ParedeDireita',48.5,13,28]],
  portas:[C('SaidaOeste',.2,'bb9','Leste',17.5,12),C('SaidaLeste',47.8,'bb3','Oeste',33,10),C('SaidaAlto',47.8,'bb6','Oeste',-9,38),C('SaidaRaposa',.2,'bb7','Leste',-12,40)]});
 // quatro telas de queda, com estacas nas beiradas: escolher onde cair
 refaz('BB3',{w:24,h:54,base:50,fundo:'bambuzal',chao:[[24,50]],inicio:[2,10],
  blocos:[[0,10,7,6,0,1],[17,8,7,6,1,0],[0,22,9,4,0,1],[14,29,10,4,1,0],[0,37,10,4,0,1]],
- plats:[['bambu',12,14],['bambu',10,18],['bambu',11,26],['bambu',11,33],['bambu',14,41],['bambu',10,46]],
+ plats:[['bambu',12,14],['bambu',10,18],['bambu',11,26],['bambu',11,33],['bambu',12,41],['bambu',10,46]],
  enf:[['bambuzinho',3,10,.8],['samambaia',21.5,29,.8],['samambaia',1.5,37,.7],['bambuzinho',19.5,50,1],['feixe',4,50,.8]],
  objs:[e(3,22,3),e(17,29,3),e(4,37,3),e(6,50,3),['portao','PortaoDasCopas',21,8,['chave = "alavanca_bb6"','aviso = "Trancado. Abre pelas copas."']]],
  inimigos:[['arqueiro',21.7,29],['capanga',16,50],['fantasma',12,24]],
@@ -45,9 +45,9 @@ refaz('BB4',{w:96,h:27,base:23,fundo:'bambuzal',chao:[[12,23],[34,99],[10,23],[1
  portas:[C('SaidaOeste',.2,'bb3','Leste'),sobe('SaidaAlto',82,6,'bb5','Baixo',8)]});
 // arena em dois andares: os guardas usam a passarela
 refaz('BB5',{w:72,h:27,base:23,fundo:'bambuzal',chao:[[26,23],[10,22],[21,23],[4,99],[11,23]],inicio:[53,23],
- plats:[['passarela',8,18],['passarela',16,17],['passarela',24,17],['passarela',33,17],['passarela',42,18],['bambu',10,13],['passarela',15,9],['passarela',23,6]],
+ plats:[['passarela',8,19],['passarela',16,17],['passarela',24,17],['passarela',33,17],['passarela',42,18],['bambu',10,15],['passarela',15,12],['bambu',22,9],['passarela',23,6]],
  enf:[['bambuzao',4,23,1.1],['bambuzinho',21,23,1],['samambaia',38,23,.9],['bambuzao',49,23,1],['feixe',64,23,.8]],
- onde:{Tampa:[57,23],PortaoDaVila:[68.5,23]},
+ objs:[['bau','BauYari',11.5,15,['arma = "yari"']]],onde:{Tampa:[57,23],PortaoDaVila:[68.5,23]},
  inimigos:[['lanceiro',19,17],['arqueiro',36,17],['lanceiro',30,22],['capanga',27,17,2],['lanceiro',45,18,2],['capanga',22,23,2]],
  entradas:[['Baixo',53,23],['Alto',26,6],['Leste',70,23]],muros:[['ParedeEsquerda',-.5,-40,28],['ParedeDireita',72.5,-40,20]],
  portas:[sobe('SaidaAlto',26,6,'bb6','Buraco',8),{n:'Queda',x:59,y:28.8,w:4,h:3,d:'bb4',e:'Alto'},C('SaidaLeste',71.3,'vi1','Oeste')]});

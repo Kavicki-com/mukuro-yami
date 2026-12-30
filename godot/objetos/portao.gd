@@ -7,6 +7,8 @@ const Q := [[0, 102, 444, 34.2], [106, 108, 444, 34.1], [218, 140, 444, 34.2], [
 const ESCALA := 1.4         # tamanho do portão na tela
 const ABRE := 0.55          # tempo da folha girando
 const PILAR := 60.0         # largura do pilar da frente, que passa na frente de quem atravessa
+const PORTA := [22.0, 41.0, 80.0, 99.0]   # largura da folha em cada quadro: ela também passa na frente
+const VERGA := 142.0        # acima desta linha, ao lado do pilar, é a trave e o pilar de trás
 const AFUNDA := 24.0        # o pilar da frente pisa na beira do caminho; o de trás, no fundo
 
 @export var chave := ""
@@ -20,22 +22,25 @@ var _t := 9.0
 
 @onready var spr := Sprite2D.new()
 @onready var frente := Sprite2D.new()
+@onready var folha := Sprite2D.new()
 
 
 func _ready() -> void:
 	z_index = -1   # por cima do piso, como todo elemento de cenário
-	for s: Sprite2D in [spr, frente]:
+	for s: Sprite2D in [spr, frente, folha]:
 		s.texture = TEX
 		s.centered = false
 		s.region_enabled = true
 		s.position.y = AFUNDA
 		s.scale = Vector2.ONE * ESCALA
 		add_child(s)
+	folha.z_index = 5
 	frente.z_index = 5   # soma com o do portão: fica na frente do Mukuro, da Hotaru e dos inimigos
 	# a folha abre para o lado da saída mais próxima
 	if _saida_a_esquerda():
 		spr.scale.x = -ESCALA
 		frente.scale.x = -ESCALA
+		folha.scale.x = -ESCALA
 	_forma = CollisionShape2D.new()
 	var r := RectangleShape2D.new()
 	r.size = Vector2(90, 1600)
@@ -71,11 +76,14 @@ func _saida_a_esquerda() -> bool:
 
 
 func _mostrar() -> void:
-	var q: Array = Q[mini(3, int(_t / ABRE * 4.0)) if aberto else 0]
+	var i := mini(3, int(_t / ABRE * 4.0)) if aberto else 0
+	var q: Array = Q[i]
 	spr.region_rect = Rect2(q[0], 0, q[1], q[2])
 	spr.offset = Vector2(-q[3], -q[2] + 4)
 	frente.region_rect = Rect2(q[0], 0, PILAR, q[2])
 	frente.offset = spr.offset
+	folha.region_rect = Rect2(q[0] + PILAR, VERGA, PORTA[i], q[2] - VERGA)
+	folha.offset = spr.offset + Vector2(PILAR, VERGA)
 	queue_redraw()
 	_forma.set_deferred("disabled", aberto)
 

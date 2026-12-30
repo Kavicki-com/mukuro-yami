@@ -19,14 +19,14 @@ refaz('KO2',{w:48,h:41,base:37,fundo:'ko',chao:[[48,37]],inicio:[2,37],
 // estacas no fundo, arqueiros nas passarelas
 refaz('KO3',{w:72,h:27,base:23,fundo:'ko',chao:[[10,14],[52,23],[10,14]],inicio:[2,14],
  plats:[['passarela',14,13],['passarela',24,11],['passarela',34,13],['passarela',44,11],['passarela',54,13],['laje',11,18],['laje',56,18],['laje',30,19]],
- enf:[['bandeira',6,14,.8],['lancas',21,23,.8],['escudo',37,23,.9],['lancas',50,23,.8],['bandeira',67,14,.8]],
+ enf:[['bandeira',6,14,.8],['lancas',23,23,.8],['escudo',37,23,.9],['lancas',50,23,.8],['bandeira',67,14,.8]],
  objs:[espinho(15.5,23,5,'madeira'),espinho(25,23,4,'madeira'),espinho(41,23,5,'madeira')],
  onde:{Jizo:[60.5,23]},
  inimigos:[['naginata',34,23],['samurai',49,23],['genin',28,11],['arqueiro',37,13],['arqueiro',47,11],['lanceiroT',57,13],['capanga',22.5,23]].filter(i=>i[0]!='capanga'),
  entradas:[['Oeste',2,14],['Leste',70,14],['Telhado',32.5,19]],portas:[C('SaidaOeste',.2,'ko2','Leste'),C('SaidaLeste',71.8,'ko11','Oeste')]});
 // por fora, com vãos; por dentro, lanceiros num corredor baixo
 refaz('KO11',{w:72,h:27,base:23,fundo:'ko',chao:[[72,23]],inicio:[2,23],
- ...junta(piso(14,13,12,5),piso(31,13,10,5),piso(46,13,12,5),{tabuas:[[14,14,44,9]],plats:[['ameia',7,18],['ameia',60,18]]}),
+ ...junta(piso(14,13,12,3),piso(31,13,10,3),piso(46,13,12,3),{tabuas:[[14,14,44,9]],plats:[['ameia',7,18],['ameia',60,18]]}),
  enf:[['bandeira',4,23,.8],['lancas',22,13,.7],['lampiao',36,13,.8],['escudo',54,13,.8],['bandeira',68,23,.8]],
  objs:[espinho(26.5,23,4,'madeira'),espinho(41.5,23,4,'madeira')],
  inimigos:[['lanceiro',21,23],['lanceiro',36,23],['lanceiro',52,23],['arqueiro',18,13],['genin',36,13],['kunoichi',52,13],['samurai',64,23]],
@@ -58,6 +58,7 @@ refaz('KO6',{w:72,h:27,base:23,fundo:'ko',chao:[[48,23],[5,99],[19,23]],inicio:[
 refaz('KO7',{w:24,h:68,base:63,fundo:'kotor',chao:[[24,63]],inicio:[2,63],
  ...junta(piso(0,27,8),piso(18,8,6,21),{plats:[...[[13,59],[4,55],[13,51],[4,47],[13,43],[4,39],[13,35],[7,31]].map(([x,r])=>['passarela',x,r]),['assoalho',11,27]]}),
  enf:[['lampiao',7,63,.9],['lancas',19,63,.8],['tambor',5.5,27,.8],['bandeira',20,8,.7]],
+ objs:[['bau','BauTanto',5.5,39,['arma = "tanto"']]],
  inimigos:[['samurai',13,63],['genin',16,51],['kunoichi',7,47],['arqueiro',16,43],['genin',7,39],['arqueiro',17,35]],
  entradas:[['Baixo',2,63],['Terraco',2,27],['Leste',21.8,8]],muros:[['ParedeEsquerda',-.5,-40,21],['ParedeEsquerda2',-.5,29,57],['ParedeDireita',24.5,9,68]],
  portas:[C('SaidaBaixo',.2,'ko6','Leste',60,12),C('SaidaTerraco',.2,'ko12','Leste',23,10),C('SaidaLeste',23.8,'on1','Oeste',-12,40)]});
@@ -88,6 +89,6 @@ refaz('KO10',{w:24,h:54,base:49,fundo:'bambuzal',chao:[[24,49]],inicio:[21.8,49]
  ...junta(M([[0,2,5,47],[16,20,8,1].slice(0,0)].filter(b=>b.length)),piso(16,4,8,15),piso(16,26,8,18),M([[5,33,3,1],[5,15,3,1]]),{tabuas:[[16,20,8,6]]}),
  enf:[['bambuzinho',10,49,.9],['samambaia',19,49,1],['samambaia',19.5,4,1.1]],
  objs:[espinho(5.2,33,2.5,'madeira'),espinho(5.2,15,2.5,'madeira'),espinho(16.5,4,2,'madeira')],
- onde:{ParedeCastelo:[17,26],BauAljava:[22,26],Esconderijo:[16,20,0],BauTanto:[22,4]},
+ onde:{ParedeCastelo:[17,26],BauAljava:[22,26],Esconderijo:[16,20,0]},tira:['BauTanto'],
  inimigos:[['genin',12,49]],
  entradas:[['Leste',21.8,49],['Fundo',10,49]],muros:[['ParedeEsquerda',-.5,-40,54],['ParedeDireita',24.5,-40,44]],portas:[C('SaidaLeste',23.8,'ko2','Poco',46,12)]});

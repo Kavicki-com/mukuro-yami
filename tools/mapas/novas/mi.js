@@ -12,7 +12,7 @@ refaz('MI1',{w:72,h:27,base:23,fundo:'mitor',chao:[[12,23],[14,25],[10,22],[12,9
  entradas:[['Oeste',2,23],['Leste',69.8,23]],portas:[C('SaidaOeste',.2,'iw11','Leste'),C('SaidaLeste',71.8,'mi2','Baixo')]});
 // o palco no meio: lanterna e Jizō no alto, a maré só no andar de baixo
 refaz('MI2',{w:48,h:41,base:36,fundo:'mipal',chao:[[13,36],[22,39],[13,36]],inicio:[2,36],
- ...junta(tabuado(14,28,20,2),tabuado(0,9,9,2),tabuado(39,9,9,2),{plats:[['pier',8,32],['pier',35,32],['pier',9,23],['pier',34,23],['pier',2,18],['pier',41,18],['pier',9,14],['pier',34,14]]}),
+ ...junta(tabuado(14,28,20,2),tabuado(0,9,9,2),tabuado(39,9,9,2),{plats:[['pier',8,32],['pier',35,32],['pier',9,23],['pier',34,23],['pier',5,18],['pier',38,18],['pier',9,14],['pier',34,14]]}),
  enf:[['mitoro',3.5,36,.9],['mirocha',44.5,36,.9],['miplacas',17,28,.8],['micorrimao',31.5,28,.85],['mitoro',7.8,9,.8],['mitoro',41,9,.8]],
  objs:[mare('Mare',13,22,39.7,3.2,['raso = true','leva = 2.6','espera = 4.0','esforco = 2.0']),...[15.5,24,32.5].map((x,i)=>sob('Estaca'+(i+1),x,31,39,'poste'))],
  onde:{Lanterna:[24,28],Cartografo:[28,28],Jizo:[20,28],Veu:[4.4,9],PortaoBosque:[43.6,9],CenaJizo:[22,25,0]},
@@ -39,7 +39,7 @@ refaz('MI4',{w:24,h:54,base:50,fundo:'micor',chao:[[24,50]],inicio:[2,23],
 refaz('MI5',{w:96,h:41,base:37,fundo:'mitor',chao:[[10,37],[26,99],[6,36],[24,99],[6,36],[14,99],[10,37]],inicio:[2,37],
  plats:[['telhado',46,28],['pier',42,32],['recife',57,33]],
  enf:[['mitorii',50,38.9,1.75],['mitoro',5,37,1],['mitoro',39,36,.9],['mirocha',69.5,36,.8],['mibarco',90,37,.9]],
- objs:[agitada('Mar1',10,26,38.3,2.3),agitada('Mar2',42,24,38.3,5),agitada('Mar3',72,14,38.3,6)],
+ objs:[['bau','BauCabaca',49,28,['amuleto = "cabaca"']],agitada('Mar1',10,26,38.3,2.3),agitada('Mar2',42,24,38.3,5),agitada('Mar3',72,14,38.3,6)],
  inimigos:[['fantasma',23,34],['monge',51,28],['fantasma',63,29],['sombra',69,36],['fantasma',79,33]],
  entradas:[['Oeste',2,37],['Leste',93.8,37]],portas:[C('SaidaOeste',.2,'mi10','Leste',17,40),C('SaidaLeste',95.8,'mi6','Oeste',17,40)]});
 // a luta no convés: o piso inclina e o mar empurra

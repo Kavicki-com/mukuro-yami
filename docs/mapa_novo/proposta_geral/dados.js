@@ -6,7 +6,7 @@ const REGIOES = [
 {id: "KY", nome: "Estrada de Kyoto", cor: "#93a852", altas: 3, ideia: "Aprender que o caminho também sobe e desce.",
  texto: "A região mais fácil. Cair nunca mata: joga você no andar de baixo, com outro caminho para subir. O atalho da gruta para o cemitério mostra cedo que o mapa dá voltas.",
  salas: `KY1 0,4,3,1|Torii da estrada|Fica como está. É a abertura que você já aprovou.
-KY2 3,3,4,2|Estrada de pinheiros|Mantém os dois caminhos. O fragmento de vida passa a exigir a sequência inteira de galhos, sem tocar o chão no fim.
+KY2 3,3,4,2|Estrada de pinheiros|Mantém os dois caminhos: pelo chão, com os capangas, ou pela sequência de galhos, por cima da luta.
 KY3 7,2,2,3|Cemitério de raízes|Ganha um andar de criptas embaixo da lanterna. O Omamori fica no alto, visível desde a entrada.
 KY4 9,4,3,2|Ponte do riacho|Mantém as pontes quebradas. No leito, os fantasmas atacam durante a subida de volta.
 KY5 14,3,3,2|Portão de Kyoto|A luta usa rua e telhados: a segunda leva chega por cima.
@@ -74,7 +74,7 @@ OS3 8,2,4,2|Beco dos barris|Ladeira com carregadores jogando barris de cima. O b
 OS4 12,2,1,4|Poço do cais|Elevador de carga por cordas. É preciso trocar de plataforma no meio, com inimigo em cada uma.
 OS5 8,4,4,2|Margem do canal|A chave do porto fica do outro lado de barcos que afundam se você parar.
 OS6 13,2,3,2|Docas|O mini chefe vigia a porta da arena, com barris dos dois lados.
-OS7 5,0,8,2|Telhados dos armazéns|O melhor trecho de velocidade: telhados em alturas diferentes, com quatro pontos de queda.
+OS7 5,0,8,2|Telhados dos armazéns|O melhor trecho de velocidade: telhados em alturas diferentes, com cinco pontos de queda. O fragmento de vida fica no alto do andaime de bambu.
 OS8 6,4,2,2|Barco de carga|Dentro do casco, com a garra do corvo. As contas ficam no mastro, e o barco leva a Miyajima.
 OS9 16,2,3,2|Arena do porto|Cais com água dos dois lados. O impacto do Ōiwa derruba as cargas penduradas.
 OS10 13,0,2,2|Armazém de arroz|Vãos entre pilhas que só a esquiva no ar cruza. Prêmio: aljava maior.

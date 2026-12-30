@@ -12,15 +12,27 @@ const PARTES := {
 	"corda": Rect2(682, 38, 94, 349),
 }
 
-@export_enum("poste", "xis", "andaime", "bambu", "pedra", "pier", "corda", "raiz") var tipo := "poste":
+@export_enum("poste", "xis", "andaime", "bambu", "pedra", "pier", "corda", "raiz", "pilha") var tipo := "poste":
 	set(v): tipo = v; queue_redraw()
 @export var altura := 300.0:
 	set(v): altura = v; queue_redraw()
+@export var textura: Texture2D       # a pilha repete a própria plataforma, camada por camada
+@export var pedaco := Rect2()
 
 
 func _draw() -> void:
 	if tipo == "raiz":
 		_raiz()
+		return
+	if tipo == "pilha":
+		var c := 0
+		var n := maxi(1, roundi(altura / pedaco.size.y))   # camadas inteiras: a última fecha no chão
+		var hp := altura / n
+		var yp := 0.0
+		while textura != null and c < n:
+			draw_texture_rect_region(textura, Rect2(-pedaco.size.x / 2.0 + (6.0 if c % 2 else -6.0), yp, pedaco.size.x, hp), pedaco)
+			yp += hp
+			c += 1
 		return
 	var r: Rect2 = PARTES[tipo]
 	var y := 0.0

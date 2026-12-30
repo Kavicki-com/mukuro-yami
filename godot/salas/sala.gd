@@ -21,7 +21,12 @@ func _ready() -> void:
 	_area = Rect2(Vector2(p.get_used_rect().position) * t, Vector2(p.get_used_rect().size) * t)
 	_amenizar()
 	_completar_fundo()
+	_um_quadro()
 	_completar_bordas()
+	var miolo := preload("res://objetos/miolo.gd").new()
+	add_child(miolo)
+	move_child(miolo, p.get_index() + 1)
+	miolo.montar(p)
 	_sortear()
 	if Mapa.descanso.is_empty():
 		# antes da primeira lanterna, morrer volta para onde o jogo começou
@@ -122,7 +127,8 @@ func _completar_fundo() -> void:
 		for s: Sprite2D in partes:
 			topo = minf(topo, s.position.y)
 			pe = maxf(pe, s.position.y + s.get_rect().size.y * s.scale.y)
-		if topo > alto and pe > topo and not n.has_meta("natural"):
+		# numa casa de vários andares só a pintura mais alta sobe até o teto; as de baixo ficam no tamanho delas
+		if topo > alto and pe > topo and not n.has_meta("natural") and n == _fundo_de_cima():
 			var f := (pe - alto) / (pe - topo)
 			for s: Sprite2D in partes:
 				s.position = Vector2(s.position.x * f, pe - (pe - s.position.y) * f)
@@ -139,6 +145,45 @@ func _completar_fundo() -> void:
 			novo.flip_h = not ult.flip_h
 			n.add_child(novo)
 			ult = novo
+
+
+func _fundo_de_cima() -> Node:
+	var melhor: Node = null
+	var y := INF
+	for n in get_children():
+		if n is Parallax2D and str(n.name).begins_with("Fundo"):
+			for s in n.get_children():
+				if s is Sprite2D and s.position.y < y:
+					y = s.position.y
+					melhor = n
+	return melhor
+
+
+## uma pintura só por fundo, sem emenda nem espelho: ela anda mais devagar, na medida do que sobra dos lados
+func _um_quadro() -> void:
+	var ve := 1536.0 / clampf(1536.0 / _area.size.x, 0.86, 1.0)
+	var andares := get_children().filter(func(n): return n is Parallax2D and str(n.name).begins_with("Fundo")).size()
+	for n in get_children():
+		if not n is Parallax2D or not (str(n.name).begins_with("Fundo") or str(n.name).begins_with("Meio")):
+			continue
+		var partes: Array = n.get_children().filter(func(s): return s is Sprite2D and s.texture != null and not s.centered)
+		if partes.is_empty():
+			continue
+		var s: Sprite2D = partes[0]
+		for o: Sprite2D in partes.slice(1):
+			n.remove_child(o)
+			o.queue_free()
+		var tam := s.get_rect().size
+		var f := maxf(1.0, (ve + 180.0) / (tam.x * s.scale.x))
+		s.position.y -= tam.y * s.scale.y * (f - 1.0) * (0.5 if n.has_meta("natural") else (0.865 if andares > 1 else 1.0))
+		s.scale *= f
+		s.flip_h = false
+		if andares > 1:   # casa de vários andares: sai a frente escura do assoalho, que virava faixa preta entre um andar e outro
+			s.region_enabled = true
+			s.region_rect = Rect2(0, 0, tam.x, tam.y * 0.865)
+		s.position.x = _area.position.x * n.scroll_scale.x - 40.0 - (ve - 1536.0) / 2.0   # a vista mais aberta mostra um pouco antes da borda
+		var sobra := tam.x * s.scale.x - ve - 80.0
+		n.scroll_scale.x = clampf(sobra / maxf(1.0, _area.size.x - ve), 0.0, n.scroll_scale.x)
 
 
 ## o mesmo para o teto: a última fileira de peças se repete para fora da sala, só no desenho

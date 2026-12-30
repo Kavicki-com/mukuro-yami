@@ -135,7 +135,7 @@ altura = 336.0
 [node name="Enfeites" type="Node2D" parent="."]
 
 [node name="Pinheiro2" type="Sprite2D" parent="Enfeites"]
-z_index = 3
+z_index = 4
 position = Vector2(2739.2, 522)
 scale = Vector2(1.4, 1.4)
 texture = ExtResource("estr")
@@ -146,8 +146,8 @@ region_enabled = true
 region_rect = Rect2(1038, 368, 358, 337)
 
 [node name="Placa1" type="Sprite2D" parent="Enfeites"]
-z_index = -1
-position = Vector2(2227.2, 638)
+z_index = 4
+position = Vector2(2227.2, 662)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("obj")
 centered = false
@@ -156,8 +156,8 @@ region_enabled = true
 region_rect = Rect2(2414, 0, 365, 419)
 
 [node name="Torii1" type="Sprite2D" parent="Enfeites"]
-z_index = -1
-position = Vector2(736, 638)
+z_index = 4
+position = Vector2(736, 662)
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("torii")
 centered = false

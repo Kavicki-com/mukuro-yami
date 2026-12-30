@@ -7,14 +7,17 @@ const fs=require('fs'),path=require('path'),cp=require('child_process');const T=
 const BASE='92db6e7';const NOME={ky:'kyoto',bb:'bambuzal',vi:'vila',ch:'casa_de_cha',po:'ponte',os:'osaka',ko:'himeji',on:'onomichi',iw:'iwakuni',mi:'miyajima',fu:'fukuoka'};
 const TIPO={ky:{'1,0':'poste','9,0':'poste','15,7':'poste','1,3':'pedra','8,7':'raiz','11,3':'pier','1,7':'casa'},bb:{'1,0':'bambu','5,0':'bambu','7,3':'bambu','12,0':'pedra','11,3':'','1,3':'bambu','15,3':'bambu'},
 vi:{'1,0':'poste','9,0':'palha','1,3':'casa','11,3':'pier','1,7':'xis','2,7':'xis','8,7':'poste','15,7':'poste'},ch:{'1,0':'poste','9,0':'casa','1,3':'poste','11,3':'poste','1,7':'xis','8,7':'pedra','15,7':'poste'},
-po:{'1,0':'pier','9,0':'pier','1,3':'pier','11,3':'pier','1,7':'pier','8,7':'','15,7':'pedra'},os:{'1,0':'poste','9,0':'casa','1,3':'poste','11,3':'','1,7':'xis','8,7':'xis','15,7':'andaime'},
+po:{'1,0':'pier','9,0':'pier','1,3':'pier','11,3':'pier','1,7':'pier','8,7':'','15,7':'pedra'},os:{'1,0':'poste','9,0':'casa','1,3':'poste','11,3':'','1,7':'poste','8,7':'poste','15,7':'andaime'},
 ko:{'1,0':'poste','9,0':'casa','10,0':'casa','1,3':'poste','11,3':'pedra','1,7':'poste','8,7':'bambu','15,7':'pedra'},on:{'1,0':'poste','9,0':'casa','10,0':'casa','1,3':'poste','11,3':'bambu','1,7':'pedra','8,7':'pedra','15,7':'poste'},
 iw:{'1,0':'poste','9,0':'poste','1,3':'pedra','11,3':'poste','1,7':'pedra','8,7':'poste','15,7':'bambu'},mi:{'1,0':'pier','9,0':'pier','1,3':'pier','11,3':'pier','1,7':'pedra','8,7':'','15,7':'pier'},
 fu:{'1,0':'poste','9,0':'casa','1,3':'poste','11,3':'corda','1,7':'pedra','8,7':'poste','15,7':'casa'}};
+// plataforma que é caixa ou fardo: o apoio é uma pilha da própria peça (região:peça -> linha da folha, altura do desenho)
+const PILHA={vi:{'1,7':[512,40]},ch:{'1,7':[512,86]},os:{}};
+const CONSTRUCAO=new Set(['casa','dojo','santuario']);   // prédio que se atravessa por dentro fica atrás; o resto do cenário, na frente
 const mots={};let saida=null;
 function motor(r){if(mots[r])return mots[r];const cod=fs.readFileSync(path.join(__dirname,'motores',r+'.js'),'utf8').replace(/^const fs=require\('fs'\);/,'');
  const f={...fs,writeFileSync:(n,t)=>{saida=t}};
- const m=new Function('fs','process','console',cod+'\n;SCR.espinho="objetos/espinho.gd";for(const o of["ponte_bambu","jangada","conves","lampiao_mare","apoio","casa","toldo","atravessa","lampiao_areia","areia","carga","biombo","escuro","acorda","agua","tabua_cai","barco","plataforma_corda","solta_barris","vento","escuro","veu","orbe_ronda","nevoa","chuva","roda","jizo","portao","alavanca","tampa","cartografo","bau"])if(!Object.values(SCR).includes("objetos/"+o+".gd"))SCR[o]="objetos/"+o+".gd";else if(!SCR[o])SCR[o]="objetos/"+o+".gd";return {PL,ENF,FUN,C:(typeof C!="undefined"?C:null),sala}')(f,process,{log:(...a)=>{if(/largura/.test(a.join(' '))||/soma/.test(a.join(' '))&&!/\b2 blocos/.test(a.join(' ')))console.log('AVISO',...a)}});
+ const m=new Function('fs','process','console',cod+'\n;SCR.espinho="objetos/espinho.gd";for(const o of["ponte_bambu","jangada","conves","lampiao_mare","apoio","casa","toldo","atravessa","lampiao_areia","areia","carga","biombo","escuro","acorda","agua","tabua_cai","barco","plataforma_corda","solta_barris","vento","escuro","veu","orbe_ronda","nevoa","chuva","roda","jizo","portao","alavanca","tampa","cartografo","bau","fachada"])if(!Object.values(SCR).includes("objetos/"+o+".gd"))SCR[o]="objetos/"+o+".gd";else if(!SCR[o])SCR[o]="objetos/"+o+".gd";return {PL,ENF,FUN,C:(typeof C!="undefined"?C:null),sala}')(f,process,{log:(...a)=>{if(/largura/.test(a.join(' '))||/soma/.test(a.join(' '))&&!/\b2 blocos/.test(a.join(' ')))console.log('AVISO',...a)}});
  const t=fs.readFileSync(`godot/salas/pecas_${NOME[r]}.tres`,'utf8').match(/id="plat"\][\s\S]*?(?=\n\[)/)[0];m.def=new Set([...t.matchAll(/^(\d+:\d+)\/0 = 0/gm)].map(x=>x[1]));return mots[r]=m;}
 const blocos=t=>t.replace(/\r/g,'').split(/\n(?=\[)/).map(b=>b.trimEnd());const junta=b=>b.join('\n\n').replace(/(\[ext_resource[^\n]*)\n\n(?=\[ext_resource)/g,'$1\n')+'\n';
 const cab=b=>{const l=b.split('\n')[0];return{n:(l.match(/^\[node name="([^"]+)"/)||[])[1],p:(l.match(/ parent="([^"]*)"/)||[])[1],l}};
@@ -26,23 +29,54 @@ const larg=C=>{let w=0,h=0,t=0;for(const k of C.keys()){const[x,y]=k.split(',').
 // ---- acabamento igual ao da revisão 1: pontas, apoios, enfeites recuados
 function acaba(r,txt,s){const m=motor(r);let b=blocos(txt);const iP=b.findIndex(x=>cab(x).n=='Pecas');const C=cel(b[iP]);const {h}=larg(C);
  const conta={};let nomeE={};(s.enf||[]).forEach(([t,x,y,e,f,fr])=>{conta[t]=(conta[t]||0)+1;nomeE[t[0].toUpperCase()+t.slice(1)+conta[t]]=fr});
- b=b.map(x=>{const c=cab(x);if(c.p!='Enfeites')return x;const bz=/^Bambuzao/.test(c.n);const z=nomeE[c.n]?4:bz?6:-1;return move(x.replace(/^z_index = .*$/m,'z_index = '+z),0,nomeE[c.n]?12:-12)});
- const nos=[];const col=[];let n=0,uc=0,ua=0;const ps=(s.plats||[]).map(([t,x,y,q])=>({a:m.PL[t],x,y,w:q||m.PL[t][2]})).sort((a,c)=>a.y-c.y);
- for(const p of ps){const x2=p.x+p.w-1;const viz=x=>[-1,0,1].some(q=>C.has(x+','+(p.y+q)));
+ b=b.map(x=>{const c=cab(x);if(c.p!='Enfeites')return x;const bz=/^Bambuzao/.test(c.n);const tras=CONSTRUCAO.has(c.n.replace(/\d+$/,'').toLowerCase());const z=tras?-1:bz?6:4;return move(x.replace(/^z_index = .*$/m,'z_index = '+z),0,tras?-12:12)});
+ const nos=[];const col=[];let n=0,uc=0,ua=0,up=0;const ps=(s.plats||[]).map(([t,x,y,q])=>({a:m.PL[t],x,y,w:q||m.PL[t][2]})).sort((a,c)=>a.y-c.y);
+ for(const p of ps){const x2=p.x+p.w-1;const viz=x=>C.has(x+','+p.y);if(r=='iw'&&p.a[0]==1&&p.a[1]==1&&p.w>6)for(let i=6;i<p.w-1;i++)for(const q of[-1,0,1]){const c=C.get((p.x+i)+','+(p.y+q));if(c&&c[0]==1)c[1]=2+(i-1)%4}else if(r=='iw'&&p.a[0]==1&&p.a[1]==1&&p.w==6);
   for(const[x,v]of[[p.x,p.x-1],[x2,x2+1]]){if(viz(v))continue;for(const q of[-1,0,1]){const c=C.get(x+','+(p.y+q));if(c&&c[0]==1&&c[2]<12&&m.def.has(c[1]+':'+(c[2]+12)))c[2]+=12}}}
  const so=(x,y)=>{for(let q=y;q<h;q++){const c=C.get(x+','+q);if(c&&c[0]!=1)return q}return h};
+ const agua=(s.objs||[]).filter(o=>o[0]=='agua').map(o=>({x:o[2],w:+((o[4]||[]).join('\n').match(/largura = ([\d.]+)/)||[0,0])[1]/T,y:o[3]}));const molha=(x,y)=>agua.some(a=>x>=a.x*T-8&&x<=(a.x+a.w)*T+8&&a.y>=y-1);
+ const piso2=(x,y)=>ps.filter(q=>q.y>y&&x>=q.x*T+4&&x<=(q.x+q.w)*T-4).reduce((a,q)=>Math.min(a,q.y),999);
  for(const p of ps){const x2=p.x+p.w-1;let tp=TIPO[r][p.a[0]+','+(p.a[1]-1)];if(tp===undefined){console.log('SEM TIPO',s.id,p);continue}if(!tp)continue;
   const ab=C.get(p.x+','+(p.y+1));if(ab&&ab[0]!=1)continue;const pe=p.y*T+10,cx=(p.x+x2+1)*32;
+  if(tp=='casa'&&molha(cx,p.y)&&so(Math.floor(cx/T),p.y+1)>=h){   // casa de palafita: a parede acaba acima da água e desce em estacas
+   const ya=agua.find(a=>cx>=a.x*T&&cx<=(a.x+a.w)*T).y,pe2=Math.round((ya-2)*T);nos.push(...[p.x*T+30,cx,(x2+1)*T-30].map(x=>`[node name="ApoioN${++n}" type="Node2D" parent="Apoios"]\nposition = Vector2(${Math.round(x)}, ${pe2-20})\nscript = ExtResource("apoio_gd")\ntipo = "pier"\naltura = ${h*T-pe2}.0`));nos.push(`[node name="CasaN${++n}" type="Node2D" parent="Apoios"]\nposition = Vector2(${cx}, ${pe-4})\nscript = ExtResource("casa_gd")\nlargura = ${p.w*T}.0\naltura = ${pe2-pe}.0`);uc=1;ua=1;continue}
   if(tp=='casa'||tp=='palha'){const alt=(so(Math.floor((p.x+x2)/2),p.y+1)+1)*T+40-pe;if(so(p.x+1,p.y+1)>=h||so(x2-1,p.y+1)>=h)console.log('AVISO casa no vazio',s.id,p.x,p.y);nos.push(`[node name="CasaN${++n}" type="Node2D" parent="Apoios"]\nposition = Vector2(${cx}, ${pe-4})\nscript = ExtResource("casa_gd")\nlargura = ${p.w*T}.0\naltura = ${alt}.0${tp=='palha'?'\npalha = true':''}`);uc=1;continue}
-  const e=p.x*T+44,d=(x2+1)*T-44;let xs;if(['xis','andaime','corda','raiz'].includes(tp))xs=p.w<=7?[cx]:[e+50,d-50];else if(tp=='pedra')xs=p.w<=6?[cx]:[e+20,cx,d-20];else{const k=Math.max(1,Math.round((d-e)/420));xs=[...Array(k+1)].map((_,i)=>e+(d-e)*i/k)}
-  for(const x of xs){const sobe=tp=='corda'||tp=='raiz';if(!sobe&&col.some(c=>Math.abs(c-x)<84))continue;let alt;if(sobe){let teto=null;for(let k=p.y-2;k>=-20;k--){const c=C.get(Math.floor(x/T)+','+k);if(c&&c[0]!=1){teto=k;break}}alt=teto!==null?pe-(teto+1)*T+30:pe+900}else{const q=so(Math.floor(x/T),p.y+1);alt=(q>=h?h*T:(q+1)*T+40)-pe-14;if(alt<30)continue;col.push(x)}
+  const e=p.x*T+44,d=(x2+1)*T-44;let xs;if(['xis','andaime','corda','raiz'].includes(tp))xs=p.w<=7?[cx]:[e+50,d-50];else if(tp=='pedra'){const alto=Math.min(so(Math.floor(cx/T),p.y+1),piso2(cx,p.y))-p.y;if(alto>5)tp='poste';xs=[e+(tp=='pedra'?12:0),d-(tp=='pedra'?12:0)]}else{const k=Math.max(1,Math.round((d-e)/420));xs=[...Array(k+1)].map((_,i)=>e+(d-e)*i/k)}
+  const pil=PILHA[r]&&PILHA[r][p.a[0]+','+(p.a[1]-1)];if(pil){const qs=so(Math.floor(cx/T),p.y+1),qp=piso2(cx,p.y),q0=qp<qs?qp:qs+1;if(q0-p.y<=5&&q0<h){nos.push(`[node name="ApoioN${++n}" type="Node2D" parent="Apoios"]\nposition = Vector2(${cx}, ${p.y*T+pil[1]})\nscript = ExtResource("apoio_gd")\ntipo = "pilha"\naltura = ${Math.max(20,(q0-p.y)*T+10-pil[1])}.0\ntextura = ExtResource("folha_plat")\npedaco = Rect2(${p.a[0]*T}, ${pil[0]}, ${p.a[2]*T}, ${pil[1]})`);ua=1;up=1;continue}tp='poste';xs=[e,d]}
+  if(tp=='pier'||tp=='poste')if(!xs.every(x=>molha(x,p.y)))tp='poste';else tp='pier';
+  for(const x of xs){const sobe=tp=='corda'||tp=='raiz';if(!sobe&&col.some(c=>c[1]==p.y&&Math.abs(c[0]-x)<84))continue;let alt;if(sobe){let teto=null;for(let k=p.y-2;k>=-20;k--){const c=C.get(Math.floor(x/T)+','+k);if(c&&c[0]!=1){teto=k;break}}alt=teto!==null?pe-(teto+1)*T+30:pe+900}else{const q=so(Math.floor(x/T),p.y+1),q2=piso2(x,p.y);alt=(q2<q?q2*T+14:q>=h?h*T:(q+1)*T+40)-pe-14;if(alt<30)continue;col.push([x,p.y])}
    nos.push(`[node name="ApoioN${++n}" type="Node2D" parent="Apoios"]\nposition = Vector2(${Math.round(x)}, ${sobe?pe+22:pe+14})\nscript = ExtResource("apoio_gd")\ntipo = "${tp}"\naltura = ${Math.round(alt)}.0`);ua=1}}
+ // terra: a peça de cada bloco segue a distância até o ar, não a conta de cada degrau (acaba o quadro escuro embaixo do degrau)
+ {const ar=(x,y)=>{const c=C.get(x+','+y);return y<h&&(!c||c[0]==1||(c[0]==0&&(c[2]==0||c[2]==6)))};for(const[k,c]of C){if(c[0]!=0||c[1]<1||c[1]>8||c[2]<2||c[2]>4)continue;const[x,y]=k.split(',').map(Number);if(ar(x,y-1))continue;const topo=C.get(x+','+(y-1));if(topo&&topo[0]==0&&topo[2]==1&&ar(x,y-2))continue;c[2]=3;c[3]=0}}
+ funde(C,h);
  b[iP]=poe(b[iP],C);
- if(nos.length){const i=b.findIndex(x=>cab(x).n=='Enfeites');b.splice(i,0,'[node name="Apoios" type="Node2D" parent="."]\nz_index = -3\nmodulate = Color(0.72, 0.74, 0.8, 1)',...nos);const e=b.findLastIndex(x=>x.startsWith('[ext_resource'));if(ua)b.splice(e+1,0,'[ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio_gd"]');if(uc)b.splice(e+1,0,'[ext_resource type="Script" path="res://objetos/casa.gd" id="casa_gd"]')}
+ b=veste(b,s,r,h);
+ if(nos.length){const i=b.findIndex(x=>cab(x).n=='Enfeites');b.splice(i,0,'[node name="Apoios" type="Node2D" parent="."]\nz_index = -3\nmodulate = Color(0.72, 0.74, 0.8, 1)',...nos);const e=b.findLastIndex(x=>x.startsWith('[ext_resource'));if(ua)b.splice(e+1,0,'[ext_resource type="Script" path="res://objetos/apoio.gd" id="apoio_gd"]');if(up)b.splice(e+1,0,`[ext_resource type="Texture2D" path="res://assets/pecas/${r}_plataformas.png" id="folha_plat"]`);if(uc)b.splice(e+1,0,'[ext_resource type="Script" path="res://objetos/casa.gd" id="casa_gd"]')}
  // leva da luta
  let i=0;const lev={};for(const[t,,,l]of s.inimigos||[]){i++;if(l>1)lev[t[0].toUpperCase()+t.slice(1)+i]=l}b=b.map(x=>{const c=cab(x);return lev[c.n]&&/inimigo"\)\]/.test(c.l)?x+`\nleva = ${lev[c.n]}`:x});
  b=b.map(x=>cab(x).p=='Esconderijo/Frente'?x.replace('width = 7.0','width = 2.5'):x);
  return b;}
+// dois blocos de terra encostados são uma massa só: sai a grama, a pedra de baixo e a pedra do lado que ficavam no meio
+// da terra, e o canto de dentro usa a peça de laje que vira pilar (jorge, 29/12: "na junção em T é uma coisa só")
+function funde(C,h){const g=(x,y)=>C.get(x+','+y),terra=c=>c&&c[0]==0&&c[2]!=0&&c[2]!=6&&!(c[2]==2&&c[1]>=13&&c[1]<=16);
+ const S=(x,y)=>terra(g(x,y)),topo=c=>c[2]==1||c[2]==7||(c[2]==3&&c[1]>=13&&c[1]<=16),pe=c=>c[2]==8&&c[1]>=3&&c[1]<=8,dir=c=>c[1]==12||(c[1]==3&&c[2]>8),esq=c=>c[1]==17||(c[1]==8&&c[2]>8);
+ const LG=1+Math.max(...[...C.keys()].map(k=>+k.split(',')[0]));const N=[];const meio=x=>[0,1+((x%8)+8)%8,3,0];
+ for(const[k,c]of C){if(!terra(c))continue;const[x,y]=k.split(',').map(Number);const cima=S(x,y-1),baixo=S(x,y+1)||y+1>=h,e=S(x-1,y),d=S(x+1,y);let n=null;
+  if(topo(c)&&cima){const ar=(q)=>!S(q,y-1);if(!e)n=[0,8,9,0];else if(!d)n=[0,3,9,0];else if(ar(x-1)&&topo(g(x-1,y)))n=[0,17,3,0];else if(ar(x+1)&&topo(g(x+1,y)))n=[0,12,3,0];else n=meio(x)}
+  else if(pe(c)&&baixo&&y+1<h){const la=q=>S(q,y)&&!S(q,y+1);if(la(x-1))n=[0,8,8,0];else if(la(x+1))n=[0,3,8,0];else if(!e)n=[0,8,9,0];else if(!d)n=[0,3,9,0];else n=meio(x)}
+  else if(!topo(c)&&!pe(c)&&((dir(c)&&d)||(esq(c)&&e))&&!(c[2]==3&&(c[1]==12||c[1]==17)))n=meio(x);
+  else if([10,11,18,19].includes(c[1])&&c[2]>=3&&c[2]<=4&&cima)n=[0,c[1],3,0];
+  // laje que acaba no ar sem pedra do lado
+  const ar=q=>q>=0&&q<LG&&!S(q,y)&&!(g(q,y)&&g(q,y)[0]==2);const lisa=n||c;if(lisa[1]>=1&&lisa[1]<=11&&lisa[1]!=3&&lisa[1]!=8||[18,19].includes(lisa[1])||(lisa[2]<8&&[3,8].includes(lisa[1]))){const l=lisa[2];if(l<=4||l==7){if(ar(x+1)&&S(x-1,y))n=[0,12,l==1||l==7?1:l==2?2:cima&&S(x+1,y+1)?3:2,0];else if(ar(x-1)&&S(x+1,y))n=[0,17,l==1||l==7?1:l==2?2:cima&&S(x-1,y+1)?3:2,0]}}
+  if(n&&n.join()!=c.join())N.push([k,n])}
+ for(const[k,n]of N)C.set(k,n);return N.length}
+// piso ou telhado apoiado em bloco de parede: por fora vira construção de madeira (objetos/fachada.gd); a colisão é a mesma
+const TELHAS=new Set(['telhado','telha','cumeeira','telhinha']);
+function veste(b,s,r,h){const F=[];for(const[x,y,w,a]of s.madeira||[]){const p=(s.plats||[]).find(q=>q[1]==x&&q[2]==y-1&&(q[3]||motor(r).PL[q[0]][2])==w);if(!p){if(a<=3&&w>a)F.push({x,y,w,a,te:false});continue}const te=TELHAS.has(p[0]);if(!te&&['ko','fu'].includes(r)&&a>5)continue;F.push({x,y,w,a,te})}
+ if(!F.length)return b;const na=(l,f)=>l.every((v,i)=>i%2?v>=f.y&&v<=f.y+f.a+1:v>=f.x&&v<=f.x+f.w);
+ b=b.filter(x=>{if(!/^\[node name="Contorno\d+" type="Line2D" parent="\."/.test(x))return 1;const l=x.match(/PackedVector2Array\(([^)]*)\)/)[1].split(',').map(v=>v/T);return !F.some(f=>na(l,f))});
+ const i=b.findIndex(x=>cab(x).n=='Enfeites');b.splice(i,0,...F.map((f,k)=>`[node name="Fachada${k+1}" type="Node2D" parent="."]\nz_index = -2\nposition = Vector2(${(f.x+f.w/2)*T}, ${f.te?(f.y-1)*T+2:f.y*T})\nscript = ExtResource("fachada_gd")\nlargura = ${f.w*T}.0\naltura = ${(f.a+(f.te?1:0))*T}.0${f.te?'\ntelhado = true':''}`));
+ b.splice(b.findLastIndex(x=>x.startsWith('[ext_resource'))+1,0,'[ext_resource type="Script" path="res://objetos/fachada.gd" id="fachada_gd"]');return b}
 function monta(r,s){const m=motor(r);saida=null;m.sala({aberta:1,fundo:Object.keys(m.FUN)[0],moedas:[],entradas:[],portas:[],inicio:[2,10],...s});return acaba(r,saida,s);}
 const arq=new Map();const le=id=>{const k=id.toLowerCase();if(!arq.has(k))arq.set(k,blocos(cp.execSync(`git show ${BASE}:${DIR}${k}.tscn`,{maxBuffer:1e8}).toString()));return arq.get(k)};
 const novas=[];

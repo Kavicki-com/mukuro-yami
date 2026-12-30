@@ -68,116 +68,128 @@ modulate = Color(0.72, 0.74, 0.8, 1)
 [node name="ApoioN1" type="Node2D" parent="Apoios"]
 position = Vector2(3948, 856)
 script = ExtResource("apoio_gd")
-tipo = "pier"
-altura = 872.0
+tipo = "poste"
+altura = 438.0
 
 [node name="ApoioN2" type="Node2D" parent="Apoios"]
 position = Vector2(4180, 856)
 script = ExtResource("apoio_gd")
-tipo = "pier"
+tipo = "poste"
 altura = 872.0
 
 [node name="ApoioN3" type="Node2D" parent="Apoios"]
 position = Vector2(876, 1048)
 script = ExtResource("apoio_gd")
-tipo = "pier"
+tipo = "poste"
 altura = 680.0
 
 [node name="ApoioN4" type="Node2D" parent="Apoios"]
 position = Vector2(1108, 1048)
 script = ExtResource("apoio_gd")
-tipo = "pier"
-altura = 680.0
+tipo = "poste"
+altura = 310.0
 
 [node name="ApoioN5" type="Node2D" parent="Apoios"]
 position = Vector2(44, 1240)
 script = ExtResource("apoio_gd")
-tipo = "pier"
+tipo = "poste"
 altura = 488.0
 
 [node name="ApoioN6" type="Node2D" parent="Apoios"]
 position = Vector2(660, 1240)
 script = ExtResource("apoio_gd")
-tipo = "pier"
+tipo = "poste"
 altura = 488.0
 
 [node name="ApoioN7" type="Node2D" parent="Apoios"]
 position = Vector2(5484, 1240)
 script = ExtResource("apoio_gd")
-tipo = "pier"
+tipo = "poste"
 altura = 488.0
 
 [node name="ApoioN8" type="Node2D" parent="Apoios"]
 position = Vector2(6100, 1240)
 script = ExtResource("apoio_gd")
-tipo = "pier"
+tipo = "poste"
 altura = 488.0
 
 [node name="ApoioN9" type="Node2D" parent="Apoios"]
 position = Vector2(1708, 1304)
 script = ExtResource("apoio_gd")
-tipo = "pier"
+tipo = "poste"
 altura = 424.0
 
 [node name="ApoioN10" type="Node2D" parent="Apoios"]
 position = Vector2(2324, 1304)
 script = ExtResource("apoio_gd")
-tipo = "pier"
+tipo = "poste"
 altura = 424.0
 
 [node name="ApoioN11" type="Node2D" parent="Apoios"]
 position = Vector2(3372, 1304)
 script = ExtResource("apoio_gd")
-tipo = "pier"
+tipo = "poste"
 altura = 424.0
 
 [node name="ApoioN12" type="Node2D" parent="Apoios"]
-position = Vector2(5036, 1304)
+position = Vector2(3988, 1304)
 script = ExtResource("apoio_gd")
-tipo = "pier"
+tipo = "poste"
 altura = 424.0
 
 [node name="ApoioN13" type="Node2D" parent="Apoios"]
-position = Vector2(5268, 1304)
+position = Vector2(5036, 1304)
 script = ExtResource("apoio_gd")
-tipo = "pier"
+tipo = "poste"
 altura = 424.0
 
 [node name="ApoioN14" type="Node2D" parent="Apoios"]
-position = Vector2(1364, 1368)
+position = Vector2(5268, 1304)
 script = ExtResource("apoio_gd")
-tipo = "pier"
-altura = 360.0
+tipo = "poste"
+altura = 424.0
 
 [node name="ApoioN15" type="Node2D" parent="Apoios"]
-position = Vector2(2732, 1368)
+position = Vector2(1068, 1368)
 script = ExtResource("apoio_gd")
-tipo = "pier"
+tipo = "poste"
 altura = 360.0
 
 [node name="ApoioN16" type="Node2D" parent="Apoios"]
-position = Vector2(3028, 1368)
+position = Vector2(1364, 1368)
 script = ExtResource("apoio_gd")
-tipo = "pier"
+tipo = "poste"
 altura = 360.0
 
 [node name="ApoioN17" type="Node2D" parent="Apoios"]
-position = Vector2(4396, 1368)
+position = Vector2(2732, 1368)
 script = ExtResource("apoio_gd")
-tipo = "pier"
+tipo = "poste"
 altura = 360.0
 
 [node name="ApoioN18" type="Node2D" parent="Apoios"]
+position = Vector2(3028, 1368)
+script = ExtResource("apoio_gd")
+tipo = "poste"
+altura = 360.0
+
+[node name="ApoioN19" type="Node2D" parent="Apoios"]
+position = Vector2(4396, 1368)
+script = ExtResource("apoio_gd")
+tipo = "poste"
+altura = 360.0
+
+[node name="ApoioN20" type="Node2D" parent="Apoios"]
 position = Vector2(4692, 1368)
 script = ExtResource("apoio_gd")
-tipo = "pier"
+tipo = "poste"
 altura = 360.0
 
 [node name="Enfeites" type="Node2D" parent="."]
 
 [node name="Poste1" type="Sprite2D" parent="Enfeites"]
-z_index = -1
-position = Vector2(192, 1214)
+z_index = 4
+position = Vector2(192, 1238)
 scale = Vector2(1, 1)
 texture = ExtResource("po")
 centered = false
@@ -187,8 +199,8 @@ region_enabled = true
 region_rect = Rect2(0, 0, 150, 262)
 
 [node name="Guarda1" type="Sprite2D" parent="Enfeites"]
-z_index = -1
-position = Vector2(1856, 1278)
+z_index = 4
+position = Vector2(1856, 1302)
 scale = Vector2(1, 1)
 texture = ExtResource("po")
 centered = false
@@ -198,8 +210,8 @@ region_enabled = true
 region_rect = Rect2(867, 0, 254, 152)
 
 [node name="Rede1" type="Sprite2D" parent="Enfeites"]
-z_index = -1
-position = Vector2(2240, 1278)
+z_index = 4
+position = Vector2(2240, 1302)
 scale = Vector2(1, 1)
 texture = ExtResource("po")
 centered = false
@@ -209,8 +221,8 @@ region_enabled = true
 region_rect = Rect2(644, 0, 219, 198)
 
 [node name="Guarda2" type="Sprite2D" parent="Enfeites"]
-z_index = -1
-position = Vector2(3584, 1278)
+z_index = 4
+position = Vector2(3584, 1302)
 scale = Vector2(1, 1)
 texture = ExtResource("po")
 centered = false
@@ -220,8 +232,8 @@ region_enabled = true
 region_rect = Rect2(867, 0, 254, 152)
 
 [node name="Poste2" type="Sprite2D" parent="Enfeites"]
-z_index = -1
-position = Vector2(5952, 1214)
+z_index = 4
+position = Vector2(5952, 1238)
 scale = Vector2(1, 1)
 texture = ExtResource("po")
 centered = false

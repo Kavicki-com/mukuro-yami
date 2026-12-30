@@ -1,7 +1,8 @@
 extends CanvasLayer
 ## Lições de comando: na primeira vez em que um comando serve para alguma coisa, uma tira de papel no pé da tela
 ## mostra a tecla e o botão do controle e o que ela faz. Não para o jogo. Some quando o jogador usa o comando
-## ou depois de um tempo, e cada uma aparece uma vez por partida (Mapa.feito["tut/..."]).
+## ou depois de um tempo. Cada uma aparece uma vez só (pedido do Jorge, 29/12/2026): conta como vista assim que surge
+## na tela, e a lista fica num arquivo à parte, que vale também para jogo novo.
 
 const FONTES := preload("res://sistema/fonte.gd")
 const BOTOES := preload("res://sistema/botoes.gd")
@@ -9,6 +10,7 @@ const FAIXA := "res://assets/interface/hud/hud_faixa.webp"
 const SUMI := Color("1d1410")
 const VERMELHAO := Color("b7282e")
 const PAPEL := Color("f4ead2")
+const ARQUIVO := "user://licoes.cfg"
 const TEMPO := 9.0
 const MINIMO := 1.6            # mesmo quem já aperta a tecla consegue ler
 
@@ -18,7 +20,7 @@ var _texto: Label
 var _id := ""
 var _t := 0.0
 var _usou: Callable
-var _so_usando := false        # só conta como aprendida se ele usou (o especial)
+var _vistas := ConfigFile.new()
 var _descanso := 0.0
 var _f: Font
 var _parado := 0.0
@@ -26,6 +28,7 @@ var _parado := 0.0
 
 func _ready() -> void:
 	layer = 60
+	_vistas.load(ARQUIVO)
 	process_mode = Node.PROCESS_MODE_ALWAYS   # some quando um menu para o jogo
 	_f = FONTES.tela()
 	_papel = NinePatchRect.new()
@@ -49,20 +52,29 @@ func _ready() -> void:
 
 
 func sabe(id: String) -> bool:
-	return Mapa.feito.has("tut/" + id)
+	return Mapa.feito.has("tut/" + id) or _vistas.has_section_key("vistas", id)
+
+
+func _marcar(id: String) -> void:
+	Mapa.feito["tut/" + id] = true
+	_vistas.set_value("vistas", id, true)
+	# teste automático não escreve nos arquivos do jogador (mesma regra do salvar.gd)
+	if DisplayServer.get_name() == "headless" or "--script" in OS.get_cmdline_args() or "-s" in OS.get_cmdline_args():
+		return
+	_vistas.save(ARQUIVO)
 
 
 func mostrando() -> String:
 	return _id
 
 
-func _ensinar(id: String, acoes: Array, texto: String, usou: Callable, so_usando := false) -> bool:
+func _ensinar(id: String, acoes: Array, texto: String, usou: Callable) -> bool:
 	if _id != "" or sabe(id):
 		return false
 	_id = id
+	_marcar(id)
 	_t = 0.0
 	_usou = usou
-	_so_usando = so_usando
 	for c in _teclas.get_children():
 		c.free()
 	if not acoes.is_empty():
@@ -105,11 +117,7 @@ func _arrumar() -> void:
 	h.position = Vector2(40.0, (64.0 - h.size.y) / 2.0 - 2.0)
 
 
-func _fechar(aprendeu: bool) -> void:
-	if aprendeu:
-		Mapa.feito["tut/" + _id] = true
-	else:
-		_descanso = 20.0      # não usou: volta mais tarde
+func _fechar() -> void:
 	_id = ""
 	_descanso = maxf(_descanso, 1.2)
 
@@ -128,11 +136,11 @@ func _physics_process(dt: float) -> void:
 		_papel.modulate.a = minf(1.0, _papel.modulate.a + dt * 4.0)
 		var usou: bool = _usou.call(mk)
 		if usou and _t >= MINIMO:
-			_fechar(true)
+			_fechar()
 		elif usou:
 			_usou = func(_m): return true    # já usou: falta só o tempo de ler
 		elif _t >= TEMPO:
-			_fechar(not _so_usando)
+			_fechar()
 		return
 	if _papel.visible and not pode:
 		_papel.visible = false
@@ -147,7 +155,7 @@ func _physics_process(dt: float) -> void:
 
 ## a lição que serve agora, da mais urgente para a menos
 func _escolher(mk, dt: float) -> void:
-	if mk.especial >= 3 and not sabe("especial") and _ensinar("especial", ["fantasma"], "As três chamas acesas: chame a Hotaru. Ela ataca e as chamas se apagam.", func(m): return m.fantasma > 0.0, true):
+	if mk.especial >= 3 and not sabe("especial") and _ensinar("especial", ["fantasma"], "As três chamas acesas: chame a Hotaru. Ela ataca e as chamas se apagam.", func(m): return m.fantasma > 0.0):
 		return
 	if mk.vida <= mk.VIDA_MAX * 0.5 and Progresso.onigiri > 0 and _ensinar("onigiri", ["curar"], "Coma um onigiri para recuperar a vida.", func(m): return m.cura_t > 0.0):
 		return

@@ -25,7 +25,7 @@ refaz('VI3',{w:72,h:27,base:23,fundo:'celeiro',chao:[[10,23],[12,25],[14,23],[16
  madeira:[[0,0,2,18],[70,0,2,18],[2,0,24,1],[31,0,39,1],[38,5,16,2],[52,7,2,8],[38,14,14,1],[30,11,2,14]],
  linhas:[[2,1,2,18,0,18],[70,1,70,18,72,18],[2,1,26,1,26,0],[31,0,31,1,38,1],[54,1,70,1],[38,5,38,7],[38,14,38,15,54,15,54,5],[30,25,30,11,32,11,32,25]],
  tabuas:[[2,1,68,9]],
- plats:[['jirau',32,13],['jirau',38,13],['jirau',44,13],['tabua',50,13,2],['fardo',11,21],['fardo',18,18],['tabua',23,14],['jirau',26,8],['fardo',33,21],['fardo',33,17],['fardo',55,17],['fardo',62,20]],
+ plats:[['jirau',32,13],['jirau',38,13],['jirau',44,13],['tabua',50,13,2],['fardo',11,21],['fardo',18,18],['tabua',23,14],['jirau',29,8],['fardo',33,21],['fardo',33,17],['fardo',55,17],['fardo',62,20]],
  enf:[['fardos',6.5,23,.9],['fardos',47,25,1.05],['fardos',66.5,23,.8]],
  objs:[espinho(24,23,3)],
  onde:{ParedeTabuas:[39,13],BauCeleiro:[47,13],Esconderijo:[38,7,0]},
@@ -60,7 +60,7 @@ refaz('VI6',{w:144,h:27,base:26,fundo:'telhados',chao:[[144,99]],inicio:[141,20]
  portas:[C('SaidaOeste',.2,'vi2','Alto'),C('SaidaLeste',143.8,'vi4','Meio'),{n:'Queda',x:72,y:29.3,w:144,h:3,d:'vi3',e:'Telhado'}]});
 // duas comportas: a de cima enche o tanque e ergue o barco, a de baixo abre a estrada; fora de ordem, os fantasmas vêm
 refaz('VI9',{w:72,h:27,base:19,gruta:[[16,21,18,4],[42,15,6,12]],fundo:'arrozal',chao:[[8,19],[8,16],[18,25],[8,12],[6,99],[10,15],[14,19]],inicio:[2,19],
- plats:[['tabua',17,21],['tabua',9,11],['tabua',61,15]],
+ plats:[['tabua',17,22],['tabua',17,19],['tabua',9,11],['tabua',61,15]],
  enf:[['arroz',4.5,19,.7],['cerca',38,12,.8],['varal',55,15,.8],['fardos',68,19,.9]],
  objs:[['alavanca','ComportaDeCima',11.5,11,['chave = "vi9_cima"','recado = "O tanque está enchendo."']],['alavanca','ComportaDeBaixo',13,16,['chave = "vi9_baixo"','recado = "A cancela da estrada se abriu, lá do outro lado."']],
   mare('Tanque',16,18,25.45,8,['raso = true','chave = "vi9_cima"','leva = 6.0']),['barco','Barco',17.5,24.5,['ate = 1792.0','velocidade = 70.0','agua = NodePath("../Tanque")']],
@@ -71,8 +71,8 @@ refaz('VI9',{w:72,h:27,base:19,gruta:[[16,21,18,4],[42,15,6,12]],fundo:'arrozal'
  portas:[C('SaidaOeste',.2,'vi3','Leste'),C('SaidaLeste',71.8,'vi4','Oeste'),{n:'Queda',x:45,y:29.3,w:6,h:3,d:'vi10',e:'Buraco'}]});
 // porão que alaga: pegar o vaga-lume solta a água, e a saída é por cima dos sacos
 refaz('VI10',{w:48,h:14,base:12,fundo:'aldeia',gruta:[[0,1,48,12]],chao:[[48,12]],inicio:[41,5],
- madeira:[[0,0,38,2],[45,0,3,2]],linhas:[[0,2,38,2,38,0],[45,0,45,2,48,2]],
- plats:[['fardo',11,9],['fardo',18,7],['fardo',25,8],['jirau',32,6],['tabua',39,5]],
+ madeira:[[0,0,38,1],[45,0,3,1]],linhas:[[0,1,38,1,38,0],[45,0,45,1,48,1]],
+ plats:[['fardo',11,9],['fardo',18,7],['fardo',25,8],['jirau',32,7],['tabua',39,5]],
  enf:[['fardos',5,12,1,0,1],['fardos',20.5,12,1],['fardos',29,12,.8,1],['fardos',45,12,.8]],
  objs:[mare('Enchente',0,48,12.45,5.5,['raso = true','chave = "vi10_solta"','leva = 15.0'])],
  tira:['ParedeTabuas','Esconderijo'],onde:{BauDeposito:[5,12,{chave:'vi10_solta'}]},

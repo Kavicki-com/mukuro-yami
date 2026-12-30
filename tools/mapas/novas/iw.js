@@ -41,9 +41,9 @@ refaz('IW4',{w:120,h:27,base:23,fundo:'iwp',chao:[[10,23],[10,99],[6,23],[14,99]
 const andar=(r,lado)=>[[lado>0?6:12,r,6,2]];
 refaz('IW5',{w:24,h:81,base:76,fundo:'iw',chao:[[24,76]],inicio:[2,76],
  ...junta(M([[5,14,1,29],[5,53,1,18],[18,12,1,17],[18,39,1,18],[18,67,1,9],...andar(62,1),...andar(48,-1),...andar(34,1),...andar(20,-1)]),piso(18,10,6),{tabuas:[[6,14,12,62]],
-  plats:[['pedra',0,48],['pedra',0,53],['pedra',6,71],['pedra',12,67],['pedra',19,67],['pedra',19,62],['pedra',12,57],['pedra',6,53],['pedra',6,43],['pedra',12,39],['pedra',19,39],['pedra',19,34],['pedra',12,29],['pedra',6,25],['pedra',12,15]]}),
+  plats:[['pedra',0,48],['pedra',0,53],['pedra',12,71],['pedra',12,67],['pedra',19,67],['pedra',19,62],['pedra',6,57],['pedra',6,53],['pedra',12,43],['pedra',12,39],['pedra',19,39],['pedra',19,34],['pedra',6,29],['pedra',6,25],['pedra',12,15]]}),
  enf:[['iwposte',2.5,76,.9],['iwtreino',15,76,.8],['iwposte',2,48,.8],['iwtreino',9,62,.7],['iwtreino',9,34,.7],['iwposte',22,10,.8]],
- objs:[veuDeitado('Veu1',12,6,62),veuDeitado('Veu2',6,6,48),veuDeitado('Veu3',12,6,34),veuDeitado('Veu4',6,6,20)],
+ objs:[['bau','BauMagatama',1.6,53,['amuleto = "magatama"']],veuDeitado('Veu1',12,6,62),veuDeitado('Veu2',6,6,48),veuDeitado('Veu3',12,6,34),veuDeitado('Veu4',6,6,20)],
  inimigos:[['discipulo',13,76],['arqueiro',21.5,62],['samurai',8,62],['discipulo',15,48],['fantasma',11,41],['samurai',8,34],['naginata',15,20]],
  entradas:[['Meio',2,48],['Baixo',2,76],['Topo',21.8,10]],muros:[['ParedeEsquerda',-.5,-40,38],['ParedeEsquerda2',-.5,49,66],['ParedeDireita',24.5,11,81]],
  portas:[C('SaidaMeio',.2,'iw3','Leste',43.5,9),C('SaidaBaixo',.2,'iw4','Leste',72,10),C('SaidaTopo',23.8,'iw10','Oeste',-10,40)]});

@@ -110,8 +110,8 @@ altura = 1294.0
 [node name="Enfeites" type="Node2D" parent="."]
 
 [node name="Seca1" type="Sprite2D" parent="Enfeites"]
-z_index = -1
-position = Vector2(320, 638)
+z_index = 4
+position = Vector2(320, 662)
 scale = Vector2(1.4, 1.4)
 texture = ExtResource("estr")
 centered = false
@@ -120,8 +120,8 @@ region_enabled = true
 region_rect = Rect2(0, 718, 298, 335)
 
 [node name="Seca2" type="Sprite2D" parent="Enfeites"]
-z_index = -1
-position = Vector2(1760, 638)
+z_index = 4
+position = Vector2(1760, 662)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("estr")
 centered = false
@@ -131,8 +131,8 @@ region_enabled = true
 region_rect = Rect2(0, 718, 298, 335)
 
 [node name="Moita1" type="Sprite2D" parent="Enfeites"]
-z_index = -1
-position = Vector2(2854.4, 510)
+z_index = 4
+position = Vector2(2854.4, 534)
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("estr")
 centered = false

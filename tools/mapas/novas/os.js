@@ -66,15 +66,16 @@ const vao=(n,x,d,e)=>({n,x,y:29.3,w:5,h:3,d,e});
 refaz('OS7',{w:192,h:27,base:26,fundo:'os',chao:[[192,99]],inicio:[5.8,19],
  ...junta(...[[0,19,20],[25,17,14],[39,14,11],[55,17,14],[69,14,13],[87,16,18],[105,13,11],[121,15,16],[137,11,10],[147,15,14],[166,18,12],[178,16,14]].map(([x,r,w])=>cume(x,r,w,27)),{plats:[['bambu',61,12],['bambu',92,11],['bambu',152,10]]}),
  enf:[['barris',16,19,.9],['pilha',36,17,.9],['pilha',58,17,.9],['guindaste',98,16,.9],['barris',124,15,.9],['pilha',158,15,.9],['barris',175,18,.9]],
+ objs:[['bau','BauTelhados',154.5,10,['fragmento = "vida"']]],
  onde:{Alavanca:[8,19],PortaoMercado:[3.6,19]},
  inimigos:[['capanga',32,17],['arqueiro',45,14],['capanga',64,17],['arqueiro',76,14],['capanga',94,16],['carregador',110,13],['lanceiro',130,15],['arqueiro',142,11],['capanga',153,15],['rikishi',184,16]],
  entradas:[['Oeste',5.8,19],['Baixo',169,18],['Leste',189.8,16]],muros:[],
  portas:[C('SaidaOeste',.2,'os2','Alto'),C('SaidaLeste',191.8,'os10','Oeste'),vao('QuedaBeco2',22.5,'os3','Telhado'),vao('QuedaBeco1',52.5,'os3','Telhado'),vao('QuedaPoco2',84.5,'os4','Alto'),vao('QuedaPoco1',118.5,'os4','Leste'),vao('QuedaPoco3',163.5,'os4','Telhado')]});
 // dentro do casco até o convés; do convés, o mastro
 refaz('OS8',{w:48,h:27,base:23,fundo:'os',chao:[[48,23]],inicio:[45.8,23],
- ...junta(M([[0,7,4,16],[12,14,2,5],[14,14,34,2],[30,3,2,10]]),{tabuas:[[4,14,44,9]],plats:[['doca',12,13,36],['viga',30,2],['caixa',22,20],['caixote',34,20]]}),
- enf:[['pilha',17,23,1],['barris',29,23,1],['pilha',42,23,.9],['barris',44,13,.9],['pilha',34.6,2,.9,0,1],['pilha',18,13,.9]],
- onde:{BauContas:[34.5,2]},
+ ...junta(M([[0,7,4,16],[12,14,2,5],[14,14,34,2]]),{tabuas:[[4,14,44,9]],plats:[['doca',12,13,36],['caixa',22,20],['caixote',34,20]]}),
+ enf:[['pilha',17,23,1],['barris',29,23,1],['pilha',42,23,.9],['barris',44,13,.9],['pilha',18,13,.9]],
+ tira:['BauContas'],
  inimigos:[['capanga',32,23],['rikishi',20,23],['capanga',24,13],['arqueiro',40,13]],
  entradas:[['Leste',45.8,23]],muros:[['ParedeEsquerda',-.5,-40,7],['ParedeDireita',48.5,-40,14]],portas:[C('SaidaLeste',47.8,'os5','Oeste',17,10)]});
 // cais com água dos dois lados; o tremor derruba a carga pendurada
@@ -88,7 +89,7 @@ refaz('OS9',{w:72,h:27,base:23,fundo:'arena',chao:[[8,99],[56,23],[8,99]],inicio
 refaz('OS10',{w:48,h:27,base:26,fundo:'os',fundos:[['vi_celeiro',26,1.35,.9]],chao:[[48,99]],inicio:[2,16],
  ...junta(M([[0,0,48,2]]),piso(0,16,7,10,'caixa'),piso(23,16,6,10,'caixa'),piso(41,13,7,13,'caixa')),
  enf:[['barris',4.8,16,.9],['barris',26,16,.9],['pilha',45.6,13,1,0,1]],
- onde:{BauAljava:[45.5,13]},
+ tira:['BauAljava'],objs:[['bau','BauYumi',45.5,13,['arma = "yumi"']]],
  inimigos:[['capanga',27,16],['arqueiro',42.5,13]],
  entradas:[['Oeste',2,16]],muros:[['ParedeDireita',48.5,-40,28]],portas:[C('SaidaOeste',.2,'os7','Leste'),{n:'Queda',x:24,y:29.3,w:50,h:3,d:'os6',e:'Cima'}]});
 // o Buda vem antes do vão: a saída é usar o que ele ensina
