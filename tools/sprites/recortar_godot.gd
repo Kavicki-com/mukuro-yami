@@ -42,7 +42,7 @@ const FOLHAS := [
 	["mk_racha.jpeg", "NMrac", [3, 3], 5],     # Racha-terra
 	["mk_corte_ar.jpeg", "NMcar", [3, 3], 5],     # Corte no ar
 	["mk_kaiten.jpeg", "NMkai", [4, 4], 7],     # Kaiten-giri
-	["mk_tsubame.jpeg", "NMtsu", [6], 5],        # Tsubame-gaeshi
+	["mk_tsubame.jpeg", "NMtsu", [6], 5, "limpo"],        # Tsubame-gaeshi
 	["mk_sobe.jpeg", "NMsob", [4, 4], 1, 419.0],  # alvo conta a espada acima do chapéu;       # corte que sobe (↑ + corte)
 	["boneco_treino.jpeg", "boneco", [7], 0, 290.0],  # boneco de treino: bate no ombro do Mukuro
 	["mk_parede.jpeg", "NMpar", [6], 5, 349.0],  # parede sem a coluna de pedra; escala pelo último quadro (o único sem parede na folha antiga)
