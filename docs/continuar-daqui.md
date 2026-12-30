@@ -1,4 +1,4 @@
-# Continuar daqui (29/12/2026, 21h)
+# Continuar daqui (29/12/2026, 23h)
 
 Ordem dos mapas: `docs/fila-mapas.md`. O que falta validar jogando: `docs/pendencias-mapas.md`.
 
@@ -14,7 +14,7 @@ Falta a etapa 4:
 
 ## Sprites (Gemini)
 
-Em 29/12, 23h, acabaram as folhas pedidas: andar, golpe e queda de todos os inimigos, chefes e mini chefes; 10 movimentos do Mukuro e 5 da Hotaru, todos com 8 desenhos. Estão no jogo e **falta o Jorge jogar e aprovar**. Sem commit.
+Em 29/12, 23h, acabaram as folhas pedidas: andar, golpe e queda de todos os inimigos, chefes e mini chefes; 10 movimentos do Mukuro e 5 da Hotaru, todos com 8 desenhos. Estão no jogo (commit 1200ace) e **falta o Jorge jogar e aprovar**. A queda do Yomikage e o susto e o sumiço da Hotaru ainda não foram vistos dentro do jogo.
 
 - Pedidos usados: `tools/sprites2d/pedidos_lote2.js` (inimigos) e `pedidos_lote3.js` (Mukuro e Hotaru). Referências em `docs/gemini/para_gerar_animacoes/lote2/num` e `lote3`.
 - Mukuro e Hotaru: `exporta3.py <folha> tools/sprites2d/lote3_dados`, conferir `prova3_<folha>.png`, depois `node tools/sprites2d/liga3.js mukuro` (ou `hotaru`). Os sprites de antes estão em `tools/sprites2d/lote3_antigos`.
