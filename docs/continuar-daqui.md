@@ -12,18 +12,16 @@ Falta a etapa 4:
 2. Lutar com cada chefe e mini chefe na arena nova. Nenhuma luta completa foi feita. Só há testes parciais: o Ryūga atravessa o arco da IW7, e na FU8 os véus sobem e somem na hora certa. Se o chefe travar no relevo, o relevo cede.
 3. Entregar a lista do que falta e do que só dá para validar jogando, e tirar a exceção do CLAUDE.md.
 
-## Sprites (Gemini, limite volta às 21h)
+## Sprites (Gemini)
 
-Já no jogo: parado e passagens de todos; andar; e o que mais já foi desenhado do lote 2. Faltam:
+Em 29/12, 23h, acabaram as folhas pedidas: andar, golpe e queda de todos os inimigos, chefes e mini chefes; 10 movimentos do Mukuro e 5 da Hotaru, todos com 8 desenhos. Estão no jogo e **falta o Jorge jogar e aprovar**. Sem commit.
 
-- **Queda (12):** genin (some em fumaça), oiwa, ryuga (ajoelhado, apoiado na espada; usar `docs/gemini/animacoes/ryuga_passagem.jpeg`), monge, sombra, kagero, yomikage e os 5 mini chefes.
-- **Golpe (20):** todos menos capanga, samurai, veterano, lanceiro, arqueiro, brutamontes e fantasma. Começar por ryuga e oiwa.
-- **Mukuro:** NMb, NMa, Mc, pulo NMj, esquiva NMd, esquiva no ar NMair, parede NMpar, agachar NMcro, dano NMh e aparar NMp. As referências ainda não foram montadas.
-- **Hotaru:** correr NHf, sumir NHvan, susto NHscr, dano NHhit, feliz NHhap. As referências ainda não foram montadas.
+- Pedidos usados: `tools/sprites2d/pedidos_lote2.js` (inimigos) e `pedidos_lote3.js` (Mukuro e Hotaru). Referências em `docs/gemini/para_gerar_animacoes/lote2/num` e `lote3`.
+- Mukuro e Hotaru: `exporta3.py <folha> tools/sprites2d/lote3_dados`, conferir `prova3_<folha>.png`, depois `node tools/sprites2d/liga3.js mukuro` (ou `hotaru`). Os sprites de antes estão em `tools/sprites2d/lote3_antigos`.
+- Teste jogando sozinho, com fotos: `tools/revisao/heroi.gd` (sai em `build/revisao/heroi`).
+- A esquiva no ar perdeu a sombra roxa que era desenhada junto do corpo; ficou só o rastro do jogo.
 
-Referências: `docs/gemini/para_gerar_animacoes/lote2/num/<nome>_{andar,golpe,queda}.png`. Textos: `lote2/PROMPTS.md`.
-
-Depois de baixar a folha:
+Para trocar uma folha:
 
 1. `bash tools/revisao/pega.sh nome1 nome2` guarda os últimos downloads em `docs/gemini/animacoes/lote2`.
 2. `recorta8.py <folha.jpeg> docs/gemini/animacoes/recortes/lote2/<nome>_<parte>_ > docs/gemini/animacoes/recortes/lote2/<nome>_<parte>.txt`

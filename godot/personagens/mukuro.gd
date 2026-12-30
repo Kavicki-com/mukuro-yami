@@ -29,9 +29,9 @@ const DASH_ESPERA := 0.16   # intervalo depois da esquiva antes de poder esquiva
 const CMB := [
 	# ordem pedida pelo Jorge: desce, sobe, desce pesado (no HTML era NMa, NMb, NMc).
 	# Desenho, quadros e arco trocaram de lugar; avanço e dano ficam por posição no combo.
-	{"p": "NMb", "fr": [0, 1, 2, 3, 4, 4, 5], "d": [0.03, 0.045, 0.035, 0.03, 0.03, 0.06, 0.09], "act": [2, 3, 4], "lunge": 170.0, "arc": [290.0, 430.0, 1.0], "dmg": 20.0, "heavy": false},
-	{"p": "NMa", "fr": [0, 1, 1, 2, 3, 3, 4, 5], "d": [0.03, 0.05, 0.03, 0.035, 0.03, 0.03, 0.06, 0.09], "act": [3, 4, 5], "lunge": 130.0, "arc": [195.0, 355.0, 0.38], "dmg": 22.0, "heavy": false},
-	{"p": "Mc", "fr": [0, 1, 2, 2, 3, 4, 5, 6, 7], "d": [0.035, 0.05, 0.06, 0.04, 0.03, 0.03, 0.06, 0.07, 0.1], "act": [3, 4, 5], "lunge": 330.0, "arc": [235.0, 440.0, 1.0], "dmg": 32.0, "heavy": true},
+	{"p": "NMb", "fr": [0, 1, 2, 3, 4, 5, 6, 7], "d": [0.02, 0.025, 0.03, 0.03, 0.035, 0.03, 0.06, 0.09], "act": [3, 4, 5], "lunge": 170.0, "arc": [290.0, 430.0, 1.0], "dmg": 20.0, "heavy": false},
+	{"p": "NMa", "fr": [0, 1, 2, 3, 4, 5, 6, 7], "d": [0.03, 0.04, 0.04, 0.035, 0.03, 0.03, 0.06, 0.09], "act": [3, 4, 5], "lunge": 130.0, "arc": [195.0, 355.0, 0.38], "dmg": 22.0, "heavy": false},
+	{"p": "Mc", "fr": [0, 1, 2, 3, 4, 5, 6, 7], "d": [0.035, 0.05, 0.06, 0.04, 0.03, 0.03, 0.13, 0.1], "act": [3, 4, 5], "lunge": 330.0, "arc": [235.0, 440.0, 1.0], "dmg": 32.0, "heavy": true},
 ]
 # técnicas dos dojos (TECH no HTML), com os quadros das folhas novas.
 # No HTML elas são aprendidas nos dojos; aqui ficam todas liberadas.
@@ -137,7 +137,7 @@ const TEX := {
 	"NMj": preload("res://assets/mukuro/at_NMj.webp"),
 	"NMa": preload("res://assets/mukuro/at_NMa.webp"),
 	"NMb": preload("res://assets/mukuro/at_NMb.webp"),
-	"Mc": preload("res://assets/mukuro/at_Mc.webp"),  # 3º corte: corte antigo de 8 quadros
+	"Mc": preload("res://assets/mukuro/at_Mc.webp"),  # 3º corte
 	"NMd": preload("res://assets/mukuro/at_NMd.webp"),
 	"NMtsu": preload("res://assets/mukuro/at_NMtsu.webp"),
 	"NMsen": preload("res://assets/mukuro/at_NMsen.webp"),
@@ -187,24 +187,23 @@ const QUADROS := {
 "NMid0": [0, 191, 388, 93.6], "NMid1": [193, 203, 388, 104.6], "NMid2": [398, 194, 388, 96.5], "NMid3": [594, 191, 388, 93.3], "NMid4": [787, 190, 388, 92.7], "NMid5": [979, 203, 388, 104.1], "NMid6": [1184, 194, 388, 96.8], "NMid7": [1380, 191, 388, 92.7],
 	"NMr0": [0, 321, 383, 171.0], "NMr1": [323, 297, 383, 160.0], "NMr2": [622, 303, 383, 159.4], "NMr3": [927, 307, 383, 161.8], "NMr4": [1236, 324, 383, 172.5], "NMr5": [1562, 302, 383, 163.0], "NMr6": [1866, 303, 383, 156.3], "NMr7": [2171, 326, 383, 176.6],
 	"NMps0": [0, 210, 381, 112.9], "NMps1": [212, 284, 381, 146.1], "NMps2": [498, 321, 381, 179.7], "NMps3": [821, 283, 381, 132.2], "NMps4": [1106, 261, 381, 142.9], "NMps5": [1369, 210, 381, 117.0],
-	"NMj0": [0, 236, 408, 126.3], "NMj1": [238, 236, 408, 118.8], "NMj2": [476, 239, 408, 127.1],
-	"NMj3": [717, 253, 408, 142.0], "NMj4": [972, 238, 408, 141.8], "NMj5": [1212, 264, 408, 140.6],
-	"NMa0": [0, 339, 480, 133.2], "NMa1": [341, 348, 480, 141.0], "NMa2": [691, 343, 480, 148.5],
-	"NMa3": [1036, 383, 480, 169.4], "NMa4": [1421, 280, 480, 144.1], "NMa5": [1703, 305, 480, 122.9],
-	"NMb0": [0, 385, 456, 150.3], "NMb1": [387, 301, 456, 157.3], "NMb2": [690, 348, 456, 193.2],
-	"NMb3": [1040, 414, 456, 186.7], "NMb4": [1456, 422, 456, 184.1], "NMb5": [1880, 411, 456, 175.3],
+	"NMj0": [0, 256, 401, 142], "NMj1": [258, 243, 401, 125], "NMj2": [503, 255, 401, 141.4], "NMj3": [760, 282, 401, 153.5],
+	"NMj4": [1044, 277, 401, 157.8], "NMj5": [1323, 240, 401, 140.8], "NMj6": [1565, 263, 401, 139.6], "NMj7": [1830, 248, 401, 144.5],
+	"NMa0": [0, 340, 468, 133.4], "NMa1": [342, 267, 468, 144.8], "NMa2": [611, 382, 468, 247.5], "NMa3": [995, 397, 468, 157.1],
+	"NMa4": [1394, 399, 468, 172.2], "NMa5": [1795, 388, 468, 157.2], "NMa6": [2185, 277, 468, 142.9], "NMa7": [2464, 301, 468, 120.5],
+	"NMb0": [0, 379, 456, 148.2], "NMb1": [381, 297, 456, 155.5], "NMb2": [680, 342, 456, 190], "NMb3": [1024, 404, 456, 164.1],
+	"NMb4": [1430, 410, 456, 181.5], "NMb5": [1842, 399, 456, 174.7], "NMb6": [2243, 406, 456, 171.8], "NMb7": [2651, 378, 456, 147.4],
 	# 3º corte (at_Mc, o corte de cima para baixo de 8 quadros do HTML antigo)
-	"Mc0": [0, 379, 388, 140.0], "Mc1": [381, 296, 446, 144.7], "Mc2": [679, 341, 459, 178.7],
-	"Mc3": [1022, 406, 382, 162.0], "Mc4": [1430, 410, 382, 175.3], "Mc5": [1842, 411, 318, 180.0],
-	"Mc6": [2255, 406, 336, 170.7], "Mc7": [2663, 380, 389, 141.3],
-	"NMd0": [0, 336, 367, 167.9], "NMd1": [338, 370, 367, 187.9], "NMd2": [710, 298, 367, 166.2],
-	"NMd3": [1010, 317, 367, 172.9], "NMd4": [1329, 293, 367, 159.3], "NMd5": [1624, 280, 367, 149.1],
-	"NMp0": [0, 309, 437, 117.9], "NMp1": [311, 235, 437, 131.7], "NMp2": [548, 295, 437, 142.1],
-	"NMp3": [845, 298, 437, 149.3],
-	"NMcro0": [0, 217, 387, 119.6], "NMcro1": [219, 236, 387, 121.1], "NMcro2": [457, 255, 387, 139.4],
-	"NMh0": [0, 271, 404, 136.7], "NMh1": [273, 298, 404, 145.5], "NMh2": [573, 277, 404, 145.8],
-	"NMh3": [852, 304, 404, 137.4],
-	"NMcro3": [714, 256, 387, 139.4], "NMcro4": [972, 231, 387, 123.9], "NMcro5": [1205, 219, 387, 120.7],
+	"Mc0": [0, 377, 467, 140], "Mc1": [379, 295, 467, 143.7], "Mc2": [676, 341, 467, 178.4], "Mc3": [1019, 331, 467, 168],
+	"Mc4": [1352, 436, 467, 170.1], "Mc5": [1790, 410, 467, 179], "Mc6": [2202, 403, 467, 168.3], "Mc7": [2607, 377, 467, 140.5],
+	"NMd0": [0, 332, 367, 166.1], "NMd1": [334, 334, 367, 164.3], "NMd2": [670, 343, 367, 196.8], "NMd3": [1015, 278, 367, 156.8],
+	"NMd4": [1295, 278, 367, 156.8], "NMd5": [1575, 312, 367, 180.3], "NMd6": [1889, 288, 367, 156.6], "NMd7": [2179, 276, 367, 146.8],
+	"NMp0": [0, 319, 434, 121.4], "NMp1": [321, 309, 434, 138.7], "NMp2": [632, 247, 434, 139.1], "NMp3": [881, 267, 434, 144.5],
+	"NMp4": [1150, 281, 434, 146.2], "NMp5": [1433, 306, 434, 153.4], "NMp6": [1741, 391, 434, 153.7], "NMp7": [2134, 318, 434, 120.9],
+	"NMcro0": [0, 214, 386, 118.2], "NMcro1": [216, 234, 386, 118.9], "NMcro2": [452, 234, 386, 119.8], "NMcro3": [688, 251, 386, 137.7],
+	"NMcro4": [941, 253, 386, 137.9], "NMcro5": [1196, 253, 386, 137.7], "NMcro6": [1451, 227, 386, 122.2], "NMcro7": [1680, 215, 386, 119.4],
+	"NMh0": [0, 289, 405, 145], "NMh1": [291, 315, 405, 152.2], "NMh2": [608, 308, 405, 164.9], "NMh3": [918, 283, 405, 146.6],
+	"NMh4": [1203, 283, 405, 143.8], "NMh5": [1488, 284, 405, 149.1], "NMh6": [1774, 299, 405, 162.9], "NMh7": [2075, 287, 405, 142.6],
 	# morte
 	"NMx0": [0, 299, 387, 150.7], "NMx1": [301, 411, 387, 230.6], "NMx2": [714, 337, 387, 193.2],
 	"NMx3": [1053, 400, 387, 181.4], "NMx4": [1455, 399, 387, 185.6], "NMx5": [1856, 397, 387, 184.9],
@@ -212,13 +211,13 @@ const QUADROS := {
 	"Mt0": [0, 312, 400, 99.0], "Mt1": [314, 254, 384, 120.8], "Mt2": [570, 438, 365, 158.5],
 	"Mt3": [1010, 492, 343, 174.4], "Mt4": [1504, 482, 344, 171.9], "Mt5": [1988, 264, 390, 130.0],
 	# esquiva no ar
-	"NMair0": [0, 251, 387, 126.2], "NMair1": [253, 421, 387, 201.0], "NMair2": [676, 522, 387, 242.0],
-	"NMair3": [1200, 408, 387, 196.1], "NMair4": [1610, 270, 387, 122.9], "NMair5": [1882, 214, 387, 105.3],
+	"NMair0": [0, 248, 388, 124.7], "NMair1": [250, 308, 388, 147.5], "NMair2": [560, 306, 388, 145.9], "NMair3": [868, 402, 388, 200.2],
+	"NMair4": [1272, 314, 388, 150.4], "NMair5": [1588, 277, 388, 139.4], "NMair6": [1867, 236, 388, 110.4], "NMair7": [2105, 211, 388, 103.9],
 	# parede: 2-3 agarrado, 4-5 pulando dela
 	# folha nova sem a coluna de pedra (mk_parede); nos quadros agarrado a âncora deixa a mão e o pé
 	# 68 px antes da borda direita, onde a parede ficava na folha antiga
-	"NMpar2": [595, 237, 392, 166.4], "NMpar3": [834, 232, 392, 161.4],
-	"NMpar4": [1068, 373, 392, 234.0], "NMpar5": [1443, 277, 392, 135.0],
+	"NMpar0": [0, 295, 353, 227.2], "NMpar1": [297, 234, 353, 166.2], "NMpar2": [533, 281, 353, 212.7], "NMpar3": [816, 279, 353, 210.8],
+	"NMpar4": [1097, 329, 353, 193.3], "NMpar5": [1428, 359, 353, 223.5], "NMpar6": [1789, 273, 353, 138.7], "NMpar7": [2064, 303, 353, 161.2],
 	# descanso: ajoelha (NMz0, NMcro1, NMpow0, NMz5)
 	"NMz0": [0, 199, 387, 101.5], "NMz5": [1097, 199, 387, 101.4], "NMpow0": [0, 228, 387, 109.2],
 	# descanso (at_NMk: em pé, ajoelhando, seiza, seiza, levantando, em pé). Sem META no HTML: recorte e âncora meus.
@@ -274,6 +273,8 @@ var carga: Sprite2D
 var agachado := false
 var vento := 0.0            # empurrão da rajada neste quadro (objetos/vento.gd)
 var agachar_t := 0.0
+var levanta_ini := -9.0   # quando soltou o agachar
+var parede_ini := -9.0    # quando encostou na parede
 var parry_t := 0.0          # janela de aparar aberta
 var pcd := 0.0              # espera para aparar de novo
 var par_p := 0.0            # pose de aparar
@@ -1662,25 +1663,28 @@ func _quadro() -> String:
 	if bau_t > 0.0:
 		return "NMbau%d" % clampi(int((1.0 - bau_t / BAU_T) * 9.0), 0, 8)
 	if ferido > 0.0:
-		return "NMh%d" % clampi(int((FERIDO_T - ferido) / FERIDO_T * 4.0), 0, 3)
+		return "NMh%d" % clampi(int((FERIDO_T - ferido) / FERIDO_T * 8.0), 0, 7)
 	if bm_anim != null:
 		var a: Dictionary = BM_ANIM[bm_anim.k]
 		return a.p + str(a.fr[bm_anim.i])
 	if ctr > 0.0:
 		return "NMcon%d" % (int(tempo * 4.0) % 2)   # postura de espera do Mukade
 	if dash > 0.0:
-		return ("NMair%d" if dash_ar else "NMd%d") % int(minf(5.0, floorf((1.0 - dash / DASH_T) * 6.0)))
+		var u := clampf(1.0 - dash / DASH_T, 0.0, 0.999)
+		return "NMair%d" % int(u * 8.0) if dash_ar else "NMd%d" % [0, 1, 2, 3, 5, 6, 7][int(u * 7.0)]   # o 5º desenho repete o 4º
 	if parede_t > 0.0:
-		return "NMpar4" if parede_t > 0.18 else "NMpar5"
+		return "NMpar%d" % clampi(4 + int((1.0 - parede_t / PAREDE_T) * 4.0), 4, 7)
 	if parede != 0 and not is_on_floor() and atk == null:
-		return "NMpar%d" % (2 + int(tempo * 3.0) % 2)
+		if not nome_ant.begins_with("NMpar"):
+			parede_ini = tempo
+		return "NMpar0" if tempo - parede_ini < 0.09 else "NMpar%d" % [1, 2, 3, 2][int(tempo * 4.0) % 4]
 	if atk != null:
 		var c: Dictionary = atk.c
 		return c.p + str(c.fr[atk.i])
 	if par_p > 0.0:
 		if par_ok > 0.0:
-			return "NMp2" if par_p > 0.2 else "NMp3"
-		return "NMp0" if par_p > 0.25 else "NMp1"
+			return "NMp4" if par_p > 0.2 else "NMp5" if par_p > 0.13 else "NMp6" if par_p > 0.06 else "NMp7"
+		return "NMp0" if par_p > 0.3 else "NMp1" if par_p > 0.25 else "NMp2" if par_p > 0.12 else "NMp3"
 	if not is_on_floor():
 		var vy := -velocity.y  # positivo = subindo, como no HTML
 		if jt > 0.0 or vy > 700.0:
@@ -1689,11 +1693,15 @@ func _quadro() -> String:
 			return "NMj2"
 		if vy > -150.0:
 			return "NMj3"
-		return "NMj4"
+		return "NMj4" if vy > -600.0 else "NMj5"
 	if pouso > 0.0:
-		return "NMj5"
+		return "NMj6" if pouso > 0.05 else "NMj7"
 	if agachado:
-		return "NMcro1" if agachar_t < 0.14 else "NMcro%d" % (2 + int(tempo * 2.0) % 2)
+		return "NMcro1" if agachar_t < 0.05 else "NMcro2" if agachar_t < 0.1 else "NMcro%d" % [3, 4, 5, 4][int(tempo * 3.0) % 4]
+	if nome_ant.begins_with("NMcro") and nome_ant != "NMcro6":
+		levanta_ini = tempo
+	if tempo - levanta_ini < 0.09 and absf(velocity.x) <= 40.0:
+		return "NMcro6"
 	return _correr_ou_parar()
 
 

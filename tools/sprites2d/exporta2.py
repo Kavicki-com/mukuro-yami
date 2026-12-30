@@ -15,9 +15,17 @@ def pq(k):
 AU={}
 for k,x,y,w,h,a,f,u in re.findall(r'"(\w+)": \[(\d+), (\d+), (\d+), (\d+), ([\d.]+), "(\w+)", ([\d.]+)\]',src): Q[k]=(int(x),int(y),int(w),int(h),float(a),f); AU[k]=float(u)
 # desenho novo -> desenho antigo mais parecido (para tamanho e posição)
-GOL={'':[0,0,1,2,3,4,5,5],'capanga':[0,0,1,1,2,3,4,5],'lanceiro':[0,1,1,2,2,3,4,5],'samurai':[0,1,2,2,2,3,4,5],'veterano':[0,0,1,1,2,4,5,5],'arqueiro':[0,0,1,1,2,3,4,5],'brutamontes':[0,1,1,2,3,4,5,5]}
-QUE={'':[0,1,2,3,3,3,4,5],'capanga':[0,1,2,3,3,3,4,5],'lanceiro':[0,1,1,2,3,4,4,5],'samurai':[0,1,2,3,3,3,4,5],'veterano':[0,1,2,3,3,3,4,5],'arqueiro':[0,0,1,2,2,3,4,5],'brutamontes':[0,1,2,3,3,4,5,5],'fantasma':[0,0,1,1,2,3,3,5]}
+GOL={'':[0,1,2,3,4,5,6,8],'fantasma':[0,0,1,2,3,4,5,5],'capanga':[0,0,1,1,2,3,4,5],'lanceiro':[0,1,1,2,2,3,4,5],'samurai':[0,1,2,2,2,3,4,5],'veterano':[0,0,1,1,2,4,5,5],'arqueiro':[0,0,1,1,2,3,4,5],'brutamontes':[0,1,1,2,3,4,5,5]}
+QUE={'':[0,1,2,3,3,3,4,5],'capanga':[0,1,2,3,3,3,4,5],'lanceiro':[0,1,1,2,3,4,4,5],'samurai':[0,1,2,3,3,3,4,5],'veterano':[0,1,2,3,3,3,4,5],'arqueiro':[0,0,1,2,2,3,4,5],'brutamontes':[0,1,2,3,3,4,5,5],'fantasma':[0,0,1,1,2,3,3,5],'genin':[0,1,2,3,4,5,7,8],'kagero':[0,1,2,3,4,5,6,7],'sombra':[0,1,2,3,4,5,7,8],'yomikage':[0,1,3,4,4,5,6,8],'ryuga':[0,1,2,3,4,5,7,8],'oiwa':[0,1,2,3,4,6,7,8],'monge':[0,1,2,4,4,5,6,8],**{'mini_'+k:[0,1,2,3,4,5,7,8] for k in ('vila','ponte','osaka','iwakuni','miyajima')}}
+# correção de tamanho quando os sprites antigos mudavam de altura entre um movimento e outro
+TAM={('oiwa','andar'):.9,('oiwa','queda'):1.13}
 ANDA={'rikishi':[4,1,2,3,4,5,6,7]}
+# resto da cor do fundo na fumaça (verde) e nas correntes e lâminas (magenta)
+def limpa(q,n,parte):
+    r,g,b=q[...,0],q[...,1],q[...,2]
+    if n in ('genin','kagero') and parte=='queda': g[:]=np.minimum(g,(r+b)/2)
+    if n.startswith('mini_'): x=np.maximum(0,np.minimum(r,b)-g); r-=x; b-=x
+    return q
 def corpo(q):
     # sem o rastro claro da lâmina: cinza quase branco não conta para achar o meio do corpo
     c=q[...,:3]; branco=(c.min(-1)>.72)&(c.max(-1)-c.min(-1)<.07); r=q.copy(); r[...,3]*=~branco; return r
@@ -30,16 +38,16 @@ def mob2(n):
     dd=float(np.mean(dl)); p4,p4a,p4u=pq(w+('_p0' if flu else '_p4'))
     for parte,letra in(('andar','a'),('golpe','g'),('queda','d')):
         if not os.path.exists(C2+f'{n}_{parte}.txt'): continue
-        v=[le(C2+f'{n}_{parte}_{i}.png') for i in range(8)]; b=bases(n,parte)
+        v=[limpa(np.array(le(C2+f'{n}_{parte}_{i}.png')),n,parte) for i in range(8)]; b=bases(n,parte)
         chao=[max(b[i//4*4:i//4*4+4]) for i in range(8)]
         if parte=='andar':
             od=ANDA.get(n,range(8)); v=[v[i] for i in od]
-            e=(area(p4)/np.median([area(q) for q in v]))**.5; an=[cent(q)*e+dd for q in v]
+            e=(area(p4)/np.median([area(q) for q in v]))**.5*TAM.get((n,parte),1); an=[cent(q)*e+dd for q in v]
             up=[(sorted(b[i//4*4:i//4*4+4])[1]-b[i])*e if flu else (max(b[i//4*4:i//4*4+4])-b[i])*e*(1 if max(b[i//4*4:i//4*4+4])-b[i]>9 else 0) for i in od]
         else:
             mp=(GOL if parte=='golpe' else QUE); mp=mp.get(n,mp['']); base=a if parte=='golpe' else d; vv=[velho(base+str(k)) for k in mp]
             js=[0,7] if parte=='golpe' else [0,1]
-            e=float(np.median([(area(corpo(vv[j][0]))/area(corpo(v[j])))**.5 for j in js])); an=[]
+            e=float(np.median([(area(corpo(vv[j][0]))/area(corpo(v[j])))**.5 for j in js]))*TAM.get((n,parte),1); an=[]
             for q,(o,oa),k in zip(v,vv,mp): an.append(cent(corpo(q))*e+(oa-cent(corpo(o)))*AU.get(base+str(k),1))
             up=[(c-x)*e if c-x>12 else 0 for c,x in zip(chao,b)]
             if n=='fantasma' and parte=='queda': up=[0,0,0,0,30*e]+up[5:]

@@ -30,16 +30,16 @@ const TEX_FANTASMA := preload("res://assets/hotaru/at_NHg.webp")
 const QUADROS := {
 	"NHi0": [0, 73, 220, 37.3], "NHi1": [75, 73, 220, 36.9], "NHi2": [150, 73, 220, 37.1],
 	"NHps0": [0, 138, 220, 72.0], "NHps1": [140, 148, 220, 75.2], "NHps2": [290, 98, 220, 51.1], "NHps3": [390, 88, 220, 44.8],
-	"NHf0": [0, 120, 209, 65.8], "NHf1": [122, 121, 209, 61.0], "NHf2": [245, 133, 209, 66.7],
-	"NHf3": [380, 115, 209, 61.7], "NHf4": [497, 121, 209, 55.7], "NHf5": [620, 120, 209, 65.8],
-	"NHvan0": [0, 91, 220, 43.3], "NHvan1": [93, 83, 220, 41.7], "NHvan2": [178, 127, 220, 41.7],
-	"NHvan3": [307, 72, 220, 38.6], "NHvan4": [381, 90, 220, 41.6], "NHvan5": [473, 92, 220, 43.7],
-	"NHscr0": [0, 123, 237, 61.0], "NHscr1": [125, 97, 237, 54.5], "NHscr2": [224, 105, 237, 53.8],
-	"NHscr3": [331, 107, 237, 54.7],
-	"NHhit0": [0, 136, 221, 78.6], "NHhit1": [138, 123, 221, 60.2], "NHhit2": [263, 152, 221, 80.4],
-	"NHhit3": [417, 107, 221, 55.7],
-	"NHhap0": [0, 75, 245, 37.6], "NHhap1": [77, 121, 245, 61.6], "NHhap2": [200, 117, 245, 50.9],
-	"NHhap3": [319, 107, 245, 52.6], "NHhap4": [428, 108, 245, 44.1], "NHhap5": [538, 80, 245, 38.8],
+	"NHf0": [0, 136, 212, 68.9], "NHf1": [138, 98, 212, 49.4], "NHf2": [238, 138, 212, 72.9], "NHf3": [378, 144, 212, 77.7],
+	"NHf4": [524, 136, 212, 68.7], "NHf5": [662, 95, 212, 49.4], "NHf6": [759, 138, 212, 73], "NHf7": [899, 144, 212, 78.3],
+	"NHvan0": [0, 92, 221, 44], "NHvan1": [94, 84, 221, 42.7], "NHvan2": [180, 95, 221, 44.5], "NHvan3": [277, 129, 221, 43],
+	"NHvan4": [408, 98, 221, 49.4], "NHvan5": [508, 108, 221, 52.1], "NHvan6": [618, 85, 221, 46.5], "NHvan7": [705, 71, 221, 38.4],
+	"NHscr0": [0, 126, 229, 62.7], "NHscr1": [128, 120, 229, 61.4], "NHscr2": [250, 100, 229, 56.4], "NHscr3": [352, 95, 229, 46.6],
+	"NHscr4": [449, 109, 229, 52.5], "NHscr5": [560, 111, 229, 57.5], "NHscr6": [673, 112, 229, 58.6], "NHscr7": [787, 113, 229, 58],
+	"NHhit0": [0, 137, 219, 78.7], "NHhit1": [139, 125, 219, 61.5], "NHhit2": [266, 154, 219, 77.5], "NHhit3": [422, 151, 219, 80.2],
+	"NHhit4": [575, 123, 219, 69.7], "NHhit5": [700, 113, 219, 53.5], "NHhit6": [815, 121, 219, 59.6], "NHhit7": [938, 109, 219, 56.8],
+	"NHhap0": [0, 76, 251, 38.8], "NHhap1": [78, 122, 251, 61.9], "NHhap2": [202, 139, 251, 65.4], "NHhap3": [343, 117, 251, 50.5],
+	"NHhap4": [462, 142, 251, 75.3], "NHhap5": [606, 108, 251, 53.7], "NHhap6": [716, 108, 251, 44.9], "NHhap7": [826, 81, 251, 39.8],
 	# chora quando o Mukuro morre: tools/sprites/recortar_transparente.gd
 	"NHcho0": [0, 74, 221, 39.9], "NHcho1": [78, 74, 221, 39.0], "NHcho2": [156, 102, 221, 42.6], "NHcho3": [262, 100, 221, 48.5], "NHcho4": [366, 100, 221, 48.2], "NHcho5": [470, 99, 221, 48.0], "NHcho6": [573, 99, 221, 48.0], "NHcho7": [676, 99, 221, 48.0], "NHcho8": [779, 99, 221, 47.9],
 }
@@ -165,9 +165,9 @@ func _quadro() -> String:
 		var i := int(chora / 0.14)
 		return "NHcho%d" % (i if i < 5 else 5 + int((chora - 0.7) / 0.2) % 4)
 	if inv > 0.0:
-		return "NHhit%d" % mini(3, int((1.2 - inv) * 5.0))
+		return "NHhit%d" % mini(7, int((1.2 - inv) * 10.0))
 	if absf(global_position.x - mk.global_position.x) > 760.0:
-		return "NHvan%d" % (int(tempo * 4.0) % 6)
+		return "NHvan%d" % [0, 1, 2, 3, 4, 5, 6, 7, 6, 5, 4, 3, 2, 1][int(tempo * 9.0) % 14]   # some e volta
 	var medo := _assustada()
 	if medo and not com_medo:
 		medo_ini = tempo
@@ -177,10 +177,11 @@ func _quadro() -> String:
 	if medo:
 		if tempo - medo_ini < 0.18:
 			return "NHps2"
-		return "NHscr%d" % [0, 1, 2, 3, 2, 1][int(tempo * 3.0) % 6]
+		var s := int((tempo - medo_ini - 0.18) * 9.0)
+		return "NHscr%d" % (s if s < 5 else [5, 6, 5, 7][int((s - 5) / 4.0) % 4])   # encolhe e fica tremendo, espiando
 	var mexendo := absf(vel) > 40.0
 	if aceno >= 0.0 and not mexendo:
-		return "NHhap%d" % [0, 1, 2, 3, 4, 5, 4, 3][int(aceno * 5.0) % 8]
+		return "NHhap%d" % (int(aceno * 7.0) % 8)
 	if mexendo != corria:
 		corria = mexendo
 		if mexendo:
@@ -188,7 +189,7 @@ func _quadro() -> String:
 		else:
 			para_ini = tempo
 	if mexendo:
-		return "NHps0" if tempo - corre_ini < 0.12 else "NHf%d" % (int(dist / 60.0) % 6)
+		return "NHps0" if tempo - corre_ini < 0.12 else "NHf%d" % (int(dist / 45.0) % 8)
 	if tempo - para_ini < 0.22:
 		return "NHps1"
 	if tempo - alivio_ini < 0.5:
